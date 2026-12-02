@@ -725,246 +725,345 @@
     updateConsolidatedNotesReview(passageId);
   }
 
+  let rsPassageTimer = null;
+  let rsVocTip = null;
+  let rsTipEventsBound = false;
+
+  function hideRsVocTip() {
+    if (rsVocTip) { rsVocTip.remove(); rsVocTip = null; }
+  }
+
   function renderReaderPassage(passageId) {
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     isPlayingPassageAudio = false;
+    if (rsPassageTimer) { clearInterval(rsPassageTimer); rsPassageTimer = null; }
+    hideRsVocTip();
 
     const list = (typeof READING_SKILLS_PASSAGES !== 'undefined') ? READING_SKILLS_PASSAGES : (state.readingPassages || []);
     const passage = list.find(p => p.id === passageId);
     if (!passage) return;
     state.currentReadingPassage = passage;
 
-    // Update header badge
-    let badgeClass = 'reading-badge-easy';
-    if (passage.level === 'medium') badgeClass = 'reading-badge-medium';
-    if (passage.level === 'hard') badgeClass = 'reading-badge-hard';
-    if (dom.readerHeaderBadge) {
-      dom.readerHeaderBadge.className = `reading-badge ${badgeClass}`;
-      dom.readerHeaderBadge.textContent = passage.levelLabel || (passage.level ? passage.level.toUpperCase() : 'EASY');
-    }
-
-    // Collect all saved notes for this passage
-    let userNotesCount = 0;
-    const userNotesList = passage.paragraphs.map((para, idx) => {
-      const storageKey = `ielts_reading_notes_${passage.id}_${para.id}`;
-      const note = (localStorage.getItem(storageKey) || '').trim();
-      if (note) userNotesCount++;
-      return { label: para.label || `Paragraph ${idx + 1}`, note: note };
-    }).filter(item => item.note);
-
     const currentIndex = list.findIndex(p => p.id === passage.id);
+    const pNum = passage.number || (currentIndex + 1);
     const prevPassage = currentIndex > 0 ? list[currentIndex - 1] : null;
     const nextPassage = currentIndex < list.length - 1 ? list[currentIndex + 1] : null;
+    const suggestedMin = passage.estimatedMinutes || 5;
 
-    let html = `
-      <!-- 1. Hero Card -->
-      <div class="r-hero-card">
-        <div class="r-hero-badges">
-          <span class="r-badge r-badge-${passage.level || 'easy'}">
-            ${escapeHtml(passage.levelLabel || (passage.level ? passage.level.toUpperCase() : 'EASY'))}
-          </span>
-          <span class="r-topic-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            ${escapeHtml(passage.topic || 'Academic IELTS')}
-          </span>
-          <span class="r-stat-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            ~${passage.estimatedMinutes || 4} Mins Read
-          </span>
-          <span class="r-stat-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            ${passage.wordCount || 325} Words (Academic)
-          </span>
+    if (dom.readerHeaderBadge) {
+      dom.readerHeaderBadge.className = 'reading-badge reading-badge-easy';
+      dom.readerHeaderBadge.textContent = `PASSAGE ${pNum} · BAND ${passage.band || '5.5'}`;
+    }
+
+    const STRUCTS = [
+      ['Negative Words', 'not, never, no, hardly, rarely, neither'],
+      ['Extreme Words', 'always, all, every, only, entirely, none'],
+      ['Time Words', 'in 1450, later, by the 1800s, until, since'],
+      ['Comparison', 'more than, whereas, unlike, similar to, -er/-est'],
+      ['Process', 'first, then, next, after this, finally'],
+      ['Example or Examples', 'for example, such as, for instance'],
+      ['Linkers', 'however, moreover, although, therefore'],
+      ['Cause/ Effect', 'because, due to, as a result, leads to'],
+      ['Shift', 'starts with one idea, then turns: but, yet, recently'],
+      ['Paraphrase', 'same idea said again in different words'],
+      ['Inference', 'meaning is suggested, not said directly'],
+      ['Repetition', 'a key word or idea repeated or echoed']
+    ];
+
+    const esc = s => escapeHtml(String(s || ''));
+    const L = i => String.fromCharCode(65 + i);
+    const wc = passage.paragraphs.reduce((a, x) => a + (x.text || '').split(/\s+/).filter(Boolean).length, 0);
+    const vocabList = passage.keyVocab || [];
+
+    // Passage with signal words and vocabulary marked (exact passage_01.html logic)
+    const usedVoc = new Set();
+    function markup(text, sig) {
+      const ranges = [];
+      const low = text.toLowerCase();
+      const add = (w, cls, data) => {
+        if (!w) return false;
+        let i = 0;
+        const lw = w.toLowerCase();
+        while ((i = low.indexOf(lw, i)) !== -1) {
+          const e = i + lw.length;
+          const edge = (i === 0 || !/[a-z]/i.test(text[i - 1])) && (cls === 'voc' || e >= text.length || !/[a-z]/i.test(text[e]));
+          if (edge && !ranges.some(r => i < r[1] && e > r[0])) {
+            ranges.push([i, e, cls, data]);
+            if (cls === 'voc') return true;
+          }
+          i = e;
+        }
+        return false;
+      };
+      [...(sig || [])].sort((a, b) => b.length - a.length).forEach(w => add(w, 'sig'));
+      vocabList.forEach((v, k) => { if (!usedVoc.has(k) && add(v.word, 'voc', k)) usedVoc.add(k); });
+      ranges.sort((a, b) => a[0] - b[0]);
+      let out = '', pos = 0;
+      for (const [s, e, cls, d] of ranges) {
+        out += esc(text.slice(pos, s));
+        out += cls === 'sig'
+          ? `<span class="sig">${esc(text.slice(s, e))}</span>`
+          : `<span class="voc" tabindex="0" data-v="${d}">${esc(text.slice(s, e))}</span>`;
+        pos = e;
+      }
+      return out + esc(text.slice(pos));
+    }
+
+    const passageHtml = passage.paragraphs.map((x, i) =>
+      `<div class="p" id="r-para-${L(i)}"><div class="L">${L(i)}</div><div class="t">${markup(x.text || '', x.clues || [])}</div></div>`
+    ).join('');
+
+    const opts = '<option value="">Choose…</option>' + STRUCTS.map(s => `<option>${esc(s[0])}</option>`).join('');
+    const mapRowsHtml = passage.paragraphs.map((x, i) => `
+      <tr id="rs-row${i}">
+        <td class="para">${L(i)}</td>
+        <td>
+          <div class="quiz">
+            <select id="rs-q${i}" aria-label="Structure of paragraph ${L(i)}">${opts}</select>
+            <div class="answer">
+              <div class="sname">${esc(x.structure)}</div>
+              <div class="sw">${(x.clues || []).slice(0, 4).map(w => '“' + esc(w) + '”').join(', ')}</div>
+            </div>
+            <div class="row"><button type="button" data-check="${i}">Check</button><span class="fb" id="rs-f${i}"></span></div>
+          </div>
+        </td>
+        <td class="sm-col"><span class="hide">${esc(x.howItWorks)}</span></td>
+        <td class="sumc"><span class="hide">${esc(x.paraSummaryA1)}</span></td>
+      </tr>
+    `).join('');
+
+    const vocabRowsHtml = vocabList.map(v => `
+      <tr>
+        <td class="z w">${esc(v.word)}</td>
+        <td class="z pos">${esc(v.type)}</td>
+        <td class="z">${esc(v.meaning)}</td>
+        <td class="z bn">${esc(v.bangla)}</td>
+        <td class="z syn">${esc(v.synonyms)}</td>
+      </tr>
+    `).join('');
+
+    const usedStructs = new Set(passage.paragraphs.map(x => x.structure));
+    const structRowsHtml = STRUCTS.map((s, i) => `
+      <tr>
+        <td class="num">${i + 1}</td>
+        <td class="${usedStructs.has(s[0]) ? 'used' : ''}">${esc(s[0])}${usedStructs.has(s[0]) ? ' ✓' : ''}</td>
+        <td>${esc(s[1])}</td>
+      </tr>
+    `).join('');
+
+    dom.readerBody.innerHTML = `
+      <div class="page">
+        <div class="runhead">IELTS Reading Skill Builder</div>
+        <div class="kicker">PASSAGE ${pNum} · BAND ${esc(passage.band || '5.5')}</div>
+        <h1 id="rs-title">${esc(passage.title)}</h1>
+        <div class="meta" id="rs-meta">Topic: ${esc(passage.topic || 'Academic')} &nbsp; | &nbsp; ${wc} words &nbsp; | &nbsp; Suggested time: ${suggestedMin} min</div>
+
+        <div class="toolbar">
+          <button type="button" id="rs-tStart">Start timer</button>
+          <span class="timer" id="rs-clock">0:00</span>
+          <button type="button" id="rs-tReset">Reset</button>
+          <span class="spacer"></span>
+          <button type="button" id="rs-sig" class="on">Hide signal words</button>
+          <button type="button" id="rs-fsDown" title="Smaller text">A−</button>
+          <button type="button" id="rs-fsUp" title="Bigger text">A+</button>
+          <button type="button" id="rs-theme">Dark / Light</button>
         </div>
 
-        <h1 class="r-hero-title">${escapeHtml(passage.title)}</h1>
+        <div id="rs-passage">${passageHtml}</div>
 
-        <div class="r-hero-toolbar">
-          <button class="r-tool-btn r-audio-btn" id="r-tts-btn" onclick="window.ieltsApp.togglePassageAudio('${passage.id}')" title="Listen to clear pronunciation">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-            <span id="r-audio-btn-label">Listen to Passage</span>
-          </button>
-
-          <button class="r-tool-btn" onclick="window.ieltsApp.copyPassageText()" title="Copy entire passage">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span>Copy Passage</span>
-          </button>
-
-          <button class="r-tool-btn" onclick="document.getElementById('study-hub').scrollIntoView({behavior:'smooth'})" title="Jump to Summary &amp; Vocab">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 12-4 4-4-4"/><path d="M12 8v8"/></svg>
-            <span>Jump to Vocab &amp; Summary</span>
-          </button>
+        <h2>Structure Map</h2>
+        <p class="hint">Choose the structure for each paragraph and press Check. The answers stay blurred until you try.</p>
+        <div class="table-scroll">
+          <table id="rs-map">
+            <thead>
+              <tr>
+                <th style="width:52px">Para</th>
+                <th style="width:30%">Structure</th>
+                <th class="sm-col">How it works</th>
+                <th>Simple summary (A1-A2)</th>
+              </tr>
+            </thead>
+            <tbody>${mapRowsHtml}</tbody>
+          </table>
+        </div>
+        <div class="bar">
+          <span class="score" id="rs-score">Score: 0 / ${passage.paragraphs.length}</span>
+          <span class="spacer"></span>
+          <button type="button" id="rs-revealAll">Show all answers</button>
+          <button type="button" id="rs-resetAll">Try again</button>
         </div>
 
-        <div class="r-hero-tip">
-          💡 <strong>IELTS Reader Tip:</strong> Read paragraph by paragraph. Note down unfamiliar collocations or words in the box below each paragraph—they are automatically saved and summarized at the bottom!
+        <h2>Vocabulary</h2>
+        <p class="hint">Dotted words in the passage show their meaning when you tap or hover.</p>
+        <table class="vt">
+          <thead>
+            <tr><th>Word</th><th>Type</th><th>Meaning</th><th>বাংলা</th><th class="syn">Synonyms</th></tr>
+          </thead>
+          <tbody id="rs-vocab">${vocabRowsHtml}</tbody>
+        </table>
+
+        <details>
+          <summary>The 12 reading paragraph structures</summary>
+          <table id="rs-structTable">
+            <thead><tr><th>#</th><th>Structure</th><th>Look for</th></tr></thead>
+            <tbody>${structRowsHtml}</tbody>
+          </table>
+        </details>
+
+        <div class="foot">IELTS Reading Skill Builder · Passage ${pNum} of ${list.length}</div>
+
+        <div class="rs-pnav">
+          ${prevPassage ? `<button type="button" onclick="window.ieltsApp.openReadingPassage('${prevPassage.id}')">&larr; Passage ${prevPassage.number || currentIndex}: ${esc(prevPassage.title)}</button>` : '<span></span>'}
+          ${nextPassage ? `<button type="button" onclick="window.ieltsApp.openReadingPassage('${nextPassage.id}')">Passage ${nextPassage.number || (currentIndex + 2)}: ${esc(nextPassage.title)} &rarr;</button>` : '<span></span>'}
         </div>
       </div>
     `;
 
-    // 2. Editorial Paragraph Cards
-    passage.paragraphs.forEach((para, idx) => {
-      const storageKey = `ielts_reading_notes_${passage.id}_${para.id}`;
-      const savedNote = localStorage.getItem(storageKey) || '';
-      const paraWc = para.text.trim().split(/\s+/).filter(Boolean).length;
+    const readerViewEl = document.getElementById('reader-view');
+    if (readerViewEl) {
+      readerViewEl.classList.add('signals');
+      readerViewEl.dataset.level = passage.level || 'initial';
+    }
 
-      html += `
-        <article class="r-para-card" id="r-para-${para.id}">
-          <div class="r-para-header">
-            <div class="r-para-badge-wrap">
-              <span class="r-para-num-pill">${escapeHtml(para.label || `PARAGRAPH ${idx + 1}`)}</span>
-              <span class="r-para-wc-pill">${paraWc} words</span>
-            </div>
-            <span style="font-size:0.8rem; color:#64748b; font-weight:500;">Academic Reading Drill</span>
-          </div>
+    // Quiz logic
+    const result = {};
+    const updateScore = () => {
+      const el = document.getElementById('rs-score');
+      if (el) el.textContent = `Score: ${Object.values(result).filter(Boolean).length} / ${passage.paragraphs.length}`;
+    };
+    const reveal = i => {
+      const r = document.getElementById('rs-row' + i);
+      if (r) r.classList.add('done');
+    };
+    const mapEl = document.getElementById('rs-map');
+    if (mapEl) {
+      mapEl.addEventListener('click', e => {
+        const i = e.target.dataset.check;
+        if (i === undefined) return;
+        const sel = document.getElementById('rs-q' + i).value;
+        const f = document.getElementById('rs-f' + i);
+        const row = document.getElementById('rs-row' + i);
+        if (row.classList.contains('done')) return;
+        if (!sel) { f.className = 'fb'; f.textContent = 'Pick one first'; return; }
+        const ok = sel === passage.paragraphs[i].structure;
+        result[i] = ok;
+        f.className = 'fb ' + (ok ? 'ok' : 'no');
+        f.textContent = ok ? 'Correct!' : 'You chose ' + sel;
+        e.target.style.display = 'none';
+        reveal(i);
+        updateScore();
+      });
+    }
+    const revBtn = document.getElementById('rs-revealAll');
+    if (revBtn) revBtn.onclick = () => passage.paragraphs.forEach((_, i) => reveal(i));
+    const rstBtn = document.getElementById('rs-resetAll');
+    if (rstBtn) {
+      rstBtn.onclick = () => {
+        passage.paragraphs.forEach((_, i) => {
+          const r = document.getElementById('rs-row' + i);
+          if (r) r.classList.remove('done');
+          const q = document.getElementById('rs-q' + i);
+          if (q) q.value = '';
+          const f = document.getElementById('rs-f' + i);
+          if (f) f.textContent = '';
+          const chk = mapEl ? mapEl.querySelector(`[data-check="${i}"]`) : null;
+          if (chk) chk.style.display = '';
+        });
+        for (const k in result) delete result[k];
+        updateScore();
+      };
+    }
 
-          <div class="r-para-text-body">
-            <p class="r-para-text">${formatParagraphText(para.text)}</p>
-          </div>
+    // Signal toggle
+    const sigBtn = document.getElementById('rs-sig');
+    if (sigBtn && readerViewEl) {
+      sigBtn.onclick = () => {
+        const on = readerViewEl.classList.toggle('signals');
+        sigBtn.classList.toggle('on', on);
+        sigBtn.textContent = on ? 'Hide signal words' : 'Show signal words';
+      };
+    }
 
-          <div class="r-para-note-drawer" id="r-note-drawer-${para.id}">
-            <div class="r-note-drawer-header">
-              <div class="r-note-drawer-title">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                <span>My Notes &amp; Difficult Vocab (${escapeHtml(para.label || `Paragraph ${idx + 1}`)})</span>
-              </div>
-              <span class="r-note-autosave-badge" id="note-status-${para.id}">✓ Saved</span>
-            </div>
-            <textarea class="r-note-textarea"
-                      id="note-input-${para.id}"
-                      placeholder="Type hard vocabularies, Bengali meanings, or main ideas here... (Auto-saves to browser)"
-                      oninput="window.ieltsApp.saveParaNote('${passage.id}', '${para.id}', this.value)">${escapeHtml(savedNote)}</textarea>
-          </div>
-        </article>
-      `;
-    });
+    // Timer
+    let secs = 0;
+    const clock = document.getElementById('rs-clock');
+    const tStart = document.getElementById('rs-tStart');
+    const tReset = document.getElementById('rs-tReset');
+    const draw = () => {
+      if (!clock) return;
+      clock.textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+      clock.classList.toggle('over', secs > suggestedMin * 60);
+    };
+    if (tStart) {
+      tStart.onclick = () => {
+        if (rsPassageTimer) {
+          clearInterval(rsPassageTimer);
+          rsPassageTimer = null;
+          tStart.textContent = 'Resume';
+          tStart.classList.remove('on');
+        } else {
+          rsPassageTimer = setInterval(() => { secs++; draw(); }, 1000);
+          tStart.textContent = 'Pause';
+          tStart.classList.add('on');
+        }
+      };
+    }
+    if (tReset) {
+      tReset.onclick = () => {
+        clearInterval(rsPassageTimer);
+        rsPassageTimer = null;
+        secs = 0;
+        draw();
+        if (tStart) { tStart.textContent = 'Start timer'; tStart.classList.remove('on'); }
+      };
+    }
 
-    // 3. Comprehensive Study & Analysis Hub
-    html += `
-      <section class="r-study-hub" id="study-hub">
-        <div class="r-hub-header">
-          <div class="r-hub-title-box">
-            <span class="r-hub-icon">🎓</span>
-            <div>
-              <h2 class="r-hub-title">Comprehensive Study &amp; Analysis Hub</h2>
-              <p class="r-hub-subtitle">Simplified paragraph summaries, core meaning, and band 8+ academic vocabulary.</p>
-            </div>
-          </div>
-        </div>
+    // Font size & theme (scoped to #reader-view)
+    let fs = 17;
+    const setFs = d => {
+      fs = Math.min(23, Math.max(14, fs + d));
+      if (readerViewEl) readerViewEl.style.setProperty('--fs', fs + 'px');
+    };
+    const fsUp = document.getElementById('rs-fsUp');
+    const fsDown = document.getElementById('rs-fsDown');
+    const themeBtn = document.getElementById('rs-theme');
+    if (fsUp) fsUp.onclick = () => setFs(1);
+    if (fsDown) fsDown.onclick = () => setFs(-1);
+    if (themeBtn && readerViewEl) {
+      themeBtn.onclick = () => {
+        const dark = readerViewEl.dataset.theme ? readerViewEl.dataset.theme === 'dark' : false;
+        readerViewEl.dataset.theme = dark ? 'light' : 'dark';
+      };
+    }
 
-        <!-- Card 1: Paragraph-by-Paragraph Summaries -->
-        <div class="r-hub-card">
-          <div class="r-hub-card-header">
-            <div class="r-card-title-group">
-              <span class="r-card-icon">📋</span>
-              <h3 class="r-card-title">Paragraph-by-Paragraph Summaries</h3>
-            </div>
-            <span class="r-card-badge">Simplified A1–A2 Plain English</span>
-          </div>
+    // Tooltip events (bound once globally, reads state.currentReadingPassage)
+    if (!rsTipEventsBound) {
+      rsTipEventsBound = true;
+      const showTip = el => {
+        hideRsVocTip();
+        const cur = state.currentReadingPassage;
+        if (!cur || !cur.keyVocab) return;
+        const v = cur.keyVocab[el.dataset.v];
+        if (!v) return;
+        rsVocTip = document.createElement('div');
+        rsVocTip.className = 'rs-voc-tip';
+        rsVocTip.innerHTML = `<b>${escapeHtml(v.word)}</b> <i>${escapeHtml(v.type)}</i><br>${escapeHtml(v.meaning)}<br><span class="bn">${escapeHtml(v.bangla)}</span><br><span style="opacity:.75">≈ ${escapeHtml(v.synonyms)}</span>`;
+        document.body.appendChild(rsVocTip);
+        const r = el.getBoundingClientRect();
+        const t = rsVocTip.getBoundingClientRect();
+        const left = Math.min(Math.max(8, r.left + window.scrollX), window.scrollX + document.documentElement.clientWidth - t.width - 8);
+        let top = r.top + window.scrollY - t.height - 8;
+        if (r.top - t.height < 70) top = r.bottom + window.scrollY + 8;
+        rsVocTip.style.left = left + 'px';
+        rsVocTip.style.top = top + 'px';
+      };
+      document.addEventListener('mouseover', e => { if (e.target.classList && e.target.classList.contains('voc')) showTip(e.target); });
+      document.addEventListener('mouseout', e => { if (e.target.classList && e.target.classList.contains('voc')) hideRsVocTip(); });
+      document.addEventListener('click', e => { if (e.target.classList && e.target.classList.contains('voc')) showTip(e.target); else hideRsVocTip(); });
+      document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('voc')) showTip(e.target); });
+      window.addEventListener('scroll', hideRsVocTip, { passive: true });
+    }
 
-          <div class="r-summary-timeline">
-            ${passage.paragraphs.map((p, idx) => `
-              <div class="r-summary-item r-summary-item-${(idx % 3) + 1}">
-                <div class="r-summary-pill">${escapeHtml(p.label || `Paragraph ${idx + 1}`)}</div>
-                <p class="r-summary-text">${escapeHtml(p.paraSummaryA1 || 'No summary available.')}</p>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <!-- Card 2: Full Passage Core Takeaway -->
-        <div class="r-hub-card r-takeaway-card">
-          <div class="r-hub-card-header">
-            <div class="r-card-title-group">
-              <span class="r-card-icon">🎯</span>
-              <h3 class="r-card-title">Full Passage Core Takeaway</h3>
-            </div>
-            <span class="r-card-badge r-badge-takeaway">Master Meaning in 1–2 Lines</span>
-          </div>
-
-          <div class="r-takeaway-content">
-            <p class="r-takeaway-text">${escapeHtml(passage.overallSummaryA1 || '')}</p>
-          </div>
-        </div>
-
-        <!-- Card 3: Key Academic Vocabulary & Definitions -->
-        ${passage.keyVocab && passage.keyVocab.length > 0 ? `
-          <div class="r-hub-card">
-            <div class="r-hub-card-header">
-              <div class="r-card-title-group">
-                <span class="r-card-icon">📚</span>
-                <h3 class="r-card-title">Key Academic Vocabulary &amp; Definitions</h3>
-              </div>
-              <span class="r-card-badge">${passage.keyVocab.length} Essential Words</span>
-            </div>
-
-            <div class="r-vocab-grid">
-              ${passage.keyVocab.map(v => `
-                <div class="r-vocab-item">
-                  <div class="r-vocab-head">
-                    <span class="r-vocab-word">${escapeHtml(v.word)}</span>
-                  </div>
-                  <div class="r-vocab-meaning">${escapeHtml(v.meaning)}</div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        ` : ''}
-
-        <!-- Card 4: Consolidated Saved Notes Review -->
-        <div class="r-hub-card">
-          <div class="r-hub-card-header">
-            <div class="r-card-title-group">
-              <span class="r-card-icon">📝</span>
-              <h3 class="r-card-title">My Saved Vocabulary Notes</h3>
-            </div>
-            <span class="r-card-badge" id="consolidated-notes-badge">${userNotesCount} Notes Saved</span>
-          </div>
-
-          <div id="consolidated-notes-container">
-            ${userNotesList.length > 0 ? `
-              <div class="r-saved-notes-grid">
-                ${userNotesList.map(item => `
-                  <div class="r-saved-note-item">
-                    <span class="r-saved-note-label">${escapeHtml(item.label)}</span>
-                    <div class="r-saved-note-text">${escapeHtml(item.note)}</div>
-                  </div>
-                `).join('')}
-              </div>
-            ` : `
-              <div class="r-empty-notes-prompt">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                <p>You haven't typed any notes for this passage yet. Use the <strong>"Paragraph Notes"</strong> box under any paragraph above to jot down difficult vocabulary or collocations—they will be neatly consolidated here!</p>
-              </div>
-            `}
-          </div>
-        </div>
-
-        <!-- Card 5: Bottom Navigation Between Passages -->
-        <div class="r-nav-footer">
-          ${prevPassage ? `
-            <button class="r-nav-btn" onclick="window.ieltsApp.openReadingPassage('${prevPassage.id}')">
-              <span class="r-nav-dir">← Previous Drill</span>
-              <span class="r-nav-title">${escapeHtml(prevPassage.title.length > 32 ? prevPassage.title.substring(0, 30) + '...' : prevPassage.title)}</span>
-            </button>
-          ` : `<div class="r-nav-placeholder"></div>`}
-
-          <button class="r-nav-btn r-nav-all" onclick="window.ieltsApp.showReadingSkillsSelection();">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            <span>All 30 Passages</span>
-          </button>
-
-          ${nextPassage ? `
-            <button class="r-nav-btn" onclick="window.ieltsApp.openReadingPassage('${nextPassage.id}')">
-              <span class="r-nav-dir">Next Drill →</span>
-              <span class="r-nav-title">${escapeHtml(nextPassage.title.length > 32 ? nextPassage.title.substring(0, 30) + '...' : nextPassage.title)}</span>
-            </button>
-          ` : `<div class="r-nav-placeholder"></div>`}
-        </div>
-      </section>
-    `;
-
-    dom.readerBody.innerHTML = html;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -3637,11 +3736,101 @@
     renderReadingSkillsCards(level);
   }
 
+  function toggleReadingSkillsGuide() {
+    const panel = document.getElementById('rs-guide-panel');
+    const btn = document.getElementById('btn-rs-guide');
+    if (!panel) return;
+    const isHidden = panel.style.display === 'none' || !panel.style.display;
+    if (isHidden) {
+      renderReadingSkillsGuidePanel(panel);
+      panel.style.display = 'block';
+      if (btn) btn.classList.add('active');
+    } else {
+      panel.style.display = 'none';
+      if (btn) btn.classList.remove('active');
+    }
+  }
+
+  function renderReadingSkillsGuidePanel(panel) {
+    if (typeof READING_SKILLS_GUIDE === 'undefined') {
+      panel.innerHTML = '<p>Guide data not loaded.</p>';
+      return;
+    }
+    const g = READING_SKILLS_GUIDE;
+    panel.innerHTML = `
+      <div class="rs-guide-card">
+        <div class="rs-guide-head">
+          <div>
+            <h3>How to use this Reading Skill Builder</h3>
+            <p>40 passages across 4 Band levels (5.5, 6–6.5, 7, 8) built on the 12 reading paragraph structures.</p>
+          </div>
+          <button class="home-nav-btn" onclick="window.ieltsApp.toggleReadingSkillsGuide()" style="padding:6px 14px; font-size:0.85rem;">✕ Close</button>
+        </div>
+        <ol class="rs-how-list">
+          ${(g.howToUse || []).map(step => `<li>${escapeHtml(step)}</li>`).join('')}
+        </ol>
+
+        <h4 class="rs-sub-title">The 12 Reading Paragraph Structures</h4>
+        <div class="r-table-scroll">
+          <table class="r-structure-map-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">Structure</th>
+                <th style="width:34%;">Look for</th>
+                <th style="width:44%;">Why it matters in IELTS</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${(g.structures || []).map(s => `
+                <tr>
+                  <td style="font-weight:700; color:#0e332d;">${escapeHtml(s.name)}</td>
+                  <td><span class="r-clue-chip">${escapeHtml(s.lookFor)}</span></td>
+                  <td>${escapeHtml(s.whyItMatters)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="rs-sub-title" style="margin-top:24px;">Structure Index: Where to Practise Each One</h4>
+        <p style="font-size:0.88rem; color:var(--muted); margin:0 0 12px 0;">Weak at one structure? Click any badge (e.g. <strong>12C</strong> = Passage 12, Paragraph C) to jump straight to that paragraph!</p>
+        <div class="rs-index-grid">
+          ${(g.structureIndex || []).map(item => `
+            <div class="rs-index-row">
+              <div class="rs-index-name">${escapeHtml(item.structure)}</div>
+              <div class="rs-index-chips">
+                ${(item.refs || []).map(ref => `
+                  <button class="rs-struct-chip" onclick="window.ieltsApp.openReadingSkillByRef('${escapeHtml(ref)}')">${escapeHtml(ref)}</button>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function openReadingSkillByRef(ref) {
+    const m = String(ref || '').match(/^(\d+)([A-D])$/i);
+    if (!m) return;
+    const num = parseInt(m[1], 10);
+    const letter = m[2].toUpperCase();
+    const passages = (typeof READING_SKILLS_PASSAGES !== 'undefined') ? READING_SKILLS_PASSAGES : (state.readingPassages || []);
+    const target = passages.find(p => p.number === num);
+    if (!target) return;
+    showReaderView(target.id);
+    setTimeout(function() {
+      const el = document.getElementById('r-para-' + letter);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 120);
+  }
+
   function renderReadingSkillsCards(level) {
     const grid = document.getElementById('reading-skills-selection-grid');
     const passages = (typeof READING_SKILLS_PASSAGES !== 'undefined') ? READING_SKILLS_PASSAGES : (state.readingPassages || []);
     if (!grid || !passages || passages.length === 0) return;
     level = level || 'all';
+    state.currentDifficultyFilter = level;
     const filtered = level === 'all' ? passages : passages.filter(function(p){ return p.level === level; });
 
     const stepColors = [
@@ -3655,31 +3844,37 @@
     let html = '';
     filtered.forEach(function(p, idx) {
       const c = stepColors[idx % stepColors.length];
-      const numStr = (idx + 1 < 10 ? '0' : '') + (idx + 1);
-      const lvl = (p.level || 'easy').toUpperCase();
+      const pNum = p.number || (idx + 1);
+      const numStr = (pNum < 10 ? '0' : '') + pNum;
+      const bandTxt = 'BAND ' + (p.band || '5.5');
       const isComplete = localStorage.getItem('ielts_reading_complete_' + p.id) === '1';
       const completeBtnHtml = isComplete
         ? '<button class="reading-step-btn-complete is-done" onclick="event.stopPropagation();" disabled><span>✓ Completed</span></button>'
         : '<button class="reading-step-btn-complete" onclick="event.stopPropagation(); window.ieltsApp.markPassageComplete(\'' + p.id + '\')"><span>Mark Complete</span></button>';
 
+      const structSummary = (p.paragraphs || []).map(function(para) {
+        return (para.letter || '') + ': ' + (para.structure || '');
+      }).join(' • ');
+
       html += '<div class="reading-step-card reading-drill-card' + (isComplete ? ' rs-card-complete' : '') + '" onclick="window.ieltsApp.showReaderView(\'' + p.id + '\')">' +
         '<div class="reading-step-left" style="background:' + c.bg + ';">' +
-          '<span class="reading-step-lbl">' + (p.level || 'drill') + '</span>' +
+          '<span class="reading-step-lbl">' + escapeHtml(bandTxt) + '</span>' +
           '<span class="reading-step-num">' + numStr + '</span>' +
           '<div class="reading-step-perforation"></div>' +
         '</div>' +
         '<div class="reading-step-right">' +
-          '<div class="reading-step-icon-badge" style="background:' + c.bg + ';" title="' + lvl + '">' +
+          '<div class="reading-step-icon-badge" style="background:' + c.bg + ';" title="' + escapeHtml(bandTxt) + '">' +
             '<span>' + c.icon + '</span>' +
           '</div>' +
           '<div class="reading-step-header-tag" style="color:' + c.text + ';">' +
-            '<span>SKILL DRILL ' + numStr + ' &bull; ' + (p.levelLabel || lvl) + '</span>' +
+            '<span>PASSAGE ' + numStr + ' &bull; ' + escapeHtml(p.topic || 'Academic') + '</span>' +
           '</div>' +
           '<h3 class="reading-step-title">' + escapeHtml(p.title) + '</h3>' +
-          '<p class="reading-step-desc">' + escapeHtml((p.summary || p.lead || 'Practice reading comprehension, speed, paragraph notes and vocabulary building.').substring(0, 140)) + '...</p>' +
+          '<p class="reading-step-desc">' + escapeHtml(structSummary) + '</p>' +
           '<div class="reading-step-meta-chips">' +
-            '<span class="reading-chip">' + (p.wordCount || 350) + ' Words</span>' +
-            '<span class="reading-chip" style="background:' + c.light + '; color:' + c.text + ';">Paragraph Notes &amp; Summary</span>' +
+            '<span class="reading-chip">' + (p.wordCount || 350) + ' words</span>' +
+            '<span class="reading-chip">' + (p.estimatedMinutes || 5) + ' min</span>' +
+            '<span class="reading-chip" style="background:' + c.light + '; color:' + c.text + ';">Structure Map + 8 Bangla Vocab</span>' +
           '</div>' +
           '<div class="reading-step-actions">' +
             '<button class="reading-step-btn-start" style="background:' + c.bg + ';" onclick="event.stopPropagation(); window.ieltsApp.showReaderView(\'' + p.id + '\')">' +
@@ -3940,134 +4135,310 @@
 
   function openVocabDayModal(dayNum) {
     dayNum = parseInt(dayNum, 10) || 1;
-    state.currentSelectedVocabDay = dayNum;
-
+    if (dayNum < 1) dayNum = 1;
     if (typeof VOCABULARY_DATA === 'undefined' || !Array.isArray(VOCABULARY_DATA)) {
       console.error('VOCABULARY_DATA is not defined!');
       return;
     }
+    if (dayNum > VOCABULARY_DATA.length) dayNum = VOCABULARY_DATA.length;
+    state.currentSelectedVocabDay = dayNum;
+
     const dayData = VOCABULARY_DATA.find(function(d) { return d.day === dayNum; }) || VOCABULARY_DATA[0];
     if (!dayData) return;
 
-    const modal = document.getElementById('vocab-day-modal');
-    const title = document.getElementById('vocab-modal-day-title') || document.getElementById('vocab-modal-title');
-    const phaseTag = document.getElementById('vocab-modal-phase-tag');
-    const content = document.getElementById('vocab-modal-body') || document.getElementById('vocab-modal-content');
-    const completeBtn = document.getElementById('vocab-complete-btn') || document.getElementById('vocab-modal-complete-btn');
+    const view = document.getElementById('vocab-day-view');
+    if (!view) return;
+
+    stopTimer();
+    hideAllViews();
+    view.classList.add('active-view');
+    view.classList.remove('test');
 
     const numStr = (dayData.day < 10 ? '0' : '') + dayData.day;
-    if (phaseTag) {
-      phaseTag.textContent = 'Day ' + numStr + ' Daily Routine • ' + (dayData.category || 'Academic');
+    const totalDays = VOCABULARY_DATA.length;
+    const KEY = 'ielts-day-' + numStr;
+    const esc = s => escapeHtml(String(s || ''));
+    const split = s => Array.isArray(s) ? s.map(x => String(x).trim()).filter(Boolean) : String(s || '').split(',').map(x => x.trim()).filter(Boolean);
+
+    let known = new Set();
+    try { known = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...known])); } catch (e) {} };
+
+    const speakWord = (t) => {
+      if (!('speechSynthesis' in window)) return;
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = 'en-GB';
+      u.rate = 0.9;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    };
+
+    const words = dayData.words || [];
+    const phrasal = dayData.phrasalVerbs || [];
+    const idioms = dayData.idioms || [];
+    const totalItems = words.length + phrasal.length + idioms.length;
+
+    const completedDays = getCompletedVocabDays();
+    const isDayDone = completedDays.includes(dayData.day);
+
+    // Apply saved theme
+    try {
+      const savedTheme = localStorage.getItem('ielts-theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        view.dataset.theme = 'dark';
+      } else {
+        view.dataset.theme = 'light';
+      }
+    } catch (e) {}
+
+    view.innerHTML = `
+      <header class="vp-hero">
+        <div class="vp-wrap">
+          <div class="vp-top">
+            <span class="vp-brand">IELTS Reading Word Pack</span>
+            <span style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="vp-btn" id="vp-back">&larr; All 60 Days</button>
+              <button type="button" class="vp-btn" id="vp-theme">🌙 Dark</button>
+              <button type="button" class="vp-btn" onclick="window.print()">🖨 Print</button>
+            </span>
+          </div>
+          <h1>Day ${numStr} <span style="opacity:.7;font-weight:500">/ ${totalDays}</span></h1>
+          <p class="vp-sub">${esc(dayData.theme || '')} &bull; ${words.length} words &middot; ${phrasal.length} phrasal verbs &middot; ${idioms.length} idioms</p>
+          <div class="vp-prog"><i id="vp-bar"></i></div>
+          <div class="vp-plabel" id="vp-plabel"></div>
+        </div>
+      </header>
+
+      <main class="vp-wrap vp-main">
+        <div class="vp-tabs" id="vp-tabs">
+          <button type="button" class="vp-tab on" data-p="vp-words">Words (${words.length})</button>
+          <button type="button" class="vp-tab" data-p="vp-phrasal">Phrasal verbs (${phrasal.length})</button>
+          <button type="button" class="vp-tab" data-p="vp-idioms">Idioms (${idioms.length})</button>
+          <button type="button" class="vp-tab" data-p="vp-quiz">Quick quiz</button>
+        </div>
+
+        <div class="vp-tool" id="vp-tool">
+          <input type="search" id="vp-q" placeholder="Search a word or meaning…">
+          <button type="button" class="vp-chip-btn" id="vp-test">🙈 Test mode</button>
+          <button type="button" class="vp-chip-btn" id="vp-clear">Reset progress</button>
+        </div>
+
+        <section class="vp-panel on" id="vp-words"><div class="vp-grid"></div></section>
+        <section class="vp-panel" id="vp-phrasal"><div class="vp-grid"></div></section>
+        <section class="vp-panel" id="vp-idioms"><div class="vp-grid"></div></section>
+        <section class="vp-panel" id="vp-quiz"><div class="vp-quiz" id="vp-qbox"></div></section>
+        <p class="vp-empty" id="vp-empty">Nothing matches your search.</p>
+
+        <div class="vp-pager">
+          ${dayData.day > 1 ? `<button type="button" class="vp-chip-btn" id="vp-prev">&larr; Day ${dayData.day - 1}</button>` : '<span></span>'}
+          <button type="button" class="vp-chip-btn ${isDayDone ? 'on' : ''}" id="vp-complete">${isDayDone ? '✓ Day Completed' : 'Mark Day Complete'}</button>
+          ${dayData.day < totalDays ? `<button type="button" class="vp-chip-btn" id="vp-next">Day ${dayData.day + 1} &rarr;</button>` : '<span></span>'}
+        </div>
+      </main>
+    `;
+
+    const footBtn = id => `<div class="vp-foot"><button type="button" class="vp-know ${known.has(id) ? 'on' : ''}" data-k="${id}">${known.has(id) ? '✓ I know this' : 'Mark as known'}</button></div>`;
+
+    const updateProgress = () => {
+      const bar = view.querySelector('#vp-bar');
+      const lbl = view.querySelector('#vp-plabel');
+      if (bar) bar.style.width = (totalItems ? (known.size / totalItems * 100) : 0) + '%';
+      if (lbl) lbl.textContent = `${known.size} of ${totalItems} marked as known`;
+    };
+
+    const buildCards = () => {
+      const wGrid = view.querySelector('#vp-words .vp-grid');
+      if (wGrid) {
+        wGrid.innerHTML = words.map((v, i) => {
+          const id = 'w' + i;
+          const syns = split(v.synonyms || v.a || '');
+          const synsB = split(v.b || '');
+          return `
+            <article class="vp-card ${known.has(id) ? 'done' : ''}" data-s="${esc((v.word + ' ' + v.definition + ' ' + syns.join(' ') + ' ' + (v.example || '')).toLowerCase())}">
+              <span class="vp-num">${i + 1}</span>
+              <h3 class="vp-word">${esc(v.word)} <span class="vp-pos">${esc(v.pos || 'n')}</span><button type="button" class="vp-say" data-say="${esc(v.word)}" title="Listen">🔊</button></h3>
+              <div class="vp-hide">
+                <p class="vp-mean">${esc(v.definition || '')}</p>
+                ${syns.length ? `<div class="vp-lab">${synsB.length ? 'A1–A2 synonyms' : 'Synonyms'}</div><div class="vp-tags">${syns.map(x => `<span class="vp-tag t1">${esc(x)}</span>`).join('')}</div>` : ''}
+                ${synsB.length ? `<div class="vp-lab">B2–C2 synonyms</div><div class="vp-tags">${synsB.map(x => `<span class="vp-tag t2">${esc(x)}</span>`).join('')}</div>` : ''}
+              </div>
+              ${footBtn(id)}
+            </article>
+          `;
+        }).join('');
+      }
+
+      const listCard = (arr, pre, keyName) => arr.map((v, i) => {
+        const id = pre + i;
+        const term = v[keyName] || v.t || '';
+        return `
+          <article class="vp-card ${known.has(id) ? 'done' : ''}" data-s="${esc((term + ' ' + v.meaning + ' ' + (v.example || '')).toLowerCase())}">
+            <span class="vp-num">${i + 1}</span>
+            <h3 class="vp-word">${esc(term)}<button type="button" class="vp-say" data-say="${esc(term)}" title="Listen">🔊</button></h3>
+            <div class="vp-hide">
+              <p class="vp-mean">${esc(v.meaning || '')}</p>
+              ${v.example ? `<p class="vp-ex">“${esc(v.example)}” <button type="button" class="vp-say" data-say="${esc(v.example)}" title="Listen" style="width:24px;height:24px;font-size:12px">🔊</button></p>` : ''}
+            </div>
+            ${footBtn(id)}
+          </article>
+        `;
+      }).join('');
+
+      const pGrid = view.querySelector('#vp-phrasal .vp-grid');
+      if (pGrid) pGrid.innerHTML = listCard(phrasal, 'p', 'verb');
+      const iGrid = view.querySelector('#vp-idioms .vp-grid');
+      if (iGrid) iGrid.innerHTML = listCard(idioms, 'i', 'idiom');
+      updateProgress();
+    };
+
+    const filterCards = () => {
+      const qEl = view.querySelector('#vp-q');
+      const q = qEl ? qEl.value.trim().toLowerCase() : '';
+      let shown = 0;
+      view.querySelectorAll('.vp-panel.on .vp-card').forEach(c => {
+        const ok = !q || (c.dataset.s || '').includes(q);
+        c.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      const emptyEl = view.querySelector('#vp-empty');
+      if (emptyEl) {
+        emptyEl.style.display = shown ? 'none' : (view.querySelector('.vp-panel.on .vp-card') ? 'block' : 'none');
+      }
+    };
+
+    // Theme label
+    const themeBtn = view.querySelector('#vp-theme');
+    const syncThemeLabel = () => {
+      if (themeBtn) themeBtn.textContent = view.dataset.theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    };
+    syncThemeLabel();
+    if (themeBtn) {
+      themeBtn.onclick = () => {
+        view.dataset.theme = view.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('ielts-theme', view.dataset.theme); } catch (e) {}
+        syncThemeLabel();
+      };
     }
-    if (title) {
-      title.textContent = 'Day ' + numStr + ': ' + dayData.theme;
+
+    // Back / Prev / Next / Complete
+    const backBtn = view.querySelector('#vp-back');
+    if (backBtn) backBtn.onclick = () => showVocabularyView();
+    const prevBtn = view.querySelector('#vp-prev');
+    if (prevBtn) prevBtn.onclick = () => openVocabDayModal(dayData.day - 1);
+    const nextBtn = view.querySelector('#vp-next');
+    if (nextBtn) nextBtn.onclick = () => openVocabDayModal(dayData.day + 1);
+    const compBtn = view.querySelector('#vp-complete');
+    if (compBtn) {
+      compBtn.onclick = () => {
+        toggleVocabDayComplete();
+        const doneNow = getCompletedVocabDays().includes(dayData.day);
+        compBtn.classList.toggle('on', doneNow);
+        compBtn.textContent = doneNow ? '✓ Day Completed' : 'Mark Day Complete';
+      };
     }
 
-    const completed = getCompletedVocabDays();
-    const isDone = completed.includes(dayData.day);
-    if (completeBtn) {
-      completeBtn.textContent = isDone ? '↺ Mark as Incomplete' : '✓ Mark as Complete';
-      completeBtn.style.background = isDone ? '#475569' : '#0e332d';
-      completeBtn.style.color = '#ffffff';
-      completeBtn.style.borderColor = isDone ? '#475569' : '#0e332d';
+    // Tabs
+    const tabsEl = view.querySelector('#vp-tabs');
+    if (tabsEl) {
+      tabsEl.onclick = (e) => {
+        const t = e.target.closest('.vp-tab');
+        if (!t) return;
+        view.querySelectorAll('.vp-tab').forEach(x => x.classList.toggle('on', x === t));
+        view.querySelectorAll('.vp-panel').forEach(p => p.classList.toggle('on', p.id === t.dataset.p));
+        const toolEl = view.querySelector('#vp-tool');
+        if (toolEl) toolEl.style.display = t.dataset.p === 'vp-quiz' ? 'none' : '';
+        const emptyEl = view.querySelector('#vp-empty');
+        if (emptyEl) emptyEl.style.display = 'none';
+        const qEl = view.querySelector('#vp-q');
+        if (qEl) qEl.value = '';
+        filterCards();
+      };
     }
 
-    let html = '<div style="margin-bottom:20px;">' +
-      '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px; background:#f4f9f6; padding:14px 20px; border-radius:12px; border:1px solid #d5e5df;">' +
-        '<div style="font-size:0.95rem; font-weight:700; color:#0e332d;">' +
-          '<span>Category: <strong style="color:#0e332d;">' + escapeHtml(dayData.category || 'Academic') + '</strong></span> &bull; ' +
-          '<span>Target Score: <strong style="color:#15803d;">Band 8.0 - 9.0</strong></span>' +
-        '</div>' +
-        '<div style="font-size:0.85rem; color:#52796f; font-weight:700;">10 Academic Words &bull; 3 Phrasal Verbs &bull; 2 Idioms</div>' +
-      '</div>';
-
-    // 10 Academic Words
-    html += '<h4 style="font-size:1.15rem; font-weight:800; color:#0e332d; margin:0 0 14px; display:flex; align-items:center; gap:8px;">' +
-      '<span style="background:#0e332d; color:#fff; width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:900;">10</span>' +
-      'Academic Vocabulary Words (Band 7.5 - 9.0)' +
-    '</h4>' +
-    '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:14px; margin-bottom:24px;">';
-
-    (dayData.words || []).forEach(function(w) {
-      const synHtml = (w.synonyms || []).map(function(s) {
-        return '<span style="background:#f1f5f9; color:#334155; font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:4px; border:1px solid #e2e8f0;">' + escapeHtml(s) + '</span>';
-      }).join(' ');
-
-      html += '<div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:12px; padding:16px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">' +
-        '<div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;">' +
-          '<div>' +
-            '<span style="font-size:1.15rem; font-weight:800; color:#0e332d;">' + escapeHtml(w.word) + '</span> ' +
-            '<small style="color:#64748b; font-style:italic;">(' + escapeHtml(w.pos || 'n.') + ')</small>' +
-          '</div>' +
-          '<button type="button" data-speak="' + escapeHtml(w.word || '') + '" onclick="window.ieltsApp.speakShadowingLine(this.getAttribute(\'data-speak\'))" title="Listen Pronunciation" style="background:#e8f5f1; border:1px solid #d5e5df; border-radius:6px; cursor:pointer; color:#0e332d; padding:4px 8px; display:inline-flex; align-items:center; gap:4px; font-size:0.78rem; font-weight:700;">' +
-            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>' +
-            '<span>Pronounce</span>' +
-          '</button>' +
-        '</div>' +
-        '<p style="margin:0 0 10px; font-size:0.9rem; color:#334155; line-height:1.45;">' + escapeHtml(w.definition || '') + '</p>' +
-        '<div style="margin-bottom:10px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
-          '<span style="font-size:0.75rem; font-weight:800; color:#64748b; text-transform:uppercase;">Synonyms:</span>' +
-          synHtml +
-        '</div>' +
-        '<div style="background:#f4f9f6; border-left:3px solid #0e332d; padding:8px 12px; border-radius:0 6px 6px 0; font-size:0.86rem; color:#1e293b; line-height:1.45;">' +
-          '<strong>Example:</strong> "' + escapeHtml(w.example || '') + '"' +
-        '</div>' +
-      '</div>';
-    });
-
-    html += '</div>';
-
-    // 3 Phrasal Verbs
-    html += '<h4 style="font-size:1.15rem; font-weight:800; color:#0e332d; margin:0 0 14px; display:flex; align-items:center; gap:8px;">' +
-      '<span style="background:#2d6a4f; color:#fff; width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:900;">3</span>' +
-      'Academic Phrasal Verbs (from 100 Reference Sheet)' +
-    '</h4>' +
-    '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:12px; margin-bottom:24px;">';
-
-    (dayData.phrasalVerbs || []).forEach(function(p) {
-      html += '<div style="background:#ffffff; border:1.5px solid #a7f3d0; border-radius:12px; padding:14px; box-shadow:0 2px 6px rgba(0,0,0,0.02);">' +
-        '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
-          '<strong style="font-size:1.05rem; color:#065f46;">' + escapeHtml(p.verb) + '</strong>' +
-          '<span style="background:#d1fae5; color:#065f46; font-size:0.7rem; font-weight:800; padding:2px 6px; border-radius:4px;">Phrasal</span>' +
-        '</div>' +
-        '<p style="margin:0 0 8px; font-size:0.88rem; color:#334155; line-height:1.4;">' + escapeHtml(p.meaning || '') + '</p>' +
-        '<div style="background:#f0fdf4; border-left:3px solid #059669; padding:6px 10px; border-radius:0 6px 6px 0; font-size:0.84rem; color:#064e3b; font-style:italic;">' +
-          '"' + escapeHtml(p.example || '') + '"' +
-        '</div>' +
-      '</div>';
-    });
-
-    html += '</div>';
-
-    // 2 Idioms
-    html += '<h4 style="font-size:1.15rem; font-weight:800; color:#0e332d; margin:0 0 14px; display:flex; align-items:center; gap:8px;">' +
-      '<span style="background:#b45309; color:#fff; width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:900;">2</span>' +
-      'Band 8+ Idioms (from 100 Reference Sheet)' +
-    '</h4>' +
-    '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:12px; margin-bottom:12px;">';
-
-    (dayData.idioms || []).forEach(function(i) {
-      html += '<div style="background:#ffffff; border:1.5px solid #fde68a; border-radius:12px; padding:14px; box-shadow:0 2px 6px rgba(0,0,0,0.02);">' +
-        '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
-          '<strong style="font-size:1.05rem; color:#92400e;">' + escapeHtml(i.idiom) + '</strong>' +
-          '<span style="background:#fef3c7; color:#92400e; font-size:0.7rem; font-weight:800; padding:2px 6px; border-radius:4px;">Idiom</span>' +
-        '</div>' +
-        '<p style="margin:0 0 8px; font-size:0.88rem; color:#334155; line-height:1.4;">' + escapeHtml(i.meaning || '') + '</p>' +
-        '<div style="background:#fffbeb; border-left:3px solid #d97706; padding:6px 10px; border-radius:0 6px 6px 0; font-size:0.84rem; color:#78350f; font-style:italic;">' +
-          '"' + escapeHtml(i.example || '') + '"' +
-        '</div>' +
-      '</div>';
-    });
-
-    html += '</div></div>';
-
-    if (content) {
-      content.innerHTML = html;
+    // Search, Test mode, Reset
+    const qInput = view.querySelector('#vp-q');
+    if (qInput) qInput.oninput = filterCards;
+    const testBtn = view.querySelector('#vp-test');
+    if (testBtn) {
+      testBtn.onclick = () => {
+        view.classList.toggle('test');
+        testBtn.classList.toggle('on');
+        view.querySelectorAll('.vp-card.show').forEach(c => c.classList.remove('show'));
+      };
     }
-    if (modal) {
-      modal.style.display = 'flex';
-      modal.classList.add('active');
+    const clearBtn = view.querySelector('#vp-clear');
+    if (clearBtn) {
+      clearBtn.onclick = () => {
+        known.clear();
+        save();
+        buildCards();
+        filterCards();
+      };
     }
+
+    // Card delegated clicks (Speak, Mark as known, Reveal in test mode)
+    view.onclick = (e) => {
+      const say = e.target.closest('[data-say]');
+      if (say) { e.stopPropagation(); return speakWord(say.dataset.say); }
+      const k = e.target.closest('[data-k]');
+      if (k) {
+        e.stopPropagation();
+        const id = k.dataset.k;
+        known.has(id) ? known.delete(id) : known.add(id);
+        save();
+        const c = k.closest('.vp-card');
+        if (c) c.classList.toggle('done', known.has(id));
+        k.classList.toggle('on', known.has(id));
+        k.textContent = known.has(id) ? '✓ I know this' : 'Mark as known';
+        return updateProgress();
+      }
+      const card = e.target.closest('.vp-card');
+      if (card && view.classList.contains('test')) card.classList.toggle('show');
+    };
+
+    // Quick Quiz
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    let order = [], qi = 0, score = 0;
+    const startQuiz = () => { order = shuffle(words); qi = 0; score = 0; renderQuiz(); };
+    const renderQuiz = () => {
+      const box = view.querySelector('#vp-qbox');
+      if (!box) return;
+      if (!order.length) { box.innerHTML = '<p>No words available for quiz.</p>'; return; }
+      if (qi >= order.length) {
+        box.innerHTML = `
+          <div class="vp-lab">Finished</div>
+          <div class="vp-score">${score} / ${order.length}</div>
+          <p>${score === order.length ? 'Perfect score! 🎉' : score >= 7 ? 'Very good. Review the missed words once more.' : 'Keep going. Read the cards again and retry.'}</p>
+          <button type="button" class="vp-go" id="vp-again">Try again</button>
+        `;
+        const ag = box.querySelector('#vp-again');
+        if (ag) ag.onclick = startQuiz;
+        return;
+      }
+      const w = order[qi];
+      const opts = shuffle([w, ...shuffle(words.filter(x => x !== w)).slice(0, 3)]);
+      box.innerHTML = `
+        <div class="vp-lab">Question ${qi + 1} of ${order.length} &middot; Score ${score}</div>
+        <div class="vp-qw">${esc(w.word)}</div>
+        <div class="vp-pos" style="display:inline-block">${esc(w.pos || 'n')}</div>
+        <p style="color:var(--mute)">Choose the correct meaning</p>
+        ${opts.map(o => `<button type="button" class="vp-opt" data-ok="${o === w ? 1 : 0}">${esc(o.definition || '')}</button>`).join('')}
+        <button type="button" class="vp-go" id="vp-nx" style="display:none">${qi + 1 === order.length ? 'See result' : 'Next'}</button>
+      `;
+      box.querySelectorAll('.vp-opt').forEach(b => b.onclick = () => {
+        box.querySelectorAll('.vp-opt').forEach(x => { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('ok'); });
+        if (b.dataset.ok === '1') score++; else b.classList.add('no');
+        const nx = box.querySelector('#vp-nx');
+        if (nx) {
+          nx.style.display = 'inline-block';
+          nx.onclick = () => { qi++; renderQuiz(); };
+        }
+      });
+    };
+
+    buildCards();
+    startQuiz();
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   function closeVocabModal() {
@@ -5799,6 +6170,8 @@
     filterReadingSkills,
     filterReadingSkillsCards,
     renderReadingSkillsCards,
+    toggleReadingSkillsGuide,
+    openReadingSkillByRef,
     markPassageComplete,
     filterRoadmap,
     openRoadmapDayModal,
