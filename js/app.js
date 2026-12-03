@@ -1139,14 +1139,7 @@
     let html = '';
     daysToDisplay.forEach(dayNum => {
       const isDone = completed.includes(dayNum);
-      const isCurrent = (!isDone && dayNum === currentTargetDay);
-
-      html += `
-        <div class="day-card ${isDone ? 'completed' : ''} ${isCurrent ? 'current' : ''}" id="day-${dayNum}" onclick="window.ieltsApp.openRoadmapDayModal(${dayNum})" title="Day ${dayNum} Task">
-          <span class="day-card-num">Day ${dayNum}${isDone ? ' <span class="day-check">&#10003;</span>' : ''}</span>
-          <span class="day-card-sub">${isDone ? 'Complete ✓' : 'Incomplete'}</span>
-        </div>
-      `;
+      html += `<button type="button" id="day-${dayNum}" aria-pressed="${isDone ? 'true' : 'false'}" aria-label="Day ${dayNum}" onclick="window.ieltsApp.openRoadmapDayModal(${dayNum})" title="Day ${dayNum} Task">${dayNum}</button>`;
     });
 
     if (daysToDisplay.length === 0) {
@@ -4123,11 +4116,7 @@
     let html = '';
     filteredDays.forEach(function(day) {
       const isDone = completed.includes(day.day);
-      const isCurrent = (!isDone && day.day === nextDay);
-      html += '<div class="day-card ' + (isDone ? 'completed ' : '') + (isCurrent ? 'current ' : '') + '" id="vocab-day-' + day.day + '" onclick="window.ieltsApp.openVocabDayModal(' + day.day + ')" title="Day ' + day.day + ': ' + escapeHtml(day.theme) + ' (' + escapeHtml(day.category || 'Academic') + ')">' +
-        '<span class="day-card-num">Day ' + day.day + (isDone ? ' <span class="day-check">&#10003;</span>' : '') + '</span>' +
-        '<span class="day-card-sub">' + (isDone ? 'Complete ✓' : 'Incomplete') + '</span>' +
-      '</div>';
+      html += '<button type="button" id="vocab-day-' + day.day + '" aria-pressed="' + (isDone ? 'true' : 'false') + '" aria-label="Day ' + day.day + '" onclick="window.ieltsApp.openVocabDayModal(' + day.day + ')" title="Day ' + day.day + ': ' + escapeHtml(day.theme || '') + '">' + day.day + '</button>';
     });
 
     grid.innerHTML = html;
@@ -6277,5 +6266,62 @@
   };
 
   // Initialize App on DOMContentLoaded
+    // 3D Boarding Pass tilt on mouse move
+  (function initHeroTilt() {
+    document.addEventListener('DOMContentLoaded', function() {
+      const scene = document.querySelector('#home-view .hero .scene');
+      const card = document.querySelector('#home-view .hero .pass.t3d');
+      if (!scene || !card || scene.dataset.heroSceneTiltBound) return;
+      scene.dataset.heroSceneTiltBound = '1';
+      scene.addEventListener('mousemove', function(e) {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty('--rx', (-y * 12).toFixed(2) + 'deg');
+        card.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
+      });
+      scene.addEventListener('mouseleave', function() {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  })();
+
+    function initWritingAndListeningAnimations() {
+    // Listening waveform (72 bars)
+    const wave = document.getElementById('lh-wave');
+    if (wave && !wave.children.length) {
+      let wHtml = '';
+      for (let i = 0; i < 72; i++) {
+        const h = 20 + Math.abs(Math.sin(i * 0.43) * Math.cos(i * 0.17)) * 80;
+        wHtml += '<i style="--h:' + h.toFixed(0) + '%;--d:' + (-(i % 12) * 0.13).toFixed(2) + 's"></i>';
+      }
+      wave.innerHTML = wHtml;
+    }
+    // Writing hero typing demo
+    const out = document.getElementById('wh-typed');
+    const wc = document.getElementById('wh-wc');
+    if (out && wc && !out.dataset.typedDone) {
+      out.dataset.typedDone = '1';
+      const text = 'Public money should support art because it enriches communities and preserves culture for future generations.';
+      const count = s => (s.trim() ? s.trim().split(/\s+/).length : 0);
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        out.textContent = text;
+        wc.textContent = count(text);
+      } else {
+        let i = 0;
+        (function tick() {
+          if (i > text.length) return;
+          const s = text.slice(0, i);
+          out.textContent = s;
+          wc.textContent = count(s);
+          i++;
+          setTimeout(tick, 45);
+        })();
+      }
+    }
+  }
+  document.addEventListener('DOMContentLoaded', initWritingAndListeningAnimations);
+
   document.addEventListener('DOMContentLoaded', init);
 })();

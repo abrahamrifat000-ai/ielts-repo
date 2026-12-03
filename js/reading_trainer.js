@@ -142,56 +142,81 @@
     if (viewEl) viewEl.classList.remove('in-practice-mode');
     syncHeaderBackBtn();
 
-    const root = getContainer();
-    if (!root) return;
+    const rootEl = getContainer();
+    if (!rootEl) return;
 
     const cardsHtml = TYPES.map((t, idx) => {
       const list = byType[t.id] || [];
       const isCompleted = list.length > 0 && list.every(s => progress[s.id]);
-
       return `
-        <div class="rt-type-mod-card-red ${isCompleted ? 'is-completed' : ''}"
+        <div class="rt3d-card ${isCompleted ? 'is-completed' : ''}"
              id="rt-type-card-${t.id}"
+             style="animation-delay:${idx * 70}ms;"
              onclick="window.ReadingTrainer.openList('type', '${t.id}')"
              title="Explore ${esc(t.name)}">
-          <h3 class="rt-type-mod-title">${esc(t.name)}</h3>
-          <button type="button" class="rt-type-explore-btn" onclick="event.stopPropagation(); window.ReadingTrainer.openList('type', '${t.id}');">
-            Explore &rarr;
-          </button>
+          <h4>${esc(t.name)}${isCompleted ? ' ✓' : ''}</h4>
         </div>
       `;
     }).join('');
 
-    root.innerHTML = `
-      <div class="rt-home-wrap" style="padding-top:20px;">
-                <!-- IELTS Warriors Reading Practice Showcase Card -->
-        <div class="moktadir-reading-banner" style="background:linear-gradient(135deg, #e11d48 0%, #9f1239 100%); border:1.5px solid #f43f5e; border-radius:18px; padding:22px 28px; margin:0 auto 32px auto; max-width:1200px; display:flex; align-items:center; justify-content:space-between; gap:20px; box-shadow:0 10px 30px rgba(225,29,72,0.28); color:#ffffff; flex-wrap:wrap; box-sizing:border-box;">
-          <div style="flex:1; min-width:280px;">
-            <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.18); color:#ffffff; border:1px solid rgba(255,255,255,0.35); padding:4px 12px; border-radius:999px; font-size:0.75rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px;">
-              <span>⭐</span> OFFICIAL IELTS WARRIORS
+    rootEl.innerHTML = `
+      <div class="rt3d-wrap">
+        <section class="rt3d-hero">
+          <div>
+            <span class="rt3d-pill">Academic Reading &bull; Cambridge Standard</span>
+            <h1>IELTS Reading <em>Practice Hub</em></h1>
+            <p>Master all 12 official question types with timed passages, a split-pane exam view and instant band evaluation.</p>
+            <div class="rt3d-stats">
+              <div><b>12</b>Question Types</div>
+              <div><b>16</b>Passages</div>
+              <div><b>8</b>Mock Tests</div>
             </div>
-            <h3 style="font-size:1.4rem; font-weight:900; margin:0 0 6px 0; color:#ffffff; line-height:1.3;">IELTS Warriors Reading Practice</h3>
-            <p style="font-size:0.92rem; color:#ffe4e6; line-height:1.5; margin:0; max-width:640px;">
-              Timed practice across 4 modules (Science, Environment, Society &amp; History) with 16 original Cambridge-level passages, 5 IELTS question types, instant explanations, and saved progress.
-            </p>
           </div>
-          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <button type="button" onclick="window.ieltsApp.showRealReadingListView('reading-selection')" style="background:#ffffff; color:#be123c; border:none; padding:12px 26px; border-radius:10px; font-weight:800; font-size:0.92rem; cursor:pointer; display:inline-flex; align-items:center; gap:8px; box-shadow:0 4px 14px rgba(0,0,0,0.18); transition:transform 0.15s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
-              <span>▶ Start Practice</span>
-            </button>
+          <div class="rt3d-stage">
+            <span class="rt3d-orb o1"></span>
+            <span class="rt3d-orb o2"></span>
+            <span class="rt3d-orb o3"></span>
+            <div class="rt3d-scene"><i>R</i><i>7.5</i><i>40</i><i>60&prime;</i><i>A</i><i>B</i></div>
           </div>
-        </div>
-        <!-- Clean Title Header Only (All promotional banners and stats cards removed) -->
-        <div style="text-align:center; margin:16px auto 36px auto;">
-          <h2 style="font-size:2.2rem; font-weight:900; color:#0e332d; margin:0;">12 Official IELTS Reading Question Types</h2>
-        </div>
+        </section>
 
-        <!-- 12 Question Types Grid -->
-        <div class="rt-type-modules-grid" id="rt-cards-container">
+        <section class="rt3d-banner">
+          <div class="rt3d-warrior" id="rt3d-tilt">
+            <div>
+              <h3>IELTS Warriors Reading Practice</h3>
+              <p>Real exam conditions with live countdown, text highlighter and auto evaluation.</p>
+              <div class="rt3d-chips">
+                <span>16 Passages</span>
+                <span>5 Question Types</span>
+                <span>60 Minutes</span>
+              </div>
+            </div>
+            <button type="button" class="rt3d-btn" onclick="window.ieltsApp.showRealReadingListView('reading-selection')">Start Practice &rarr;</button>
+          </div>
+        </section>
+
+        <h2 class="rt3d-h2">12 Official IELTS Reading Question Types</h2>
+        <p class="rt3d-sub">Hover over a card to feel the 3D tilt, then pick a type to practise.</p>
+        <div class="rt3d-grid" id="rt-cards-container">
           ${cardsHtml}
         </div>
       </div>
     `;
+
+    function applyTilt(el, m) {
+      if (!el) return;
+      el.addEventListener('mousemove', function(e) {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = 'rotateY(' + (x * m) + 'deg) rotateX(' + (-y * m) + 'deg) translateZ(10px)';
+      });
+      el.addEventListener('mouseleave', function() {
+        el.style.transform = '';
+      });
+    }
+    rootEl.querySelectorAll('.rt3d-card').forEach(function(c) { applyTilt(c, 16); });
+    applyTilt(document.getElementById('rt3d-tilt'), 6);
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
