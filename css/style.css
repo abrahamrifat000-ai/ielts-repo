@@ -12488,14 +12488,9 @@ body,
 .view-screen.active-view,
 #home-view,
 #grammar-view,
-#ielts-practice-view,
-#shadowing-view,
-#podcast-view,
 #grammar-topics-hub,
 #grammar-detail-view,
-#grammar-video-resources-view,
-#reading-scanned-papers-root,
-.practice-view-main {
+#grammar-video-resources-view {
   background-color: #fbf7ee !important;
   background: #fbf7ee !important;
 }
@@ -12504,13 +12499,7 @@ body,
    VOCABULARY & 60-DAY ROUTINE SECTIONS: 100% PURE WHITE BACKGROUND (#ffffff)
    Exact match between 60-Day Routine & Vocabulary 60-Day Routine
    ========================================================================== */
-#vocabulary-view,
-#vocabulary-view.active-view,
-#roadmap-view,
-#roadmap-view.active-view {
-  background-color: #ffffff !important;
-  background: #ffffff !important;
-}
+/* Vocabulary & Roadmap now use Dark Forest Green (#0a1f1b) inner page background */
 
 /* ==========================================================================
    STUDY ABROAD HOME FEATURE SHOWCASE BANNER
@@ -14941,58 +14930,238 @@ body,
   }
 }
 
+
 /* ========================================================================
-   READING SECTION DARK FOREST GREEN BACKGROUND (#0a1f1b)
+   UNIFIED INNER PAGES: WHITE NAVBAR + DARK FOREST GREEN BODY (#0a1f1b)
+   (Excludes #home-view and Grammar pages)
    ======================================================================== */
+
+/* 1. ALL INNER PAGE BODIES -> DARK FOREST GREEN (#0a1f1b) */
+#ielts-practice-view,
+#ielts-real-reading-list-view,
+#ielts-real-listening-list-view,
 #reading-selection-view,
-#reading-skills-selection-view {
+#reading-test-frame-view,
+#reading-skills-selection-view,
+#writing-view,
+#writing-practice-view,
+#listening-view,
+#shadowing-view,
+#podcast-view,
+#roadmap-view,
+#vocabulary-view,
+#study-abroad-view,
+#vocab-day-view,
+.practice-view-main {
   background-color: #0a1f1b !important;
   background: #0a1f1b !important;
-  color: #e8f3ef;
   min-height: 100vh;
 }
 
-#reading-selection-view:not(.in-practice-mode) #reading-trainer-root {
+#reading-selection-view:not(.in-practice-mode) #reading-trainer-root,
+#reading-scanned-papers-root {
   background: transparent !important;
 }
 
-#reading-selection-view .reader-header,
-#reading-skills-selection-view .reader-header {
-  background: #0b2823 !important;
-  border-bottom: 1px solid #1f4a40 !important;
-  color: #e8f3ef !important;
+/* 2. ALL INNER PAGE NAVBARS -> PURE WHITE (#ffffff) WITH DARK BLACK TEXT (#0f172a) */
+.view-screen:not(#home-view):not(#grammar-view) .reader-header,
+.view-screen:not(#home-view):not(#grammar-view) .reading-frame-header,
+.view-screen:not(#home-view):not(#grammar-view) .writing-secondary-nav {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #d6e3de !important;
+  color: #0f172a !important;
+  box-shadow: 0 2px 10px rgba(14, 51, 45, .08) !important;
 }
 
-#reading-selection-view .reader-header h2,
-#reading-skills-selection-view .reader-header h2 {
-  color: #e8f3ef !important;
+.view-screen:not(#home-view):not(#grammar-view) .reader-header h1,
+.view-screen:not(#home-view):not(#grammar-view) .reader-header h2,
+.view-screen:not(#home-view):not(#grammar-view) .reader-header h3,
+.view-screen:not(#home-view):not(#grammar-view) .reader-header span,
+.view-screen:not(#home-view):not(#grammar-view) .reading-frame-header span,
+.view-screen:not(#home-view):not(#grammar-view) .reading-frame-title,
+#reading-header-title {
+  color: #0f172a !important;
 }
 
-#reading-selection-view .reader-header .home-nav-btn,
-#reading-skills-selection-view .reader-header .home-nav-btn {
-  background: #10302a !important;
-  border: 1px solid #1f4a40 !important;
-  color: #e8f3ef !important;
+.view-screen:not(#home-view):not(#grammar-view) .reader-header .home-nav-btn,
+.view-screen:not(#home-view):not(#grammar-view) .reader-header .back-btn,
+.view-screen:not(#home-view):not(#grammar-view) .reading-frame-header .home-nav-btn,
+.view-screen:not(#home-view):not(#grammar-view) .writing-nav-back-btn {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
   border-radius: 999px !important;
 }
 
-#reading-selection-view .reader-header .home-nav-btn:hover,
-#reading-skills-selection-view .reader-header .home-nav-btn:hover {
-  border-color: #9f1239 !important;
+.view-screen:not(#home-view):not(#grammar-view) .reader-header .home-nav-btn span,
+.view-screen:not(#home-view):not(#grammar-view) .reading-frame-header .home-nav-btn span,
+.view-screen:not(#home-view):not(#grammar-view) .writing-nav-back-btn span {
+  color: #0f172a !important;
 }
 
-#writing-view #writing-task2-container .sec-head h2,
-#writing-view #writing-task1-container .sec-head h2,
-#writing-view #writing-simulator-container .sec-head h2 {
+.view-screen:not(#home-view):not(#grammar-view) .reader-header .home-nav-btn:hover,
+.view-screen:not(#home-view):not(#grammar-view) .reading-frame-header .home-nav-btn:hover,
+.view-screen:not(#home-view):not(#grammar-view) .writing-nav-back-btn:hover {
+  border-color: #9f1239 !important;
+  background: #f8fafc !important;
+}
+
+/* White top bar wrapper for Listening view back button */
+#listening-view .lh-topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #d6e3de;
+  padding: 14px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 950;
+  box-shadow: 0 2px 10px rgba(14, 51, 45, .08);
+}
+
+#listening-view .lh-topbar-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#listening-view .lh-back {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+/* 3. READABLE TEXT ON DARK FOREST GREEN BODY (#0a1f1b) & DARK BLACK TEXT ON WHITE CARDS */
+#ielts-practice-view .sec-head h2,
+#ielts-real-reading-list-view .sec-head h2,
+#ielts-real-listening-list-view .sec-head h2,
+#reading-skills-selection-view .sec-head h2,
+#shadowing-view .sec-head h2,
+#podcast-view .sec-head h2,
+#roadmap-view .sec-head h2,
+#vocabulary-view .sec-head h2 {
   color: #f1f7f4 !important;
 }
 
-#writing-view #writing-task2-container .sec-head p,
-#writing-view #writing-task1-container .sec-head p,
-#writing-view #writing-simulator-container .sec-head p {
+#ielts-practice-view .sec-head p,
+#ielts-real-reading-list-view .sec-head p,
+#ielts-real-listening-list-view .sec-head p,
+#reading-skills-selection-view .sec-head p,
+#shadowing-view .sec-head p,
+#podcast-view .sec-head p,
+#roadmap-view .sec-head p,
+#vocabulary-view .sec-head p {
   color: #9db9b0 !important;
 }
 
-#writing-view .wh-hero {
-  border: 1px solid #1f4a40;
+/* Ensure white/light cards keep crisp dark black text (#0f172a) */
+.view-screen:not(#home-view):not(#grammar-view) .wp-sticky-topbar,
+.view-screen:not(#home-view):not(#grammar-view) .wp-editor-box,
+.view-screen:not(#home-view):not(#grammar-view) .wp-score-banner,
+.view-screen:not(#home-view):not(#grammar-view) .wp-mistakes-box,
+.view-screen:not(#home-view):not(#grammar-view) .wp-upgraded-box,
+.view-screen:not(#home-view):not(#grammar-view) .wp-banglish-box {
+  color: #0f172a;
+}
+
+#writing-practice-view .wp-topbar-title,
+#writing-practice-view .wp-section-label,
+#writing-practice-view .wp-timer-display {
+  color: #0f172a !important;
+}
+
+
+/* ========================================================================
+   CONTRAST SAFEGUARDS: DARK BLACK TEXT ON WHITE PANELS + BRIGHT HEADINGS ON #0a1f1b
+   ======================================================================== */
+
+/* Bright readable headings & subtitles directly on #0a1f1b dark forest green */
+#ielts-practice-view .sec-head h2,
+#ielts-real-reading-list-view .sec-head h2,
+#ielts-real-listening-list-view .sec-head h2,
+#reading-skills-selection-view .sec-head h2,
+#shadowing-view .sec-head h2,
+#podcast-view .sec-head h2,
+#roadmap-view .sec-head h2,
+#vocabulary-view .sec-head h2,
+#study-abroad-view .sec-head h2 {
+  color: #ffffff !important;
+}
+
+#ielts-practice-view .sec-head p,
+#ielts-real-reading-list-view .sec-head p,
+#ielts-real-listening-list-view .sec-head p,
+#reading-skills-selection-view .sec-head p,
+#shadowing-view .sec-head p,
+#podcast-view .sec-head p,
+#roadmap-view .sec-head p,
+#vocabulary-view .sec-head p,
+#study-abroad-view .sec-head p {
+  color: #cbd5e1 !important;
+}
+
+/* White panels, guide tables, and CD IELTS exam/reader panes MUST keep dark black text (#0f172a) */
+#rs-guide-panel,
+#rs-guide-panel h3,
+#rs-guide-panel h4,
+#rs-guide-panel p,
+#rs-guide-panel th,
+#rs-guide-panel td,
+#rs-guide-panel li,
+#rs-guide-panel span:not(.badge),
+#reading-exam-view,
+#reading-exam-view .onmock-passage-pane,
+#reading-exam-view .onmock-questions-pane,
+#reading-exam-view .onmock-question-block,
+#reading-exam-view p,
+#reading-exam-view li,
+#reading-exam-view td,
+#reading-exam-view th,
+#reading-exam-view label,
+#listening-exam-view,
+#listening-exam-view p,
+#listening-exam-view li,
+#listening-exam-view td,
+#listening-exam-view th,
+#listening-exam-view label,
+#exam-view,
+#exam-view p,
+#exam-view li,
+#exam-view td,
+#exam-view th,
+#exam-view label,
+#reader-view,
+#reader-view p,
+#reader-view td,
+#reader-view th,
+.rt-practice-container,
+.rt-passage-card,
+.rt-questions-card,
+.rt-passage-card p,
+.rt-questions-card p,
+.rt-questions-card label,
+.rt-questions-card li {
+  color: #0f172a;
+}
+
+#rs-guide-panel,
+.rt-passage-card,
+.rt-questions-card,
+#reading-exam-view .onmock-passage-pane,
+#reading-exam-view .onmock-questions-pane {
+  background-color: #ffffff;
+}
+
+/* Filter buttons inside white .reader-header */
+.view-screen:not(#home-view):not(#grammar-view) .reader-header .cat-filter-btn {
+  color: #0f172a;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.view-screen:not(#home-view):not(#grammar-view) .reader-header .cat-filter-btn.active {
+  color: #ffffff !important;
+  background: #0e332d !important;
+  border-color: #0e332d !important;
 }
