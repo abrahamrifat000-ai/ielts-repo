@@ -6087,7 +6087,363 @@
     switchAuthTab('forgot');
   }
 
+  
+  /* ========================================================================
+     IELTS ESSAY SKILL BUILDER (60 MODEL ESSAYS + SHEET READER)
+     ======================================================================== */
+  let currentEsbBand = 'all';
+  let currentEsbNum = 1;
+  let esbTimerSec = 0;
+  let esbTimerInt = null;
+  let esbFontSize = 17;
+  let esbShowSignals = true;
+  let esbDarkMode = false;
+
+  function getCompletedEsbEssays() {
+    try {
+      return JSON.parse(localStorage.getItem('ielts_esb_completed_v1') || '[]');
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveCompletedEsbEssays(arr) {
+    try {
+      localStorage.setItem('ielts_esb_completed_v1', JSON.stringify(arr));
+    } catch (e) {}
+  }
+
+  function escEsb(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function showEssaySkillBuilder() {
+    stopTimer();
+    hideAllViews();
+    const v = document.getElementById('essay-skill-builder-view');
+    if (v) v.classList.add('active-view');
+    renderEssaySkillBuilderHub();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function filterEssaySkillBuilder(band) {
+    currentEsbBand = band || 'all';
+    document.querySelectorAll('#essay-skill-builder-view .esb-filter-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-esb-band') === currentEsbBand);
+    });
+    renderEssaySkillBuilderHub();
+  }
+
+  function toggleEssayGuide() {
+    const origin = window.location.origin;
+    const guideHtml = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<title>How to Use · IELTS Essay Skill Builder</title>' +
+      '<style>*{box-sizing:border-box;}' +
+      'body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#0a1f1b;color:#1A1A1A;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6;}' +
+      '.guide-nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #d6e3de;height:72px;display:flex;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.05);}' +
+      '.guide-nav-wrap{max-width:1140px;width:100%;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}' +
+      '.guide-back{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0f172a;border:1px solid #d1d5db;border-radius:8px;padding:8px 18px;font-weight:700;font-size:0.9rem;cursor:pointer;text-decoration:none;}' +
+      '.guide-back:hover{background:#f8fafc;border-color:#9ca3af;}' +
+      '.guide-nav-title{font-weight:800;color:#0e332d;font-size:0.98rem;}' +
+      '.sheet-wrap{flex:1;padding:28px 16px 48px;}' +
+      '.sheet{max-width:860px;margin:0 auto;padding:36px 48px 56px;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);}' +
+      '.eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#2E7D32;}' +
+      'h1{margin:4px 0 8px;font-size:30px;line-height:1.2;color:#1A1A1A;}' +
+      'hr{border:0;border-top:2px solid #2E7D32;margin:0 0 22px;}' +
+      'h2{margin:28px 0 8px;font-size:20px;color:#2E7D32;}' +
+      'ol,ul{padding-left:22px;} li{margin-bottom:8px;}' +
+      'table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:15px;}' +
+      'th{background:#2E7D32;color:#fff;text-align:left;padding:8px 12px;border:1px solid #2E7D32;}' +
+      'td{padding:8px 12px;border:1px solid #DADADA;vertical-align:top;}' +
+      'tbody tr:nth-child(even) td{background:#FAFAFA;}' +
+      'td:first-child{font-weight:700;background:#E8F5E9;color:#1A1A1A;width:28%;}' +
+      '.app-global-footer{margin-top:auto;background:#0a2722;color:#a9c7bd;font-size:1rem;font-weight:600;line-height:1.5;width:100%;border-top:1px solid rgba(255,255,255,.08);}' +
+      '.app-global-footer .wrap{max-width:1140px;margin:0 auto;padding:28px 24px;min-height:88px;display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center;justify-content:space-between;}' +
+      '.app-global-footer a{color:#a9c7bd;text-decoration:none;} .app-global-footer a:hover{color:#fff;}' +
+      '.footer-inline-logo{height:24px;width:auto;vertical-align:middle;}' +
+      '@media(max-width:640px){.sheet-wrap{padding:0;}.sheet{padding:22px 16px 40px;border-radius:0;}}' +
+      '</style></head><body id="top">' +
+      '<header class="guide-nav"><div class="guide-nav-wrap">' +
+      '<button type="button" class="guide-back" onclick="window.close()">&larr; Close Tab</button>' +
+      '<span class="guide-nav-title">How to Use &middot; IELTS Essay Skill Builder</span>' +
+      '<span style="width:100px;"></span>' +
+      '</div></header>' +
+      '<div class="sheet-wrap"><main class="sheet">' +
+      '<p class="eyebrow">IELTS Writing Task 2 &middot; 60 Model Essays</p>' +
+      '<h1>How to use the Essay Skill Builder</h1><hr>' +
+      '<h2>How to use this book</h2><ol>' +
+      '<li>Read the question and the essay once. Underline the sentence that answers the question.</li>' +
+      '<li>Study the Sentence Growth ladders. Each line adds ONE thing to the line above. The new words are coloured and underlined. Say each line aloud.</li>' +
+      '<li>Copy the whole essay by hand, slowly. Copying trains your hand and eye to see correct grammar and spelling.</li>' +
+      '<li>Read the Grammar Focus and Common Mistakes. Ask: do I make this mistake in my own writing?</li>' +
+      '<li>Cover the essay and write the five spelling words from memory. Check, and repeat any you missed tomorrow.</li>' +
+      '<li>One essay a day. After 60 days, take a new question and write your own essay using the same ladders and phrases.</li>' +
+      '</ol>' +
+      '<h2>The sentence growth method</h2>' +
+      '<p>A short, correct sentence is the seed. Grow it by adding one piece at a time. Always check the grammar after each addition.</p>' +
+      '<table><thead><tr><th>Add this</th><th>What it does</th><th>Example</th></tr></thead><tbody>' +
+      '<tr><td>+ who / where / when</td><td>Add details about the noun or the time.</td><td>Students learn. &rarr; Students who live far away learn at home.</td></tr>' +
+      '<tr><td>+ reason (because, since)</td><td>Say why.</td><td>... learn at home because they save travel time.</td></tr>' +
+      '<tr><td>+ contrast (although, but, however)</td><td>Show the other side.</td><td>Although it is cheap, it can feel lonely.</td></tr>' +
+      '<tr><td>+ example (for example, such as)</td><td>Make the idea real.</td><td>For example, a student in a village can join a city class.</td></tr>' +
+      '<tr><td>+ result (so, which means, as a result)</td><td>Show the effect.</td><td>... which means they have more time to study.</td></tr>' +
+      '<tr><td>+ participle / relative clause</td><td>Join two ideas smoothly.</td><td>Parents, worried about safety, often limit phone time.</td></tr>' +
+      '</tbody></table>' +
+      '<h2>Essay structure used in every model</h2><ul>' +
+      '<li><strong>Introduction:</strong> Paraphrase the question + give your answer or outline (2&ndash;3 sentences).</li>' +
+      '<li><strong>Body paragraph 1:</strong> Main idea + explanation + example.</li>' +
+      '<li><strong>Body paragraph 2:</strong> Second idea (or the other view) + explanation + example.</li>' +
+      '<li><strong>Conclusion:</strong> Restate your opinion in new words. Add no new idea.</li>' +
+      '</ul></main></div>' +
+      '<footer class="app-global-footer"><div class="wrap">' +
+      '<span><img src="' + origin + '/assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo"> &nbsp;Authentic Cambridge Practice</span>' +
+      '<span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a href="tel:+8801314078510">+880 1314078510</a></span>' +
+      '<span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top" onclick="window.scrollTo({top:0,behavior:\x27smooth\x27});return false;">&uarr; Top</a></span>' +
+      '</div></footer></body></html>';
+
+    const w = window.open('', '_blank');
+    if (w) {
+      w.document.open();
+      w.document.write(guideHtml);
+      w.document.close();
+    }
+  }
+
+  function renderEssaySkillBuilderHub() {
+    const data = window.ESSAY_SKILL_BUILDER_DATA || [];
+    const grid = document.getElementById('esb-calendar-grid');
+    const completed = getCompletedEsbEssays();
+
+    // Update meter
+    const pct = data.length ? Math.round((completed.length / data.length) * 100) : 0;
+    const pctEl = document.getElementById('esb-progress-pct');
+    const barEl = document.getElementById('esb-progress-bar');
+    const txtEl = document.getElementById('esb-progress-text');
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (barEl) barEl.style.width = pct + '%';
+    if (txtEl) txtEl.textContent = completed.length + ' of ' + data.length + ' essays done';
+
+    if (grid) {
+      grid.innerHTML = data.map(e => {
+        const isDone = completed.includes(e.num);
+        const dim = currentEsbBand !== 'all' && e.band !== currentEsbBand ? 'style="opacity:0.28;"' : '';
+        return '<button type="button" aria-pressed="' + (isDone ? 'true' : 'false') + '" title="Essay ' + e.num + ' · Band ' + e.band + ' · ' + escEsb(e.title) + '" ' + dim + ' onclick="window.ieltsApp.openEssayBuilderSheet(' + e.num + ')">' + e.num + '</button>';
+      }).join('');
+    }
+  }
+
+  function resumeNextEssayBuilder() {
+    const data = window.ESSAY_SKILL_BUILDER_DATA || [];
+    const completed = getCompletedEsbEssays();
+    let nextNum = 1;
+    for (let i = 1; i <= data.length; i++) {
+      if (!completed.includes(i)) { nextNum = i; break; }
+    }
+    openEssayBuilderSheet(nextNum);
+  }
+
+  function toggleEssayBuilderDone(num) {
+    const completed = getCompletedEsbEssays();
+    const idx = completed.indexOf(num);
+    if (idx === -1) completed.push(num);
+    else completed.splice(idx, 1);
+    saveCompletedEsbEssays(completed);
+    updateEssayDetailNav(num);
+  }
+
+  function updateEssayDetailNav(num) {
+    const data = window.ESSAY_SKILL_BUILDER_DATA || [];
+    const e = data.find(item => item.num === num);
+    const completed = getCompletedEsbEssays();
+    const isDone = completed.includes(num);
+
+    const titleEl = document.getElementById('esb-detail-nav-title');
+    if (titleEl && e) titleEl.textContent = 'Essay ' + e.num + ' · Band ' + e.band + ' · ' + e.type;
+
+    const prevBtn = document.getElementById('esb-prev-btn');
+    const nextBtn = document.getElementById('esb-next-btn');
+    const markBtn = document.getElementById('esb-mark-btn');
+
+    if (prevBtn) {
+      prevBtn.disabled = num <= 1;
+      prevBtn.onclick = () => { if (num > 1) openEssayBuilderSheet(num - 1); };
+    }
+    if (nextBtn) {
+      nextBtn.disabled = num >= data.length;
+      nextBtn.onclick = () => { if (num < data.length) openEssayBuilderSheet(num + 1); };
+    }
+    if (markBtn) {
+      markBtn.innerHTML = isDone ? '&#10003; Completed' : '&#10003; Mark Done';
+      markBtn.style.background = isDone ? '#f0b429' : '#ffffff';
+      markBtn.style.color = isDone ? '#13264a' : '#0f172a';
+      markBtn.onclick = () => toggleEssayBuilderDone(num);
+    }
+  }
+
+  function openEssayBuilderSheet(num) {
+    const data = window.ESSAY_SKILL_BUILDER_DATA || [];
+    const e = data.find(item => item.num === num);
+    if (!e) return;
+    currentEsbNum = num;
+
+    stopTimer();
+    hideAllViews();
+    const v = document.getElementById('essay-builder-detail-view');
+    if (v) v.classList.add('active-view');
+
+    updateEssayDetailNav(num);
+
+    const host = document.getElementById('esb-sheet-host');
+    if (host) {
+      host.className = 'esb-sheet-host ' + e.bandClass;
+      const laddersHtml = e.ladders.map(ld =>
+        '<table class="tbl ladder"><thead><tr><th>' + escEsb(ld.heading) + '</th><th>Sentence</th></tr></thead><tbody>' +
+        ld.rows.map(r => '<tr><td>' + escEsb(r.label) + '</td><td>' + r.html + '</td></tr>').join('') +
+        '</tbody></table>'
+      ).join('');
+
+      const grammarHtml = e.grammar.map(g =>
+        '<tr><td>' + escEsb(g.point) + '</td><td>' + escEsb(g.fromEssay) + '</td><td>' + escEsb(g.tip) + '</td></tr>'
+      ).join('');
+
+      const mistakesHtml = e.mistakes.map(m =>
+        '<tr><td>' + escEsb(m.wrong) + '</td><td>' + escEsb(m.correct) + '</td><td>' + escEsb(m.why) + '</td></tr>'
+      ).join('');
+
+      const spellingHtml = e.spelling.map(s =>
+        '<tr><td>' + escEsb(s.word) + '</td><td>' + escEsb(s.trick) + '</td></tr>'
+      ).join('');
+
+      const phrasesHtml = e.phrases.map(p => '<li>' + escEsb(p) + '</li>').join('');
+
+      host.innerHTML =
+        '<main class="sheet">' +
+          '<p class="running-head">IELTS Essay Skill Builder</p>' +
+          '<header>' +
+            '<p class="eyebrow">Essay ' + e.num + ' &nbsp;&middot;&nbsp; Band ' + escEsb(e.band) + ' &nbsp;&middot;&nbsp; ' + escEsb(e.type) + '</p>' +
+            '<h1>' + escEsb(e.title) + '</h1>' +
+            '<p class="words">' + e.words + ' words</p>' +
+            '<hr class="rule">' +
+          '</header>' +
+          '<div class="esb-toolbar">' +
+            '<button type="button" id="esb-tStart">Start timer</button>' +
+            '<span class="esb-timer" id="esb-clock">0:00</span>' +
+            '<button type="button" id="esb-tReset">Reset</button>' +
+            '<span class="esb-spacer"></span>' +
+            '<button type="button" id="esb-sig" class="on">Hide signal words</button>' +
+            '<button type="button" id="esb-fsDown" title="Smaller text">A&minus;</button>' +
+            '<button type="button" id="esb-fsUp" title="Bigger text">A+</button>' +
+            '<button type="button" id="esb-theme">Dark / Light</button>' +
+          '</div>' +
+          '<section class="question">' +
+            '<p class="label">Question</p>' +
+            '<p>' + escEsb(e.question) + '</p>' +
+          '</section>' +
+          '<section class="essay">' +
+            '<p class="part-label">Introduction</p><p class="text">' + escEsb(e.intro) + '</p>' +
+            '<p class="part-label">Body paragraph 1</p><p class="text">' + escEsb(e.body1) + '</p>' +
+            '<p class="part-label">Body paragraph 2</p><p class="text">' + escEsb(e.body2) + '</p>' +
+            '<p class="part-label">Conclusion</p><p class="text">' + escEsb(e.conclusion) + '</p>' +
+          '</section>' +
+          '<section>' +
+            '<h2>Sentence Growth: how one idea becomes a full sentence</h2>' +
+            '<p class="hint">Each line keeps the line above and adds the coloured, underlined words.</p>' +
+            laddersHtml +
+          '</section>' +
+          '<section><h2>Grammar Focus</h2><table class="tbl grammar"><thead><tr><th>Point</th><th>From the essay</th><th>Tip</th></tr></thead><tbody>' + grammarHtml + '</tbody></table></section>' +
+          '<section><h2>Common Mistakes</h2><table class="tbl mistakes"><thead><tr><th>Wrong</th><th>Correct</th><th>Why</th></tr></thead><tbody>' + mistakesHtml + '</tbody></table></section>' +
+          '<section><h2>Spelling Watch</h2><table class="tbl spelling"><thead><tr><th>Word</th><th>Memory trick</th></tr></thead><tbody>' + spellingHtml + '</tbody></table></section>' +
+          '<section><h2>Reusable Phrases</h2><ul class="phrases">' + phrasesHtml + '</ul></section>' +
+        '</main>';
+    }
+    // Reset/init toolbar state on essay open
+    if (esbTimerInt) { clearInterval(esbTimerInt); esbTimerInt = null; }
+    esbTimerSec = 0;
+    const tStartBtn = document.getElementById('esb-tStart');
+    const tResetBtn = document.getElementById('esb-tReset');
+    const clockEl = document.getElementById('esb-clock');
+    const sigBtn = document.getElementById('esb-sig');
+    const fsDownBtn = document.getElementById('esb-fsDown');
+    const fsUpBtn = document.getElementById('esb-fsUp');
+    const themeBtn = document.getElementById('esb-theme');
+    const sheetEl = host ? host.querySelector('.sheet') : null;
+
+    function fmtEsbTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    if (host) {
+      host.classList.toggle('esb-hide-signals', !esbShowSignals);
+      host.classList.toggle('esb-dark', esbDarkMode);
+    }
+    if (sheetEl) sheetEl.style.fontSize = esbFontSize + 'px';
+    if (sigBtn) {
+      sigBtn.classList.toggle('on', esbShowSignals);
+      sigBtn.textContent = esbShowSignals ? 'Hide signal words' : 'Show signal words';
+    }
+
+    if (tStartBtn && clockEl) {
+      tStartBtn.onclick = () => {
+        if (esbTimerInt) {
+          clearInterval(esbTimerInt);
+          esbTimerInt = null;
+          tStartBtn.textContent = 'Start timer';
+        } else {
+          tStartBtn.textContent = 'Pause';
+          esbTimerInt = setInterval(() => {
+            esbTimerSec++;
+            clockEl.textContent = fmtEsbTime(esbTimerSec);
+          }, 1000);
+        }
+      };
+    }
+    if (tResetBtn && clockEl && tStartBtn) {
+      tResetBtn.onclick = () => {
+        if (esbTimerInt) { clearInterval(esbTimerInt); esbTimerInt = null; }
+        esbTimerSec = 0;
+        clockEl.textContent = '0:00';
+        tStartBtn.textContent = 'Start timer';
+      };
+    }
+    if (sigBtn && host) {
+      sigBtn.onclick = () => {
+        esbShowSignals = !esbShowSignals;
+        host.classList.toggle('esb-hide-signals', !esbShowSignals);
+        sigBtn.classList.toggle('on', esbShowSignals);
+        sigBtn.textContent = esbShowSignals ? 'Hide signal words' : 'Show signal words';
+      };
+    }
+    if (fsDownBtn && sheetEl) {
+      fsDownBtn.onclick = () => {
+        esbFontSize = Math.max(14, esbFontSize - 1);
+        sheetEl.style.fontSize = esbFontSize + 'px';
+      };
+    }
+    if (fsUpBtn && sheetEl) {
+      fsUpBtn.onclick = () => {
+        esbFontSize = Math.min(24, esbFontSize + 1);
+        sheetEl.style.fontSize = esbFontSize + 'px';
+      };
+    }
+    if (themeBtn && host) {
+      themeBtn.onclick = () => {
+        esbDarkMode = !esbDarkMode;
+        host.classList.toggle('esb-dark', esbDarkMode);
+      };
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   window.ieltsApp = {
+    showEssaySkillBuilder,
+    filterEssaySkillBuilder,
+    toggleEssayGuide,
+    openEssayBuilderSheet,
+    toggleEssayBuilderDone,
+    resumeNextEssayBuilder,
     // Supabase Authentication
     openAuthModal,
     closeAuthModal,

@@ -3222,15 +3222,15 @@ select.sel {
    3D READING PRACTICE HUB (WEBSITE HOME PALETTE)
    ========================================================================= */
 #reading-selection-view .rt3d-wrap {
-  --bg: #0a1f1b;
-  --card: #10302a;
-  --tx: #e8f3ef;
-  --mu: #9db9b0;
-  --a: #34d399;
-  --b: #10b981;
-  --c: #ff7a93;
+  --bg: #0E332D;
+  --card: #134037;
+  --tx: #ffffff;
+  --mu: #D5E5DF;
+  --a: #D5E5DF;
+  --b: #be123c;
+  --c: #f5c542;
   --gold: #f5c542;
-  --bd: #1f4a40;
+  --bd: rgba(255, 255, 255, .16);
   --sh: rgba(0, 0, 0, .42);
   max-width: 1150px;
   margin: auto;
@@ -3252,7 +3252,7 @@ select.sel {
   display: inline-block;
   padding: 6px 14px;
   border-radius: 99px;
-  background: #10302a;
+  background: rgba(255, 255, 255, .08);
   border: 1px solid var(--bd);
   font-size: .8rem;
   color: var(--a);
@@ -3269,7 +3269,7 @@ select.sel {
 
 #reading-selection-view .rt3d-hero h1 em {
   font-style: normal;
-  background: linear-gradient(90deg, #34d399, #f5c542, #ff7a93);
+  background: linear-gradient(90deg, #D5E5DF, #f5c542);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -3422,8 +3422,8 @@ select.sel {
 
 #reading-selection-view .rt3d-btn {
   transform: translateZ(50px);
-  background: #fff;
-  color: #be123c;
+  background: #be123c;
+  color: #ffffff;
   border: 0;
   font-weight: 800;
   padding: 14px 26px;
@@ -3459,8 +3459,8 @@ select.sel {
 }
 
 #reading-selection-view .rt3d-card {
-  background: linear-gradient(135deg, #0E332D, #157A4E);
-  border: 1px solid rgba(255,255,255,.16);
+  background: linear-gradient(135deg, #134037, #0E332D);
+  border: 1px solid rgba(255, 255, 255, .16);
   border-radius: 18px;
   padding: 22px;
   min-height: 96px;
@@ -3477,7 +3477,7 @@ select.sel {
 
 #reading-selection-view .rt3d-card.is-completed {
   background: linear-gradient(135deg, #157A4E, #08211D);
-  border-color: #f59e0b;
+  border-color: #f5c542;
 }
 
 #reading-selection-view .rt3d-card:hover {
