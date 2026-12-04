@@ -10389,7 +10389,7 @@ body:has(.view-screen.active-view:not(#home-view)) .reader-header,
   flex: 1 1 auto !important;
   /* The reading-test-frame-view is fixed: top=70px, bottom=0.
      Inside it, the frame header is 56px. The iframe takes the rest. */
-  height: calc(100vh - var(--nav-h, 82px) - 56px) !important;
+  height: calc(100vh - 56px) !important;
   min-height: 400px !important;
   border: 0 !important;
   display: block !important;
@@ -10402,7 +10402,7 @@ body:has(.view-screen.active-view:not(#home-view)) .reader-header,
 @media (max-width: 768px) {
   #reading-test-iframe,
   .reading-frame-container {
-    height: calc(100vh - var(--nav-h, 82px) - 56px) !important;
+    height: calc(100vh - 56px) !important;
     min-height: 300px !important;
   }
 }

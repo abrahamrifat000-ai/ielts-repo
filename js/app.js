@@ -3483,7 +3483,7 @@
     const newTabBtn = document.getElementById('reading-frame-newtab-btn');
 
     if (titleEl) {
-      titleEl.innerHTML = 'IELTS Warriors Reading Practice &bull; 16 Passages &bull; 5 Question Types';
+      titleEl.innerHTML = 'IELTS Warriors Reading Practice';
     }
     // newTabBtn removed per user request
     if (iframe) {
