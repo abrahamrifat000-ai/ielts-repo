@@ -239,6 +239,7 @@
   }
 
   function showRealReadingListView(origin) {
+    state.lastRealReadingOrigin = origin || 'reading-selection';
     stopTimer();
     hideAllViews();
     if (origin) state.lastReadingOriginView = origin;
@@ -396,7 +397,19 @@
     }
   });
 
+  const viewHistoryStack = [];
+  let isGoingBack = false;
+
   function hideAllViews() {
+    const currentActive = document.querySelector('.view-screen.active-view');
+    if (!isGoingBack && currentActive && currentActive.id) {
+      if (viewHistoryStack[viewHistoryStack.length - 1] !== currentActive.id) {
+        viewHistoryStack.push(currentActive.id);
+      }
+    }
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
     closeMobileMenu();
     if (typeof window !== 'undefined' && window.speechSynthesis) {
       window.speechSynthesis.cancel();
@@ -407,7 +420,7 @@
       'home-view', 'exam-view', 'reader-view', 'writing-view',
       'listening-view', 'shadowing-view', 'podcast-view', 'roadmap-view', 'grammar-view',
       'reading-selection-view', 'reading-skills-selection-view', 'listening-exam-view', 'vocabulary-view', 'reading-test-frame-view', 'ielts-practice-view', 'reading-exam-view', 'ielts-real-listening-list-view', 'ielts-real-reading-list-view', 'ielts-real-test-hub-view',
-      'study-abroad-view', 'writing-practice-view'
+      'study-abroad-view', 'writing-practice-view', 'essay-skill-builder-view', 'essay-builder-detail-view', 'vocab-day-view'
     ];
     viewIds.forEach(id => {
       const el = document.getElementById(id);
@@ -2957,9 +2970,9 @@
   function handleWritingNavBack() {
     if (state.currentWritingTab && state.currentWritingTab !== 'hub') {
       switchWritingTab('hub');
-    } else {
-      showHomeView('card-writing-home');
+      return;
     }
+    goBackOneStep('card-writing-home');
   }
 
   function filterWritingTask2(cat) {
@@ -3443,34 +3456,39 @@
   }
 
   function handleReadingBack() {
-    if (currentReadingMainMode === 'trainer') {
-      if (window.ReadingTrainer && typeof window.ReadingTrainer.stepBack === 'function') {
-        const handled = window.ReadingTrainer.stepBack();
-        if (handled) return;
-      }
-      showHomeView();
-    } else if (currentReadingMainMode === 'scanned') {
-      switchReadingMainMode('trainer');
-    } else {
-      showHomeView();
+    if (window.ReadingTrainer && window.ReadingTrainer.isInPracticeMode && window.ReadingTrainer.isInPracticeMode()) {
+      window.ReadingTrainer.exitPracticeMode();
+      return;
     }
+    goBackOneStep('card-reading-home');
+  }
+
+  function goBackOneStep(fallbackHomeCardId) {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+    stopTimer();
+    const prevId = viewHistoryStack.pop();
+    if (!prevId || prevId === 'home-view') {
+      isGoingBack = true;
+      showHomeView(fallbackHomeCardId);
+      isGoingBack = false;
+      return;
+    }
+    isGoingBack = true;
+    hideAllViews();
+    const target = document.getElementById(prevId);
+    if (target) target.classList.add('active-view');
+    isGoingBack = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleRealReadingBack() {
+    goBackOneStep('card-reading-home');
   }
 
   function handleReadingFrameBack() {
-    stopTimer();
-    hideAllViews();
-    if (state.lastReadingOriginView === 'real-reading') {
-      const v = document.getElementById('ielts-real-reading-list-view');
-      if (v) v.classList.add('active-view');
-    } else if (state.lastReadingOriginView === 'practice-portals') {
-      const v = document.getElementById('ielts-practice-view');
-      if (v) v.classList.add('active-view');
-    } else {
-      const v = document.getElementById('reading-selection-view');
-      if (v) v.classList.add('active-view');
-      switchReadingMainMode('trainer');
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    goBackOneStep('card-reading-home');
   }
 
   function openMoktadirReading(originView) {
@@ -3501,21 +3519,31 @@
       const handled = window.ieltsWritingPractice.stepBack();
       if (handled) return;
     }
-    showWritingView('hub');
+    goBackOneStep('card-writing-home');
   }
+
+  function updateReadingFullscreenBtn() {
+    const btn = document.getElementById('reading-frame-fullscreen-btn');
+    if (!btn) return;
+    const isFs = !!document.fullscreenElement;
+    btn.innerHTML = isFs
+      ? '<span>Exit Fullscreen</span><span>&#10005;</span>'
+      : '<span>Toggle Fullscreen</span><span>&harr;</span>';
+    btn.classList.toggle('is-fullscreen', isFs);
+  }
+
+  document.addEventListener('fullscreenchange', updateReadingFullscreenBtn);
 
   function toggleReadingFrameFullscreen() {
     const frameView = document.getElementById('reading-test-frame-view');
     if (!document.fullscreenElement) {
       if (frameView && frameView.requestFullscreen) {
-        frameView.requestFullscreen();
+        frameView.requestFullscreen().catch(() => {});
       } else if (document.documentElement.requestFullscreen) {
-        document.documentElement.requestFullscreen();
+        document.documentElement.requestFullscreen().catch(() => {});
       }
-    } else {
-      if (document.exitFullscreen) {
-        document.exitFullscreen();
-      }
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
     }
   }
 
@@ -6500,6 +6528,9 @@
     openMoktadirReading,
     handleWritingPracticeBack,
     handleWritingNavBack,
+    goBackOneStep,
+    handleRealReadingBack,
+    handleReadingFrameBack,
     toggleReadingFrameFullscreen,
     openReadingMockTest,
     searchReadingPassages,

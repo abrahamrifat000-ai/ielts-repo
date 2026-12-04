@@ -13,7 +13,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=1796295523845">
+  <link rel="stylesheet" href="css/style.css?v=1796295523848">
 
   <link rel="stylesheet" href="css/listening_trainer.css?v=2026112201">
   <link rel="stylesheet" href="css/reading_exam_trainer.css?v=1795412000000">
@@ -451,7 +451,7 @@
   <div id="ielts-practice-view" class="view-screen">
     <header class="reader-header">
       <div class="reader-header-left">
-        <button class="home-nav-btn" onclick="window.ieltsApp.showHomeView('card-practice-portals-home')"><span>&larr; Back to Home</span></button>
+        <button class="home-nav-btn" onclick="window.ieltsApp.goBackOneStep('card-practice-portals-home'); return false;"><span>&larr; Back to Home</span></button>
         <h2 style="font-size:1.15rem; font-weight:800; margin:0;">IELTS Online Practice Portals</h2>
       </div>
       <div class="header-actions">
@@ -594,91 +594,32 @@
   <div id="ielts-real-reading-list-view" class="view-screen">
     <header class="reader-header">
       <div class="reader-header-left">
-        <button class="home-nav-btn" onclick="window.ieltsApp.showPracticePortals()">
-          <span>&larr; Back to Practice Portals</span>
-        </button>
-        <h2 style="font-size:1.15rem; font-weight:800; margin:0; color:#0e332d;">OFFICIAL IELTS WARRIORS &bull; IELTS WARRIORS READING PRACTICE</h2>
+        <button class="home-nav-btn" onclick="window.ieltsApp.handleRealReadingBack()"><span>&larr; Back</span></button>
+        <h2 style="font-size:1.15rem; font-weight:800; margin:0;">IELTS Warriors Reading Practice</h2>
       </div>
       <div class="header-actions">
-        <span
-          style="background:#fff1f2; color:#e11d48; border:1px solid #fecdd3; font-weight:800; font-size:0.82rem; padding:6px 14px; border-radius:20px; display:inline-flex; align-items:center; gap:6px;">
-          <span>🔥</span> 8 Full Mock Tests + 16 Intensive Passages
+        <span style="background:#fff1f2; color:#be123c; border:1px solid #fecdd3; font-weight:800; font-size:0.82rem; padding:6px 14px; border-radius:999px; display:inline-flex; align-items:center; gap:6px;">
+          16 Passages &bull; 5 Question Types
         </span>
       </div>
     </header>
 
-    <main class="wrap" style="padding-top:110px; padding-bottom:70px;">
-      <div class="sec-head"
-        style="text-align:center; max-width:840px; margin:20px auto 36px auto; padding:0 16px; display:flex; flex-direction:column; align-items:center;">
-        <span class="pill"
-          style="background:#e11d48; color:#ffffff; font-weight:800; letter-spacing:1px; margin-bottom:14px; display:inline-block; padding:6px 18px; border-radius:999px; text-transform:uppercase; font-size:0.75rem;">OFFICIAL
-          IELTS WARRIORS</span>
-        <h2 style="font-size:2.2rem; font-weight:900; color:#0e332d; margin-bottom:12px;">IELTS Warriors Reading Practice</h2>
-        <p style="color:var(--muted); font-size:1.04rem; line-height:1.6; max-width:720px; margin:0 auto;">
-          Experience full authentic exam conditions with 8 official CD-IELTS reading mock tests and 16 intensive
-          practice passages with live countdown clock, split-pane layout, text highlighter tool, and automatic
-          evaluations.
-        </p>
-      </div>
+    <main class="iwrp-wrap">
+      <section class="iwrp-hero">
+        <span class="iwrp-pill">Official IELTS Warriors</span>
+        <h1>IELTS Warriors Reading Practice</h1>
+        <p>Real exam conditions with live countdown, text highlighter and auto evaluation.</p>
 
-      <!-- 8 Red Cards Grid (Exact Replica of media_1795316761761_864517b9.png) -->
-      <div class="real-reading-cards-grid">
-        <!-- TEST 1 -->
-        <div class="real-test-mod-card-red" onclick="window.ReadingExamTrainer.openTest('6a8c1d130aa3fd91b852b40c')"
-          title="Start Reading Test 01">
-          <span class="red-mod-card-title">Reading<br>Test 01</span>
+        <div class="iwrp-stats">
+          <div class="iwrp-stat"><strong>16</strong><span>Passages</span></div>
+          <div class="iwrp-stat"><strong>5</strong><span>Question Types</span></div>
+          <div class="iwrp-stat"><strong>60</strong><span>Minutes</span></div>
         </div>
 
-        <!-- TEST 2 -->
-        <div class="real-test-mod-card-red" onclick="window.ReadingExamTrainer.openTest('6a8d9dde0aa3fd91b852b607')"
-          title="Start Reading Test 02">
-          <span class="red-mod-card-title">Reading<br>Test 02</span>
-        </div>
-
-        <!-- TEST 3 -->
-        <div class="real-test-mod-card-red" onclick="window.ReadingExamTrainer.openTest('6a8da3c50aa3fd91b852b6d1')"
-          title="Start Reading Test 03">
-          <span class="red-mod-card-title">Reading<br>Test 03</span>
-        </div>
-
-        <!-- TEST 4 -->
-        <div class="real-test-mod-card-red" onclick="window.ReadingExamTrainer.openTest('6a8da3e90aa3fd91b852b6f2')"
-          title="Start Reading Test 04">
-          <span class="red-mod-card-title">Reading<br>Test 04</span>
-        </div>
-
-        <!-- TEST 5 -->
-        <div class="real-test-mod-card-red" onclick="window.ReadingExamTrainer.openTest('6a8daa4d0aa3fd91b852b9bf')"
-          title="Start Reading Test 05">
-          <span class="red-mod-card-title">Reading<br>Test 05</span>
-        </div>
-
-        <!-- TEST 6 -->
-        <div class="real-test-mod-card-red" onclick="window.ReadingExamTrainer.openTest('6a8dace10aa3fd91b852b9ce')"
-          title="Start Reading Test 06">
-          <span class="red-mod-card-title">Reading<br>Test 06</span>
-        </div>
-
-        <!-- TEST 7 -->
-        <div class="real-test-mod-card-red" onclick="window.ReadingExamTrainer.openTest('6a8dae140aa3fd91b852b9d1')"
-          title="Start Reading Test 07">
-          <span class="red-mod-card-title">Reading<br>Test 07</span>
-        </div>
-
-        <!-- TEST 8 -->
-        <div class="real-test-mod-card-red" onclick="window.ReadingExamTrainer.openTest('6a8dae740aa3fd91b852b9d4')"
-          title="Start Reading Test 08">
-          <span class="red-mod-card-title">Reading<br>Test 08</span>
-        </div>
-
-        <!-- IELTS WARRIORS READING PRACTICE CARD -->
-        <div class="real-test-mod-card-red moktadir-reading-card"
-          onclick="window.ieltsApp.openMoktadirReading('real-reading')"
-          title="IELTS Warriors Reading Practice (16 Passages)">
-          <span class="red-mod-card-title">IELTS Warriors<br>Reading Practice</span>
-          <span style="font-size:0.75rem; font-weight:800; color:#ffffff; background:rgba(0,0,0,0.25); padding:3px 10px; border-radius:999px; margin-top:8px;">16 Passages &middot; 5 Types</span>
-        </div>
-      </div>
+        <button type="button" class="iwrp-btn" onclick="window.ieltsApp.openMoktadirReading('real-reading')">
+          <span>Start Practice &rarr;</span>
+        </button>
+      </section>
     </main>
 
     <footer class="app-global-footer">
@@ -844,13 +785,13 @@
     <header class="reading-frame-header">
       <div class="reading-frame-header-left">
         <button class="home-nav-btn" onclick="window.ieltsApp.handleReadingFrameBack()" title="Back to Mock Tests">
-          <span>&larr; Back to Mock Tests</span>
+          <span>&larr; Back to Reading Practice</span>
         </button>
         <span class="reading-frame-title" id="reading-frame-active-title">Test 01: A Survivor's Story</span>
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
         <button id="reading-frame-fullscreen-btn" onclick="window.ieltsApp.toggleReadingFrameFullscreen()" class="btn"
-          style="padding:8px 16px; font-size:13px; font-weight:700; color:#ffffff; background:#0e332d; border:1px solid #0e332d; border-radius:8px; display:inline-flex; align-items:center; gap:6px; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.15);">
+          >
           <span>Toggle Fullscreen</span>
           <span>&harr;</span>
         </button>
@@ -866,7 +807,7 @@
   <div id="reading-skills-selection-view" class="view-screen">
     <header class="reader-header">
       <div class="reader-header-left">
-        <button class="home-nav-btn" onclick="window.ieltsApp.showHomeView('card-reading-skills-home')"><span>&larr;
+        <button class="home-nav-btn" onclick="window.ieltsApp.goBackOneStep('card-reading-skills-home'); return false;"><span>&larr;
             Back to Home</span></button>
         <h2 style="font-size:1.15rem; font-weight:800; margin:0;">Reading Skills Build-Up Portal</h2>
       </div>
@@ -1581,7 +1522,7 @@
     <div class="lh-topbar">
       <div class="lh-topbar-inner">
         <a class="lh-back" href="#home"
-        onclick="window.ieltsApp.showHomeView('card-listening-home'); return false;">&larr; Back to Home</a>
+        onclick="window.ieltsApp.goBackOneStep('card-listening-home'); return false;">&larr; Back to Home</a>
       </div>
     </div>
     <div class="lh-wrap">
@@ -2098,7 +2039,7 @@
   <div id="shadowing-view" class="view-screen">
     <header class="reader-header">
       <div class="reader-header-left">
-        <button class="home-nav-btn" onclick="window.ieltsApp.showHomeView('card-speaking-home')"><span>&larr; Back to Home</span></button>
+        <button class="home-nav-btn" onclick="window.ieltsApp.goBackOneStep('card-speaking-home'); return false;"><span>&larr; Back to Home</span></button>
         <h2 style="font-size:1.15rem; font-weight:800; margin:0;">IELTS Speaking &amp; Shadowing Studio</h2>
       </div>
       <div class="header-actions">
@@ -2170,7 +2111,7 @@
   <div id="podcast-view" class="view-screen">
     <header class="reader-header">
       <div class="reader-header-left">
-        <button class="home-nav-btn" onclick="window.ieltsApp.showHomeView('card-reading-skills-home')"><span>&larr; Back to Home</span></button>
+        <button class="home-nav-btn" onclick="window.ieltsApp.goBackOneStep('card-reading-skills-home'); return false;"><span>&larr; Back to Home</span></button>
         <h2 style="font-size:1.15rem; font-weight:800; margin:0;">BBC 6 Minute English &amp; TED Talks</h2>
       </div>
       <div class="header-actions">
@@ -2250,7 +2191,7 @@
       <div class="wrap roadmap-nav-wrap">
         <div class="roadmap-nav-left">
           <button type="button" class="roadmap-nav-back-btn"
-            onclick="window.ieltsApp.showHomeView('card-routine-home'); return false;">
+            onclick="window.ieltsApp.goBackOneStep('card-routine-home'); return false;">
             <span>&larr; Back to Home</span>
           </button>
         </div>
@@ -2318,7 +2259,7 @@
       <div class="wrap roadmap-nav-wrap">
         <div class="roadmap-nav-left">
           <button type="button" class="roadmap-nav-back-btn"
-            onclick="window.ieltsApp.showHomeView('card-vocab-home'); return false;">
+            onclick="window.ieltsApp.goBackOneStep('card-vocab-home'); return false;">
             <span>&larr; Back to Home</span>
           </button>
         </div>
@@ -2738,7 +2679,7 @@
     <header class="roadmap-global-nav" id="esb-nav">
       <div class="wrap roadmap-nav-wrap">
         <div class="roadmap-nav-left">
-          <button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.showWritingView('hub'); return false;">
+          <button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.goBackOneStep('card-writing-home'); return false;">
             <span>&larr; Back to Writing Hub</span>
           </button>
         </div>
@@ -2795,7 +2736,7 @@
     <header class="roadmap-global-nav">
       <div class="wrap roadmap-nav-wrap">
         <div class="roadmap-nav-left">
-          <button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.showEssaySkillBuilder(); return false;">
+          <button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.goBackOneStep('card-writing-home'); return false;">
             <span>&larr; Back to 60 Essays</span>
           </button>
         </div>
@@ -3068,7 +3009,7 @@
   <script src="js/reading_exam_trainer.js?v=1795412000000"></script>
   <script src="js/listening_trainer.js?v=2026112201"></script>
   <script src="js/essay_skill_builder_data.js?v=1"></script>
-  <script src="js/app.js?v=1796295523830"></script>
+  <script src="js/app.js?v=1796295523832"></script>
   <script src="js/writing_practice.js?v=2026111809"></script>
 
   <!-- ========================================================================
