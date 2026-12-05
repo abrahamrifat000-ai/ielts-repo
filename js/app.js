@@ -3754,20 +3754,34 @@
       const btn = document.getElementById('btn-rs-' + l);
       if (btn) btn.classList.toggle('active', l === level);
     });
+    const guidePanel = document.getElementById('rs-guide-panel');
+    const guideBtn = document.getElementById('btn-rs-guide');
+    const grid = document.getElementById('reading-skills-selection-grid');
+    const rsView = document.getElementById('reading-skills-selection-view');
+    if (rsView) rsView.classList.remove('guide-open');
+    if (guidePanel) guidePanel.style.display = 'none';
+    if (guideBtn) guideBtn.classList.remove('active');
+    if (grid) grid.style.removeProperty('display');
     renderReadingSkillsCards(level);
   }
 
   function toggleReadingSkillsGuide() {
+    const view = document.getElementById('reading-skills-selection-view');
     const panel = document.getElementById('rs-guide-panel');
     const btn = document.getElementById('btn-rs-guide');
+    const grid = document.getElementById('reading-skills-selection-grid');
     if (!panel) return;
     const isHidden = panel.style.display === 'none' || !panel.style.display;
     if (isHidden) {
       renderReadingSkillsGuidePanel(panel);
       panel.style.display = 'block';
+      if (view) view.classList.add('guide-open');
+      if (grid) grid.style.setProperty('display', 'none', 'important');
       if (btn) btn.classList.add('active');
     } else {
       panel.style.display = 'none';
+      if (view) view.classList.remove('guide-open');
+      if (grid) grid.style.removeProperty('display');
       if (btn) btn.classList.remove('active');
     }
   }
@@ -3848,6 +3862,7 @@
 
   function renderReadingSkillsCards(level) {
     const grid = document.getElementById('reading-skills-selection-grid');
+    if (!grid) return;
     const passages = (typeof READING_SKILLS_PASSAGES !== 'undefined') ? READING_SKILLS_PASSAGES : (state.readingPassages || []);
     if (!grid || !passages || passages.length === 0) return;
     level = level || 'all';

@@ -16672,3 +16672,55 @@ iframe {
   height: calc(100vh - 56px) !important;
   width: 100% !important;
 }
+
+
+/* READING SKILLS GUIDE PANEL & BUTTON (#btn-rs-guide, #rs-guide-panel) */
+#reading-skills-selection-view #btn-rs-guide.active {
+  background: #be123c !important;
+  border-color: #be123c !important;
+  color: #ffffff !important;
+}
+
+#rs-guide-panel {
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 640px) {
+  #rs-guide-panel {
+    padding: 18px 14px;
+  }
+}
+
+#reading-skills-selection-view.guide-open #reading-skills-selection-grid {
+  display: none !important;
+}
+
+/* SHADOWING NAVBAR PLAYLIST BUTTON (#shadowing-view .social-link-btn) */
+#shadowing-view .reader-header .social-link-btn,
+#shadowing-view .reader-header .social-link-btn:hover {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 9px 18px !important;
+  border-radius: 4px !important;
+  background: #0e332d !important;
+  border: 1px solid #0e332d !important;
+  color: #ffffff !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+#shadowing-view .reader-header .social-link-btn *,
+#shadowing-view .reader-header .social-link-btn span,
+#shadowing-view .reader-header .social-link-btn:hover *,
+#shadowing-view .reader-header .social-link-btn:hover span {
+  color: #ffffff !important;
+}
