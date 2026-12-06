@@ -266,11 +266,7 @@
   }
 
   function goBackFromRealListening() {
-    if (state.lastListeningOriginView === 'listening-view') {
-      showListeningView();
-    } else {
-      showPracticePortals();
-    }
+    goBackOneStep('card-listening-home');
   }
 
   function showRealTestHub() {
@@ -315,7 +311,14 @@
       }
     }
 
-    hideAllViews();
+    if (!isGoingBack) {
+      viewHistoryStack.length = 0;
+      isGoingBack = true;
+      hideAllViews();
+      isGoingBack = false;
+    } else {
+      hideAllViews();
+    }
     if (window.location.pathname === '/writing-practice') {
       try { window.history.pushState(null, '', '/'); } catch(e){}
     }
@@ -398,14 +401,19 @@
   });
 
   const viewHistoryStack = [];
+  const transientViewIds = new Set(['exam-view', 'reading-exam-view', 'listening-exam-view', 'reading-test-frame-view']);
   let isGoingBack = false;
 
   function hideAllViews() {
     const currentActive = document.querySelector('.view-screen.active-view');
-    if (!isGoingBack && currentActive && currentActive.id) {
+    if (!isGoingBack && currentActive && currentActive.id && !transientViewIds.has(currentActive.id)) {
       if (viewHistoryStack[viewHistoryStack.length - 1] !== currentActive.id) {
         viewHistoryStack.push(currentActive.id);
       }
+    }
+    const readingFrame = document.getElementById('reading-test-iframe');
+    if (readingFrame && readingFrame.getAttribute('src') && readingFrame.getAttribute('src') !== 'about:blank') {
+      readingFrame.src = 'about:blank';
     }
     if (document.fullscreenElement && document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
@@ -3468,6 +3476,11 @@
       document.exitFullscreen().catch(() => {});
     }
     stopTimer();
+    const currentActive = document.querySelector('.view-screen.active-view');
+    const currentId = currentActive ? currentActive.id : null;
+    while (viewHistoryStack.length && viewHistoryStack[viewHistoryStack.length - 1] === currentId) {
+      viewHistoryStack.pop();
+    }
     const prevId = viewHistoryStack.pop();
     if (!prevId || prevId === 'home-view') {
       isGoingBack = true;
@@ -3478,7 +3491,10 @@
     isGoingBack = true;
     hideAllViews();
     const target = document.getElementById(prevId);
-    if (target) target.classList.add('active-view');
+    if (target) {
+      target.classList.add('active-view');
+      target.style.display = '';
+    }
     isGoingBack = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -4354,7 +4370,7 @@
 
     // Back / Prev / Next / Complete
     const backBtn = view.querySelector('#vp-back');
-    if (backBtn) backBtn.onclick = () => showVocabularyView();
+    if (backBtn) backBtn.onclick = () => goBackOneStep('card-vocab-home');
     const prevBtn = view.querySelector('#vp-prev');
     if (prevBtn) prevBtn.onclick = () => openVocabDayModal(dayData.day - 1);
     const nextBtn = view.querySelector('#vp-next');
@@ -5048,7 +5064,7 @@
     if (videoView && videoView.style.display !== 'none') {
       returnToGrammarTopics();
     } else {
-      showHomeView();
+      goBackOneStep('card-grammar-home');
     }
   }
 

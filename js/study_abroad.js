@@ -1619,8 +1619,10 @@ if (document.readyState === "loading") {
       if (current) {
         this.showHome();
       } else {
-        if (window.ieltsApp && window.ieltsApp.showHomeView) {
-          window.ieltsApp.showHomeView();
+        if (window.ieltsApp && window.ieltsApp.goBackOneStep) {
+          window.ieltsApp.goBackOneStep('study-abroad-showcase');
+        } else if (window.ieltsApp && window.ieltsApp.showHomeView) {
+          window.ieltsApp.showHomeView('study-abroad-showcase');
         }
       }
     },

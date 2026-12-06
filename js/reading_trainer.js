@@ -117,7 +117,9 @@
         backBtn.style.display = 'inline-flex';
         backBtn.innerHTML = '<span>&larr; Back to Home</span>';
         backBtn.onclick = () => {
-          if (window.ieltsApp && window.ieltsApp.showHomeView) {
+          if (window.ieltsApp && window.ieltsApp.goBackOneStep) {
+            window.ieltsApp.goBackOneStep('card-reading-home');
+          } else if (window.ieltsApp && window.ieltsApp.showHomeView) {
             window.ieltsApp.showHomeView('card-reading-home');
           }
         };

@@ -214,8 +214,10 @@
       }
       return;
     }
-    if (window.ieltsApp && window.ieltsApp.showHomeView) {
-      window.ieltsApp.showHomeView();
+    if (window.ieltsApp && window.ieltsApp.goBackOneStep) {
+      window.ieltsApp.goBackOneStep('card-grammar-home');
+    } else if (window.ieltsApp && window.ieltsApp.showHomeView) {
+      window.ieltsApp.showHomeView('card-grammar-home');
     } else {
       window.location.hash = '';
     }
