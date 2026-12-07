@@ -813,25 +813,31 @@
 #study-abroad-view .sec-head h2 {
   font-size: clamp(1.8rem, 3.6vw, 2.7rem);
   font-weight: 800;
-  color: var(--ink);
+  color: var(--forest, #0e332d);
 }
 
 #study-abroad-view .sec-head p {
-  color: var(--muted);
+  color: var(--forest, #0e332d);
   max-width: 44em;
   margin-top: 8px;
   font-size: 1rem;
   line-height: 1.6;
 }
 
-#study-abroad-view .eyebrow {
+#study-abroad-view .eyebrow,
+#study-abroad-view .sec-head .eyebrow {
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--emerald);
+  color: var(--forest, #0e332d);
   font-weight: 700;
   margin-bottom: 8px;
+}
+
+#study-abroad-view .board .empty {
+  color: var(--forest, #0e332d);
+  font-weight: 500;
 }
 
 /* ==========================================================================

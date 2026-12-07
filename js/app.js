@@ -45,29 +45,29 @@
     currentQuestionNumber: 1,
     userAnswers: {},       // { [qNum]: string | string[] }
     flaggedQuestions: new Set(),
-    
+
     // Timer: starts at 00:00 and counts up to 59:59
     elapsedSeconds: 0,
     maxSeconds: 3600,
     timerMode: 'countup',  // 'countup' or 'countdown'
     timerInterval: null,
     isPaused: false,
-    
+
     isSubmitted: false,
     isReviewMode: false,
-    
+
     homeMode: 'tests',     // 'tests', 'skills', or 'roadmap'
     currentCategoryFilter: 'all',
     currentDifficultyFilter: 'all',
     currentRoadmapFilter: 'all',
     currentSelectedDay: null,
     currentReadingPassage: null,
-    
+
     fontSizeIndex: 0,
     fontSizes: ['16px', '18px', '20px'],
     themeIndex: 0,
     themes: ['', 'theme-dark', 'theme-yellow-black'],
-    
+
     selectedHeadingForPlacement: null // For click-to-place matching headings
   };
 
@@ -76,7 +76,7 @@
     homeView: document.getElementById('home-view'),
     examView: document.getElementById('exam-view'),
     readerView: document.getElementById('reader-view'),
-    
+
     homeBtn: document.getElementById('home-nav-btn'),
     homeBrandBtn: document.getElementById('home-brand-btn'),
     homeTestsSection: document.getElementById('home-tests-section'),
@@ -94,11 +94,11 @@
     modalTaskDetails: document.getElementById('modal-task-details'),
     modalPhaseTag: document.getElementById('modal-phase-tag'),
     completeTaskBtn: document.getElementById('complete-task-btn'),
-    
+
     testCardsGrid: document.getElementById('test-cards-grid'),
     readingCardsGrid: document.getElementById('reading-cards-grid'),
     catFilterBtns: document.querySelectorAll('.cat-filter-btn'),
-    
+
     readerBody: document.getElementById('reader-body'),
     readerHeaderBadge: document.getElementById('reader-header-badge'),
 
@@ -197,11 +197,11 @@
     const crackTests = (typeof CRACK_IELTS_TESTS !== 'undefined') ? CRACK_IELTS_TESTS : (window.CRACK_IELTS_TESTS || []);
     const testMap = new Map();
     // Authentic PDF tests take priority
-    [...defaultTests, ...crackTests].forEach(function(t) {
+    [...defaultTests, ...crackTests].forEach(function (t) {
       if (t && t.id) testMap.set(t.id, t);
     });
     // Add custom tests only if ID does not collide
-    custom.forEach(function(t) {
+    custom.forEach(function (t) {
       if (t && t.id && !testMap.has(t.id)) testMap.set(t.id, t);
     });
     state.tests = Array.from(testMap.values());
@@ -214,7 +214,7 @@
   // --- Screen Navigation: Home vs Exam vs Reader ---
   function navigateToHomeSection(sectionId) {
     showHomeView();
-    setTimeout(function() {
+    setTimeout(function () {
       if (sectionId === 'top') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
@@ -239,7 +239,6 @@
   }
 
   function showRealReadingListView(origin) {
-    state.lastRealReadingOrigin = origin || 'reading-selection';
     stopTimer();
     hideAllViews();
     if (origin) state.lastReadingOriginView = origin;
@@ -266,7 +265,11 @@
   }
 
   function goBackFromRealListening() {
-    goBackOneStep('card-listening-home');
+    if (state.lastListeningOriginView === 'listening-view') {
+      showListeningView();
+    } else {
+      showPracticePortals();
+    }
   }
 
   function showRealTestHub() {
@@ -311,22 +314,15 @@
       }
     }
 
-    if (!isGoingBack) {
-      viewHistoryStack.length = 0;
-      isGoingBack = true;
-      hideAllViews();
-      isGoingBack = false;
-    } else {
-      hideAllViews();
-    }
+    hideAllViews();
     if (window.location.pathname === '/writing-practice') {
-      try { window.history.pushState(null, '', '/'); } catch(e){}
+      try { window.history.pushState(null, '', '/'); } catch (e) { }
     }
     if (dom.homeView) dom.homeView.classList.add('active-view');
     renderHomePage();
 
     if (targetId) {
-      setTimeout(function() {
+      setTimeout(function () {
         const el = document.getElementById(targetId);
         if (el) {
           const navH = 76;
@@ -361,7 +357,7 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  
+
   // Mobile Navigation Drawer Controls
   function toggleMobileMenu() {
     const navMenu = document.getElementById('main-nav-menu') || document.querySelector('.nav-menu');
@@ -400,24 +396,7 @@
     }
   });
 
-  const viewHistoryStack = [];
-  const transientViewIds = new Set(['exam-view', 'reading-exam-view', 'listening-exam-view', 'reading-test-frame-view']);
-  let isGoingBack = false;
-
   function hideAllViews() {
-    const currentActive = document.querySelector('.view-screen.active-view');
-    if (!isGoingBack && currentActive && currentActive.id && !transientViewIds.has(currentActive.id)) {
-      if (viewHistoryStack[viewHistoryStack.length - 1] !== currentActive.id) {
-        viewHistoryStack.push(currentActive.id);
-      }
-    }
-    const readingFrame = document.getElementById('reading-test-iframe');
-    if (readingFrame && readingFrame.getAttribute('src') && readingFrame.getAttribute('src') !== 'about:blank') {
-      readingFrame.src = 'about:blank';
-    }
-    if (document.fullscreenElement && document.exitFullscreen) {
-      document.exitFullscreen().catch(() => {});
-    }
     closeMobileMenu();
     if (typeof window !== 'undefined' && window.speechSynthesis) {
       window.speechSynthesis.cancel();
@@ -428,7 +407,7 @@
       'home-view', 'exam-view', 'reader-view', 'writing-view',
       'listening-view', 'shadowing-view', 'podcast-view', 'roadmap-view', 'grammar-view',
       'reading-selection-view', 'reading-skills-selection-view', 'listening-exam-view', 'vocabulary-view', 'reading-test-frame-view', 'ielts-practice-view', 'reading-exam-view', 'ielts-real-listening-list-view', 'ielts-real-reading-list-view', 'ielts-real-test-hub-view',
-      'study-abroad-view', 'writing-practice-view', 'essay-skill-builder-view', 'essay-builder-detail-view', 'vocab-day-view'
+      'study-abroad-view', 'writing-practice-view'
     ];
     viewIds.forEach(id => {
       const el = document.getElementById(id);
@@ -447,7 +426,7 @@
   // --- Home Mode Switcher: Tests vs Skills vs Roadmap ---
   function switchHomeMode(mode) {
     state.homeMode = mode;
-    
+
     if (dom.tabMockTests) dom.tabMockTests.classList.toggle('active', mode === 'tests');
     if (dom.tabReadingSkills) dom.tabReadingSkills.classList.toggle('active', mode === 'skills');
     if (dom.tabRoadmap) dom.tabRoadmap.classList.toggle('active', mode === 'roadmap');
@@ -631,17 +610,17 @@
     const engVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Daniel') || v.name.includes('en-GB') || v.name.includes('en-US')));
     if (engVoice) utterance.voice = engVoice;
 
-    utterance.onstart = function() {
+    utterance.onstart = function () {
       isPlayingPassageAudio = true;
       updateAudioBtnUI(true);
     };
 
-    utterance.onend = function() {
+    utterance.onend = function () {
       isPlayingPassageAudio = false;
       updateAudioBtnUI(false);
     };
 
-    utterance.onerror = function() {
+    utterance.onerror = function () {
       isPlayingPassageAudio = false;
       updateAudioBtnUI(false);
     };
@@ -1160,7 +1139,14 @@
     let html = '';
     daysToDisplay.forEach(dayNum => {
       const isDone = completed.includes(dayNum);
-      html += `<button type="button" id="day-${dayNum}" aria-pressed="${isDone ? 'true' : 'false'}" aria-label="Day ${dayNum}" onclick="window.ieltsApp.openRoadmapDayModal(${dayNum})" title="Day ${dayNum} Task">${dayNum}</button>`;
+      const isCurrent = (!isDone && dayNum === currentTargetDay);
+
+      html += `
+        <div class="day-card ${isDone ? 'completed' : ''} ${isCurrent ? 'current' : ''}" id="day-${dayNum}" onclick="window.ieltsApp.openRoadmapDayModal(${dayNum})" title="Day ${dayNum} Task">
+          <span class="day-card-num">Day ${dayNum}${isDone ? ' <span class="day-check">&#10003;</span>' : ''}</span>
+          <span class="day-card-sub">${isDone ? 'Complete ✓' : 'Incomplete'}</span>
+        </div>
+      `;
     });
 
     if (daysToDisplay.length === 0) {
@@ -1350,12 +1336,12 @@
     if (p.paragraphs && p.paragraphs.length > 0) {
       p.paragraphs.forEach(sec => {
         html += `<div class="passage-section" id="section-${sec.id}">`;
-        
+
         // Matching Headings Drop Zone
         if (sec.headingQuestion) {
           const qNum = sec.headingQuestion;
           const placedVal = state.userAnswers[qNum] || '';
-          
+
           html += `
             <div class="heading-drop-zone ${placedVal ? 'has-placed' : ''}" 
                  id="drop-zone-${qNum}" 
@@ -1467,8 +1453,8 @@
     setupDraggableHeadings();
   }
 
-  
-  
+
+
   function renderGapInputHTML(q) {
     const num = q.number;
     const userAnswer = state.userAnswers[num] || '';
@@ -1481,32 +1467,32 @@
       const isCorrect = checkIsAnswerCorrect(q, userAnswer);
       statusClass = isCorrect ? 'ok' : 'bad';
       const correctStr = (q.correctAnswers || []).join(' OR ');
-      reviewHtml = isCorrect 
+      reviewHtml = isCorrect
         ? ` <span class="ans ok-text">✔</span>`
         : ` <span class="ans bad-text">✔ Correct answer: <strong>${escapeHtml(correctStr)}</strong></span>` +
-          (q.evidence ? ` <button type="button" class="locate-evidence-btn mini" onclick="window.ieltsApp.locateEvidence(${num})" title="Show in Passage">Show in Passage</button>` : '');
+        (q.evidence ? ` <button type="button" class="locate-evidence-btn mini" onclick="window.ieltsApp.locateEvidence(${num})" title="Show in Passage">Show in Passage</button>` : '');
     }
 
     return `<span class="gap-slot ${isFlagged ? 'flagged' : ''}" id="gap-slot-${num}">` +
       `<b class="n-badge ${isActive ? 'active' : ''}">${num}</b> ` +
       `<input type="text" ` +
-             `class="cd-gap-input ${statusClass} ${userAnswer ? 'has-val' : ''}" ` +
-             `id="input-q-${num}" ` +
-             `name="t${num}" ` +
-             `data-qnum="${num}" ` +
-             `value="${escapeHtml(String(userAnswer))}" ` +
-             `autocomplete="off" ` +
-             `spellcheck="false" ` +
-             `${state.isReviewMode ? 'disabled' : ''} ` +
-             `onfocus="window.ieltsApp.setActiveQuestion(${num})" ` +
-             `oninput="window.ieltsApp.handleAnswerChange(${num}, this.value)">` +
+      `class="cd-gap-input ${statusClass} ${userAnswer ? 'has-val' : ''}" ` +
+      `id="input-q-${num}" ` +
+      `name="t${num}" ` +
+      `data-qnum="${num}" ` +
+      `value="${escapeHtml(String(userAnswer))}" ` +
+      `autocomplete="off" ` +
+      `spellcheck="false" ` +
+      `${state.isReviewMode ? 'disabled' : ''} ` +
+      `onfocus="window.ieltsApp.setActiveQuestion(${num})" ` +
+      `oninput="window.ieltsApp.handleAnswerChange(${num}, this.value)">` +
       reviewHtml +
-    `</span>`;
+      `</span>`;
   }
 
   function renderNotesOrSummaryGroup(group) {
     let mainTitle = group.title || '';
-    
+
     let html = `<div class="notes" id="group-notes-${group.range || ''}">`;
     if (mainTitle) {
       html += `<h4 class="notes-main-title" style="font-size:17px">${escapeHtml(mainTitle)}</h4>`;
@@ -1590,10 +1576,10 @@
 
     // 1. True / False / Not Given & Yes / No / Not Given
     if (group.type === 'true-false-not-given' || group.type === 'yes-no-not-given') {
-      const options = group.type === 'yes-no-not-given' 
-        ? ['YES', 'NO', 'NOT GIVEN'] 
+      const options = group.type === 'yes-no-not-given'
+        ? ['YES', 'NO', 'NOT GIVEN']
         : ['TRUE', 'FALSE', 'NOT GIVEN'];
-      
+
       html += `<div class="opts tfng-options" style="margin-top:8px;">`;
       options.forEach(opt => {
         const isSelected = String(userAnswer).toUpperCase() === opt;
@@ -1938,7 +1924,7 @@
   // --- Answer Handling with Live High-Visibility Feedback ---
   function handleAnswerChange(qNum, value) {
     state.userAnswers[qNum] = value;
-    
+
     // Sync input element value and has-val styling
     const inputEl = document.getElementById(`input-q-${qNum}`);
     if (inputEl) {
@@ -2140,7 +2126,7 @@
   function setupHighlighter() {
     var bar = document.getElementById('hl-floating-bar');
     if (bar) {
-      bar.addEventListener('mousedown', function(e) {
+      bar.addEventListener('mousedown', function (e) {
         e.preventDefault(); // Prevents selection from collapsing when clicking buttons
       });
     }
@@ -2150,7 +2136,7 @@
     document.addEventListener('dblclick', handleTextSelection);
 
     // Hide floating bar on click outside
-    document.addEventListener('mousedown', function(e) {
+    document.addEventListener('mousedown', function (e) {
       var b = document.getElementById('hl-floating-bar');
       if (b && !b.contains(e.target)) {
         b.style.display = 'none';
@@ -2158,7 +2144,7 @@
     });
 
     // Single-click on ANY highlight in Writing or Reading to clear/remove it
-    document.addEventListener('click', function(e) {
+    document.addEventListener('click', function (e) {
       var mark = e.target.closest('.highlight-yellow, .highlight-green, .highlight-blue, .ielts-hl, .rt-mark, mark');
       if (mark) {
         e.stopPropagation();
@@ -2305,11 +2291,11 @@
     if (range) {
       var allMarks = Array.from(document.querySelectorAll('.highlight-yellow, .highlight-green, .highlight-blue, .ielts-hl, .rt-mark, mark'));
       var removed = 0;
-      allMarks.forEach(function(m) {
+      allMarks.forEach(function (m) {
         var isIntersect = false;
         try {
           if (range.intersectsNode) isIntersect = range.intersectsNode(m);
-        } catch (err) {}
+        } catch (err) { }
         if (isIntersect) {
           var p = m.parentNode;
           if (p) {
@@ -2355,7 +2341,7 @@
       '#writing-modal .highlight-yellow, #writing-modal .highlight-green, #writing-modal .highlight-blue, #writing-modal .ielts-hl, ' +
       '#writing-view .highlight-yellow, #writing-view .highlight-green, #writing-view .highlight-blue, #writing-view .ielts-hl'
     );
-    marks.forEach(function(m) {
+    marks.forEach(function (m) {
       var p = m.parentNode;
       if (p) {
         while (m.firstChild) p.insertBefore(m.firstChild, m);
@@ -2372,7 +2358,7 @@
     var sel = window.getSelection();
     var str = (sel ? sel.toString().trim() : '') || (activeHighlightRange ? activeHighlightRange.toString().trim() : '');
     if (!str) return;
-    navigator.clipboard.writeText(str).then(function() {
+    navigator.clipboard.writeText(str).then(function () {
       var bar = document.getElementById('hl-floating-bar');
       if (bar) bar.style.display = 'none';
       if (typeof showReaderToast === 'function') {
@@ -2737,6 +2723,16 @@
     document.documentElement.style.setProperty('--font-base', state.fontSizes[state.fontSizeIndex]);
   }
 
+  function adjustExamFontSize(delta) {
+    const next = Math.min(state.fontSizes.length - 1, Math.max(0, state.fontSizeIndex + delta));
+    state.fontSizeIndex = next;
+    document.documentElement.style.setProperty('--font-base', state.fontSizes[state.fontSizeIndex]);
+    const downBtn = document.getElementById('font-size-down-btn');
+    const upBtn = document.getElementById('font-size-up-btn');
+    if (downBtn) downBtn.disabled = state.fontSizeIndex <= 0;
+    if (upBtn) upBtn.disabled = state.fontSizeIndex >= state.fontSizes.length - 1;
+  }
+
   function cycleTheme() {
     state.themeIndex = (state.themeIndex + 1) % state.themes.length;
     document.body.className = state.themes[state.themeIndex];
@@ -2801,14 +2797,14 @@
       }
     });
 
-    dom.fontSizeBtn.addEventListener('click', cycleFontSize);
-    dom.themeToggleBtn.addEventListener('click', cycleTheme);
+    if (dom.fontSizeBtn) dom.fontSizeBtn.addEventListener('click', cycleFontSize);
+    if (dom.themeToggleBtn) dom.themeToggleBtn.addEventListener('click', cycleTheme);
 
     dom.fullscreenBtn.addEventListener('click', () => {
       if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
+        document.documentElement.requestFullscreen().catch(() => { });
       } else {
-        document.exitFullscreen().catch(() => {});
+        document.exitFullscreen().catch(() => { });
       }
     });
 
@@ -2871,7 +2867,7 @@
     stopTimer();
     hideAllViews();
     if (window.location.pathname === '/writing-practice') {
-      try { window.history.pushState(null, '', '/'); } catch(e){}
+      try { window.history.pushState(null, '', '/'); } catch (e) { }
     }
     const v = document.getElementById('writing-view');
     if (v) {
@@ -2890,7 +2886,7 @@
     if (window.location.pathname !== '/writing-practice') {
       try {
         window.history.pushState(null, '', '/writing-practice');
-      } catch (e) {}
+      } catch (e) { }
     }
     window.scrollTo(0, 0);
     if (window.ieltsWritingPractice) {
@@ -2921,15 +2917,15 @@
     if (writingView) {
       writingView.setAttribute('data-tab', tab);
     }
-    
+
     // Update tab button active states
-    document.querySelectorAll('.writing-mode-tabs .mode-tab-btn').forEach(function(b) {
+    document.querySelectorAll('.writing-mode-tabs .mode-tab-btn').forEach(function (b) {
       const target = b.id.replace('btn-tab-', '');
       b.classList.toggle('active', target === tab);
     });
 
     // Update secondary nav links
-    document.querySelectorAll('#writing-view .writing-nav-link').forEach(function(l) {
+    document.querySelectorAll('#writing-view .writing-nav-link').forEach(function (l) {
       const text = l.textContent.trim().toLowerCase();
       if (tab === 'hub') {
         l.classList.toggle('active', text.includes('hub'));
@@ -2947,7 +2943,7 @@
       simulator: document.getElementById('writing-simulator-container') || document.getElementById('writing-sim-section')
     };
 
-    Object.keys(sections).forEach(function(k) {
+    Object.keys(sections).forEach(function (k) {
       if (sections[k]) {
         if (k === tab) {
           sections[k].style.setProperty('display', (k === 'simulator' ? 'flex' : 'block'), 'important');
@@ -2978,14 +2974,14 @@
   function handleWritingNavBack() {
     if (state.currentWritingTab && state.currentWritingTab !== 'hub') {
       switchWritingTab('hub');
-      return;
+    } else {
+      showHomeView('card-writing-home');
     }
-    goBackOneStep('card-writing-home');
   }
 
   function filterWritingTask2(cat) {
     state.currentTask2Filter = cat;
-    document.querySelectorAll('#t2-filter-bar .cat-filter-btn').forEach(function(b) {
+    document.querySelectorAll('#t2-filter-bar .cat-filter-btn').forEach(function (b) {
       const onclickAttr = b.getAttribute('onclick') || '';
       if (cat === 'all') {
         b.classList.toggle('active', onclickAttr.includes("'all'"));
@@ -3003,9 +2999,9 @@
 
     let items = wData.task2 || WRITING_DATA.task2Essays || [];
     if (cat && cat !== 'all') {
-      items = items.filter(function(e) {
+      items = items.filter(function (e) {
         return (e.type && e.type.toLowerCase() === cat.toLowerCase()) ||
-               (e.topic && e.topic.toLowerCase() === cat.toLowerCase());
+          (e.topic && e.topic.toLowerCase() === cat.toLowerCase());
       });
     }
 
@@ -3018,37 +3014,37 @@
     ];
 
     let html = '';
-    items.forEach(function(essay, idx) {
+    items.forEach(function (essay, idx) {
       const c = stepColors[idx % stepColors.length];
       const numStr = (idx + 1 < 10 ? '0' : '') + (idx + 1);
       const promptSnippet = (essay.prompt || '').length > 140 ? essay.prompt.substring(0, 140) + '...' : essay.prompt;
 
       html += '<div class="reading-step-card writing-step-card" onclick="window.ieltsApp.openWritingModal(\'' + essay.id + '\')">' +
         '<div class="reading-step-left" style="background:' + c.bg + ';">' +
-          '<span class="reading-step-lbl">task 2</span>' +
-          '<span class="reading-step-num">' + numStr + '</span>' +
-          '<div class="reading-step-perforation"></div>' +
+        '<span class="reading-step-lbl">task 2</span>' +
+        '<span class="reading-step-num">' + numStr + '</span>' +
+        '<div class="reading-step-perforation"></div>' +
         '</div>' +
         '<div class="reading-step-right">' +
-          '<div class="reading-step-icon-badge" style="background:' + c.bg + ';" title="' + escapeHtml(essay.type || 'Task 2') + '">' +
-            '<span>' + c.icon + '</span>' +
-          '</div>' +
-          '<div class="reading-step-header-tag" style="color:' + c.text + ';">' +
-            '<span>' + escapeHtml(essay.type || 'Task 2 Essay') + ' &bull; ' + escapeHtml(essay.bandScore || 'Band 9.0') + ' Model</span>' +
-          '</div>' +
-          '<h3 class="reading-step-title">' + escapeHtml(essay.title || essay.topic || 'IELTS Advantage Model Essay') + '</h3>' +
-          '<p class="reading-step-desc">' + escapeHtml(promptSnippet) + '</p>' +
-          '<div class="reading-step-meta-chips">' +
-            '<span class="reading-chip">' + (essay.wordCount || 265) + ' Words</span>' +
-            '<span class="reading-chip" style="background:' + c.light + '; color:' + c.text + ';">Band 9 Vocabulary Included</span>' +
-          '</div>' +
-          '<div class="reading-step-actions">' +
-            '<button class="reading-step-btn-start" style="background:' + c.bg + ';" onclick="event.stopPropagation(); window.ieltsApp.openWritingModal(\'' + essay.id + '\')">' +
-              '<span>View Model Essay &rarr;</span>' +
-            '</button>' +
-          '</div>' +
+        '<div class="reading-step-icon-badge" style="background:' + c.bg + ';" title="' + escapeHtml(essay.type || 'Task 2') + '">' +
+        '<span>' + c.icon + '</span>' +
         '</div>' +
-      '</div>';
+        '<div class="reading-step-header-tag" style="color:' + c.text + ';">' +
+        '<span>' + escapeHtml(essay.type || 'Task 2 Essay') + ' &bull; ' + escapeHtml(essay.bandScore || 'Band 9.0') + ' Model</span>' +
+        '</div>' +
+        '<h3 class="reading-step-title">' + escapeHtml(essay.title || essay.topic || 'IELTS Advantage Model Essay') + '</h3>' +
+        '<p class="reading-step-desc">' + escapeHtml(promptSnippet) + '</p>' +
+        '<div class="reading-step-meta-chips">' +
+        '<span class="reading-chip">' + (essay.wordCount || 265) + ' Words</span>' +
+        '<span class="reading-chip" style="background:' + c.light + '; color:' + c.text + ';">Band 9 Vocabulary Included</span>' +
+        '</div>' +
+        '<div class="reading-step-actions">' +
+        '<button class="reading-step-btn-start" style="background:' + c.bg + ';" onclick="event.stopPropagation(); window.ieltsApp.openWritingModal(\'' + essay.id + '\')">' +
+        '<span>View Model Essay &rarr;</span>' +
+        '</button>' +
+        '</div>' +
+        '</div>' +
+        '</div>';
     });
 
     grid.innerHTML = html || '<p style="padding:40px; color:#64748b; text-align:center;">No essays found.</p>';
@@ -3056,7 +3052,7 @@
 
   function filterWritingTask1(type) {
     state.currentTask1Filter = type;
-    document.querySelectorAll('#t1-filter-bar .cat-filter-btn').forEach(function(b) {
+    document.querySelectorAll('#t1-filter-bar .cat-filter-btn').forEach(function (b) {
       const onclickAttr = b.getAttribute('onclick') || '';
       if (type === 'all') {
         b.classList.toggle('active', onclickAttr.includes("'all'"));
@@ -3074,7 +3070,7 @@
 
     let items = wData.task1 || WRITING_DATA.task1Reports || [];
     if (type && type !== 'all') {
-      items = items.filter(function(r) {
+      items = items.filter(function (r) {
         return (r.type && r.type.toLowerCase() === type.toLowerCase());
       });
     }
@@ -3088,37 +3084,37 @@
     ];
 
     let html = '';
-    items.forEach(function(report, idx) {
+    items.forEach(function (report, idx) {
       const c = stepColors[idx % stepColors.length];
       const numStr = (idx + 1 < 10 ? '0' : '') + (idx + 1);
       const promptSnippet = (report.prompt || '').length > 140 ? report.prompt.substring(0, 140) + '...' : report.prompt;
 
       html += '<div class="reading-step-card writing-step-card" onclick="window.ieltsApp.openWritingModal(\'' + report.id + '\')">' +
         '<div class="reading-step-left" style="background:' + c.bg + ';">' +
-          '<span class="reading-step-lbl">task 1</span>' +
-          '<span class="reading-step-num">' + numStr + '</span>' +
-          '<div class="reading-step-perforation"></div>' +
+        '<span class="reading-step-lbl">task 1</span>' +
+        '<span class="reading-step-num">' + numStr + '</span>' +
+        '<div class="reading-step-perforation"></div>' +
         '</div>' +
         '<div class="reading-step-right">' +
-          '<div class="reading-step-icon-badge" style="background:' + c.bg + ';" title="' + escapeHtml(report.type || 'Task 1') + '">' +
-            '<span>' + c.icon + '</span>' +
-          '</div>' +
-          '<div class="reading-step-header-tag" style="color:' + c.text + ';">' +
-            '<span>' + escapeHtml(report.type || 'Task 1 Report') + ' &bull; Band 9.0 Model</span>' +
-          '</div>' +
-          '<h3 class="reading-step-title">' + escapeHtml(report.title || 'IELTS Liz Task 1') + '</h3>' +
-          '<p class="reading-step-desc">' + escapeHtml(promptSnippet) + '</p>' +
-          '<div class="reading-step-meta-chips">' +
-            '<span class="reading-chip">' + (report.wordCount || 185) + ' Words</span>' +
-            '<span class="reading-chip" style="background:' + c.light + '; color:' + c.text + ';">Band 9 Vocabulary Included</span>' +
-          '</div>' +
-          '<div class="reading-step-actions">' +
-            '<button class="reading-step-btn-start" style="background:' + c.bg + ';" onclick="event.stopPropagation(); window.ieltsApp.openWritingModal(\'' + report.id + '\')">' +
-              '<span>View Model Report &rarr;</span>' +
-            '</button>' +
-          '</div>' +
+        '<div class="reading-step-icon-badge" style="background:' + c.bg + ';" title="' + escapeHtml(report.type || 'Task 1') + '">' +
+        '<span>' + c.icon + '</span>' +
         '</div>' +
-      '</div>';
+        '<div class="reading-step-header-tag" style="color:' + c.text + ';">' +
+        '<span>' + escapeHtml(report.type || 'Task 1 Report') + ' &bull; Band 9.0 Model</span>' +
+        '</div>' +
+        '<h3 class="reading-step-title">' + escapeHtml(report.title || 'IELTS Liz Task 1') + '</h3>' +
+        '<p class="reading-step-desc">' + escapeHtml(promptSnippet) + '</p>' +
+        '<div class="reading-step-meta-chips">' +
+        '<span class="reading-chip">' + (report.wordCount || 185) + ' Words</span>' +
+        '<span class="reading-chip" style="background:' + c.light + '; color:' + c.text + ';">Band 9 Vocabulary Included</span>' +
+        '</div>' +
+        '<div class="reading-step-actions">' +
+        '<button class="reading-step-btn-start" style="background:' + c.bg + ';" onclick="event.stopPropagation(); window.ieltsApp.openWritingModal(\'' + report.id + '\')">' +
+        '<span>View Model Report &rarr;</span>' +
+        '</button>' +
+        '</div>' +
+        '</div>' +
+        '</div>';
     });
 
     grid.innerHTML = html || '<p style="padding:40px; color:#64748b; text-align:center;">No reports found.</p>';
@@ -3130,10 +3126,10 @@
     const task2List = wData.task2 || wData.task2Essays || [];
     const task1List = wData.task1 || wData.task1Reports || [];
 
-    let found = task2List.find(function(e) { return e.id === itemId; });
+    let found = task2List.find(function (e) { return e.id === itemId; });
     let isTask2 = true;
     if (!found) {
-      found = task1List.find(function(r) { return r.id === itemId; });
+      found = task1List.find(function (r) { return r.id === itemId; });
       isTask2 = false;
     }
     if (!found) return;
@@ -3169,11 +3165,11 @@
         if (found.chartDescription) {
           descHtml = '<div class="task1-desc-box" style="background:#f8fafc; padding:16px 20px; border-radius:12px; border:1px solid #e2e8f0; font-size:0.92rem; color:#334155; line-height:1.55; margin:20px auto 0 auto; max-width:820px; box-sizing:border-box;">' +
             '<div style="font-weight:800; color:#0f172a; margin-bottom:4px; display:flex; align-items:center; gap:6px;">' +
-              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>' +
-              '<span>Visual Data Overview:</span>' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>' +
+            '<span>Visual Data Overview:</span>' +
             '</div>' +
             escapeHtml(found.chartDescription) +
-          '</div>';
+            '</div>';
         }
         chartEl.innerHTML = figureHtml + descHtml;
         chartEl.style.display = 'block';
@@ -3185,17 +3181,17 @@
       promptEl.innerHTML = '<div style="font-weight:800; color:#0f172a; margin-bottom:8px; display:flex; align-items:center; gap:6px;">' +
         '<span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#2563eb;"></span>' +
         '<span>Official IELTS Exam Prompt:</span>' +
-      '</div>' +
-      '<p style="margin:0; line-height:1.6; font-size:1.02rem; color:#1e293b;">' + escapeHtml(found.prompt) + '</p>';
+        '</div>' +
+        '<p style="margin:0; line-height:1.6; font-size:1.02rem; color:#1e293b;">' + escapeHtml(found.prompt) + '</p>';
     }
     if (wordsEl) {
       wordsEl.textContent = 'Word Count: ' + (found.wordCount || (isTask2 ? 260 : 185)) + ' words';
     }
     if (essayEl) {
       const rawText = found.modelEssay || found.modelAnswer || '';
-      const paragraphs = rawText.split(/\n\s*\n/).filter(function(p) { return p.trim().length > 0; });
+      const paragraphs = rawText.split(/\n\s*\n/).filter(function (p) { return p.trim().length > 0; });
       if (paragraphs.length > 1) {
-        essayEl.innerHTML = paragraphs.map(function(p) {
+        essayEl.innerHTML = paragraphs.map(function (p) {
           return '<p style="margin: 0 0 16px 0; line-height: 1.85; font-size: 1.05rem; color: #1e293b;">' + escapeHtml(p.trim()) + '</p>';
         }).join('');
       } else {
@@ -3206,7 +3202,7 @@
       const rationaleText = found.whyBestScore || found.rationale || 'Task Achievement (Band 9): Fully addresses all parts of the task with well-developed ideas. Coherence & Cohesion: Seamless transitions between paragraphs. Lexical Resource: Natural and sophisticated vocabulary. Grammatical Range & Accuracy: Full flexibility with wide variety of structures.';
       const parts = rationaleText.split(/(?=[A-Z][a-zA-Z\s&]+(?:\(Band\s*9\)|\:))/);
       if (parts.length > 1) {
-        rationaleEl.innerHTML = parts.map(function(pt) {
+        rationaleEl.innerHTML = parts.map(function (pt) {
           return '<p style="margin: 0 0 10px 0; line-height: 1.65; color: #1e293b;">' + escapeHtml(pt.trim()) + '</p>';
         }).join('');
       } else {
@@ -3218,7 +3214,7 @@
         let vocabHtml = '<div class="study-section-card" style="margin-top:24px; border-left:4px solid #3b82f6;">' +
           '<div class="study-section-header"><div class="study-section-title"><span style="color:#1d4ed8; font-weight:800;">Key Band 9 Vocabulary & Collocations</span></div></div>' +
           '<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">';
-        found.keyVocabulary.forEach(function(word) {
+        found.keyVocabulary.forEach(function (word) {
           vocabHtml += '<span style="background:#eff6ff; color:#1d4ed8; padding:6px 12px; border-radius:8px; font-weight:700; font-size:0.88rem; border:1px solid #bfdbfe;">' + escapeHtml(word) + '</span>';
         });
         vocabHtml += '</div></div>';
@@ -3229,7 +3225,7 @@
       }
     }
     if (practiceBtn) {
-      practiceBtn.onclick = function() {
+      practiceBtn.onclick = function () {
         closeWritingModal();
         loadWritingPromptIntoSim(found.id);
       };
@@ -3252,7 +3248,7 @@
   }
 
   // Keyboard shortcut: close writing modal with Escape key
-  document.addEventListener('keydown', function(e) {
+  document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       const modal = document.getElementById('writing-modal') || document.getElementById('writing-detail-modal');
       if (modal && (modal.style.display === 'block' || modal.classList.contains('active'))) {
@@ -3271,7 +3267,7 @@
     if (wData) {
       const task2List = wData.task2 || WRITING_DATA.task2Essays || [];
       const task1List = WRITING_DATA.task1 || WRITING_DATA.task1Reports || [];
-      const found = task2List.find(function(e) { return e.id === itemId; }) || task1List.find(function(r) { return r.id === itemId; });
+      const found = task2List.find(function (e) { return e.id === itemId; }) || task1List.find(function (r) { return r.id === itemId; });
       if (found) {
         promptTitle = found.title || found.topic || 'Practice Prompt';
         promptText = found.prompt || '';
@@ -3288,7 +3284,7 @@
       if (typeof window.TASK1_FIGURES !== 'undefined' && window.TASK1_FIGURES[itemId]) {
         figureHtml = '<div style="margin-top:14px; margin-bottom:14px; overflow-x:auto;">' + window.TASK1_FIGURES[itemId] + '</div>';
       }
-      titleEl.innerHTML = escapeHtml(promptTitle) + 
+      titleEl.innerHTML = escapeHtml(promptTitle) +
         (promptText ? '<div style="font-size:0.95rem; font-weight:normal; color:#475569; margin-top:8px; line-height:1.45; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;"><strong>Prompt:</strong> ' + escapeHtml(promptText) + '</div>' : '') +
         figureHtml;
     }
@@ -3322,7 +3318,7 @@
     } else {
       state.writingSimRunning = true;
       if (btn) btn.textContent = 'Pause Timer';
-      state.writingSimTimer = setInterval(function() {
+      state.writingSimTimer = setInterval(function () {
         if (state.writingSimTimeRemaining > 0) {
           state.writingSimTimeRemaining--;
           updateSimTimerDisplay();
@@ -3363,7 +3359,7 @@
     renderShadowingGrid(type);
   }
 
-  function renderShadowingGrid(type) {}
+  function renderShadowingGrid(type) { }
 
   function speakShadowingLine(lineText) {
     if ('speechSynthesis' in window) {
@@ -3400,7 +3396,7 @@
 
   function filterMediaCards(channel) {
     channel = channel || 'all';
-    ['all', 'bbc', 'ted'].forEach(function(ch) {
+    ['all', 'bbc', 'ted'].forEach(function (ch) {
       const btn = document.getElementById('btn-tab-media-' + ch);
       if (btn) btn.classList.toggle('active', ch === channel);
     });
@@ -3410,9 +3406,9 @@
     if (cardTed) cardTed.style.setProperty('display', (channel === 'all' || channel === 'ted') ? 'flex' : 'none', 'important');
   }
 
-  function renderTedGrid() {}
-  function renderBbcGrid() {}
-  function checkMediaQuiz(qId, optIdx) {}
+  function renderTedGrid() { }
+  function renderBbcGrid() { }
+  function checkMediaQuiz(qId, optIdx) { }
 
   // ========================================================================
   // 60-DAY ROUTINE VIEW CALLER
@@ -3464,47 +3460,34 @@
   }
 
   function handleReadingBack() {
-    if (window.ReadingTrainer && window.ReadingTrainer.isInPracticeMode && window.ReadingTrainer.isInPracticeMode()) {
-      window.ReadingTrainer.exitPracticeMode();
-      return;
+    if (currentReadingMainMode === 'trainer') {
+      if (window.ReadingTrainer && typeof window.ReadingTrainer.stepBack === 'function') {
+        const handled = window.ReadingTrainer.stepBack();
+        if (handled) return;
+      }
+      showHomeView();
+    } else if (currentReadingMainMode === 'scanned') {
+      switchReadingMainMode('trainer');
+    } else {
+      showHomeView();
     }
-    goBackOneStep('card-reading-home');
-  }
-
-  function goBackOneStep(fallbackHomeCardId) {
-    if (document.fullscreenElement && document.exitFullscreen) {
-      document.exitFullscreen().catch(() => {});
-    }
-    stopTimer();
-    const currentActive = document.querySelector('.view-screen.active-view');
-    const currentId = currentActive ? currentActive.id : null;
-    while (viewHistoryStack.length && viewHistoryStack[viewHistoryStack.length - 1] === currentId) {
-      viewHistoryStack.pop();
-    }
-    const prevId = viewHistoryStack.pop();
-    if (!prevId || prevId === 'home-view') {
-      isGoingBack = true;
-      showHomeView(fallbackHomeCardId);
-      isGoingBack = false;
-      return;
-    }
-    isGoingBack = true;
-    hideAllViews();
-    const target = document.getElementById(prevId);
-    if (target) {
-      target.classList.add('active-view');
-      target.style.display = '';
-    }
-    isGoingBack = false;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function handleRealReadingBack() {
-    goBackOneStep('card-reading-home');
   }
 
   function handleReadingFrameBack() {
-    goBackOneStep('card-reading-home');
+    stopTimer();
+    hideAllViews();
+    if (state.lastReadingOriginView === 'real-reading') {
+      const v = document.getElementById('ielts-real-reading-list-view');
+      if (v) v.classList.add('active-view');
+    } else if (state.lastReadingOriginView === 'practice-portals') {
+      const v = document.getElementById('ielts-practice-view');
+      if (v) v.classList.add('active-view');
+    } else {
+      const v = document.getElementById('reading-selection-view');
+      if (v) v.classList.add('active-view');
+      switchReadingMainMode('trainer');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function openMoktadirReading(originView) {
@@ -3517,7 +3500,7 @@
     const newTabBtn = document.getElementById('reading-frame-newtab-btn');
 
     if (titleEl) {
-      titleEl.innerHTML = 'IELTS Warriors Reading Practice';
+      titleEl.innerHTML = 'IELTS Warriors Reading Practice &bull; 16 Passages &bull; 5 Question Types';
     }
     // newTabBtn removed per user request
     if (iframe) {
@@ -3535,31 +3518,21 @@
       const handled = window.ieltsWritingPractice.stepBack();
       if (handled) return;
     }
-    goBackOneStep('card-writing-home');
+    showWritingView('hub');
   }
-
-  function updateReadingFullscreenBtn() {
-    const btn = document.getElementById('reading-frame-fullscreen-btn');
-    if (!btn) return;
-    const isFs = !!document.fullscreenElement;
-    btn.innerHTML = isFs
-      ? '<span>Exit Fullscreen</span><span>&#10005;</span>'
-      : '<span>Toggle Fullscreen</span><span>&harr;</span>';
-    btn.classList.toggle('is-fullscreen', isFs);
-  }
-
-  document.addEventListener('fullscreenchange', updateReadingFullscreenBtn);
 
   function toggleReadingFrameFullscreen() {
     const frameView = document.getElementById('reading-test-frame-view');
     if (!document.fullscreenElement) {
       if (frameView && frameView.requestFullscreen) {
-        frameView.requestFullscreen().catch(() => {});
+        frameView.requestFullscreen();
       } else if (document.documentElement.requestFullscreen) {
-        document.documentElement.requestFullscreen().catch(() => {});
+        document.documentElement.requestFullscreen();
       }
-    } else if (document.exitFullscreen) {
-      document.exitFullscreen().catch(() => {});
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
     }
   }
 
@@ -3606,7 +3579,7 @@
 
   function filterReadingPassages(filter) {
     currentReadingFilter = filter || 'all';
-    ['all','p1','p2','p3'].forEach(function(f) {
+    ['all', 'p1', 'p2', 'p3'].forEach(function (f) {
       const btn = document.getElementById('btn-mock-filter-' + f);
       if (btn) btn.classList.toggle('active', f === currentReadingFilter);
     });
@@ -3625,7 +3598,7 @@
     filter = filter || currentReadingFilter || 'all';
     search = (search !== undefined ? search : currentReadingSearch) || '';
 
-    const filtered = OFFICIAL_26_TESTS.filter(function(t) {
+    const filtered = OFFICIAL_26_TESTS.filter(function (t) {
       let matchesPart = true;
       if (filter === 'p1') matchesPart = (t.part === 1);
       else if (filter === 'p2') matchesPart = (t.part === 2);
@@ -3634,8 +3607,8 @@
       let matchesSearch = true;
       if (search) {
         matchesSearch = t.title.toLowerCase().includes(search) ||
-                        t.num.includes(search) ||
-                        t.summary.toLowerCase().includes(search);
+          t.num.includes(search) ||
+          t.summary.toLowerCase().includes(search);
       }
       return matchesPart && matchesSearch;
     });
@@ -3650,41 +3623,41 @@
     ];
 
     let html = '';
-    filtered.forEach(function(card, idx) {
+    filtered.forEach(function (card, idx) {
       const c = stepColors[idx % stepColors.length];
       const testUrl = 'ielts reading/ielts-mock-tests/Test' + card.num + '.html';
 
       html += '<div class="reading-step-card">' +
         // Left Colored Step Block with Ticket Notch
         '<div class="reading-step-left" style="background:' + c.bg + ';">' +
-          '<span class="reading-step-lbl">step</span>' +
-          '<span class="reading-step-num">' + card.num + '</span>' +
-          '<div class="reading-step-perforation"></div>' +
+        '<span class="reading-step-lbl">step</span>' +
+        '<span class="reading-step-num">' + card.num + '</span>' +
+        '<div class="reading-step-perforation"></div>' +
         '</div>' +
         // Right White Card Body
         '<div class="reading-step-right">' +
-          // Top-right colored icon badge
-          '<div class="reading-step-icon-badge" style="background:' + c.bg + ';" title="Passage ' + card.part + '">' +
-            '<span>' + c.icon + '</span>' +
-          '</div>' +
-          '<div class="reading-step-header-tag" style="color:' + c.text + ';">' +
-            '<span>CAMBRIDGE TEST ' + card.num + ' &bull; PASSAGE ' + card.part + '</span>' +
-          '</div>' +
-          '<h3 class="reading-step-title">' + escapeHtml(card.title) + '</h3>' +
-          '<p class="reading-step-desc">' + escapeHtml(card.summary) + '</p>' +
-          '<div class="reading-step-meta-chips">' +
-            '<span class="reading-chip">20 Mins</span>' +
-            '<span class="reading-chip">Q ' + card.range + '</span>' +
-            '<span class="reading-chip" style="background:' + c.light + '; color:' + c.text + ';">Live Timer &amp; Answers</span>' +
-          '</div>' +
-          '<div class="reading-step-actions">' +
-            '<button class="reading-step-btn-start" style="background:' + c.bg + '; width:100%; justify-content:center;" onclick="window.ieltsApp.openReadingMockTest(\'' + card.num + '\')">' +
-              '<span>Start Full Mock Paper</span>' +
-              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
-            '</button>' +
-          '</div>' +
+        // Top-right colored icon badge
+        '<div class="reading-step-icon-badge" style="background:' + c.bg + ';" title="Passage ' + card.part + '">' +
+        '<span>' + c.icon + '</span>' +
         '</div>' +
-      '</div>';
+        '<div class="reading-step-header-tag" style="color:' + c.text + ';">' +
+        '<span>CAMBRIDGE TEST ' + card.num + ' &bull; PASSAGE ' + card.part + '</span>' +
+        '</div>' +
+        '<h3 class="reading-step-title">' + escapeHtml(card.title) + '</h3>' +
+        '<p class="reading-step-desc">' + escapeHtml(card.summary) + '</p>' +
+        '<div class="reading-step-meta-chips">' +
+        '<span class="reading-chip">20 Mins</span>' +
+        '<span class="reading-chip">Q ' + card.range + '</span>' +
+        '<span class="reading-chip" style="background:' + c.light + '; color:' + c.text + ';">Live Timer &amp; Answers</span>' +
+        '</div>' +
+        '<div class="reading-step-actions">' +
+        '<button class="reading-step-btn-start" style="background:' + c.bg + '; width:100%; justify-content:center;" onclick="window.ieltsApp.openReadingMockTest(\'' + card.num + '\')">' +
+        '<span>Start Full Mock Paper</span>' +
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
+        '</button>' +
+        '</div>' +
+        '</div>' +
+        '</div>';
     });
 
     grid.innerHTML = html || '<div style="grid-column:1/-1; padding:48px 20px; text-align:center; color:#64748b; font-weight:600; font-size:1.1rem; background:rgba(255,255,255,0.6); border-radius:12px; border:1px dashed #cbd5e1;">No mock tests found matching "' + escapeHtml(search) + '".</div>';
@@ -3757,7 +3730,7 @@
     hideAllViews();
     const v = document.getElementById('reading-skills-selection-view');
     if (v) v.classList.add('active-view');
-    ['all','initial','easy','medium','hard'].forEach(function(l) {
+    ['all', 'initial', 'easy', 'medium', 'hard'].forEach(function (l) {
       const btn = document.getElementById('btn-rs-' + l);
       if (btn) btn.classList.toggle('active', l === 'all');
     });
@@ -3766,38 +3739,24 @@
   }
 
   function filterReadingSkillsCards(level) {
-    ['all','initial','easy','medium','hard'].forEach(function(l) {
+    ['all', 'initial', 'easy', 'medium', 'hard'].forEach(function (l) {
       const btn = document.getElementById('btn-rs-' + l);
       if (btn) btn.classList.toggle('active', l === level);
     });
-    const guidePanel = document.getElementById('rs-guide-panel');
-    const guideBtn = document.getElementById('btn-rs-guide');
-    const grid = document.getElementById('reading-skills-selection-grid');
-    const rsView = document.getElementById('reading-skills-selection-view');
-    if (rsView) rsView.classList.remove('guide-open');
-    if (guidePanel) guidePanel.style.display = 'none';
-    if (guideBtn) guideBtn.classList.remove('active');
-    if (grid) grid.style.removeProperty('display');
     renderReadingSkillsCards(level);
   }
 
   function toggleReadingSkillsGuide() {
-    const view = document.getElementById('reading-skills-selection-view');
     const panel = document.getElementById('rs-guide-panel');
     const btn = document.getElementById('btn-rs-guide');
-    const grid = document.getElementById('reading-skills-selection-grid');
     if (!panel) return;
     const isHidden = panel.style.display === 'none' || !panel.style.display;
     if (isHidden) {
       renderReadingSkillsGuidePanel(panel);
       panel.style.display = 'block';
-      if (view) view.classList.add('guide-open');
-      if (grid) grid.style.setProperty('display', 'none', 'important');
       if (btn) btn.classList.add('active');
     } else {
       panel.style.display = 'none';
-      if (view) view.classList.remove('guide-open');
-      if (grid) grid.style.removeProperty('display');
       if (btn) btn.classList.remove('active');
     }
   }
@@ -3870,7 +3829,7 @@
     const target = passages.find(p => p.number === num);
     if (!target) return;
     showReaderView(target.id);
-    setTimeout(function() {
+    setTimeout(function () {
       const el = document.getElementById('r-para-' + letter);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 120);
@@ -3878,12 +3837,11 @@
 
   function renderReadingSkillsCards(level) {
     const grid = document.getElementById('reading-skills-selection-grid');
-    if (!grid) return;
     const passages = (typeof READING_SKILLS_PASSAGES !== 'undefined') ? READING_SKILLS_PASSAGES : (state.readingPassages || []);
     if (!grid || !passages || passages.length === 0) return;
     level = level || 'all';
     state.currentDifficultyFilter = level;
-    const filtered = level === 'all' ? passages : passages.filter(function(p){ return p.level === level; });
+    const filtered = level === 'all' ? passages : passages.filter(function (p) { return p.level === level; });
 
     const stepColors = [
       { name: 'crimson', bg: '#8B1E2D', light: '#FDF2F4', text: '#6C151E', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' },
@@ -3894,7 +3852,7 @@
     ];
 
     let html = '';
-    filtered.forEach(function(p, idx) {
+    filtered.forEach(function (p, idx) {
       const c = stepColors[idx % stepColors.length];
       const pNum = p.number || (idx + 1);
       const numStr = (pNum < 10 ? '0' : '') + pNum;
@@ -3904,39 +3862,39 @@
         ? '<button class="reading-step-btn-complete is-done" onclick="event.stopPropagation();" disabled><span>✓ Completed</span></button>'
         : '<button class="reading-step-btn-complete" onclick="event.stopPropagation(); window.ieltsApp.markPassageComplete(\'' + p.id + '\')"><span>Mark Complete</span></button>';
 
-      const structSummary = (p.paragraphs || []).map(function(para) {
+      const structSummary = (p.paragraphs || []).map(function (para) {
         return (para.letter || '') + ': ' + (para.structure || '');
       }).join(' • ');
 
       html += '<div class="reading-step-card reading-drill-card' + (isComplete ? ' rs-card-complete' : '') + '" onclick="window.ieltsApp.showReaderView(\'' + p.id + '\')">' +
         '<div class="reading-step-left" style="background:' + c.bg + ';">' +
-          '<span class="reading-step-lbl">' + escapeHtml(bandTxt) + '</span>' +
-          '<span class="reading-step-num">' + numStr + '</span>' +
-          '<div class="reading-step-perforation"></div>' +
+        '<span class="reading-step-lbl">' + escapeHtml(bandTxt) + '</span>' +
+        '<span class="reading-step-num">' + numStr + '</span>' +
+        '<div class="reading-step-perforation"></div>' +
         '</div>' +
         '<div class="reading-step-right">' +
-          '<div class="reading-step-icon-badge" style="background:' + c.bg + ';" title="' + escapeHtml(bandTxt) + '">' +
-            '<span>' + c.icon + '</span>' +
-          '</div>' +
-          '<div class="reading-step-header-tag" style="color:' + c.text + ';">' +
-            '<span>PASSAGE ' + numStr + ' &bull; ' + escapeHtml(p.topic || 'Academic') + '</span>' +
-          '</div>' +
-          '<h3 class="reading-step-title">' + escapeHtml(p.title) + '</h3>' +
-          '<p class="reading-step-desc">' + escapeHtml(structSummary) + '</p>' +
-          '<div class="reading-step-meta-chips">' +
-            '<span class="reading-chip">' + (p.wordCount || 350) + ' words</span>' +
-            '<span class="reading-chip">' + (p.estimatedMinutes || 5) + ' min</span>' +
-            '<span class="reading-chip" style="background:' + c.light + '; color:' + c.text + ';">Structure Map + 8 Bangla Vocab</span>' +
-          '</div>' +
-          '<div class="reading-step-actions">' +
-            '<button class="reading-step-btn-start" style="background:' + c.bg + ';" onclick="event.stopPropagation(); window.ieltsApp.showReaderView(\'' + p.id + '\')">' +
-              '<span>Read Passage</span>' +
-              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
-            '</button>' +
-            completeBtnHtml +
-          '</div>' +
+        '<div class="reading-step-icon-badge" style="background:' + c.bg + ';" title="' + escapeHtml(bandTxt) + '">' +
+        '<span>' + c.icon + '</span>' +
         '</div>' +
-      '</div>';
+        '<div class="reading-step-header-tag" style="color:' + c.text + ';">' +
+        '<span>PASSAGE ' + numStr + ' &bull; ' + escapeHtml(p.topic || 'Academic') + '</span>' +
+        '</div>' +
+        '<h3 class="reading-step-title">' + escapeHtml(p.title) + '</h3>' +
+        '<p class="reading-step-desc">' + escapeHtml(structSummary) + '</p>' +
+        '<div class="reading-step-meta-chips">' +
+        '<span class="reading-chip">' + (p.wordCount || 350) + ' words</span>' +
+        '<span class="reading-chip">' + (p.estimatedMinutes || 5) + ' min</span>' +
+        '<span class="reading-chip" style="background:' + c.light + '; color:' + c.text + ';">Structure Map + 8 Bangla Vocab</span>' +
+        '</div>' +
+        '<div class="reading-step-actions">' +
+        '<button class="reading-step-btn-start" style="background:' + c.bg + ';" onclick="event.stopPropagation(); window.ieltsApp.showReaderView(\'' + p.id + '\')">' +
+        '<span>Read Passage</span>' +
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
+        '</button>' +
+        completeBtnHtml +
+        '</div>' +
+        '</div>' +
+        '</div>';
     });
     grid.innerHTML = html || '<p style="color:var(--muted);padding:40px;text-align:center;">No passages found.</p>';
   }
@@ -3998,19 +3956,19 @@
     showListeningView();
   }
 
-  function switchListeningExamPart() {}
-  function toggleListeningAudio() {}
-  function seekListeningAudio() {}
-  function setListeningVolume() {}
-  function toggleListeningTimer() {}
-  function resetListeningTimer() {}
-  function recordListeningAnswer() {}
-  function scrollToListeningQ() {}
-  function toggleListeningFlag() {}
-  function submitListeningExam() {}
+  function switchListeningExamPart() { }
+  function toggleListeningAudio() { }
+  function seekListeningAudio() { }
+  function setListeningVolume() { }
+  function toggleListeningTimer() { }
+  function resetListeningTimer() { }
+  function recordListeningAnswer() { }
+  function scrollToListeningQ() { }
+  function toggleListeningFlag() { }
+  function submitListeningExam() { }
 
 
-// ========================================================================
+  // ========================================================================
   // VOCABULARY ENGINE (TOPICS-WISE EXPLORER & 60-DAY ROUTINE)
   // ========================================================================
   state.currentVocabMode = 'topics';
@@ -4023,7 +3981,7 @@
     try {
       const stored = localStorage.getItem('ielts_vocab_completed_days');
       return stored ? JSON.parse(stored) : [];
-    } catch(e) {
+    } catch (e) {
       return [];
     }
   }
@@ -4031,7 +3989,7 @@
   function setCompletedVocabDays(days) {
     try {
       localStorage.setItem('ielts_vocab_completed_days', JSON.stringify(days));
-    } catch(e) {}
+    } catch (e) { }
   }
 
   function showVocabularyView() {
@@ -4047,7 +4005,7 @@
 
   function filterVocabCategory(cat) {
     state.currentVocabCategory = cat;
-    document.querySelectorAll('#vocab-filter-bar .cat-filter-btn, #vocab-category-filter-bar .cat-filter-btn').forEach(function(b) {
+    document.querySelectorAll('#vocab-filter-bar .cat-filter-btn, #vocab-category-filter-bar .cat-filter-btn').forEach(function (b) {
       const filterAttr = b.getAttribute('data-cat-filter') || b.getAttribute('data-vocab-filter');
       b.classList.toggle('active', filterAttr === cat);
     });
@@ -4117,7 +4075,7 @@
     const cat = state.currentVocabCategory || 'all';
     const query = (state.vocabSearchQuery || '').toLowerCase().trim();
 
-    let filteredDays = VOCABULARY_DATA.filter(function(day) {
+    let filteredDays = VOCABULARY_DATA.filter(function (day) {
       if (cat === 'completed') {
         if (!completed.includes(day.day)) return false;
       } else if (cat === 'pending') {
@@ -4147,22 +4105,22 @@
       if ((day.theme || '').toLowerCase().includes(query)) return true;
       if ((day.category || '').toLowerCase().includes(query)) return true;
 
-      const wordMatch = (day.words || []).some(function(w) {
+      const wordMatch = (day.words || []).some(function (w) {
         return (w.word && w.word.toLowerCase().includes(query)) ||
-               (w.definition && w.definition.toLowerCase().includes(query)) ||
-               (w.synonyms && w.synonyms.some(function(s) { return s.toLowerCase().includes(query); }));
+          (w.definition && w.definition.toLowerCase().includes(query)) ||
+          (w.synonyms && w.synonyms.some(function (s) { return s.toLowerCase().includes(query); }));
       });
       if (wordMatch) return true;
 
-      const phrasalMatch = (day.phrasalVerbs || []).some(function(p) {
+      const phrasalMatch = (day.phrasalVerbs || []).some(function (p) {
         return (p.verb && p.verb.toLowerCase().includes(query)) ||
-               (p.meaning && p.meaning.toLowerCase().includes(query));
+          (p.meaning && p.meaning.toLowerCase().includes(query));
       });
       if (phrasalMatch) return true;
 
-      const idiomMatch = (day.idioms || []).some(function(i) {
+      const idiomMatch = (day.idioms || []).some(function (i) {
         return (i.idiom && i.idiom.toLowerCase().includes(query)) ||
-               (i.meaning && i.meaning.toLowerCase().includes(query));
+          (i.meaning && i.meaning.toLowerCase().includes(query));
       });
       return idiomMatch;
     });
@@ -4173,9 +4131,13 @@
     }
 
     let html = '';
-    filteredDays.forEach(function(day) {
+    filteredDays.forEach(function (day) {
       const isDone = completed.includes(day.day);
-      html += '<button type="button" id="vocab-day-' + day.day + '" aria-pressed="' + (isDone ? 'true' : 'false') + '" aria-label="Day ' + day.day + '" onclick="window.ieltsApp.openVocabDayModal(' + day.day + ')" title="Day ' + day.day + ': ' + escapeHtml(day.theme || '') + '">' + day.day + '</button>';
+      const isCurrent = (!isDone && day.day === nextDay);
+      html += '<div class="day-card ' + (isDone ? 'completed ' : '') + (isCurrent ? 'current ' : '') + '" id="vocab-day-' + day.day + '" onclick="window.ieltsApp.openVocabDayModal(' + day.day + ')" title="Day ' + day.day + ': ' + escapeHtml(day.theme) + ' (' + escapeHtml(day.category || 'Academic') + ')">' +
+        '<span class="day-card-num">Day ' + day.day + (isDone ? ' <span class="day-check">&#10003;</span>' : '') + '</span>' +
+        '<span class="day-card-sub">' + (isDone ? 'Complete ✓' : 'Incomplete') + '</span>' +
+        '</div>';
     });
 
     grid.innerHTML = html;
@@ -4191,7 +4153,7 @@
     if (dayNum > VOCABULARY_DATA.length) dayNum = VOCABULARY_DATA.length;
     state.currentSelectedVocabDay = dayNum;
 
-    const dayData = VOCABULARY_DATA.find(function(d) { return d.day === dayNum; }) || VOCABULARY_DATA[0];
+    const dayData = VOCABULARY_DATA.find(function (d) { return d.day === dayNum; }) || VOCABULARY_DATA[0];
     if (!dayData) return;
 
     const view = document.getElementById('vocab-day-view');
@@ -4209,8 +4171,8 @@
     const split = s => Array.isArray(s) ? s.map(x => String(x).trim()).filter(Boolean) : String(s || '').split(',').map(x => x.trim()).filter(Boolean);
 
     let known = new Set();
-    try { known = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) {}
-    const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...known])); } catch (e) {} };
+    try { known = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { }
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...known])); } catch (e) { } };
 
     const speakWord = (t) => {
       if (!('speechSynthesis' in window)) return;
@@ -4237,7 +4199,7 @@
       } else {
         view.dataset.theme = 'light';
       }
-    } catch (e) {}
+    } catch (e) { }
 
     view.innerHTML = `
       <header class="vp-hero">
@@ -4363,14 +4325,14 @@
     if (themeBtn) {
       themeBtn.onclick = () => {
         view.dataset.theme = view.dataset.theme === 'dark' ? 'light' : 'dark';
-        try { localStorage.setItem('ielts-theme', view.dataset.theme); } catch (e) {}
+        try { localStorage.setItem('ielts-theme', view.dataset.theme); } catch (e) { }
         syncThemeLabel();
       };
     }
 
     // Back / Prev / Next / Complete
     const backBtn = view.querySelector('#vp-back');
-    if (backBtn) backBtn.onclick = () => goBackOneStep('card-vocab-home');
+    if (backBtn) backBtn.onclick = () => showVocabularyView();
     const prevBtn = view.querySelector('#vp-prev');
     if (prevBtn) prevBtn.onclick = () => openVocabDayModal(dayData.day - 1);
     const nextBtn = view.querySelector('#vp-next');
@@ -4445,7 +4407,7 @@
     };
 
     // Quick Quiz
-    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
     let order = [], qi = 0, score = 0;
     const startQuiz = () => { order = shuffle(words); qi = 0; score = 0; renderQuiz(); };
     const renderQuiz = () => {
@@ -4502,7 +4464,7 @@
   function markVocabIncomplete(dayNum) {
     dayNum = parseInt(dayNum, 10) || 1;
     let completed = getCompletedVocabDays();
-    completed = completed.filter(function(d) { return d !== dayNum; });
+    completed = completed.filter(function (d) { return d !== dayNum; });
     setCompletedVocabDays(completed);
     renderVocabTopicsHub();
   }
@@ -4521,7 +4483,7 @@
     const dayNum = state.currentSelectedVocabDay || 1;
     let completed = getCompletedVocabDays();
     if (completed.includes(dayNum)) {
-      completed = completed.filter(function(d) { return d !== dayNum; });
+      completed = completed.filter(function (d) { return d !== dayNum; });
     } else {
       completed.push(dayNum);
     }
@@ -4586,7 +4548,7 @@
   state.grammarExerciseState = {};
   state.grammarSubmitted = false;
 
-    function getCompletedGrammarTopics() {
+  function getCompletedGrammarTopics() {
     try {
       const data = localStorage.getItem('ielts_grammar_completed_topics');
       return data ? JSON.parse(data) : [];
@@ -4602,15 +4564,15 @@
         list.push(topicId);
         localStorage.setItem('ielts_grammar_completed_topics', JSON.stringify(list));
       }
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function removeCompletedGrammarTopic(topicId) {
     try {
       let list = getCompletedGrammarTopics();
-      list = list.filter(function(id) { return id !== topicId; });
+      list = list.filter(function (id) { return id !== topicId; });
       localStorage.setItem('ielts_grammar_completed_topics', JSON.stringify(list));
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function toggleGrammarTopicComplete(topicId) {
@@ -4704,7 +4666,7 @@
     const completed = getCompletedGrammarTopics();
     let html = '';
 
-    (GRAMMAR_DATA.topics || []).forEach(function(topic, idx) {
+    (GRAMMAR_DATA.topics || []).forEach(function (topic, idx) {
       const p = themePalettes[idx % themePalettes.length];
       const isDone = completed.includes(topic.id);
       const numStr = (topic.number < 10 ? '0' : '') + topic.number;
@@ -4712,53 +4674,53 @@
       // Matching Vocabulary Topic Card layout exactly
       html += '<article class="topic-card ' + (isDone ? 'is-completed' : '') + '" id="grammar-card-' + topic.id + '" style="--c1:' + p.c1 + '; --c2:' + p.c2 + ';" onclick="window.ieltsApp.openGrammarTopic(\'' + topic.id + '\')">' +
         '<header class="topic-head">' +
-          '<span class="topic-num">' + numStr + '</span>' +
-          '<h3 class="topic-title">Topic ' + numStr + '</h3>' +
-          '<span class="topic-icon">' + p.icon + '</span>' +
+        '<span class="topic-num">' + numStr + '</span>' +
+        '<h3 class="topic-title">Topic ' + numStr + '</h3>' +
+        '<span class="topic-icon">' + p.icon + '</span>' +
         '</header>' +
         '<div class="topic-body">' +
-          '<span class="topic-label">' + escapeHtml((topic.category || 'GRAMMAR').toUpperCase()) + '</span>' +
-          '<h4>' + escapeHtml(topic.title) + '</h4>' +
-          '<p class="keywords">' + escapeHtml(topic.summary) + '</p>' +
-          '<div class="tags">' +
-            '<span>' + (topic.rules ? topic.rules.length : 4) + ' Easy Rules</span>' +
-            '<span>' + (topic.questions ? topic.questions.length : 15) + ' Gap-Fill Qs</span>' +
-            '<span style="color:var(--c1); font-weight:800; background:#fef2f2;">' + escapeHtml(topic.level || 'Band 7.0-9.0') + '</span>' +
-          '</div>' +
-          '<div class="topic-foot">' +
-            '<button type="button" class="status ' + (isDone ? 'is-done' : '') + '" onclick="event.stopPropagation(); window.ieltsApp.toggleGrammarTopicComplete(\'' + topic.id + '\')">' +
-              (isDone ? '✓ Completed' : 'Incomplete') +
-            '</button>' +
-            '<a href="#" onclick="event.preventDefault(); event.stopPropagation(); window.ieltsApp.openGrammarTopic(\'' + topic.id + '\')">Study &amp; Practice &rarr;</a>' +
-          '</div>' +
+        '<span class="topic-label">' + escapeHtml((topic.category || 'GRAMMAR').toUpperCase()) + '</span>' +
+        '<h4>' + escapeHtml(topic.title) + '</h4>' +
+        '<p class="keywords">' + escapeHtml(topic.summary) + '</p>' +
+        '<div class="tags">' +
+        '<span>' + (topic.rules ? topic.rules.length : 4) + ' Easy Rules</span>' +
+        '<span>' + (topic.questions ? topic.questions.length : 15) + ' Gap-Fill Qs</span>' +
+        '<span style="color:var(--c1); font-weight:800; background:#fef2f2;">' + escapeHtml(topic.level || 'Band 7.0-9.0') + '</span>' +
         '</div>' +
-      '</article>';
+        '<div class="topic-foot">' +
+        '<button type="button" class="status ' + (isDone ? 'is-done' : '') + '" onclick="event.stopPropagation(); window.ieltsApp.toggleGrammarTopicComplete(\'' + topic.id + '\')">' +
+        (isDone ? '✓ Completed' : 'Incomplete') +
+        '</button>' +
+        '<a href="#" onclick="event.preventDefault(); event.stopPropagation(); window.ieltsApp.openGrammarTopic(\'' + topic.id + '\')">Study &amp; Practice &rarr;</a>' +
+        '</div>' +
+        '</div>' +
+        '</article>';
     });
 
     // 9th Special Topic Card: Grammar Video Resources
     const watchedCount = getWatchedGrammarClassCount();
     html += '<article class="topic-card" id="grammar-card-video-resources" style="--c1:#e11d48; --c2:#be123c;" onclick="window.ieltsApp.showGrammarVideoResources()">' +
       '<header class="topic-head">' +
-        '<span class="topic-num" style="font-size:22px;">VID</span>' +
-        '<h3 class="topic-title">Video Vault</h3>' +
-        '<span class="topic-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>' +
+      '<span class="topic-num" style="font-size:22px;">VID</span>' +
+      '<h3 class="topic-title">Video Vault</h3>' +
+      '<span class="topic-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>' +
       '</header>' +
       '<div class="topic-body">' +
-        '<span class="topic-label">VIDEO MASTERCLASSES</span>' +
-        '<h4>Grammar Video Resources</h4>' +
-        '<p class="keywords">17 Comprehensive video classes with 21 video lectures and 30+ official downloadable lecture PDFs &amp; practice sheets.</p>' +
-        '<div class="tags">' +
-          '<span>17 Classes</span>' +
-          '<span>21 Videos</span>' +
-          '<span>30+ PDFs</span>' +
-          '<span style="color:#e11d48; font-weight:800; background:#fff1f2;">Full Series</span>' +
-        '</div>' +
-        '<div class="topic-foot">' +
-          '<span style="font-size:0.8rem; font-weight:700; color:' + (watchedCount > 0 ? '#16a34a' : '#64748b') + ';">' + (watchedCount > 0 ? watchedCount + '/17 Watched' : 'Free Access') + '</span>' +
-          '<a href="#" onclick="event.preventDefault(); event.stopPropagation(); window.ieltsApp.showGrammarVideoResources()">Watch &amp; Download &rarr;</a>' +
-        '</div>' +
+      '<span class="topic-label">VIDEO MASTERCLASSES</span>' +
+      '<h4>Grammar Video Resources</h4>' +
+      '<p class="keywords">17 Comprehensive video classes with 21 video lectures and 30+ official downloadable lecture PDFs &amp; practice sheets.</p>' +
+      '<div class="tags">' +
+      '<span>17 Classes</span>' +
+      '<span>21 Videos</span>' +
+      '<span>30+ PDFs</span>' +
+      '<span style="color:#e11d48; font-weight:800; background:#fff1f2;">Full Series</span>' +
       '</div>' +
-    '</article>';
+      '<div class="topic-foot">' +
+      '<span style="font-size:0.8rem; font-weight:700; color:' + (watchedCount > 0 ? '#16a34a' : '#64748b') + ';">' + (watchedCount > 0 ? watchedCount + '/17 Watched' : 'Free Access') + '</span>' +
+      '<a href="#" onclick="event.preventDefault(); event.stopPropagation(); window.ieltsApp.showGrammarVideoResources()">Watch &amp; Download &rarr;</a>' +
+      '</div>' +
+      '</div>' +
+      '</article>';
 
     grid.innerHTML = html;
   }
@@ -4769,7 +4731,7 @@
     state.grammarTopicSubmitted = false;
 
     if (typeof GRAMMAR_DATA === 'undefined') return;
-    const topic = (GRAMMAR_DATA.topics || []).find(function(t) { return t.id === topicId; });
+    const topic = (GRAMMAR_DATA.topics || []).find(function (t) { return t.id === topicId; });
     if (!topic) return;
 
     const hub = document.getElementById('grammar-topics-hub');
@@ -4787,15 +4749,15 @@
     if (bannerBox) {
       bannerBox.innerHTML = '<div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">' +
         '<div style="max-width:760px;">' +
-          '<div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">' +
-            '<span class="pill" style="background:#0e332d; color:#f59e0b; font-weight:800; font-size:0.75rem; padding:4px 12px; border-radius:20px;">' + escapeHtml(topic.category) + '</span>' +
-            '<span style="font-size:0.85rem; font-weight:700; color:#2563eb;">' + escapeHtml(topic.level) + '</span>' +
-          '</div>' +
-          '<h2 style="font-size:1.85rem; font-weight:900; color:#0f172a; margin:0 0 10px;">Topic ' + topic.number + ': ' + escapeHtml(topic.title) + '</h2>' +
-          '<p style="font-size:1.02rem; color:#475569; line-height:1.6; margin:0 0 14px;">' + escapeHtml(topic.overview) + '</p>' +
-          (topic.ieltsTip ? '<div style="background:#eff6ff; border-left:4px solid #2563eb; padding:12px 18px; border-radius:0 10px 10px 0; font-size:0.92rem; color:#1e40af; line-height:1.5;"><strong>🎯 IELTS Examiner Tip:</strong> ' + escapeHtml(topic.ieltsTip) + '</div>' : '') +
+        '<div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">' +
+        '<span class="pill" style="background:#0e332d; color:#f59e0b; font-weight:800; font-size:0.75rem; padding:4px 12px; border-radius:20px;">' + escapeHtml(topic.category) + '</span>' +
+        '<span style="font-size:0.85rem; font-weight:700; color:#2563eb;">' + escapeHtml(topic.level) + '</span>' +
         '</div>' +
-      '</div>';
+        '<h2 style="font-size:1.85rem; font-weight:900; color:#0f172a; margin:0 0 10px;">Topic ' + topic.number + ': ' + escapeHtml(topic.title) + '</h2>' +
+        '<p style="font-size:1.02rem; color:#475569; line-height:1.6; margin:0 0 14px;">' + escapeHtml(topic.overview) + '</p>' +
+        (topic.ieltsTip ? '<div style="background:#eff6ff; border-left:4px solid #2563eb; padding:12px 18px; border-radius:0 10px 10px 0; font-size:0.92rem; color:#1e40af; line-height:1.5;"><strong>🎯 IELTS Examiner Tip:</strong> ' + escapeHtml(topic.ieltsTip) + '</div>' : '') +
+        '</div>' +
+        '</div>';
     }
 
     updateTopicDetailStatus(topic.id);
@@ -4824,39 +4786,39 @@
     if (!container || !topic) return;
 
     let html = '';
-    (topic.rules || []).forEach(function(r, idx) {
+    (topic.rules || []).forEach(function (r, idx) {
       let examplesHtml = '';
-      (r.examples || []).forEach(function(ex) {
+      (r.examples || []).forEach(function (ex) {
         examplesHtml += '<div class="grammar-examples-container">' +
           '<div class="grammar-example-box wrong-box">' +
-            '<span class="grammar-example-badge" style="color:#b91c1c;">❌ Common IELTS Error (Band 5.5–6.0)</span>' +
-            '<div>' + escapeHtml(ex.wrong) + '</div>' +
+          '<span class="grammar-example-badge" style="color:#b91c1c;">❌ Common IELTS Error (Band 5.5–6.0)</span>' +
+          '<div>' + escapeHtml(ex.wrong) + '</div>' +
           '</div>' +
           '<div class="grammar-example-box correct-box">' +
-            '<span class="grammar-example-badge" style="color:#15803d;">✅ High-Scoring Academic Structure (Band 8.0–9.0)</span>' +
-            '<div>' + escapeHtml(ex.correct) + '</div>' +
+          '<span class="grammar-example-badge" style="color:#15803d;">✅ High-Scoring Academic Structure (Band 8.0–9.0)</span>' +
+          '<div>' + escapeHtml(ex.correct) + '</div>' +
           '</div>' +
           (ex.note ? '<div style="font-size:0.86rem; color:#64748b; font-style:italic; margin-top:4px;">💡 ' + escapeHtml(ex.note) + '</div>' : '') +
-        '</div>';
+          '</div>';
       });
 
       html += '<div class="grammar-rule-card">' +
         '<div class="grammar-rule-title-row">' +
-          '<h3 class="grammar-rule-name">Rule ' + (idx + 1) + ': ' + escapeHtml(r.name) + '</h3>' +
-          '<span style="background:#f1f5f9; color:#475569; font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:12px;">Core Pattern</span>' +
+        '<h3 class="grammar-rule-name">Rule ' + (idx + 1) + ': ' + escapeHtml(r.name) + '</h3>' +
+        '<span style="background:#f1f5f9; color:#475569; font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:12px;">Core Pattern</span>' +
         '</div>' +
         '<p style="font-size:0.96rem; color:#334155; line-height:1.6; margin:0 0 10px;">' + escapeHtml(r.explanation) + '</p>' +
         (r.formula ? '<div class="grammar-formula-box">' + escapeHtml(r.formula) + '</div>' : '') +
         examplesHtml +
-      '</div>';
+        '</div>';
     });
 
     // Call to action button at the bottom of rules
     html += '<div style="text-align:center; margin:36px 0 20px;">' +
       '<button class="btn main" onclick="window.ieltsApp.switchGrammarTab(\'practice\'); window.scrollTo({top:320, behavior:\'smooth\'});" style="padding:16px 36px; font-size:1.1rem; font-weight:800; border-radius:14px; background:#0e332d; border-color:#0e332d; box-shadow:0 8px 24px rgba(14,51,45,0.25);">' +
-        '<span>Proceed to Gap-Fill Practice Questions (' + (topic.questions ? topic.questions.length : 15) + ' Qs) &rarr;</span>' +
+      '<span>Proceed to Gap-Fill Practice Questions (' + (topic.questions ? topic.questions.length : 15) + ' Qs) &rarr;</span>' +
       '</button>' +
-    '</div>';
+      '</div>';
 
     container.innerHTML = html;
   }
@@ -4877,7 +4839,7 @@
     const isSub = !!state.grammarTopicSubmitted;
     let html = '';
 
-    (topic.questions || []).forEach(function(q) {
+    (topic.questions || []).forEach(function (q) {
       const selected = state.grammarTopicAnswers[q.id] || '';
       let resultClass = '';
       let isCorrect = false;
@@ -4894,7 +4856,7 @@
       const letters = ['A', 'B', 'C', 'D'];
       let optionsHtml = '<div class="grammar-options-grid">';
 
-      (q.options || []).forEach(function(opt, optIdx) {
+      (q.options || []).forEach(function (opt, optIdx) {
         let optClass = 'grammar-option-pill';
         const isOptSelected = (selected === opt);
         const isOptCorrect = (opt.toLowerCase() === q.answer.toLowerCase());
@@ -4916,7 +4878,7 @@
           '<span style="flex:1;">' + escapeHtml(opt) + '</span>' +
           (isSub && isOptCorrect ? '<span style="color:#15803d; font-weight:900;">✓</span>' : '') +
           (isSub && isOptSelected && !isOptCorrect ? '<span style="color:#b91c1c; font-weight:900;">✕</span>' : '') +
-        '</div>';
+          '</div>';
       });
       optionsHtml += '</div>';
 
@@ -4927,21 +4889,21 @@
           '<div style="font-size:0.92rem; margin-bottom:6px;"><strong>Correct Answer:</strong> <span style="color:#16a34a; font-weight:800;">' + escapeHtml(q.answer) + '</span></div>' +
           (!isCorrect ? '<div style="font-size:0.92rem; margin-bottom:8px;"><strong>Your Selection:</strong> <span style="color:#dc2626; font-weight:700;">' + (selected ? escapeHtml(selected) : '<em>Unattempted</em>') + '</span></div>' : '') +
           '<div class="grammar-explanation-card">' +
-            '<div class="grammar-explanation-title">📖 Grammatical Explanation</div>' +
-            '<p class="grammar-explanation-text">' + escapeHtml(q.explanation) + '</p>' +
+          '<div class="grammar-explanation-title">📖 Grammatical Explanation</div>' +
+          '<p class="grammar-explanation-text">' + escapeHtml(q.explanation) + '</p>' +
           '</div>' +
-        '</div>';
+          '</div>';
       }
 
       html += '<div class="grammar-q-card ' + resultClass + '" id="q-card-' + q.id + '">' +
         '<div class="grammar-q-header">' +
-          '<span class="grammar-q-badge badge-gap">Question ' + q.number + ' &bull; Gap-Fill</span>' +
-          (isSub ? (isCorrect ? '<span style="background:#16a34a; color:#fff; font-size:0.78rem; font-weight:800; padding:4px 12px; border-radius:12px;">✓ Correct (+1)</span>' : '<span style="background:#dc2626; color:#fff; font-size:0.78rem; font-weight:800; padding:4px 12px; border-radius:12px;">✕ Incorrect (0/1)</span>') : '') +
+        '<span class="grammar-q-badge badge-gap">Question ' + q.number + ' &bull; Gap-Fill</span>' +
+        (isSub ? (isCorrect ? '<span style="background:#16a34a; color:#fff; font-size:0.78rem; font-weight:800; padding:4px 12px; border-radius:12px;">✓ Correct (+1)</span>' : '<span style="background:#dc2626; color:#fff; font-size:0.78rem; font-weight:800; padding:4px 12px; border-radius:12px;">✕ Incorrect (0/1)</span>') : '') +
         '</div>' +
         '<div class="grammar-gap-sentence">' + sentenceHtml + '</div>' +
         optionsHtml +
         explanationHtml +
-      '</div>';
+        '</div>';
     });
 
     container.innerHTML = html;
@@ -4953,7 +4915,7 @@
     state.grammarTopicAnswers[qId] = optionText;
 
     if (typeof GRAMMAR_DATA === 'undefined') return;
-    const topic = (GRAMMAR_DATA.topics || []).find(function(t) { return t.id === state.currentGrammarTopicId; });
+    const topic = (GRAMMAR_DATA.topics || []).find(function (t) { return t.id === state.currentGrammarTopicId; });
     if (!topic) return;
 
     // Update blank slot in DOM
@@ -4961,9 +4923,9 @@
     if (blankEl) blankEl.textContent = optionText;
 
     // Update selected class on pills
-    const q = (topic.questions || []).find(function(item) { return item.id === qId; });
+    const q = (topic.questions || []).find(function (item) { return item.id === qId; });
     if (q) {
-      (q.options || []).forEach(function(opt, optIdx) {
+      (q.options || []).forEach(function (opt, optIdx) {
         const pill = document.getElementById('opt-' + qId + '-' + optIdx);
         if (pill) {
           pill.classList.toggle('selected', opt === optionText);
@@ -4984,7 +4946,7 @@
   function submitCurrentTopicPractice() {
     if (state.grammarTopicSubmitted) return;
     if (typeof GRAMMAR_DATA === 'undefined') return;
-    const topic = (GRAMMAR_DATA.topics || []).find(function(t) { return t.id === state.currentGrammarTopicId; });
+    const topic = (GRAMMAR_DATA.topics || []).find(function (t) { return t.id === state.currentGrammarTopicId; });
     if (!topic) return;
 
     const questions = topic.questions || [];
@@ -4996,7 +4958,7 @@
     }
 
     let score = 0;
-    questions.forEach(function(q) {
+    questions.forEach(function (q) {
       const userAns = (state.grammarTopicAnswers[q.id] || '').trim().toLowerCase();
       if (userAns === q.answer.trim().toLowerCase()) {
         score++;
@@ -5022,25 +4984,25 @@
 
       scoreCard.innerHTML = '<div class="grammar-score-banner" style="background:linear-gradient(135deg, #0e332d 0%, #164e63 100%);">' +
         '<div>' +
-          '<div style="font-size:0.85rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px; opacity:0.9;">' + escapeHtml(topic.title) + ' Practice Results</div>' +
-          '<h2 style="font-size:2.2rem; font-weight:900; margin:0 0 6px;">Score: ' + score + ' / ' + questions.length + ' (' + pct + '%)</h2>' +
-          '<div style="font-size:1.05rem; font-weight:700; color:#67e8f9;">' + bandComment + '</div>' +
+        '<div style="font-size:0.85rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px; opacity:0.9;">' + escapeHtml(topic.title) + ' Practice Results</div>' +
+        '<h2 style="font-size:2.2rem; font-weight:900; margin:0 0 6px;">Score: ' + score + ' / ' + questions.length + ' (' + pct + '%)</h2>' +
+        '<div style="font-size:1.05rem; font-weight:700; color:#67e8f9;">' + bandComment + '</div>' +
         '</div>' +
         '<div style="display:flex; gap:12px; flex-wrap:wrap;">' +
-          '<div class="grammar-score-stat-box">' +
-            '<div class="grammar-score-num" style="color:#86efac;">' + score + '</div>' +
-            '<div class="grammar-score-label">Correct</div>' +
-          '</div>' +
-          '<div class="grammar-score-stat-box">' +
-            '<div class="grammar-score-num" style="color:#fca5a5;">' + (questions.length - score) + '</div>' +
-            '<div class="grammar-score-label">Incorrect</div>' +
-          '</div>' +
-          '<div class="grammar-score-stat-box">' +
-            '<div class="grammar-score-num">' + pct + '%</div>' +
-            '<div class="grammar-score-label">Accuracy</div>' +
-          '</div>' +
+        '<div class="grammar-score-stat-box">' +
+        '<div class="grammar-score-num" style="color:#86efac;">' + score + '</div>' +
+        '<div class="grammar-score-label">Correct</div>' +
         '</div>' +
-      '</div>';
+        '<div class="grammar-score-stat-box">' +
+        '<div class="grammar-score-num" style="color:#fca5a5;">' + (questions.length - score) + '</div>' +
+        '<div class="grammar-score-label">Incorrect</div>' +
+        '</div>' +
+        '<div class="grammar-score-stat-box">' +
+        '<div class="grammar-score-num">' + pct + '%</div>' +
+        '<div class="grammar-score-label">Accuracy</div>' +
+        '</div>' +
+        '</div>' +
+        '</div>';
       scoreCard.style.display = 'block';
       scoreCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -5052,7 +5014,7 @@
     state.grammarTopicAnswers = {};
     state.grammarTopicSubmitted = false;
     if (typeof GRAMMAR_DATA === 'undefined') return;
-    const topic = (GRAMMAR_DATA.topics || []).find(function(t) { return t.id === state.currentGrammarTopicId; });
+    const topic = (GRAMMAR_DATA.topics || []).find(function (t) { return t.id === state.currentGrammarTopicId; });
     if (topic) renderGrammarTopicPractice(topic);
   }
 
@@ -5064,7 +5026,7 @@
     if (videoView && videoView.style.display !== 'none') {
       returnToGrammarTopics();
     } else {
-      goBackOneStep('card-grammar-home');
+      showHomeView();
     }
   }
 
@@ -5085,7 +5047,7 @@
   }
 
   function filterGrammarVideos(filter) {
-    ['all', 'foundation', 'core', 'advanced', 'speech'].forEach(function(f) {
+    ['all', 'foundation', 'core', 'advanced', 'speech'].forEach(function (f) {
       const btn = document.getElementById('btn-gvideo-' + f);
       if (btn) btn.classList.toggle('active', f === filter);
     });
@@ -5135,13 +5097,13 @@
     let classes = GRAMMAR_DATA.videoResources || [];
 
     if (filter === 'foundation') {
-      classes = classes.filter(function(c) { return c.num >= 1 && c.num <= 5; });
+      classes = classes.filter(function (c) { return c.num >= 1 && c.num <= 5; });
     } else if (filter === 'core') {
-      classes = classes.filter(function(c) { return c.num >= 6 && c.num <= 9; });
+      classes = classes.filter(function (c) { return c.num >= 6 && c.num <= 9; });
     } else if (filter === 'advanced') {
-      classes = classes.filter(function(c) { return c.num >= 10 && c.num <= 14; });
+      classes = classes.filter(function (c) { return c.num >= 10 && c.num <= 14; });
     } else if (filter === 'speech') {
-      classes = classes.filter(function(c) { return c.num >= 15 && c.num <= 17; });
+      classes = classes.filter(function (c) { return c.num >= 15 && c.num <= 17; });
     }
 
     // 6 Rotating Palettes exactly matching Vocabulary cards
@@ -5155,7 +5117,7 @@
     ];
 
     let html = '';
-    classes.forEach(function(item, idx) {
+    classes.forEach(function (item, idx) {
       const p = themePalettes[idx % themePalettes.length];
       const isWatched = localStorage.getItem('ielts_gclass_watched_' + item.id) === '1';
       const numStr = (item.num < 10 ? '0' : '') + item.num;
@@ -5164,57 +5126,57 @@
 
       // Video items styled
       let videosHtml = '';
-      (item.videos || []).forEach(function(v) {
+      (item.videos || []).forEach(function (v) {
         videosHtml += '<a href="' + v.url + '" target="_blank" rel="noopener noreferrer" class="gclass-item-link gclass-video-link" title="Watch on YouTube" onclick="event.stopPropagation();">' +
           '<span class="gclass-icon-tag">' +
-            '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="color:#e11d48; flex-shrink:0;"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>' +
-            '<span>' + escapeHtml(v.title) + '</span>' +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="color:#e11d48; flex-shrink:0;"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>' +
+          '<span>' + escapeHtml(v.title) + '</span>' +
           '</span>' +
           '<span class="gclass-action-pill">Watch &nearr;</span>' +
-        '</a>';
+          '</a>';
       });
 
       // PDF items styled
       let pdfsHtml = '';
-      (item.pdfs || []).forEach(function(pdf) {
+      (item.pdfs || []).forEach(function (pdf) {
         pdfsHtml += '<a href="' + pdf.url + '" target="_blank" rel="noopener noreferrer" class="gclass-item-link gclass-pdf-link" title="Open PDF in Google Drive" onclick="event.stopPropagation();">' +
           '<span class="gclass-icon-tag">' +
-            '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="color:#16a34a; flex-shrink:0;"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>' +
-            '<span>' + escapeHtml(pdf.title) + '</span>' +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="color:#16a34a; flex-shrink:0;"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>' +
+          '<span>' + escapeHtml(pdf.title) + '</span>' +
           '</span>' +
           '<span class="gclass-action-pill">PDF &nearr;</span>' +
-        '</a>';
+          '</a>';
       });
 
       const firstVideoUrl = (item.videos && item.videos.length > 0) ? item.videos[0].url : '#';
 
       html += '<article class="topic-card ' + (isWatched ? 'is-completed' : '') + '" id="gcard-' + item.id + '" style="--c1:' + p.c1 + '; --c2:' + p.c2 + ';">' +
         '<header class="topic-head">' +
-          '<span class="topic-num">' + numStr + '</span>' +
-          '<h3 class="topic-title">Class ' + numStr + '</h3>' +
-          '<span class="topic-icon">' + p.icon + '</span>' +
+        '<span class="topic-num">' + numStr + '</span>' +
+        '<h3 class="topic-title">Class ' + numStr + '</h3>' +
+        '<span class="topic-icon">' + p.icon + '</span>' +
         '</header>' +
         '<div class="topic-body">' +
-          '<span class="topic-label">' + escapeHtml((item.category || 'GRAMMAR').toUpperCase()) + '</span>' +
-          '<h4>' + escapeHtml(item.title) + '</h4>' +
-          '<p class="keywords">' + escapeHtml(item.summary) + '</p>' +
-          '<div class="tags">' +
-            '<span>🎥 ' + vCount + (vCount === 1 ? ' Video' : ' Videos') + '</span>' +
-            '<span>📄 ' + pCount + (pCount === 1 ? ' PDF' : ' PDFs') + '</span>' +
-            '<span style="color:var(--c1); font-weight:800; background:#fef2f2;">' + (item.duration || 'Full Lecture') + '</span>' +
-          '</div>' +
-          '<div class="gclass-links-list" style="margin:6px 0 16px 0;">' +
-            videosHtml +
-            pdfsHtml +
-          '</div>' +
-          '<div class="topic-foot">' +
-            '<button type="button" class="status ' + (isWatched ? 'is-done' : '') + '" id="gbtn-watched-' + item.id + '" onclick="event.stopPropagation(); window.ieltsApp.toggleGrammarClassWatched(\'' + item.id + '\')">' +
-              (isWatched ? '✓ Watched' : 'Mark Watched') +
-            '</button>' +
-            '<a href="' + firstVideoUrl + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">Watch First &rarr;</a>' +
-          '</div>' +
+        '<span class="topic-label">' + escapeHtml((item.category || 'GRAMMAR').toUpperCase()) + '</span>' +
+        '<h4>' + escapeHtml(item.title) + '</h4>' +
+        '<p class="keywords">' + escapeHtml(item.summary) + '</p>' +
+        '<div class="tags">' +
+        '<span>🎥 ' + vCount + (vCount === 1 ? ' Video' : ' Videos') + '</span>' +
+        '<span>📄 ' + pCount + (pCount === 1 ? ' PDF' : ' PDFs') + '</span>' +
+        '<span style="color:var(--c1); font-weight:800; background:#fef2f2;">' + (item.duration || 'Full Lecture') + '</span>' +
         '</div>' +
-      '</article>';
+        '<div class="gclass-links-list" style="margin:6px 0 16px 0;">' +
+        videosHtml +
+        pdfsHtml +
+        '</div>' +
+        '<div class="topic-foot">' +
+        '<button type="button" class="status ' + (isWatched ? 'is-done' : '') + '" id="gbtn-watched-' + item.id + '" onclick="event.stopPropagation(); window.ieltsApp.toggleGrammarClassWatched(\'' + item.id + '\')">' +
+        (isWatched ? '✓ Watched' : 'Mark Watched') +
+        '</button>' +
+        '<a href="' + firstVideoUrl + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">Watch First &rarr;</a>' +
+        '</div>' +
+        '</div>' +
+        '</article>';
     });
 
     grid.innerHTML = html || '<div style="grid-column:1/-1; text-align:center; padding:48px; color:#64748b;">No classes found for this category.</div>';
@@ -5290,15 +5252,15 @@
     if (titleEl) titleEl.textContent = detail.title;
     if (bodyEl) {
       let passHtml = '';
-      detail.passages.forEach(function(p) {
+      detail.passages.forEach(function (p) {
         passHtml += '<div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:14px; margin-bottom:12px;">' +
           '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
-            '<span style="background:#eff6ff; color:#1d4ed8; font-weight:800; font-size:0.78rem; padding:3px 8px; border-radius:4px;">' + p.num + '</span>' +
-            '<span style="font-weight:700; color:#64748b; font-size:0.84rem;">' + p.qRange + '</span>' +
+          '<span style="background:#eff6ff; color:#1d4ed8; font-weight:800; font-size:0.78rem; padding:3px 8px; border-radius:4px;">' + p.num + '</span>' +
+          '<span style="font-weight:700; color:#64748b; font-size:0.84rem;">' + p.qRange + '</span>' +
           '</div>' +
           '<h4 style="margin:0 0 6px; font-size:1.05rem; font-weight:800; color:#0f172a;">' + p.title + '</h4>' +
           '<p style="margin:0; font-size:0.88rem; color:#475569;"><strong>Question Types:</strong> ' + p.qTypes + '</p>' +
-        '</div>';
+          '</div>';
       });
 
       bodyEl.innerHTML = '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:16px; margin-bottom:18px;">' +
@@ -5306,12 +5268,12 @@
         '<div style="font-size:1rem; font-weight:800; color:#0f172a; margin-bottom:4px;">' + detail.book + '</div>' +
         '<div style="font-size:0.86rem; color:#475569;"><strong>Authors:</strong> ' + detail.authors + '</div>' +
         '<div style="font-size:0.86rem; color:#475569;"><strong>Publisher:</strong> ' + detail.publisher + '</div>' +
-      '</div>' +
-      '<h4 style="font-size:1rem; font-weight:800; color:#0f172a; margin:0 0 10px;">Test Structure &amp; Breakdown:</h4>' +
-      passHtml +
-      '<div style="background:#fffbeb; border-left:4px solid #f59e0b; padding:12px 16px; border-radius:0 8px 8px 0; margin-top:16px; font-size:0.85rem; color:#92400e; line-height:1.5;">' +
+        '</div>' +
+        '<h4 style="font-size:1rem; font-weight:800; color:#0f172a; margin:0 0 10px;">Test Structure &amp; Breakdown:</h4>' +
+        passHtml +
+        '<div style="background:#fffbeb; border-left:4px solid #f59e0b; padding:12px 16px; border-radius:0 8px 8px 0; margin-top:16px; font-size:0.85rem; color:#92400e; line-height:1.5;">' +
         '<strong>Fair Use Citation Notice:</strong> ' + detail.notice +
-      '</div>';
+        '</div>';
     }
 
     modal.style.display = 'flex';
@@ -5329,7 +5291,7 @@
   // ========================================================================
   // WINDOW API (ALL USER ACTIONS & NAVIGATION)
   // ========================================================================
-  
+
   // YouTube Resources Modal Handlers
   function openYouTubeResourcesModal() {
     const modal = document.getElementById('youtube-resources-modal');
@@ -5347,7 +5309,7 @@
     }
   }
 
-  
+
   // --- Task 1 Visual Lightbox Zoom ---
   function openTask1Lightbox(src, alt) {
     const overlay = document.getElementById('task1-lightbox-overlay');
@@ -5374,14 +5336,14 @@
     }
   }
 
-  window.addEventListener('keydown', function(e) {
+  window.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' || e.keyCode === 27) {
       closeLightbox();
     }
   });
 
   // Delegated click on any task 1 figure image
-  document.addEventListener('click', function(e) {
+  document.addEventListener('click', function (e) {
     const img = e.target.closest('.task1-question-image, .task1-img-container img, .chart-box img');
     if (img) {
       e.preventDefault();
@@ -5437,7 +5399,7 @@
           loadedFromSupabase = true;
         }
       }
-    } catch(err) {
+    } catch (err) {
       console.log('Supabase sync info:', err.message);
     }
 
@@ -5451,7 +5413,7 @@
             feedbackComments = data;
           }
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     // 3. Fallback to localStorage or bundled community benchmarks
@@ -5461,7 +5423,7 @@
         if (saved) {
           feedbackComments = JSON.parse(saved);
         }
-      } catch (err) {}
+      } catch (err) { }
     }
 
     if (!feedbackComments || feedbackComments.length === 0) {
@@ -5620,7 +5582,7 @@
 
     try {
       localStorage.setItem('ielts_community_comments', JSON.stringify(feedbackComments));
-    } catch(err){}
+    } catch (err) { }
 
     updateFeedbackMetrics();
     renderFeedbackTicker();
@@ -5642,8 +5604,8 @@
           text: newComment.text,
           color: newComment.color
         })
-      }).catch(function(err){ console.log('Supabase sync note:', err.message); });
-    } catch(err){}
+      }).catch(function (err) { console.log('Supabase sync note:', err.message); });
+    } catch (err) { }
 
     // 2. Sync to local backend server
     try {
@@ -5651,8 +5613,8 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newComment)
-      }).catch(function(err){ console.log('Comment post sync:', err); });
-    } catch(err){}
+      }).catch(function (err) { console.log('Comment post sync:', err); });
+    } catch (err) { }
 
     if (nameInput) nameInput.value = '';
     if (emailInput) emailInput.value = '';
@@ -5709,7 +5671,7 @@
           currentUser = JSON.parse(saved);
           renderNavAuthState();
         }
-      } catch (e) {}
+      } catch (e) { }
       return;
     }
 
@@ -5777,9 +5739,9 @@
 
         slot.innerHTML = `
           <div class="nav-user-chip" title="${email}">
-            ${avatarUrl 
-              ? `<img class="nav-user-avatar" src="${avatarUrl}" alt="${fullName}" referrerpolicy="no-referrer">` 
-              : `<span class="nav-user-initial">${initial}</span>`}
+            ${avatarUrl
+            ? `<img class="nav-user-avatar" src="${avatarUrl}" alt="${fullName}" referrerpolicy="no-referrer">`
+            : `<span class="nav-user-initial">${initial}</span>`}
             <span class="nav-user-name">${fullName}</span>
             <button type="button" class="nav-signout-btn" onclick="window.ieltsApp.signOut()" title="Sign Out">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -6146,363 +6108,7 @@
     switchAuthTab('forgot');
   }
 
-  
-  /* ========================================================================
-     IELTS ESSAY SKILL BUILDER (60 MODEL ESSAYS + SHEET READER)
-     ======================================================================== */
-  let currentEsbBand = 'all';
-  let currentEsbNum = 1;
-  let esbTimerSec = 0;
-  let esbTimerInt = null;
-  let esbFontSize = 17;
-  let esbShowSignals = true;
-  let esbDarkMode = false;
-
-  function getCompletedEsbEssays() {
-    try {
-      return JSON.parse(localStorage.getItem('ielts_esb_completed_v1') || '[]');
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function saveCompletedEsbEssays(arr) {
-    try {
-      localStorage.setItem('ielts_esb_completed_v1', JSON.stringify(arr));
-    } catch (e) {}
-  }
-
-  function escEsb(s) {
-    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-
-  function showEssaySkillBuilder() {
-    stopTimer();
-    hideAllViews();
-    const v = document.getElementById('essay-skill-builder-view');
-    if (v) v.classList.add('active-view');
-    renderEssaySkillBuilderHub();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function filterEssaySkillBuilder(band) {
-    currentEsbBand = band || 'all';
-    document.querySelectorAll('#essay-skill-builder-view .esb-filter-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-esb-band') === currentEsbBand);
-    });
-    renderEssaySkillBuilderHub();
-  }
-
-  function toggleEssayGuide() {
-    const origin = window.location.origin;
-    const guideHtml = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-      '<title>How to Use · IELTS Essay Skill Builder</title>' +
-      '<style>*{box-sizing:border-box;}' +
-      'body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#0a1f1b;color:#1A1A1A;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6;}' +
-      '.guide-nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #d6e3de;height:72px;display:flex;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.05);}' +
-      '.guide-nav-wrap{max-width:1140px;width:100%;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}' +
-      '.guide-back{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0f172a;border:1px solid #d1d5db;border-radius:8px;padding:8px 18px;font-weight:700;font-size:0.9rem;cursor:pointer;text-decoration:none;}' +
-      '.guide-back:hover{background:#f8fafc;border-color:#9ca3af;}' +
-      '.guide-nav-title{font-weight:800;color:#0e332d;font-size:0.98rem;}' +
-      '.sheet-wrap{flex:1;padding:28px 16px 48px;}' +
-      '.sheet{max-width:860px;margin:0 auto;padding:36px 48px 56px;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);}' +
-      '.eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#2E7D32;}' +
-      'h1{margin:4px 0 8px;font-size:30px;line-height:1.2;color:#1A1A1A;}' +
-      'hr{border:0;border-top:2px solid #2E7D32;margin:0 0 22px;}' +
-      'h2{margin:28px 0 8px;font-size:20px;color:#2E7D32;}' +
-      'ol,ul{padding-left:22px;} li{margin-bottom:8px;}' +
-      'table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:15px;}' +
-      'th{background:#2E7D32;color:#fff;text-align:left;padding:8px 12px;border:1px solid #2E7D32;}' +
-      'td{padding:8px 12px;border:1px solid #DADADA;vertical-align:top;}' +
-      'tbody tr:nth-child(even) td{background:#FAFAFA;}' +
-      'td:first-child{font-weight:700;background:#E8F5E9;color:#1A1A1A;width:28%;}' +
-      '.app-global-footer{margin-top:auto;background:#0a2722;color:#a9c7bd;font-size:1rem;font-weight:600;line-height:1.5;width:100%;border-top:1px solid rgba(255,255,255,.08);}' +
-      '.app-global-footer .wrap{max-width:1140px;margin:0 auto;padding:28px 24px;min-height:88px;display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center;justify-content:space-between;}' +
-      '.app-global-footer a{color:#a9c7bd;text-decoration:none;} .app-global-footer a:hover{color:#fff;}' +
-      '.footer-inline-logo{height:24px;width:auto;vertical-align:middle;}' +
-      '@media(max-width:640px){.sheet-wrap{padding:0;}.sheet{padding:22px 16px 40px;border-radius:0;}}' +
-      '</style></head><body id="top">' +
-      '<header class="guide-nav"><div class="guide-nav-wrap">' +
-      '<button type="button" class="guide-back" onclick="window.close()">&larr; Close Tab</button>' +
-      '<span class="guide-nav-title">How to Use &middot; IELTS Essay Skill Builder</span>' +
-      '<span style="width:100px;"></span>' +
-      '</div></header>' +
-      '<div class="sheet-wrap"><main class="sheet">' +
-      '<p class="eyebrow">IELTS Writing Task 2 &middot; 60 Model Essays</p>' +
-      '<h1>How to use the Essay Skill Builder</h1><hr>' +
-      '<h2>How to use this book</h2><ol>' +
-      '<li>Read the question and the essay once. Underline the sentence that answers the question.</li>' +
-      '<li>Study the Sentence Growth ladders. Each line adds ONE thing to the line above. The new words are coloured and underlined. Say each line aloud.</li>' +
-      '<li>Copy the whole essay by hand, slowly. Copying trains your hand and eye to see correct grammar and spelling.</li>' +
-      '<li>Read the Grammar Focus and Common Mistakes. Ask: do I make this mistake in my own writing?</li>' +
-      '<li>Cover the essay and write the five spelling words from memory. Check, and repeat any you missed tomorrow.</li>' +
-      '<li>One essay a day. After 60 days, take a new question and write your own essay using the same ladders and phrases.</li>' +
-      '</ol>' +
-      '<h2>The sentence growth method</h2>' +
-      '<p>A short, correct sentence is the seed. Grow it by adding one piece at a time. Always check the grammar after each addition.</p>' +
-      '<table><thead><tr><th>Add this</th><th>What it does</th><th>Example</th></tr></thead><tbody>' +
-      '<tr><td>+ who / where / when</td><td>Add details about the noun or the time.</td><td>Students learn. &rarr; Students who live far away learn at home.</td></tr>' +
-      '<tr><td>+ reason (because, since)</td><td>Say why.</td><td>... learn at home because they save travel time.</td></tr>' +
-      '<tr><td>+ contrast (although, but, however)</td><td>Show the other side.</td><td>Although it is cheap, it can feel lonely.</td></tr>' +
-      '<tr><td>+ example (for example, such as)</td><td>Make the idea real.</td><td>For example, a student in a village can join a city class.</td></tr>' +
-      '<tr><td>+ result (so, which means, as a result)</td><td>Show the effect.</td><td>... which means they have more time to study.</td></tr>' +
-      '<tr><td>+ participle / relative clause</td><td>Join two ideas smoothly.</td><td>Parents, worried about safety, often limit phone time.</td></tr>' +
-      '</tbody></table>' +
-      '<h2>Essay structure used in every model</h2><ul>' +
-      '<li><strong>Introduction:</strong> Paraphrase the question + give your answer or outline (2&ndash;3 sentences).</li>' +
-      '<li><strong>Body paragraph 1:</strong> Main idea + explanation + example.</li>' +
-      '<li><strong>Body paragraph 2:</strong> Second idea (or the other view) + explanation + example.</li>' +
-      '<li><strong>Conclusion:</strong> Restate your opinion in new words. Add no new idea.</li>' +
-      '</ul></main></div>' +
-      '<footer class="app-global-footer"><div class="wrap">' +
-      '<span><img src="' + origin + '/assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo"> &nbsp;Authentic Cambridge Practice</span>' +
-      '<span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a href="tel:+8801314078510">+880 1314078510</a></span>' +
-      '<span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top" onclick="window.scrollTo({top:0,behavior:\x27smooth\x27});return false;">&uarr; Top</a></span>' +
-      '</div></footer></body></html>';
-
-    const w = window.open('', '_blank');
-    if (w) {
-      w.document.open();
-      w.document.write(guideHtml);
-      w.document.close();
-    }
-  }
-
-  function renderEssaySkillBuilderHub() {
-    const data = window.ESSAY_SKILL_BUILDER_DATA || [];
-    const grid = document.getElementById('esb-calendar-grid');
-    const completed = getCompletedEsbEssays();
-
-    // Update meter
-    const pct = data.length ? Math.round((completed.length / data.length) * 100) : 0;
-    const pctEl = document.getElementById('esb-progress-pct');
-    const barEl = document.getElementById('esb-progress-bar');
-    const txtEl = document.getElementById('esb-progress-text');
-    if (pctEl) pctEl.textContent = pct + '%';
-    if (barEl) barEl.style.width = pct + '%';
-    if (txtEl) txtEl.textContent = completed.length + ' of ' + data.length + ' essays done';
-
-    if (grid) {
-      grid.innerHTML = data.map(e => {
-        const isDone = completed.includes(e.num);
-        const dim = currentEsbBand !== 'all' && e.band !== currentEsbBand ? 'style="opacity:0.28;"' : '';
-        return '<button type="button" aria-pressed="' + (isDone ? 'true' : 'false') + '" title="Essay ' + e.num + ' · Band ' + e.band + ' · ' + escEsb(e.title) + '" ' + dim + ' onclick="window.ieltsApp.openEssayBuilderSheet(' + e.num + ')">' + e.num + '</button>';
-      }).join('');
-    }
-  }
-
-  function resumeNextEssayBuilder() {
-    const data = window.ESSAY_SKILL_BUILDER_DATA || [];
-    const completed = getCompletedEsbEssays();
-    let nextNum = 1;
-    for (let i = 1; i <= data.length; i++) {
-      if (!completed.includes(i)) { nextNum = i; break; }
-    }
-    openEssayBuilderSheet(nextNum);
-  }
-
-  function toggleEssayBuilderDone(num) {
-    const completed = getCompletedEsbEssays();
-    const idx = completed.indexOf(num);
-    if (idx === -1) completed.push(num);
-    else completed.splice(idx, 1);
-    saveCompletedEsbEssays(completed);
-    updateEssayDetailNav(num);
-  }
-
-  function updateEssayDetailNav(num) {
-    const data = window.ESSAY_SKILL_BUILDER_DATA || [];
-    const e = data.find(item => item.num === num);
-    const completed = getCompletedEsbEssays();
-    const isDone = completed.includes(num);
-
-    const titleEl = document.getElementById('esb-detail-nav-title');
-    if (titleEl && e) titleEl.textContent = 'Essay ' + e.num + ' · Band ' + e.band + ' · ' + e.type;
-
-    const prevBtn = document.getElementById('esb-prev-btn');
-    const nextBtn = document.getElementById('esb-next-btn');
-    const markBtn = document.getElementById('esb-mark-btn');
-
-    if (prevBtn) {
-      prevBtn.disabled = num <= 1;
-      prevBtn.onclick = () => { if (num > 1) openEssayBuilderSheet(num - 1); };
-    }
-    if (nextBtn) {
-      nextBtn.disabled = num >= data.length;
-      nextBtn.onclick = () => { if (num < data.length) openEssayBuilderSheet(num + 1); };
-    }
-    if (markBtn) {
-      markBtn.innerHTML = isDone ? '&#10003; Completed' : '&#10003; Mark Done';
-      markBtn.style.background = isDone ? '#f0b429' : '#ffffff';
-      markBtn.style.color = isDone ? '#13264a' : '#0f172a';
-      markBtn.onclick = () => toggleEssayBuilderDone(num);
-    }
-  }
-
-  function openEssayBuilderSheet(num) {
-    const data = window.ESSAY_SKILL_BUILDER_DATA || [];
-    const e = data.find(item => item.num === num);
-    if (!e) return;
-    currentEsbNum = num;
-
-    stopTimer();
-    hideAllViews();
-    const v = document.getElementById('essay-builder-detail-view');
-    if (v) v.classList.add('active-view');
-
-    updateEssayDetailNav(num);
-
-    const host = document.getElementById('esb-sheet-host');
-    if (host) {
-      host.className = 'esb-sheet-host ' + e.bandClass;
-      const laddersHtml = e.ladders.map(ld =>
-        '<table class="tbl ladder"><thead><tr><th>' + escEsb(ld.heading) + '</th><th>Sentence</th></tr></thead><tbody>' +
-        ld.rows.map(r => '<tr><td>' + escEsb(r.label) + '</td><td>' + r.html + '</td></tr>').join('') +
-        '</tbody></table>'
-      ).join('');
-
-      const grammarHtml = e.grammar.map(g =>
-        '<tr><td>' + escEsb(g.point) + '</td><td>' + escEsb(g.fromEssay) + '</td><td>' + escEsb(g.tip) + '</td></tr>'
-      ).join('');
-
-      const mistakesHtml = e.mistakes.map(m =>
-        '<tr><td>' + escEsb(m.wrong) + '</td><td>' + escEsb(m.correct) + '</td><td>' + escEsb(m.why) + '</td></tr>'
-      ).join('');
-
-      const spellingHtml = e.spelling.map(s =>
-        '<tr><td>' + escEsb(s.word) + '</td><td>' + escEsb(s.trick) + '</td></tr>'
-      ).join('');
-
-      const phrasesHtml = e.phrases.map(p => '<li>' + escEsb(p) + '</li>').join('');
-
-      host.innerHTML =
-        '<main class="sheet">' +
-          '<p class="running-head">IELTS Essay Skill Builder</p>' +
-          '<header>' +
-            '<p class="eyebrow">Essay ' + e.num + ' &nbsp;&middot;&nbsp; Band ' + escEsb(e.band) + ' &nbsp;&middot;&nbsp; ' + escEsb(e.type) + '</p>' +
-            '<h1>' + escEsb(e.title) + '</h1>' +
-            '<p class="words">' + e.words + ' words</p>' +
-            '<hr class="rule">' +
-          '</header>' +
-          '<div class="esb-toolbar">' +
-            '<button type="button" id="esb-tStart">Start timer</button>' +
-            '<span class="esb-timer" id="esb-clock">0:00</span>' +
-            '<button type="button" id="esb-tReset">Reset</button>' +
-            '<span class="esb-spacer"></span>' +
-            '<button type="button" id="esb-sig" class="on">Hide signal words</button>' +
-            '<button type="button" id="esb-fsDown" title="Smaller text">A&minus;</button>' +
-            '<button type="button" id="esb-fsUp" title="Bigger text">A+</button>' +
-            '<button type="button" id="esb-theme">Dark / Light</button>' +
-          '</div>' +
-          '<section class="question">' +
-            '<p class="label">Question</p>' +
-            '<p>' + escEsb(e.question) + '</p>' +
-          '</section>' +
-          '<section class="essay">' +
-            '<p class="part-label">Introduction</p><p class="text">' + escEsb(e.intro) + '</p>' +
-            '<p class="part-label">Body paragraph 1</p><p class="text">' + escEsb(e.body1) + '</p>' +
-            '<p class="part-label">Body paragraph 2</p><p class="text">' + escEsb(e.body2) + '</p>' +
-            '<p class="part-label">Conclusion</p><p class="text">' + escEsb(e.conclusion) + '</p>' +
-          '</section>' +
-          '<section>' +
-            '<h2>Sentence Growth: how one idea becomes a full sentence</h2>' +
-            '<p class="hint">Each line keeps the line above and adds the coloured, underlined words.</p>' +
-            laddersHtml +
-          '</section>' +
-          '<section><h2>Grammar Focus</h2><table class="tbl grammar"><thead><tr><th>Point</th><th>From the essay</th><th>Tip</th></tr></thead><tbody>' + grammarHtml + '</tbody></table></section>' +
-          '<section><h2>Common Mistakes</h2><table class="tbl mistakes"><thead><tr><th>Wrong</th><th>Correct</th><th>Why</th></tr></thead><tbody>' + mistakesHtml + '</tbody></table></section>' +
-          '<section><h2>Spelling Watch</h2><table class="tbl spelling"><thead><tr><th>Word</th><th>Memory trick</th></tr></thead><tbody>' + spellingHtml + '</tbody></table></section>' +
-          '<section><h2>Reusable Phrases</h2><ul class="phrases">' + phrasesHtml + '</ul></section>' +
-        '</main>';
-    }
-    // Reset/init toolbar state on essay open
-    if (esbTimerInt) { clearInterval(esbTimerInt); esbTimerInt = null; }
-    esbTimerSec = 0;
-    const tStartBtn = document.getElementById('esb-tStart');
-    const tResetBtn = document.getElementById('esb-tReset');
-    const clockEl = document.getElementById('esb-clock');
-    const sigBtn = document.getElementById('esb-sig');
-    const fsDownBtn = document.getElementById('esb-fsDown');
-    const fsUpBtn = document.getElementById('esb-fsUp');
-    const themeBtn = document.getElementById('esb-theme');
-    const sheetEl = host ? host.querySelector('.sheet') : null;
-
-    function fmtEsbTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return m + ':' + (s < 10 ? '0' : '') + s;
-    }
-
-    if (host) {
-      host.classList.toggle('esb-hide-signals', !esbShowSignals);
-      host.classList.toggle('esb-dark', esbDarkMode);
-    }
-    if (sheetEl) sheetEl.style.fontSize = esbFontSize + 'px';
-    if (sigBtn) {
-      sigBtn.classList.toggle('on', esbShowSignals);
-      sigBtn.textContent = esbShowSignals ? 'Hide signal words' : 'Show signal words';
-    }
-
-    if (tStartBtn && clockEl) {
-      tStartBtn.onclick = () => {
-        if (esbTimerInt) {
-          clearInterval(esbTimerInt);
-          esbTimerInt = null;
-          tStartBtn.textContent = 'Start timer';
-        } else {
-          tStartBtn.textContent = 'Pause';
-          esbTimerInt = setInterval(() => {
-            esbTimerSec++;
-            clockEl.textContent = fmtEsbTime(esbTimerSec);
-          }, 1000);
-        }
-      };
-    }
-    if (tResetBtn && clockEl && tStartBtn) {
-      tResetBtn.onclick = () => {
-        if (esbTimerInt) { clearInterval(esbTimerInt); esbTimerInt = null; }
-        esbTimerSec = 0;
-        clockEl.textContent = '0:00';
-        tStartBtn.textContent = 'Start timer';
-      };
-    }
-    if (sigBtn && host) {
-      sigBtn.onclick = () => {
-        esbShowSignals = !esbShowSignals;
-        host.classList.toggle('esb-hide-signals', !esbShowSignals);
-        sigBtn.classList.toggle('on', esbShowSignals);
-        sigBtn.textContent = esbShowSignals ? 'Hide signal words' : 'Show signal words';
-      };
-    }
-    if (fsDownBtn && sheetEl) {
-      fsDownBtn.onclick = () => {
-        esbFontSize = Math.max(14, esbFontSize - 1);
-        sheetEl.style.fontSize = esbFontSize + 'px';
-      };
-    }
-    if (fsUpBtn && sheetEl) {
-      fsUpBtn.onclick = () => {
-        esbFontSize = Math.min(24, esbFontSize + 1);
-        sheetEl.style.fontSize = esbFontSize + 'px';
-      };
-    }
-    if (themeBtn && host) {
-      themeBtn.onclick = () => {
-        esbDarkMode = !esbDarkMode;
-        host.classList.toggle('esb-dark', esbDarkMode);
-      };
-    }
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
   window.ieltsApp = {
-    showEssaySkillBuilder,
-    filterEssaySkillBuilder,
-    toggleEssayGuide,
-    openEssayBuilderSheet,
-    toggleEssayBuilderDone,
-    resumeNextEssayBuilder,
     // Supabase Authentication
     openAuthModal,
     closeAuthModal,
@@ -6559,9 +6165,6 @@
     openMoktadirReading,
     handleWritingPracticeBack,
     handleWritingNavBack,
-    goBackOneStep,
-    handleRealReadingBack,
-    handleReadingFrameBack,
     toggleReadingFrameFullscreen,
     openReadingMockTest,
     searchReadingPassages,
@@ -6606,6 +6209,7 @@
     copyPassageText,
     showReaderToast,
     cycleFontSize,
+    adjustExamFontSize,
     cycleTheme,
     submitTest,
     showScoreModal,
@@ -6684,62 +6288,5 @@
   };
 
   // Initialize App on DOMContentLoaded
-    // 3D Boarding Pass tilt on mouse move
-  (function initHeroTilt() {
-    document.addEventListener('DOMContentLoaded', function() {
-      const scene = document.querySelector('#home-view .hero .scene');
-      const card = document.querySelector('#home-view .hero .pass.t3d');
-      if (!scene || !card || scene.dataset.heroSceneTiltBound) return;
-      scene.dataset.heroSceneTiltBound = '1';
-      scene.addEventListener('mousemove', function(e) {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.setProperty('--rx', (-y * 12).toFixed(2) + 'deg');
-        card.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
-      });
-      scene.addEventListener('mouseleave', function() {
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
-      });
-    });
-  })();
-
-    function initWritingAndListeningAnimations() {
-    // Listening waveform (72 bars)
-    const wave = document.getElementById('lh-wave');
-    if (wave && !wave.children.length) {
-      let wHtml = '';
-      for (let i = 0; i < 72; i++) {
-        const h = 20 + Math.abs(Math.sin(i * 0.43) * Math.cos(i * 0.17)) * 80;
-        wHtml += '<i style="--h:' + h.toFixed(0) + '%;--d:' + (-(i % 12) * 0.13).toFixed(2) + 's"></i>';
-      }
-      wave.innerHTML = wHtml;
-    }
-    // Writing hero typing demo
-    const out = document.getElementById('wh-typed');
-    const wc = document.getElementById('wh-wc');
-    if (out && wc && !out.dataset.typedDone) {
-      out.dataset.typedDone = '1';
-      const text = 'Public money should support art because it enriches communities and preserves culture for future generations.';
-      const count = s => (s.trim() ? s.trim().split(/\s+/).length : 0);
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        out.textContent = text;
-        wc.textContent = count(text);
-      } else {
-        let i = 0;
-        (function tick() {
-          if (i > text.length) return;
-          const s = text.slice(0, i);
-          out.textContent = s;
-          wc.textContent = count(s);
-          i++;
-          setTimeout(tick, 45);
-        })();
-      }
-    }
-  }
-  document.addEventListener('DOMContentLoaded', initWritingAndListeningAnimations);
-
   document.addEventListener('DOMContentLoaded', init);
 })();

@@ -453,6 +453,8 @@
 
           <!-- Header Right Actions -->
           <div class="onmock-reading-header-right">
+            <button type="button" class="reading-fs-btn" id="rt-fs-down" onclick="window.ReadingTrainer.adjustFontSize(-1)" title="Decrease text size" aria-label="Decrease text size">A&minus;</button>
+            <button type="button" class="reading-fs-btn" id="rt-fs-up" onclick="window.ReadingTrainer.adjustFontSize(1)" title="Increase text size" aria-label="Increase text size">A+</button>
             <button class="onmock-reading-icon-action" onclick="window.ReadingTrainer.toggleFullscreen()" title="Fullscreen">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
             </button>
@@ -547,6 +549,7 @@
     updateDockStatus();
     setupTimer();
     setupSplitter();
+    applyRtFontSize();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -1140,6 +1143,64 @@
     return false;
   }
 
+  let rtFontSize = (() => {
+    try {
+      const saved = parseFloat(localStorage.getItem('ielts-reading-trainer-fs'));
+      return Number.isFinite(saved) ? Math.min(22, Math.max(13, saved)) : 15.5;
+    } catch (e) {
+      return 15.5;
+    }
+  })();
+
+  function applyRtFontSize() {
+    let styleEl = document.getElementById('rt-dynamic-fs');
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = 'rt-dynamic-fs';
+      document.head.appendChild(styleEl);
+    }
+    const sz = rtFontSize.toFixed(1) + 'px';
+    const titleSz = (rtFontSize + 5).toFixed(1) + 'px';
+    const optSz = Math.max(12, rtFontSize - 1).toFixed(1) + 'px';
+    styleEl.textContent = `
+      #rt-practice-container #rt-pane-passage .reading-passage-html-body,
+      #rt-practice-container #rt-pane-passage p,
+      #rt-practice-container #rt-pane-passage li,
+      #rt-practice-container #rt-pane-passage td,
+      #rt-practice-container #rt-pane-passage th,
+      #rt-practice-container #rt-pane-questions,
+      #rt-practice-container #rt-pane-questions p,
+      #rt-practice-container #rt-pane-questions li,
+      #rt-practice-container #rt-pane-questions label,
+      #rt-practice-container #rt-pane-questions td,
+      #rt-practice-container #rt-pane-questions th,
+      #rt-practice-container #rt-pane-questions div,
+      #rt-practice-container #rt-pane-questions span:not(.qn):not(.q-num) {
+        font-size: ${sz} !important;
+        line-height: 1.65 !important;
+      }
+      #rt-practice-container #rt-pane-questions input,
+      #rt-practice-container #rt-pane-questions select,
+      #rt-practice-container #rt-pane-questions button {
+        font-size: ${optSz} !important;
+        line-height: 1.35 !important;
+      }
+      #rt-practice-container .reading-passage-main-title {
+        font-size: ${titleSz} !important;
+      }
+    `;
+    const downBtn = document.getElementById('rt-fs-down');
+    const upBtn = document.getElementById('rt-fs-up');
+    if (downBtn) downBtn.disabled = rtFontSize <= 13;
+    if (upBtn) upBtn.disabled = rtFontSize >= 22;
+  }
+
+  function adjustFontSize(delta) {
+    rtFontSize = Math.min(22, Math.max(13, rtFontSize + delta * 1.5));
+    try { localStorage.setItem('ielts-reading-trainer-fs', String(rtFontSize)); } catch (e) {}
+    applyRtFontSize();
+  }
+
   // Expose API
   window.ReadingTrainer = {
     init: renderHome,
@@ -1152,6 +1213,7 @@
     confirmExitTest,
     backToHome,
     toggleFullscreen,
+    adjustFontSize,
     toggleSetCompletion,
     showEvidence,
     jumpToQuestion,

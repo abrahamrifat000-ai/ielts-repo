@@ -4317,10 +4317,76 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
+  let readingFontSize = (() => {
+    try {
+      const saved = parseFloat(localStorage.getItem('ielts-reading-exam-fs'));
+      return Number.isFinite(saved) ? Math.min(22, Math.max(13, saved)) : 15.5;
+    } catch (e) {
+      return 15.5;
+    }
+  })();
+
+  function applyReadingFontSize() {
+    let styleEl = document.getElementById('ret-dynamic-fs');
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = 'ret-dynamic-fs';
+      document.head.appendChild(styleEl);
+    }
+    const sz = readingFontSize.toFixed(1) + 'px';
+    const titleSz = (readingFontSize + 5).toFixed(1) + 'px';
+    const subSz = (readingFontSize + 1.5).toFixed(1) + 'px';
+    const optSz = Math.max(12, readingFontSize - 1).toFixed(1) + 'px';
+    styleEl.textContent = `
+      #reading-exam-view #onmock-reading-passage-content,
+      #reading-exam-view #onmock-reading-passage-content p,
+      #reading-exam-view #onmock-reading-passage-content li,
+      #reading-exam-view #onmock-reading-passage-content td,
+      #reading-exam-view #onmock-reading-passage-content th,
+      #reading-exam-view #onmock-reading-questions-content,
+      #reading-exam-view #onmock-reading-questions-content p,
+      #reading-exam-view #onmock-reading-questions-content li,
+      #reading-exam-view #onmock-reading-questions-content td,
+      #reading-exam-view #onmock-reading-questions-content th,
+      #reading-exam-view #onmock-reading-questions-content label,
+      #reading-exam-view #onmock-reading-questions-content div,
+      #reading-exam-view #onmock-reading-questions-content span:not(.onmock-q-num):not(.onmock-evidence-btn),
+      #reading-exam-view #onmock-reading-questions-content .onmock-q-text {
+        font-size: ${sz} !important;
+        line-height: 1.65 !important;
+      }
+      #reading-exam-view #onmock-reading-questions-content input,
+      #reading-exam-view #onmock-reading-questions-content select,
+      #reading-exam-view #onmock-reading-questions-content button:not(.onmock-evidence-btn) {
+        font-size: ${optSz} !important;
+        line-height: 1.35 !important;
+      }
+      #reading-exam-view #onmock-reading-passage-content h2,
+      #reading-exam-view #onmock-reading-passage-content .onmock-passage-title {
+        font-size: ${titleSz} !important;
+      }
+      #reading-exam-view #onmock-reading-questions-content h3,
+      #reading-exam-view #onmock-reading-questions-content .onmock-qgroup-header {
+        font-size: ${subSz} !important;
+      }
+    `;
+    const downBtn = document.getElementById('onmock-reading-fs-down');
+    const upBtn = document.getElementById('onmock-reading-fs-up');
+    if (downBtn) downBtn.disabled = readingFontSize <= 13;
+    if (upBtn) upBtn.disabled = readingFontSize >= 22;
+  }
+
+  function adjustFontSize(delta) {
+    readingFontSize = Math.min(22, Math.max(13, readingFontSize + delta * 1.5));
+    try { localStorage.setItem('ielts-reading-exam-fs', String(readingFontSize)); } catch (e) {}
+    applyReadingFontSize();
+  }
+
   // Init on DOM ready
   document.addEventListener('DOMContentLoaded', () => {
     initHighlighter();
     initSplitter();
+    applyReadingFontSize();
   });
 
   // Export API
@@ -4336,6 +4402,7 @@
     clearSelectionHighlight,
     clearAllHighlights,
     toggleFullscreen,
+    adjustFontSize,
     promptExitTest,
     closeExitModal,
     confirmExitTest,
