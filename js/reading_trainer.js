@@ -125,7 +125,7 @@
         };
       }
       if (headerTitle) {
-        headerTitle.textContent = 'IELTS Reading Practice Hub • 12 Question Types';
+        headerTitle.textContent = '';
       }
       if (submitBtn) submitBtn.style.display = 'none';
     }
@@ -248,21 +248,26 @@
     const root = getContainer();
     if (!root) return;
 
+    const list = (isTopic ? byTopic[id] : byType[id]) || [];
+
     root.innerHTML = `
-      <div class="rt-list-wrap" style="padding-top:16px;">
-        <!-- Clean Back Navigation & Question Type Name -->
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin:12px 0 28px 0; padding-bottom:16px; border-bottom:1px solid #e2e8f0;">
-          <div style="display:flex; align-items:center; gap:16px;">
-            <button class="rt-back-crumb" onclick="window.ReadingTrainer.backToHome()" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:9px 16px; font-weight:700; color:#0e332d; display:inline-flex; align-items:center; gap:8px; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.04); transition:all 0.15s ease;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-              <span>Back to All Question Types</span>
-            </button>
-            <h1 style="font-size:1.85rem; font-weight:900; color:#0e332d; margin:0;">${esc(item.name)}</h1>
-          </div>
+      <div class="rt-list-wrap plan" style="padding:28px 0 60px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin:0 0 28px 0; padding-bottom:18px; border-bottom:1px solid rgba(255,255,255,0.14);">
+          <h2 style="font-size:clamp(1.6rem, 3vw, 2.2rem); font-weight:800; color:#ffffff; margin:0;">${esc(item.name)}</h2>
         </div>
 
-        <!-- 5-Column Square Status Cards Grid -->
-        <div class="rt-cards-grid-5cols" id="rt-sets-rows-container"></div>
+        <div class="grid">
+          <div class="tracker rt-number-tracker" id="rt-sets-rows-container"></div>
+
+          <div class="esb-meter-col">
+            <div class="meter" id="rt-progress-card">
+              <strong id="rt-progress-pct">0%</strong>
+              <div class="bar"><i id="rt-progress-bar"></i></div>
+              <p id="rt-progress-text">0 of ${list.length} sets done</p>
+            </div>
+            <p class="esb-meter-desc">${esc(item.desc || ('Authentic Cambridge IELTS reading drills for ' + item.name + '. Click any numbered set to start timed practice with instant answers and passage evidence.'))}</p>
+          </div>
+        </div>
       </div>
     `;
 
@@ -278,41 +283,28 @@
     const list = isTopic ? byTopic[currentTargetId] : byType[currentTargetId];
     const filtered = list || [];
 
+    const doneCount = filtered.filter(s => !!progress[s.id]).length;
+    const total = filtered.length;
+    const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+    const pctEl = document.getElementById('rt-progress-pct');
+    const barEl = document.getElementById('rt-progress-bar');
+    const txtEl = document.getElementById('rt-progress-text');
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (barEl) barEl.style.width = pct + '%';
+    if (txtEl) txtEl.textContent = doneCount + ' of ' + total + ' sets done';
+
     if (!filtered.length) {
-      container.innerHTML = `<div class="rt-empty-state">No practice sets available for this question type.</div>`;
+      container.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding: 40px; color:#cbd5e1;">No practice sets available for this question type.</div>`;
       return;
     }
 
     container.innerHTML = filtered.map((s, idx) => {
-      const numStr = String(idx + 1).padStart(2, '0');
       const P = PASSAGES['t' + s.test + 'p' + s.part] || { title: 'Authentic Cambridge Reading Passage' };
       const tag = isTopic ? typeName(s.type) : topicName(s.topic);
       const titleText = P.title || `Test ${s.test} • Passage ${s.part}`;
       const isDone = !!progress[s.id];
 
-      return `
-        <article class="rt-square-status-card ${isDone ? 'completed' : 'incomplete'}"
-                 onclick="window.ReadingTrainer.openSet('${s.id}')"
-                 title="Click to start ${esc(titleText)}">
-          <div class="rt-sq-top">
-            <span class="rt-sq-serial">${numStr}</span>
-            <span class="rt-sq-badge">Test ${s.test} • P${s.part}</span>
-          </div>
-          <div class="rt-sq-center">
-            <h4 class="rt-sq-title">${esc(titleText)}</h4>
-            <span class="rt-sq-meta">${esc(tag)} &bull; ${s.n} Qs</span>
-          </div>
-          <div class="rt-sq-bottom">
-            <button type="button"
-                    class="rt-sq-status-btn ${isDone ? 'completed' : 'incomplete'}"
-                    onclick="window.ReadingTrainer.toggleSetCompletion('${s.id}', event)"
-                    title="Click to mark as ${isDone ? 'incomplete' : 'complete'}">
-              ${isDone ? 'Complete ✓' : 'Incomplete'}
-            </button>
-            <span class="rt-sq-play-icon">&rarr;</span>
-          </div>
-        </article>
-      `;
+      return `<button type="button" aria-pressed="${isDone ? 'true' : 'false'}" onclick="window.ReadingTrainer.openSet('${s.id}')" title="Set ${idx + 1}: ${esc(titleText)} (Test ${s.test} • P${s.part} • ${tag} • ${s.n} Qs)">${idx + 1}</button>`;
     }).join('');
   }
 

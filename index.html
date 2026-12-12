@@ -13,7 +13,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261206c">
+  <link rel="stylesheet" href="css/style.css?v=20261212w">
 
   <link rel="stylesheet" href="css/listening_trainer.css?v=2026112201">
   <link rel="stylesheet" href="css/reading_exam_trainer.css?v=1795412000000">
@@ -191,15 +191,15 @@
                 <p>40 curated passages built on 12 paragraph structures, Bangla vocab &amp; summaries.</p>
                 <span class="meta">40 passages</span>
               </article>
-              <article class="card c-t" id="card-shadowing-home" onclick="window.ieltsApp.showShadowingView();"
+              <article class="card c-t" id="card-writing-skills-home" onclick="window.ieltsApp.showLinkingWordsView();"
                 tabindex="0" role="button">
                 <div class="ico"><svg viewBox="0 0 24 24">
-                    <rect x="9" y="2" width="6" height="12" rx="3" />
-                    <path d="M5 11a7 7 0 0 0 14 0M12 18v4" />
+                    <path d="M16 3l5 5L8 21H3v-5z" />
+                    <path d="M13 6l5 5" />
                   </svg></div>
-                <h3>Shadowing practice</h3>
-                <p>YouTube shadowing playlist for natural rhythm and clear pronunciation.</p>
-                <span class="meta">Video playlist</span>
+                <h3>Linking words for Writing</h3>
+                <p>10 chapters: rules, examples, common mistakes, cheat sheet &amp; practice bank.</p>
+                <span class="meta">10 chapters</span>
               </article>
               <article class="card c-r" id="card-routine-home" onclick="window.ieltsApp.showRoadmapView();" tabindex="0"
                 role="button">
@@ -457,7 +457,6 @@
         <button class="home-nav-btn"
           onclick="window.ieltsApp.goBackOneStep('card-practice-portals-home'); return false;"><span>&larr; Back to
             Home</span></button>
-        <h2 style="font-size:1.15rem; font-weight:800; margin:0;">IELTS Online Practice Portals</h2>
       </div>
       <div class="header-actions">
         <span
@@ -548,7 +547,6 @@
         <button class="home-nav-btn" onclick="window.ieltsApp.goBackOneStep('card-practice-portals-home')">
           <span>&larr; Back</span>
         </button>
-        <h2 style="font-size:1.15rem; font-weight:800; margin:0; color:#0e332d;">IELTS Real Exam Simulation Hub</h2>
       </div>
       <div class="header-actions">
         <span
@@ -620,7 +618,6 @@
     <header class="reader-header">
       <div class="reader-header-left">
         <button class="home-nav-btn" onclick="window.ieltsApp.handleRealReadingBack()"><span>&larr; Back</span></button>
-        <h2 style="font-size:1.15rem; font-weight:800; margin:0;">IELTS Warriors Reading Practice</h2>
       </div>
       <div class="header-actions">
         <span
@@ -670,8 +667,6 @@
         <button class="home-nav-btn" onclick="window.ieltsApp.goBackOneStep('card-listening-home')">
           <span>&larr; Back</span>
         </button>
-        <h2 style="font-size:1.15rem; font-weight:800; margin:0; color:#0e332d;">IELTS Real Exam &bull; Listening Mock
-          Tests</h2>
       </div>
       <div class="header-actions">
         <span
@@ -757,14 +752,25 @@
       <div class="reader-header-left">
         <button class="home-nav-btn" id="reading-nav-back-btn"
           onclick="window.ieltsApp.handleReadingBack()"><span>&larr; Back to Home</span></button>
-        <h2 style="font-size:1.15rem; font-weight:800; margin:0;" id="reading-header-title">IELTS Reading Practice Hub
-          &bull; 12 Question Types</h2>
       </div>
+      <nav class="roadmap-nav-center" aria-label="Reading Navigation">
+        <a href="#question-types" class="roadmap-nav-link"
+          onclick="if(window.ReadingTrainer&&window.ReadingTrainer.backToHome){window.ReadingTrainer.backToHome();} return false;">12 Question Types</a>
+        <a href="#real-reading" class="roadmap-nav-link"
+          onclick="window.ieltsApp.showRealReadingListView(); return false;">8 Mock Tests</a>
+        <a href="#reading-skills" class="roadmap-nav-link"
+          onclick="window.ieltsApp.showReadingSkillsSelection(); return false;">40 Skill Passages</a>
+        <a href="#moktadir-reading" class="roadmap-nav-link"
+          onclick="window.ieltsApp.openMoktadirReading('reading-selection'); return false;">16 Passages Practice</a>
+      </nav>
       <div class="header-actions">
-
+        <button type="button" class="roadmap-nav-start-btn" id="reading-header-cta-btn"
+          onclick="window.ieltsApp.showRealReadingListView(); return false;">
+          <span>Start Mock Test &rarr;</span>
+        </button>
         <button class="btn main rt-submit-btn" id="reading-header-submit-btn"
           onclick="window.ReadingTrainer.checkAnswers()" title="Submit and evaluate answers"
-          style="display:none; height:36px; padding:0 18px; font-size:13px; font-weight:800; border-radius:8px; align-items:center; gap:6px; cursor:pointer; background:#0e332d; color:#ffffff; border:1px solid #0e332d;">
+          style="display:none; height:36px; padding:0 18px; font-size:13px; font-weight:800; border-radius:4px; align-items:center; gap:6px; cursor:pointer; background:#0e332d; color:#ffffff; border:1px solid #0e332d;">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <polyline points="20 6 9 17 4 12" />
           </svg>
@@ -844,23 +850,10 @@
         <button class="home-nav-btn"
           onclick="window.ieltsApp.goBackOneStep('card-reading-skills-home'); return false;"><span>&larr;
             Back to Home</span></button>
-        <h2 style="font-size:1.15rem; font-weight:800; margin:0;">Reading Skills Build-Up Portal</h2>
       </div>
       <div class="header-actions">
-        <div class="category-filter-bar" style="margin:0;">
-          <button class="cat-filter-btn active" id="btn-rs-all"
-            onclick="window.ieltsApp.filterReadingSkillsCards('all')">All (40)</button>
-          <button class="cat-filter-btn" id="btn-rs-initial"
-            onclick="window.ieltsApp.filterReadingSkillsCards('initial')">Band 5.5 (1–10)</button>
-          <button class="cat-filter-btn" id="btn-rs-easy"
-            onclick="window.ieltsApp.filterReadingSkillsCards('easy')">Band 6–6.5 (11–20)</button>
-          <button class="cat-filter-btn" id="btn-rs-medium"
-            onclick="window.ieltsApp.filterReadingSkillsCards('medium')">Band 7 (21–30)</button>
-          <button class="cat-filter-btn" id="btn-rs-hard"
-            onclick="window.ieltsApp.filterReadingSkillsCards('hard')">Band 8 (31–40)</button>
-          <button class="cat-filter-btn" id="btn-rs-guide" onclick="window.ieltsApp.toggleReadingSkillsGuide()"
-            style="background:#fff1f2; color:#be123c; border-color:#fecdd3;">12 Structures &amp; Index</button>
-        </div>
+        <button class="cat-filter-btn" id="btn-rs-guide" onclick="window.ieltsApp.toggleReadingSkillsGuide()"
+          style="background:#0e332d; color:#ffffff; border-color:#0e332d;">12 Structures &amp; Index</button>
       </div>
     </header>
 
@@ -1566,12 +1559,34 @@
   </div>
 
   <div id="listening-view" class="view-screen">
-    <div class="lh-topbar">
-      <div class="lh-topbar-inner">
-        <a class="lh-back" href="#home"
-          onclick="window.ieltsApp.goBackOneStep('card-listening-home'); return false;">&larr; Back to Home</a>
+    <header class="roadmap-global-nav" id="listening-nav">
+      <div class="roadmap-nav-wrap">
+        <div class="roadmap-nav-left">
+          <button type="button" class="roadmap-nav-back-btn lh-back"
+            onclick="window.ieltsApp.goBackOneStep('card-listening-home'); return false;">
+            <span>&larr; Back to Home</span>
+          </button>
+        </div>
+        <nav class="roadmap-nav-center" aria-label="Listening Navigation">
+          <a href="#lh-masterclass" class="roadmap-nav-link"
+            onclick="const el=document.getElementById('lh-masterclass'); if(el) el.scrollIntoView({behavior:'smooth'}); return false;">Masterclass</a>
+          <a href="#lh-practice" class="roadmap-nav-link"
+            onclick="const el=document.getElementById('lh-practice'); if(el) el.scrollIntoView({behavior:'smooth'}); return false;">Short Practice</a>
+          <a href="#lh-sections" class="roadmap-nav-link"
+            onclick="const el=document.getElementById('lh-sections'); if(el) el.scrollIntoView({behavior:'smooth'}); return false;">4 Test Sections</a>
+          <a href="#listening-mocks" class="roadmap-nav-link"
+            onclick="window.ieltsApp.showRealListeningListView(); return false;">8 Mock Tests</a>
+          <a href="#podcasts" class="roadmap-nav-link"
+            onclick="window.ieltsApp.showPodcastView(); return false;">Podcasts</a>
+        </nav>
+        <div class="roadmap-nav-right">
+          <button type="button" class="roadmap-nav-start-btn"
+            onclick="window.ieltsApp.showRealListeningListView(); return false;">
+            <span>Start Mock Test &rarr;</span>
+          </button>
+        </div>
       </div>
-    </div>
+    </header>
     <div class="lh-wrap">
 
       <header class="lh-head">
@@ -1580,7 +1595,7 @@
           your ears sharp every day.</p>
       </header>
 
-      <section class="lh-player">
+      <section class="lh-player" id="lh-masterclass">
         <div>
           <span class="lh-badge">Start here</span>
           <h2>IELTS Listening Masterclass</h2>
@@ -1599,7 +1614,7 @@
         </div>
       </section>
 
-      <h2 class="lh-title">More ways to practise</h2>
+      <h2 class="lh-title" id="lh-practice">More ways to practise</h2>
       <div class="lh-rows">
         <a class="lh-row" href="https://www.youtube.com/playlist?list=PLk3JH4jmmxumS9wmzJUphY2OdlMrDVOMn"
           target="_blank" rel="noopener">
@@ -1630,7 +1645,7 @@
         </a>
       </div>
 
-      <h2 class="lh-title">The four sections of the test</h2>
+      <h2 class="lh-title" id="lh-sections">The four sections of the test</h2>
       <div class="lh-steps">
         <div class="lh-step">
           <div class="lh-dot">1</div><b>Section 1</b><span>Everyday conversation between two people</span>
@@ -2096,7 +2111,6 @@
         <button class="home-nav-btn"
           onclick="window.ieltsApp.goBackOneStep('card-speaking-home'); return false;"><span>&larr; Back to
             Home</span></button>
-        <h2 style="font-size:1.15rem; font-weight:800; margin:0;">IELTS Speaking &amp; Shadowing Studio</h2>
       </div>
       <div class="header-actions">
         <a href="https://www.youtube.com/playlist?list=PLwCBmbp7i_KsCOSAcPDL-P0ocHzmlAySG" target="_blank"
@@ -2192,7 +2206,6 @@
         <button class="home-nav-btn"
           onclick="window.ieltsApp.goBackOneStep('card-reading-skills-home'); return false;"><span>&larr; Back to
             Home</span></button>
-        <h2 style="font-size:1.15rem; font-weight:800; margin:0;">BBC 6 Minute English &amp; TED Talks</h2>
       </div>
       <div class="header-actions">
         <div class="writing-mode-tabs">
@@ -2328,17 +2341,18 @@
           <div>
             <h2>60-Day IELTS Routine &amp; Roadmap</h2>
           </div>
-          <p>A structured 60-day plan to build all four IELTS skills and boost your band score. Click any day to open
-            its tasks.</p>
         </div>
 
         <div class="grid">
           <div class="tracker" id="calendar-grid"></div>
 
-          <div class="meter" id="roadmap-progress-card">
-            <strong id="progress-pct">0%</strong>
-            <div class="bar"><i id="progress-bar"></i></div>
-            <p id="progress-text">0 of 60 days done</p>
+          <div class="esb-meter-col">
+            <div class="meter" id="roadmap-progress-card">
+              <strong id="progress-pct">0%</strong>
+              <div class="bar"><i id="progress-bar"></i></div>
+              <p id="progress-text">0 of 60 days done</p>
+            </div>
+            <p class="esb-meter-desc">A structured 60-day plan to build all four IELTS skills and boost your band score. Click any day to open its daily tasks and practice targets.</p>
           </div>
         </div>
       </div>
@@ -2374,9 +2388,6 @@
           <a href="#vocab-matrix-card" class="roadmap-nav-link"
             onclick="const el=document.getElementById('vocab-matrix-card'); if(el) el.scrollIntoView({behavior:'smooth'}); return false;">Programme
             (60 Days)</a>
-          <a href="#vocab-progress-card" class="roadmap-nav-link"
-            onclick="const el=document.getElementById('vocab-progress-card'); if(el) el.scrollIntoView({behavior:'smooth'}); return false;">My
-            progress</a>
           <a href="#phrasals" class="roadmap-nav-link"
             onclick="window.ieltsApp.openVocabCheatSheet('phrasals'); return false;">100 Phrasals</a>
           <a href="#idioms" class="roadmap-nav-link"
@@ -2401,17 +2412,18 @@
           <div>
             <h2>60-Day IELTS Vocabulary Routine</h2>
           </div>
-          <p>A structured 60-day daily routine to build 600 Band 7.5&ndash;9.0 academic words, 180 phrasal verbs, and
-            120 idioms.</p>
         </div>
 
         <div class="grid">
           <div class="tracker" id="vocab-calendar-grid"></div>
 
-          <div class="meter" id="vocab-progress-card">
-            <strong id="vocab-progress-pct">0%</strong>
-            <div class="bar"><i id="vocab-progress-bar"></i></div>
-            <p id="vocab-progress-text">0 of 60 days done</p>
+          <div class="esb-meter-col">
+            <div class="meter" id="vocab-progress-card">
+              <strong id="vocab-progress-pct">0%</strong>
+              <div class="bar"><i id="vocab-progress-bar"></i></div>
+              <p id="vocab-progress-text">0 of 60 days done</p>
+            </div>
+            <p class="esb-meter-desc">A structured 60-day daily routine to build 600 Band 7.5&ndash;9.0 academic words, 180 phrasal verbs, 120 idioms and a quick quiz for every day.</p>
           </div>
         </div>
       </div>
@@ -2895,6 +2907,107 @@
   </div>
 
 
+
+  <!-- ========================================================================
+       LINKING WORDS FOR IELTS WRITING (10-CHAPTER HUB & DETAIL)
+       ======================================================================== -->
+  <div id="linking-words-view" class="view-screen">
+    <header class="roadmap-global-nav" id="lw-nav">
+      <div class="wrap roadmap-nav-wrap">
+        <div class="roadmap-nav-left">
+          <button type="button" class="roadmap-nav-back-btn"
+            onclick="window.ieltsApp.goBackOneStep('card-writing-skills-home'); return false;">
+            <span>&larr; Back to Home</span>
+          </button>
+        </div>
+        <nav class="roadmap-nav-center" aria-label="Linking Words Navigation">
+          <button type="button" class="roadmap-nav-link lw-nav-btn active" id="lw-nav-chapters"
+            onclick="window.ieltsApp.toggleLinkingWordsRef('chapters')">10 Chapters</button>
+          <button type="button" class="roadmap-nav-link lw-nav-btn" id="lw-nav-traps"
+            onclick="window.ieltsApp.toggleLinkingWordsRef('traps')">4 Traps</button>
+          <button type="button" class="roadmap-nav-link lw-nav-btn" id="lw-nav-sheet"
+            onclick="window.ieltsApp.toggleLinkingWordsRef('sheet')">Cheat Sheet</button>
+        </nav>
+        <div class="roadmap-nav-right">
+          <button type="button" class="roadmap-nav-start-btn"
+            onclick="window.ieltsApp.resumeNextLinkingChapter(); return false;">
+            <span>Next Chapter &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="plan" id="lw-top">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2>Linking Words for IELTS Writing</h2>
+          </div>
+        </div>
+
+        <div class="grid" id="lw-hub-grid">
+          <div class="tracker lw-tracker" id="lw-calendar-grid"></div>
+
+          <div class="esb-meter-col">
+            <div class="meter" id="lw-progress-card">
+              <strong id="lw-progress-pct">0%</strong>
+              <div class="bar"><i id="lw-progress-bar"></i></div>
+              <p id="lw-progress-text">0 of 10 chapters done</p>
+            </div>
+            <p class="esb-meter-desc">Ten focused chapters covering adding, comparing, contrast, concession, clarifying, cause, result, examples, order and conclusions. Every chapter includes rules, easy &amp; long examples, common mistakes, a 2-question check and a practice bank.</p>
+          </div>
+        </div>
+
+        <div id="lw-ref-panel" class="lw-ref-panel" style="display:none;"></div>
+      </div>
+    </section>
+
+    <footer class="app-global-footer">
+      <div class="wrap">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+          &nbsp;Authentic Cambridge Practice</span>
+        <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
+            href="tel:+8801314078510">+880 1314078510</a></span>
+        <span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top"
+            onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">&uarr; Top</a></span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="linking-words-detail-view" class="view-screen">
+    <header class="roadmap-global-nav">
+      <div class="wrap roadmap-nav-wrap">
+        <div class="roadmap-nav-left">
+          <button type="button" class="roadmap-nav-back-btn"
+            onclick="window.ieltsApp.goBackOneStep('card-writing-skills-home'); return false;">
+            <span>&larr; All 10 Chapters</span>
+          </button>
+        </div>
+        <div class="roadmap-nav-center" style="border:none; background:transparent; padding:0;">
+          <span id="lw-detail-nav-title" style="font-weight:800; color:#0f172a; font-size:0.95rem;">Chapter 1 &middot; Adding a point</span>
+        </div>
+        <div class="roadmap-nav-right" style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="roadmap-nav-back-btn" id="lw-prev-btn">&larr; Prev</button>
+          <button type="button" class="roadmap-nav-back-btn" id="lw-mark-btn">&#10003; Mark Done</button>
+          <button type="button" class="roadmap-nav-start-btn" id="lw-next-btn">Next &rarr;</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="lw-sheet-host" class="esb-sheet-host band-55"></div>
+
+    <footer class="app-global-footer">
+      <div class="wrap">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+          &nbsp;Authentic Cambridge Practice</span>
+        <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
+            href="tel:+8801314078510">+880 1314078510</a></span>
+        <span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top"
+            onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">&uarr; Top</a></span>
+      </div>
+    </footer>
+  </div>
+
   <!-- Vocabulary Day Task Modal -->
   <div id="vocab-day-modal" class="modal-overlay" style="display:none;"
     onclick="if(event.target===this) window.ieltsApp.closeVocabModal()">
@@ -3130,19 +3243,19 @@
   <script src="js/writing_data.js?v=1793785505936"></script>
   <script src="js/task1_figures.js?v=1793785505936"></script>
   <script src="js/listening_data.js?v=1793785505936"></script>
-  <script src="js/shadowing_data.js?v=1793785505936"></script>
   <script src="js/media_data.js?v=1793785505936"></script>
   <script src="js/vocabulary_data.js?v=1793785505936"></script>
   <script src="js/grammar_data.js?v=1794367692615"></script>
   <script src="js/reading_trainer_data.js?v=1794468800000"></script>
-  <script src="js/reading_trainer.js?v=20261206b"></script>
+  <script src="js/reading_trainer.js?v=20261212d"></script>
   <script src="js/pre_ielts_lessons.js?v=2026111605"></script>
-  <script src="js/pre_ielts.js?v=20261206b"></script>
-  <script src="js/study_abroad.js?v=20261206b"></script>
-  <script src="js/reading_exam_trainer.js?v=1795412000000"></script>
+  <script src="js/pre_ielts.js?v=20261212a"></script>
+  <script src="js/study_abroad.js?v=20261212a"></script>
+  <script src="js/reading_exam_trainer.js?v=20261212a"></script>
   <script src="js/listening_trainer.js?v=2026112201"></script>
   <script src="js/essay_skill_builder_data.js?v=1"></script>
-  <script src="js/app.js?v=20261206b"></script>
+  <script src="js/linking_words_data.js?v=20261212a"></script>
+  <script src="js/app.js?v=20261212l"></script>
   <script src="js/writing_practice.js?v=2026111809"></script>
 
   <!-- ========================================================================
