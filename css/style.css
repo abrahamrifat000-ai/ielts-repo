@@ -21654,3 +21654,202 @@ body #ielts-practice-view main.wrap.hm-theme-wrap {
     grid-template-columns: 1fr;
   }
 }
+
+/* ========================================================================
+   10 SENTENCE FORMULAS DETAIL VIEW (#lw-sheet-host .sf-book)
+   ======================================================================== */
+#lw-sheet-host main.sheet.sf-book {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --muted: #666666;
+  --navy: #1F3864;
+  --blue: #2F5496;
+  --red: #E00000;
+  --box: #FDECEC;
+  --rule: #cccccc;
+  --piece: #EEF2FA;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+#lw-sheet-host.esb-dark main.sheet.sf-book {
+  --bg: #16181d;
+  --text: #e8e8e8;
+  --muted: #9aa0aa;
+  --navy: #9db8ee;
+  --blue: #8fb0f0;
+  --red: #ff6b6b;
+  --box: #2b1d1f;
+  --rule: #444444;
+  --piece: #252b38;
+}
+
+#lw-sheet-host .sf-book-title {
+  color: var(--navy);
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-align: center;
+  margin: 22px 0 4px;
+}
+
+#lw-sheet-host .sf-book-sub {
+  text-align: center;
+  color: var(--blue);
+  font-size: 1.3rem;
+  margin: 0 0 6px;
+}
+
+#lw-sheet-host .sf-book-tag {
+  text-align: center;
+  color: var(--muted);
+  border-bottom: 2px solid var(--blue);
+  padding-bottom: 18px;
+  margin: 0 0 22px;
+}
+
+#lw-sheet-host .sf-how-book {
+  margin: 0 0 24px;
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+#lw-sheet-host .sf-how-book summary {
+  cursor: pointer;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+#lw-sheet-host .sf-how-book ol {
+  margin: 10px 0 4px;
+  padding-left: 24px;
+}
+
+#lw-sheet-host .sf-how-book a {
+  color: var(--blue);
+}
+
+#lw-sheet-host .sf-formula-sec {
+  border-top: 3px solid var(--rule);
+  margin-top: 18px;
+  padding-top: 24px;
+}
+
+#lw-sheet-host .sf-book h2 {
+  color: var(--navy);
+  font-size: 1.6rem;
+  margin: 0 0 12px;
+}
+
+#lw-sheet-host .sf-book h3 {
+  color: var(--blue);
+  font-size: 1.15rem;
+  margin: 26px 0 8px;
+}
+
+#lw-sheet-host .sf-book .r {
+  color: var(--red);
+  font-weight: bold;
+}
+
+#lw-sheet-host .sf-box {
+  background: var(--box);
+  border: 1px solid var(--red);
+  border-radius: 4px;
+  padding: 10px 16px;
+}
+
+#lw-sheet-host .sf-box p {
+  margin: 4px 0;
+}
+
+#lw-sheet-host .sf-book ol {
+  padding-left: 28px;
+}
+
+#lw-sheet-host .sf-ex-list li,
+#lw-sheet-host .sf-prac-list li {
+  margin-bottom: 12px;
+}
+
+#lw-sheet-host .sf-hint {
+  color: var(--muted);
+  font-style: italic;
+}
+
+#lw-sheet-host .sf-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#lw-sheet-host .sf-piece {
+  background: var(--piece);
+  color: var(--text);
+  border: 1px solid rgba(47, 84, 150, 0.2);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.95em;
+  cursor: pointer;
+}
+
+#lw-sheet-host .sf-piece:hover {
+  border-color: var(--blue);
+}
+
+#lw-sheet-host .sf-piece.used {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+#lw-sheet-host .sf-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+#lw-sheet-host .sf-answer-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-bottom: 1px dotted var(--muted);
+  height: 34px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  padding: 2px 4px;
+}
+
+#lw-sheet-host .sf-answer-input:focus {
+  outline: none;
+  border-bottom: 2px solid var(--blue);
+}
+
+#lw-sheet-host .sf-clear-btn {
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 4px;
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+#lw-sheet-host .sf-clear-btn:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+#lw-sheet-host .sf-key {
+  border-top: 3px solid var(--rule);
+  margin-top: 48px;
+  padding-top: 24px;
+}
+
+#lw-sheet-host .sf-key ol {
+  font-size: 0.95rem;
+}

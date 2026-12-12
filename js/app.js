@@ -6681,23 +6681,24 @@
     const structHtml = (f.structures || []).map(function (st) { return '<p>' + st + '</p>'; }).join('');
     const howHtml = (f.howToUse || []).map(function (h) { return '<li>' + escEsb(h) + '</li>'; }).join('');
     const exHtml = (f.examples || []).map(function (ex) { return '<li>' + ex + '</li>'; }).join('');
-    const pracHtml = (f.practice || []).map(function (pr, idx) {
+    const pracHtml = (f.practice || []).map(function (pr) {
       const chips = (pr.pieces || []).map(function (pc) {
-        return '<button type="button" class="sf-piece" data-piece="' + escEsb(pc) + '">' + escEsb(pc) + '</button>';
+        return '<button type="button" class="piece sf-piece" data-piece="' + escEsb(pc) + '">' + escEsb(pc) + '</button>';
       }).join('');
       return '<li>' +
-        '<div class="sf-pieces">' + chips + '</div>' +
-        '<input type="text" class="sf-answer-input" placeholder="Click pieces above or type your full sentence here...">' +
-        '<details><summary>Show Answer</summary><p>' + pr.answer + '</p></details>' +
+        '<div class="pieces sf-pieces">' + chips + '</div>' +
+        '<div class="sf-input-row">' +
+          '<input type="text" class="sf-answer-input" placeholder="Click pieces or write the full sentence here...">' +
+          '<button type="button" class="sf-clear-btn">Clear</button>' +
+        '</div>' +
         '</li>';
+    }).join('');
+    const keyHtml = (f.practice || []).map(function (pr) {
+      return '<li>' + pr.answer + '</li>';
     }).join('');
 
     host.innerHTML =
-      '<main class="sheet" style="font-size:' + lwFontSize + 'px;">' +
-        '<header style="border-bottom:2px solid #0e332d; padding-bottom:16px; margin-bottom:20px;">' +
-          '<p style="margin:0 0 6px; font-size:0.8rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:#8c1c2b;">10 Sentence Formulas &middot; Band 7.5 to 8</p>' +
-          '<h1 style="margin:0 0 6px; font-size:1.9rem; font-weight:800; color:#0e332d;">Formula ' + f.num + ': ' + escEsb(f.title) + '</h1>' +
-        '</header>' +
+      '<main class="sheet sf-book" style="font-size:' + lwFontSize + 'px;">' +
         '<div class="esb-toolbar">' +
           '<button type="button" id="lw-tStart">Start timer</button>' +
           '<span class="esb-timer" id="lw-clock">' + fmtLwTime(lwTimerSec) + '</span>' +
@@ -6707,11 +6708,35 @@
           '<button type="button" id="lw-fsUp" title="Bigger text">A+</button>' +
           '<button type="button" id="lw-theme">Dark / Light</button>' +
         '</div>' +
-        '<section><h2>Structure</h2><div class="sf-box">' + structHtml + '</div></section>' +
-        '<section><h2>What does it mean? (A1&ndash;A2)</h2><p style="line-height:1.65;">' + escEsb(f.meaning) + '</p></section>' +
-        '<section><h2>How to use it</h2><ol class="lw-rules">' + howHtml + '</ol></section>' +
-        '<section><h2>10 Examples</h2><ol class="sf-ex-list">' + exHtml + '</ol></section>' +
-        '<section><h2>Practice ' + f.num + ': Put the pieces in order</h2><p style="color:#475569; font-style:italic; margin-top:0;">Click pieces to build the sentence or type directly, then open Show Answer to check.</p><ol class="sf-prac-list">' + pracHtml + '</ol></section>' +
+        '<h1 class="sf-book-title">10 Sentence Formulas</h1>' +
+        '<p class="sf-book-sub">for IELTS Writing Band 7.5 to 8</p>' +
+        '<p class="sf-book-tag">Long, correct sentences. Structure, meaning, examples and practice.</p>' +
+        '<details class="sf-how-book"><summary>How to use this book</summary><ol>' +
+          '<li>Read the formula and the meaning. The explanation uses simple English (A1-A2).</li>' +
+          '<li>Read the 10 examples. The <span class="r">red words</span> are the formula. Copy the shape, not the topic.</li>' +
+          '<li>Do the practice. Put the pieces in the right order and write the full sentence on the line.</li>' +
+          '<li>Check your answers in the <a href="#sf-answer-key">Answer key</a> at the bottom.</li>' +
+          '<li>In your essay, use one or two formulas in each paragraph. Do not use all of them in one paragraph.</li>' +
+        '</ol></details>' +
+        '<section class="sf-formula-sec">' +
+          '<h2>Formula ' + f.num + ': ' + escEsb(f.title) + '</h2>' +
+          '<h3>Structure</h3>' +
+          '<div class="sf-box">' + structHtml + '</div>' +
+          '<h3>What does it mean? (A1-A2)</h3>' +
+          '<p>' + escEsb(f.meaning) + '</p>' +
+          '<h3>How to use it</h3>' +
+          '<ol>' + howHtml + '</ol>' +
+          '<h3>10 examples</h3>' +
+          '<ol class="sf-ex-list">' + exHtml + '</ol>' +
+          '<h3>Practice ' + f.num + ': put the pieces in order</h3>' +
+          '<p class="sf-hint">Use the formula. Join the pieces to make one long sentence. Start with a capital letter and end with a full stop.</p>' +
+          '<ol class="sf-prac-list">' + pracHtml + '</ol>' +
+        '</section>' +
+        '<section class="sf-key" id="sf-answer-key">' +
+          '<h2>Answer key</h2>' +
+          '<h3>Practice ' + f.num + '</h3>' +
+          '<ol>' + keyHtml + '</ol>' +
+        '</section>' +
       '</main>';
 
     host.querySelectorAll('.sf-piece').forEach(function (btn) {
@@ -6721,6 +6746,17 @@
         if (!input) return;
         const val = btn.getAttribute('data-piece') || '';
         input.value = input.value ? (input.value.trim() + ' ' + val) : (val.charAt(0).toUpperCase() + val.slice(1));
+        btn.classList.add('used');
+      });
+    });
+
+    host.querySelectorAll('.sf-clear-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const li = btn.closest('li');
+        if (!li) return;
+        const input = li.querySelector('.sf-answer-input');
+        if (input) input.value = '';
+        li.querySelectorAll('.sf-piece.used').forEach(function (p) { p.classList.remove('used'); });
       });
     });
 
