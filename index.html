@@ -13,11 +13,11 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261212ac">
+  <link rel="stylesheet" href="css/style.css?v=20261212bf">
 
   <link rel="stylesheet" href="css/listening_trainer.css?v=2026112201">
   <link rel="stylesheet" href="css/reading_exam_trainer.css?v=1795412000000">
-  <link rel="stylesheet" href="css/reading_trainer.css?v=1796294372074">
+  <link rel="stylesheet" href="css/reading_trainer.css?v=20261212e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -460,21 +460,50 @@
       </div>
       <div class="header-actions">
         <span
-          style="background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; font-weight:700; font-size:0.82rem; padding:6px 14px; border-radius:999px; display:inline-flex; align-items:center; gap:6px;">
+          style="background:#0e332d; color:#ffffff; border:1px solid #0e332d; font-weight:700; font-size:0.82rem; padding:6px 14px; border-radius:999px; display:inline-flex; align-items:center; gap:6px;">
           3 Official Practice Portals
         </span>
       </div>
     </header>
 
     <main class="wrap hm-theme-wrap">
-      <section class="hm-theme-hero">
-        <span class="hm-theme-pill">Online Practice Portals</span>
-        <h1>IELTS Online Practice Portals</h1>
-        <p>Hand-picked world-class IELTS online practice platforms. Choose your target portal to practice full
-          Cambridge-standard mock tests, sectional mini-tests, and interactive skill modules.</p>
+      <section class="pph-hero" id="portals-hero">
+        <div class="pph-in">
+          <div class="pph-top">
+            <div>
+              <span class="pph-pill"><i></i>Online Practice Portals</span>
+              <h1>IELTS Online <em>Practice Portals</em></h1>
+              <p class="pph-lead">Hand-picked world-class IELTS online practice platforms. Choose your target portal to practice full Cambridge-standard mock tests, sectional mini-tests, and interactive skill modules.</p>
+              <a class="pph-start" href="#practice-portals-grid"
+                onclick="const el=document.getElementById('practice-portals-grid'); if(el) el.scrollIntoView({behavior:'smooth'}); return false;">Choose a Portal &rarr;</a>
+            </div>
+
+            <div class="pph-scene" aria-hidden="true">
+              <div class="pph-glow"></div>
+              <i class="pph-ring"></i><i class="pph-ring"></i><i class="pph-ring"></i>
+              <i class="pph-orb pph-o1"></i><i class="pph-orb pph-o2"></i>
+
+              <div class="pph-screen">
+                <div class="pph-bar-top"><span><i></i><i></i><i></i></span><b>CAMBRIDGE MOCK</b></div>
+                <div class="pph-rows">
+                  <div><span>Reading</span><u></u></div>
+                  <div><span>Listening</span><u></u></div>
+                  <div><span>Writing</span><u></u></div>
+                  <div><span>Speaking</span><u></u></div>
+                </div>
+              </div>
+
+              <span class="pph-chip c1">Engnovate</span>
+              <span class="pph-chip c2">Mini-IELTS</span>
+              <span class="pph-chip c3">Jump Into</span>
+              <div class="pph-timer"><b>8.5</b></div>
+              <div class="pph-score"><small>Mock Suite</small><b>3 Official Portals</b></div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <div class="hm-theme-grid cols-3">
+      <div class="hm-theme-grid cols-3" id="practice-portals-grid">
         <a href="https://engnovate.com/ielts-tests/" target="_blank" rel="noopener noreferrer" class="hm-theme-card">
           <div class="hm-theme-card-top">
             <span class="hm-theme-ico">
@@ -866,7 +895,6 @@
           passages built on the 12 reading paragraph structures — each with 4 paragraphs (A–D), a Structure Map, A1–A2
           summaries, and an 8-word vocabulary table with Bangla meanings &amp; synonyms.</p>
       </div>
-      <div id="rs-guide-panel" class="rs-guide-panel" style="display:none;"></div>
       <div class="plan" style="padding:12px 0 40px;">
         <div class="grid">
           <div class="tracker" id="reading-skills-selection-grid"></div>
@@ -880,6 +908,34 @@
           </div>
         </div>
       </div>
+    </main>
+
+    <footer class="app-global-footer">
+      <div class="wrap">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+          &nbsp;Authentic Cambridge Practice</span>
+        <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
+            href="tel:+8801314078510">+880 1314078510</a></span>
+        <span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top"
+            onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">&uarr; Top</a></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       1C-2. READING SKILLS GUIDE VIEW (#reading-skills-guide-view)
+       ======================================================================== -->
+  <div id="reading-skills-guide-view" class="view-screen">
+    <header class="reader-header">
+      <div class="reader-header-left">
+        <button class="home-nav-btn"
+          onclick="window.ieltsApp.goBackOneStep('card-reading-skills-home'); return false;"><span>&larr;
+            Back</span></button>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding-top:104px; padding-bottom:60px;">
+      <div id="rs-guide-panel" class="rs-guide-panel"></div>
     </main>
 
     <footer class="app-global-footer">
@@ -1047,8 +1103,6 @@
           </div>
         </header>
 
-        <h2 class="wh-section-title">Start here</h2>
-        <p class="wh-section-sub">Practise first, then compare with the Band 9 libraries.</p>
         <section class="wh-grid2">
           <div class="wh-card" onclick="window.ieltsApp.showWritingPracticeView()" role="button" tabindex="0">
             <div class="wh-card-head">
@@ -1104,8 +1158,6 @@
           </div>
         </section>
 
-        <h2 class="wh-section-title">Video tutorials</h2>
-        <p class="wh-section-sub">Official playlists, opened on YouTube in a new tab.</p>
         <section class="wh-grid2">
           <a class="wh-card" href="https://www.youtube.com/playlist?list=PLWWR_9t3vo3PpGvGoD8CNpzpyrsJ133DF"
             target="_blank" rel="noopener noreferrer">
@@ -1127,19 +1179,6 @@
             <p>How to describe charts, processes and maps with the right language.</p>
             <span class="wh-btn ghost">Open playlist &#8599;</span>
           </a>
-        </section>
-
-        <h2 class="wh-section-title">How your writing is scored</h2>
-        <p class="wh-section-sub">Examiners give four equal scores and average them.</p>
-        <section class="wh-crit">
-          <div class="wh-c"><b>Task Response</b><span>Answer every part of the question with clear, developed
-              ideas.</span></div>
-          <div class="wh-c"><b>Coherence and Cohesion</b><span>Organise paragraphs logically and link ideas
-              smoothly.</span></div>
-          <div class="wh-c"><b>Lexical Resource</b><span>Use a wide, precise range of vocabulary with few errors.</span>
-          </div>
-          <div class="wh-c"><b>Grammatical Range and Accuracy</b><span>Mix simple and complex sentences and keep them
-              accurate.</span></div>
         </section>
       </div>
 
@@ -1610,8 +1649,6 @@
             onclick="const el=document.getElementById('lh-practice'); if(el) el.scrollIntoView({behavior:'smooth'}); return false;">Short Practice</a>
           <a href="#lh-sections" class="roadmap-nav-link"
             onclick="const el=document.getElementById('lh-sections'); if(el) el.scrollIntoView({behavior:'smooth'}); return false;">4 Test Sections</a>
-          <a href="#listening-mocks" class="roadmap-nav-link"
-            onclick="window.ieltsApp.showRealListeningListView(); return false;">8 Mock Tests</a>
           <a href="#podcasts" class="roadmap-nav-link"
             onclick="window.ieltsApp.showPodcastView(); return false;">Podcasts</a>
         </nav>
@@ -1625,85 +1662,100 @@
     </header>
     <div class="lh-wrap">
 
-      <header class="lh-head">
-        <h1>IELTS Listening practice</h1>
-        <p>Real exam-style audio, quick daily drills and natural English podcasts. Start with the full tests, then keep
-          your ears sharp every day.</p>
-      </header>
+      <section class="lph-hero" id="listening-hero">
+        <div class="lph-in">
+          <div class="lph-top">
+            <div>
+              <span class="lph-pill"><i></i>Official CD-IELTS &middot; Real Exam Audio</span>
+              <h1>IELTS Listening <em>Practice Hub</em></h1>
+              <p class="lph-lead">Real exam-style audio, quick daily drills and natural English podcasts. Start with the full tests, then keep your ears sharp every day.</p>
+              <a class="lph-start" href="https://www.youtube.com/playlist?list=PLk3JH4jmmxumS9wmzJUphY2OdlMrDVOMn" target="_blank" rel="noopener noreferrer">Start Listening Test &rarr;</a>
+            </div>
 
-      <section class="lh-player" id="lh-masterclass">
-        <div>
-          <span class="lh-badge">Start here</span>
-          <h2>IELTS Listening Masterclass</h2>
-          <p>Complete exam-style listening tests with real audio, plus the techniques that raise your score on every
-            question type.</p>
-          <a class="lh-go"
-            href="https://www.youtube.com/watch?v=gPbCBMJ4mNU&list=PLN7JCIFfqazA4hcj4fTTYyhrdXcTadpf-&index=1"
-            target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24">
-              <path d="M7 4l13 8-13 8z" />
-            </svg> Play on YouTube
-          </a>
-        </div>
-        <div class="lh-disc" aria-hidden="true">
-          <div class="lh-eq"><i></i><i></i><i></i><i></i></div>
+            <div class="lph-scene" aria-hidden="true">
+              <div class="lph-glow"></div>
+              <i class="lph-ring"></i><i class="lph-ring"></i><i class="lph-ring"></i>
+              <i class="lph-orb lph-o1"></i><i class="lph-orb lph-o2"></i>
+
+              <div class="lph-hp">
+                <div class="lph-wave l" id="lph-wl"></div>
+                <div class="lph-band"></div>
+                <div class="lph-cup l"></div>
+                <div class="lph-cup r"></div>
+                <div class="lph-wave r" id="lph-wr"></div>
+              </div>
+
+              <span class="lph-chip c1">Form completion</span>
+              <span class="lph-chip c2">Map labelling</span>
+              <span class="lph-chip c3">Band 8.5</span>
+              <div class="lph-timer"><b>30&prime;</b></div>
+
+              <div class="lph-player">
+                <small><span>Section 1 &middot; Official Audio</span><span>02:41 / 07:30</span></small>
+                <div class="lph-pl"><span class="lph-play"></span><div class="lph-eq" id="lph-eq"></div></div>
+                <div class="lph-prog"><u></u></div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
+      <script>
+        (function(){
+          function bars(id,n,cls,min,max){
+            var el=document.getElementById(id);
+            if(!el || el.children.length) return;
+            for(var i=0;i<n;i++){
+              var b=document.createElement(cls);
+              var h=min+Math.round(Math.abs(Math.sin(i*1.7))*(max-min));
+              b.style.height=h+'px';
+              b.style.animationDelay=(-(i*0.13)%1.1).toFixed(2)+'s';
+              b.style.animationDuration=(0.8+(i%4)*0.18).toFixed(2)+'s';
+              el.appendChild(b);
+            }
+          }
+          bars('lph-eq',22,'i',10,32);
+          bars('lph-wl',4,'b',14,50);
+          bars('lph-wr',4,'b',14,50);
+        })();
+      </script>
 
-      <h2 class="lh-title" id="lh-practice">More ways to practise</h2>
-      <div class="lh-rows">
-        <a class="lh-row" href="https://www.youtube.com/playlist?list=PLk3JH4jmmxumS9wmzJUphY2OdlMrDVOMn"
-          target="_blank" rel="noopener">
-          <span class="lh-ico"><svg viewBox="0 0 24 24">
-              <circle cx="12" cy="13" r="8" />
-              <path d="M12 9v4l2.5 2.5" />
-              <path d="M9 2h6" />
-            </svg></span>
-          <span class="lh-txt">
-            <h3>IELTS Listening Short Practice</h3>
-            <p>Short sets you can finish in a few minutes, good for a daily habit.</p>
-          </span>
-          <span class="lh-open">Open playlist &#8599;</span>
+      <div class="lh-d5-grid" id="lh-playlists">
+        <a class="d5" href="https://www.youtube.com/watch?v=gPbCBMJ4mNU&list=PLN7JCIFfqazA4hcj4fTTYyhrdXcTadpf-&index=1" target="_blank" rel="noopener noreferrer">
+          <div class="tp"><span>YOUTUBE PLAYLIST</span><span class="d5-tag">TRACK 01</span></div>
+          <h4>Masterclass</h4>
+          <div class="rt">Exam-style tests &amp; techniques</div>
+          <div class="tear" aria-hidden="true"></div>
+          <div class="bt">
+            <div><span>FORMAT</span><b>Full Tests</b></div>
+            <div><span>AUDIO</span><b>Real Exam</b></div>
+            <div><span>PLAYLIST</span><b class="d5-go">Play &#8599;</b></div>
+          </div>
         </a>
-        <a class="lh-row"
-          href="https://www.youtube.com/watch?v=N5gocgpPcDY&list=PLWGlj_fu3FFS1mlVrVCOqMosHL3fOx63-&index=1"
-          target="_blank" rel="noopener">
-          <span class="lh-ico"><svg viewBox="0 0 24 24">
-              <rect x="9" y="2" width="6" height="12" rx="3" />
-              <path d="M5 11a7 7 0 0 0 14 0" />
-              <path d="M12 18v4" />
-            </svg></span>
-          <span class="lh-txt">
-            <h3>Similar IELTS Listening Podcast</h3>
-            <p>Natural talks that train your ear for accents, speed and academic words.</p>
-          </span>
-          <span class="lh-open">Open playlist &#8599;</span>
+
+        <a class="d5" href="https://www.youtube.com/playlist?list=PLk3JH4jmmxumS9wmzJUphY2OdlMrDVOMn" target="_blank" rel="noopener noreferrer">
+          <div class="tp"><span>YOUTUBE PLAYLIST</span><span class="d5-tag">TRACK 02</span></div>
+          <h4>Short Practice</h4>
+          <div class="rt">Quick sets for a daily habit</div>
+          <div class="tear" aria-hidden="true"></div>
+          <div class="bt">
+            <div><span>FORMAT</span><b>Mini Sets</b></div>
+            <div><span>HABIT</span><b>Daily</b></div>
+            <div><span>PLAYLIST</span><b class="d5-go">Open &#8599;</b></div>
+          </div>
+        </a>
+
+        <a class="d5" href="https://www.youtube.com/watch?v=N5gocgpPcDY&list=PLWGlj_fu3FFS1mlVrVCOqMosHL3fOx63-&index=1" target="_blank" rel="noopener noreferrer">
+          <div class="tp"><span>YOUTUBE PLAYLIST</span><span class="d5-tag">TRACK 03</span></div>
+          <h4>Podcast</h4>
+          <div class="rt">Natural talks for accents &amp; speed</div>
+          <div class="tear" aria-hidden="true"></div>
+          <div class="bt">
+            <div><span>FORMAT</span><b>Podcast</b></div>
+            <div><span>FOCUS</span><b>Accents</b></div>
+            <div><span>PLAYLIST</span><b class="d5-go">Listen &#8599;</b></div>
+          </div>
         </a>
       </div>
-
-      <h2 class="lh-title" id="lh-sections">The four sections of the test</h2>
-      <div class="lh-steps">
-        <div class="lh-step">
-          <div class="lh-dot">1</div><b>Section 1</b><span>Everyday conversation between two people</span>
-        </div>
-        <div class="lh-step">
-          <div class="lh-dot">2</div><b>Section 2</b><span>One person talking about a social topic</span>
-        </div>
-        <div class="lh-step">
-          <div class="lh-dot">3</div><b>Section 3</b><span>Students discussing an academic task</span>
-        </div>
-        <div class="lh-step">
-          <div class="lh-dot">4</div><b>Section 4</b><span>A university-style lecture</span>
-        </div>
-      </div>
-
-      <h2 class="lh-title">Habits that raise your score</h2>
-      <ul class="lh-tips">
-        <li><span><b>Read first.</b> Use the pause to read the questions and underline keywords.</span></li>
-        <li><span><b>Listen once.</b> The real test plays the audio one time only.</span></li>
-        <li><span><b>Check spelling.</b> Watch plurals, capital letters and word limits.</span></li>
-        <li><span><b>Review mistakes.</b> Replay with the script and note every missed word.</span></li>
-      </ul>
     </div>
 
     <footer class="app-global-footer">
@@ -2158,67 +2210,82 @@
     </header>
 
     <main class="qt-wrap">
-      <div class="qt-sec-head">
-        <span class="qt-eyebrow">Speaking &amp; Fluency</span>
-        <h1>Speaking &amp; Shadowing Studio</h1>
-        <p>Repeat simultaneously after native speakers to build muscle memory, natural rhythm and Band 7+ fluency.</p>
-      </div>
+      <section class="sph-hero" id="speaking-hero">
+        <div class="sph-in">
+          <div class="sph-top">
+            <div>
+              <span class="sph-pill"><i></i>Speaking &amp; Fluency</span>
+              <h1>IELTS Speaking <em>&amp; Shadowing Studio</em></h1>
+              <p class="sph-lead">Repeat simultaneously after native speakers to build muscle memory, natural rhythm and Band 7+ fluency.</p>
+              <a class="sph-start" href="#media-card-speaking"
+                onclick="const el=document.getElementById('media-card-speaking')||document.querySelector('#shadowing-view .qt-grid'); if(el) el.scrollIntoView({behavior:'smooth'}); return false;">Start Speaking Practice &rarr;</a>
+            </div>
 
-      <div class="qt-grid">
-        <a href="https://www.youtube.com/playlist?list=PLwCBmbp7i_KsCOSAcPDL-P0ocHzmlAySG" target="_blank"
-          rel="noopener noreferrer" class="qt-card media-launch-card" id="media-card-shadowing">
-          <div class="qt-top">
-            <span class="qt-quote">&ldquo;</span>
-            <h3>English Shadowing Practice</h3>
-            <div class="qt-dots">&bull;&bull;&bull;</div>
-            <div class="qt-line"><span></span><i class="qt-ring">1x</i></div>
-            <div class="qt-kicker">FLUENCY &amp; PRONUNCIATION</div>
-            <p>Short daily shadowing drills for natural stress, intonation and connected speech.</p>
-            <div class="qt-by"><strong>Shadowing Studio</strong><span>YouTube Playlist</span></div>
+            <div class="sph-scene" aria-hidden="true">
+              <div class="sph-glow"></div>
+              <i class="sph-ring"></i><i class="sph-ring"></i><i class="sph-ring"></i>
+              <i class="sph-orb sph-o1"></i><i class="sph-orb sph-o2"></i>
+
+              <div class="sph-mic">
+                <div class="sph-head"></div>
+                <div class="sph-holder"></div>
+                <div class="sph-stem"></div>
+                <div class="sph-base"></div>
+              </div>
+
+              <div class="sph-bub b1"><small>Examiner</small>Tell me about a time you helped someone.</div>
+              <div class="sph-bub b2"><small>You</small>Well, last month a friend asked me to&hellip;</div>
+              <div class="sph-rec"><i></i>REC 01:42<span class="sph-w" id="sph-w"></span></div>
+
+              <div class="sph-cue">
+                <h5>Part 2 &middot; Cue card</h5>
+                <p>Describe a book you enjoyed reading.</p>
+                <span style="width:92%"></span><span style="width:70%"></span>
+              </div>
+              <span class="sph-chip">Band 7.5+</span>
+              <div class="sph-timer"><b>14&prime;</b></div>
+            </div>
           </div>
-          <div class="qt-foot">
-            <span class="qt-pill">Daily Drill</span>
-            <span class="qt-icons" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-              </svg>
-              <svg viewBox="0 0 24 24">
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z" />
-              </svg>
-            </span>
-            <span class="qt-play" aria-hidden="true"><svg viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z" />
-              </svg></span>
+        </div>
+      </section>
+      <script>
+        (function(){
+          var w=document.getElementById('sph-w');
+          if(!w || w.children.length) return;
+          for(var i=0;i<5;i++){
+            var b=document.createElement('b');
+            b.style.height=(6+Math.round(Math.abs(Math.sin(i*1.9))*8))+'px';
+            b.style.animationDelay=(-i*0.17).toFixed(2)+'s';
+            b.style.animationDuration=(0.7+(i%3)*0.2).toFixed(2)+'s';
+            w.appendChild(b);
+          }
+        })();
+      </script>
+
+      <div class="lh-d5-grid sp-d5-grid" id="speaking-cards-grid">
+        <a href="https://www.youtube.com/playlist?list=PLwCBmbp7i_KsCOSAcPDL-P0ocHzmlAySG" target="_blank"
+          rel="noopener noreferrer" class="d5" id="media-card-shadowing">
+          <div class="tp"><span>YOUTUBE PLAYLIST</span><span class="d5-tag">TRACK 01</span></div>
+          <h4>Shadowing</h4>
+          <div class="rt">Daily drills for stress, intonation &amp; flow</div>
+          <div class="tear" aria-hidden="true"></div>
+          <div class="bt">
+            <div><span>FORMAT</span><b>Daily Drill</b></div>
+            <div><span>SPEED</span><b>1x Native</b></div>
+            <div><span>PLAYLIST</span><b class="d5-go">Play &#8599;</b></div>
           </div>
         </a>
 
         <a href="https://www.youtube.com/playlist?list=PLWWR_9t3vo3OtrmF3BV0CUDTBs83i4iAo" target="_blank"
-          rel="noopener noreferrer" class="qt-card qt-card-alt media-launch-card" id="media-card-speaking">
-          <div class="qt-top">
-            <span class="qt-quote">&ldquo;</span>
-            <h3>IELTS Speaking Practice</h3>
-            <div class="qt-dots">&bull;&bull;&bull;</div>
-            <div class="qt-line"><span></span><i class="qt-ring">8.5</i></div>
-            <div class="qt-kicker">PARTS 1, 2 &amp; 3</div>
-            <p>Real Band 7.5&ndash;9.0 speaking samples, cue card structures and follow-up answers.</p>
-            <div class="qt-by"><strong>IELTS Speaking</strong><span>YouTube Playlist</span></div>
-          </div>
-          <div class="qt-foot">
-            <span class="qt-pill">Band 7.5+</span>
-            <span class="qt-icons" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-              </svg>
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 3" />
-              </svg>
-            </span>
-            <span class="qt-play" aria-hidden="true"><svg viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z" />
-              </svg></span>
+          rel="noopener noreferrer" class="d5" id="media-card-speaking">
+          <div class="tp"><span>YOUTUBE PLAYLIST</span><span class="d5-tag">TRACK 02</span></div>
+          <h4>IELTS Speaking</h4>
+          <div class="rt">Band 7.5&ndash;9.0 samples &amp; cue cards</div>
+          <div class="tear" aria-hidden="true"></div>
+          <div class="bt">
+            <div><span>PARTS</span><b>1, 2 &amp; 3</b></div>
+            <div><span>TARGET</span><b>Band 7.5+</b></div>
+            <div><span>PLAYLIST</span><b class="d5-go">Open &#8599;</b></div>
           </div>
         </a>
       </div>
@@ -2256,68 +2323,99 @@
     </header>
 
     <main class="qt-wrap">
-      <div class="qt-sec-head">
-        <span class="qt-eyebrow">Active Listening &amp; Immersion</span>
-        <h1>BBC 6 Minute &amp; TED Talks</h1>
-        <p>Train your ear for British and international accents while absorbing natural academic vocabulary.</p>
-      </div>
+      <section class="sph-hero pdh-hero" id="podcast-hero">
+        <div class="sph-in">
+          <div class="sph-top">
+            <div>
+              <span class="sph-pill"><i></i>Active Listening &amp; Immersion</span>
+              <h1>BBC 6 Minute <em>&amp; TED Talks</em></h1>
+              <p class="sph-lead">Train your ear for British and international accents while absorbing natural academic vocabulary.</p>
+              <a class="sph-start" href="#podcast-cards-grid"
+                onclick="const el=document.getElementById('podcast-cards-grid'); if(el) el.scrollIntoView({behavior:'smooth'}); return false;">Start Listening Now &rarr;</a>
+            </div>
 
-      <div class="qt-grid">
-        <a href="https://www.youtube.com/playlist?list=PLcetZ6gSk96-FECmH9l7Vlx5VDigvgZpt" target="_blank"
-          rel="noopener noreferrer" class="qt-card media-launch-card" id="media-card-bbc">
-          <div class="qt-top">
-            <span class="qt-quote">&ldquo;</span>
-            <h3>BBC 6 Minute English</h3>
-            <div class="qt-dots">&bull;&bull;&bull;</div>
-            <div class="qt-line"><span></span><i class="qt-ring">06m</i></div>
-            <div class="qt-kicker">BRITISH ENGLISH</div>
-            <p>Bite-sized 6-minute discussions with clear explanations of everyday idioms and vocabulary.</p>
-            <div class="qt-by"><strong>BBC Learning</strong><span>YouTube Playlist</span></div>
+            <div class="sph-scene pdh-scene" aria-hidden="true">
+              <div class="sph-glow"></div>
+              <i class="sph-ring"></i><i class="sph-ring"></i><i class="sph-ring"></i>
+              <i class="sph-orb sph-o1"></i><i class="sph-orb sph-o2"></i>
+
+              <div class="pdh-deck">
+                <div class="pdh-badge"><span>ON AIR</span><b>BBC &amp; TED</b></div>
+                <div class="pdh-wave" id="pdh-w"></div>
+                <div class="pdh-meta"><span>Natural Speed</span><span>HD Audio</span></div>
+              </div>
+
+              <div class="sph-bub b1"><small>BBC 6 Minute</small>Everyday idioms &amp; clear British pronunciation.</div>
+              <div class="sph-bub b2"><small>TED Talks</small>Academic lectures ideal for Listening Section 4.</div>
+              <div class="sph-rec"><i></i>ON AIR<span class="sph-w" id="pdh-rec-w"></span></div>
+
+              <span class="sph-chip">Band 8.0+</span>
+              <div class="sph-timer"><b>06&prime;</b></div>
+            </div>
           </div>
-          <div class="qt-foot">
-            <span class="qt-pill">06:00</span>
-            <span class="qt-icons" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
+        </div>
+      </section>
+      <script>
+        (function(){
+          function fillWave(id, count, min, max){
+            var el=document.getElementById(id);
+            if(!el || el.children.length) return;
+            for(var i=0;i<count;i++){
+              var b=document.createElement('b');
+              b.style.height=(min+Math.round(Math.abs(Math.sin(i*1.6))*(max-min)))+'px';
+              b.style.animationDelay=(-i*0.14).toFixed(2)+'s';
+              b.style.animationDuration=(0.75+(i%4)*0.18).toFixed(2)+'s';
+              el.appendChild(b);
+            }
+          }
+          fillWave('pdh-w', 16, 12, 42);
+          fillWave('pdh-rec-w', 5, 6, 14);
+        })();
+      </script>
+
+      <div class="pd-cards-grid" id="podcast-cards-grid">
+        <a href="https://www.youtube.com/playlist?list=PLcetZ6gSk96-FECmH9l7Vlx5VDigvgZpt" target="_blank"
+          rel="noopener noreferrer" class="pd-card" id="media-card-bbc">
+          <div class="pd-card-top">
+            <span class="pd-card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
                 <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z" />
-              </svg>
-              <svg viewBox="0 0 24 24">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
               </svg>
             </span>
-            <span class="qt-play" aria-hidden="true"><svg viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z" />
-              </svg></span>
+            <span class="pd-card-badge">BRITISH ENGLISH &bull; 06:00</span>
+          </div>
+          <h3>BBC 6 Minute English</h3>
+          <p>Bite-sized 6-minute discussions with clear explanations of everyday idioms, collocations and natural vocabulary.</p>
+          <div class="pd-card-foot">
+            <div class="pd-card-tags">
+              <span>YouTube Playlist</span>
+              <span>Daily Listening</span>
+            </div>
+            <span class="pd-card-btn">Play Playlist &#8599;</span>
           </div>
         </a>
 
         <a href="https://www.youtube.com/@TED" target="_blank" rel="noopener noreferrer"
-          class="qt-card qt-card-alt media-launch-card" id="media-card-ted">
-          <div class="qt-top">
-            <span class="qt-quote">&ldquo;</span>
-            <h3>TED Talks</h3>
-            <div class="qt-dots">&bull;&bull;&bull;</div>
-            <div class="qt-line"><span></span><i class="qt-ring">SEC 4</i></div>
-            <div class="qt-kicker">ACADEMIC TALKS</div>
-            <p>World-class talks on science, education and society — ideal for Listening Section 4.</p>
-            <div class="qt-by"><strong>TED Official</strong><span>YouTube Channel</span></div>
-          </div>
-          <div class="qt-foot">
-            <span class="qt-pill">Lectures</span>
-            <span class="qt-icons" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
+          class="pd-card" id="media-card-ted">
+          <div class="pd-card-top">
+            <span class="pd-card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="23 7 16 12 23 17 23 7" />
                 <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
               </svg>
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 3" />
-              </svg>
             </span>
-            <span class="qt-play" aria-hidden="true"><svg viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z" />
-              </svg></span>
+            <span class="pd-card-badge">ACADEMIC TALKS &bull; SEC 4</span>
+          </div>
+          <h3>TED Talks</h3>
+          <p>World-class talks on science, education and society &mdash; ideal for training academic focus and Listening Section 4.</p>
+          <div class="pd-card-foot">
+            <div class="pd-card-tags">
+              <span>YouTube Channel</span>
+              <span>Academic Focus</span>
+            </div>
+            <span class="pd-card-btn">Open Channel &#8599;</span>
           </div>
         </a>
       </div>
@@ -2959,6 +3057,8 @@
         <nav class="roadmap-nav-center" aria-label="Linking Words Navigation">
           <button type="button" class="roadmap-nav-link lw-nav-btn active" id="lw-nav-chapters"
             onclick="window.ieltsApp.toggleLinkingWordsRef('chapters')">10 Chapters</button>
+          <button type="button" class="roadmap-nav-link lw-nav-btn" id="lw-nav-formulas"
+            onclick="window.ieltsApp.toggleLinkingWordsRef('formulas')">10 Formulas</button>
           <button type="button" class="roadmap-nav-link lw-nav-btn" id="lw-nav-traps"
             onclick="window.ieltsApp.toggleLinkingWordsRef('traps')">4 Traps</button>
           <button type="button" class="roadmap-nav-link lw-nav-btn" id="lw-nav-sheet"
@@ -3283,7 +3383,7 @@
   <script src="js/vocabulary_data.js?v=1793785505936"></script>
   <script src="js/grammar_data.js?v=1794367692615"></script>
   <script src="js/reading_trainer_data.js?v=1794468800000"></script>
-  <script src="js/reading_trainer.js?v=20261212d"></script>
+  <script src="js/reading_trainer.js?v=20261212e"></script>
   <script src="js/pre_ielts_lessons.js?v=2026111605"></script>
   <script src="js/pre_ielts.js?v=20261212a"></script>
   <script src="js/study_abroad.js?v=20261212a"></script>
@@ -3291,7 +3391,8 @@
   <script src="js/listening_trainer.js?v=2026112201"></script>
   <script src="js/essay_skill_builder_data.js?v=1"></script>
   <script src="js/linking_words_data.js?v=20261212a"></script>
-  <script src="js/app.js?v=20261212m"></script>
+  <script src="js/sentence_formulas_data.js?v=20261212a"></script>
+  <script src="js/app.js?v=20261212o"></script>
   <script src="js/writing_practice.js?v=2026111809"></script>
 
   <!-- ========================================================================
@@ -3301,9 +3402,9 @@
     onclick="if(event.target===this) window.ieltsApp.closeYouTubeResourcesModal()">
     <div class="modal-content roadmap-modal-content"
       style="max-width:940px; border-radius:18px; overflow:hidden; padding:0; width:95vw;">
-      <!-- Header with YouTube Crimson Banner -->
+      <!-- Header with Website Crimson Banner -->
       <div
-        style="background:linear-gradient(135deg, #991b1b 0%, #dc2626 50%, #b91c1c 100%); color:#ffffff; padding:22px 28px; display:flex; justify-content:space-between; align-items:flex-start; gap:16px;">
+        style="background:linear-gradient(135deg, #be123c 0%, #9f1239 100%); color:#ffffff; padding:22px 28px; display:flex; justify-content:space-between; align-items:flex-start; gap:16px;">
         <div>
           <span
             style="background:rgba(255,255,255,0.2); color:#ffffff; font-size:11px; font-weight:800; padding:3px 10px; border-radius:20px; text-transform:uppercase; letter-spacing:0.05em; display:inline-block; margin-bottom:8px;">
@@ -3325,227 +3426,89 @@
 
       <!-- 7 Cards Grid -->
       <div
-        style="padding:24px; max-height:72vh; overflow-y:auto; background:#f8fafc; -webkit-overflow-scrolling:touch;">
-        <div class="yt-infographic-list">
-          <!-- 1. Liz YouTube Channel (Theme Red) -->
-          <a class="infographic-ribbon-card theme-red" href="https://www.youtube.com/@ieltsliz" target="_blank"
-            rel="noopener noreferrer">
-            <div class="ribbon-tab">
-              <span class="ribbon-badge-num">1</span>
-            </div>
-            <div class="ribbon-card-content">
-              <h3 class="ribbon-card-title">IELTS LIZ VIDEO MASTERCLASS</h3>
-              <p class="ribbon-card-desc">Former IELTS examiner IELTS Liz. Full video lessons, Band 9 writing
-                structures, task 1 &amp; 2 breakdowns &amp; speaking tips.</p>
-              <div class="ribbon-card-meta">
-                <span class="ribbon-card-handle">@ieltsliz</span>
-                <span>&bull; Official YouTube Channel &nearr;</span>
-              </div>
-            </div>
-            <div class="ribbon-card-right">
-              <div class="ribbon-card-icon">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
-                  <path
-                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                </svg>
-              </div>
-              <div class="ribbon-card-chevrons">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" width="16" height="16">
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </div>
+        style="padding:24px; max-height:72vh; overflow-y:auto; background:#0e332d; -webkit-overflow-scrolling:touch;">
+        <div class="yt-d5-grid">
+          <a class="d5" href="https://www.youtube.com/@ieltsliz" target="_blank" rel="noopener noreferrer">
+            <div class="tp"><span>@ieltsliz</span><span class="d5-tag">CHANNEL 01</span></div>
+            <h4>IELTS Liz</h4>
+            <div class="rt">Former examiner &bull; Band 9 writing &amp; speaking tips</div>
+            <div class="tear" aria-hidden="true"></div>
+            <div class="bt">
+              <div><span>PLATFORM</span><b>YouTube</b></div>
+              <div><span>FOCUS</span><b>Writing &amp; Tips</b></div>
+              <div><span>LINK</span><b class="d5-go">Open &#8599;</b></div>
             </div>
           </a>
 
-          <!-- 2. Liz Website (Theme Wine) -->
-          <a class="infographic-ribbon-card theme-wine" href="https://ieltsliz.com/" target="_blank"
-            rel="noopener noreferrer">
-            <div class="ribbon-tab">
-              <span class="ribbon-badge-num">2</span>
-            </div>
-            <div class="ribbon-card-content">
-              <h3 class="ribbon-card-title">IELTS LIZ LESSON REPOSITORY</h3>
-              <p class="ribbon-card-desc">The complete IELTS Liz lesson repository. Free model essays, complex
-                vocabulary lists, reading techniques &amp; exam topics.</p>
-              <div class="ribbon-card-meta">
-                <span class="ribbon-card-handle">ieltsliz.com</span>
-                <span>&bull; Official Lesson Portal &nearr;</span>
-              </div>
-            </div>
-            <div class="ribbon-card-right">
-              <div class="ribbon-card-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" width="28" height="28">
-                  <circle cx="12" cy="12" r="10" />
-                  <line x1="2" y1="12" x2="22" y2="12" />
-                  <path
-                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                </svg>
-              </div>
-              <div class="ribbon-card-chevrons">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" width="16" height="16">
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </div>
+          <a class="d5" href="https://ieltsliz.com/" target="_blank" rel="noopener noreferrer">
+            <div class="tp"><span>ieltsliz.com</span><span class="d5-tag">PORTAL 02</span></div>
+            <h4>IELTS Liz Site</h4>
+            <div class="rt">Free model essays, vocab lists &amp; reading guides</div>
+            <div class="tear" aria-hidden="true"></div>
+            <div class="bt">
+              <div><span>PLATFORM</span><b>Website</b></div>
+              <div><span>FOCUS</span><b>Models &amp; Vocab</b></div>
+              <div><span>LINK</span><b class="d5-go">Visit &#8599;</b></div>
             </div>
           </a>
 
-          <!-- 3. Fasttrack IELTS (Theme Navy) -->
-          <a class="infographic-ribbon-card theme-navy" href="https://www.youtube.com/@FasTrackIELTS" target="_blank"
-            rel="noopener noreferrer">
-            <div class="ribbon-tab">
-              <span class="ribbon-badge-num">3</span>
-            </div>
-            <div class="ribbon-card-content">
-              <h3 class="ribbon-card-title">FASTRACK IELTS STRATEGIES</h3>
-              <p class="ribbon-card-desc">Asiya's fast, high-impact strategies. Concise Band 7+ essay templates,
-                speaking fluency tactics &amp; proven exam shortcuts.</p>
-              <div class="ribbon-card-meta">
-                <span class="ribbon-card-handle">@FasTrackIELTS</span>
-                <span>&bull; YouTube Video Masterclass &nearr;</span>
-              </div>
-            </div>
-            <div class="ribbon-card-right">
-              <div class="ribbon-card-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" width="28" height="28">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                </svg>
-              </div>
-              <div class="ribbon-card-chevrons">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" width="16" height="16">
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </div>
+          <a class="d5" href="https://www.youtube.com/@FasTrackIELTS" target="_blank" rel="noopener noreferrer">
+            <div class="tp"><span>@FasTrackIELTS</span><span class="d5-tag">CHANNEL 03</span></div>
+            <h4>FasTrack IELTS</h4>
+            <div class="rt">Band 7+ essay templates &amp; exam shortcuts</div>
+            <div class="tear" aria-hidden="true"></div>
+            <div class="bt">
+              <div><span>PLATFORM</span><b>YouTube</b></div>
+              <div><span>FOCUS</span><b>Strategies</b></div>
+              <div><span>LINK</span><b class="d5-go">Open &#8599;</b></div>
             </div>
           </a>
 
-          <!-- 4. IELTS with Juva (Theme Teal) -->
-          <a class="infographic-ribbon-card theme-teal" href="https://www.youtube.com/@IELTS-with-Juva" target="_blank"
-            rel="noopener noreferrer">
-            <div class="ribbon-tab">
-              <span class="ribbon-badge-num">4</span>
-            </div>
-            <div class="ribbon-card-content">
-              <h3 class="ribbon-card-title">IELTS WITH JUVA SPEAKING LAB</h3>
-              <p class="ribbon-card-desc">Native English instructor Juva. High-scoring Speaking mock interviews, Band 9
-                vocabulary breakdowns &amp; examiner feedback.</p>
-              <div class="ribbon-card-meta">
-                <span class="ribbon-card-handle">@IELTS-with-Juva</span>
-                <span>&bull; Speaking Masterclass &nearr;</span>
-              </div>
-            </div>
-            <div class="ribbon-card-right">
-              <div class="ribbon-card-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" width="28" height="28">
-                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                  <line x1="12" y1="19" x2="12" y2="23" />
-                  <line x1="8" y1="23" x2="16" y2="23" />
-                </svg>
-              </div>
-              <div class="ribbon-card-chevrons">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" width="16" height="16">
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </div>
+          <a class="d5" href="https://www.youtube.com/@IELTS-with-Juva" target="_blank" rel="noopener noreferrer">
+            <div class="tp"><span>@IELTS-with-Juva</span><span class="d5-tag">CHANNEL 04</span></div>
+            <h4>IELTS with Juva</h4>
+            <div class="rt">Speaking mock interviews &amp; Band 9 vocab</div>
+            <div class="tear" aria-hidden="true"></div>
+            <div class="bt">
+              <div><span>PLATFORM</span><b>YouTube</b></div>
+              <div><span>FOCUS</span><b>Speaking</b></div>
+              <div><span>LINK</span><b class="d5-go">Open &#8599;</b></div>
             </div>
           </a>
 
-          <!-- 5. JForrest English (Theme Amber) -->
-          <a class="infographic-ribbon-card theme-amber" href="https://www.youtube.com/@JForrestEnglish" target="_blank"
-            rel="noopener noreferrer">
-            <div class="ribbon-tab">
-              <span class="ribbon-badge-num">5</span>
-            </div>
-            <div class="ribbon-card-content">
-              <h3 class="ribbon-card-title">JFORREST ADVANCED ENGLISH</h3>
-              <p class="ribbon-card-desc">Jennifer Forrest. Master advanced English vocabulary, natural phrasal verbs,
-                idioms &amp; article reading for high lexical resource.</p>
-              <div class="ribbon-card-meta">
-                <span class="ribbon-card-handle">@JForrestEnglish</span>
-                <span>&bull; Vocabulary Lab &nearr;</span>
-              </div>
-            </div>
-            <div class="ribbon-card-right">
-              <div class="ribbon-card-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" width="28" height="28">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-                  <line x1="12" y1="17" x2="12.01" y2="17" />
-                </svg>
-              </div>
-              <div class="ribbon-card-chevrons">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" width="16" height="16">
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </div>
+          <a class="d5" href="https://www.youtube.com/@JForrestEnglish" target="_blank" rel="noopener noreferrer">
+            <div class="tp"><span>@JForrestEnglish</span><span class="d5-tag">CHANNEL 05</span></div>
+            <h4>JForrest English</h4>
+            <div class="rt">Advanced vocab, phrasal verbs &amp; idioms</div>
+            <div class="tear" aria-hidden="true"></div>
+            <div class="bt">
+              <div><span>PLATFORM</span><b>YouTube</b></div>
+              <div><span>FOCUS</span><b>Vocabulary</b></div>
+              <div><span>LINK</span><b class="d5-go">Open &#8599;</b></div>
             </div>
           </a>
 
-          <!-- 6. English is EZ with Connor (Theme Purple) -->
-          <a class="infographic-ribbon-card theme-purple" href="https://www.youtube.com/@EnglishisEZ" target="_blank"
-            rel="noopener noreferrer">
-            <div class="ribbon-tab">
-              <span class="ribbon-badge-num">6</span>
-            </div>
-            <div class="ribbon-card-content">
-              <h3 class="ribbon-card-title">ENGLISH IS EZ WITH CONNOR</h3>
-              <p class="ribbon-card-desc">Connor. Natural pronunciation, everyday slang, listening comprehension,
-                connected speech &amp; fluent British English communication.</p>
-              <div class="ribbon-card-meta">
-                <span class="ribbon-card-handle">@EnglishisEZ</span>
-                <span>&bull; Fluency Workshop &nearr;</span>
-              </div>
-            </div>
-            <div class="ribbon-card-right">
-              <div class="ribbon-card-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" width="28" height="28">
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M6 12h.01M18 12h.01" />
-                  <path
-                    d="M12 2a10 10 0 0 0-10 10c0 3 1.5 5.5 4 7.5L5 22l3.5-1.5c1.1.3 2.3.5 3.5.5a10 10 0 0 0 10-10A10 10 0 0 0 12 2z" />
-                </svg>
-              </div>
-              <div class="ribbon-card-chevrons">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" width="16" height="16">
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </div>
+          <a class="d5" href="https://www.youtube.com/@EnglishisEZ" target="_blank" rel="noopener noreferrer">
+            <div class="tp"><span>@EnglishisEZ</span><span class="d5-tag">CHANNEL 06</span></div>
+            <h4>English is EZ</h4>
+            <div class="rt">Natural pronunciation &amp; connected speech</div>
+            <div class="tear" aria-hidden="true"></div>
+            <div class="bt">
+              <div><span>PLATFORM</span><b>YouTube</b></div>
+              <div><span>FOCUS</span><b>Fluency</b></div>
+              <div><span>LINK</span><b class="d5-go">Open &#8599;</b></div>
             </div>
           </a>
 
-          <!-- 7. English With Lucy (Theme Rose) -->
-          <a class="infographic-ribbon-card theme-rose" href="https://www.youtube.com/@EnglishwithLucy" target="_blank"
-            rel="noopener noreferrer">
-            <div class="ribbon-tab">
-              <span class="ribbon-badge-num">7</span>
-            </div>
-            <div class="ribbon-card-content">
-              <h3 class="ribbon-card-title">ENGLISH WITH LUCY RP MASTERCLASS</h3>
-              <p class="ribbon-card-desc">Lucy Bella Simkins. British RP pronunciation, grammatical precision,
-                sophisticated collocations, accent softening &amp; natural fluency.</p>
-              <div class="ribbon-card-meta">
-                <span class="ribbon-card-handle">@EnglishwithLucy</span>
-                <span>&bull; RP Pronunciation &nearr;</span>
-              </div>
-            </div>
-            <div class="ribbon-card-right">
-              <div class="ribbon-card-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" width="28" height="28">
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
-              </div>
-              <div class="ribbon-card-chevrons">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" width="16" height="16">
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </div>
+          <a class="d5" href="https://www.youtube.com/@EnglishwithLucy" target="_blank" rel="noopener noreferrer">
+            <div class="tp"><span>@EnglishwithLucy</span><span class="d5-tag">CHANNEL 07</span></div>
+            <h4>English With Lucy</h4>
+            <div class="rt">British RP pronunciation &amp; collocations</div>
+            <div class="tear" aria-hidden="true"></div>
+            <div class="bt">
+              <div><span>PLATFORM</span><b>YouTube</b></div>
+              <div><span>FOCUS</span><b>RP Accent</b></div>
+              <div><span>LINK</span><b class="d5-go">Open &#8599;</b></div>
             </div>
           </a>
         </div>

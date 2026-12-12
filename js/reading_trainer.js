@@ -163,41 +163,55 @@
 
     rootEl.innerHTML = `
       <div class="rt3d-wrap">
-        <section class="rt3d-hero">
-          <div>
-            <span class="rt3d-pill">Academic Reading &bull; Cambridge Standard</span>
-            <h1>IELTS Reading <em>Practice Hub</em></h1>
-            <p>Master all 12 official question types with timed passages, a split-pane exam view and instant band evaluation.</p>
-            <div class="rt3d-stats">
-              <div><b>12</b>Question Types</div>
-              <div><b>16</b>Passages</div>
-              <div><b>8</b>Mock Tests</div>
-            </div>
-          </div>
-          <div class="rt3d-stage">
-            <span class="rt3d-orb o1"></span>
-            <span class="rt3d-orb o2"></span>
-            <span class="rt3d-orb o3"></span>
-            <div class="rt3d-scene"><i>R</i><i>7.5</i><i>40</i><i>60&prime;</i><i>A</i><i>B</i></div>
-          </div>
-        </section>
+        <section class="rph-hero" id="top">
+          <div class="rph-in">
+            <div class="rph-top">
+              <div>
+                <span class="rph-pill">Academic Reading &middot; Cambridge Standard</span>
+                <h1>IELTS Reading <em>Practice Hub</em></h1>
+                <p class="rph-lead">Master all 12 official question types with timed passages, a split-pane exam view and instant band evaluation.</p>
+                <a class="rph-start" href="#practice" onclick="window.ieltsApp.showRealReadingListView('reading-selection'); return false;">Start Practice &rarr;</a>
+              </div>
 
-        <section class="rt3d-banner">
-          <div class="rt3d-warrior" id="rt3d-tilt">
-            <div>
-              <h3>IELTS Warriors Reading Practice</h3>
-              <p>Real exam conditions with live countdown, text highlighter and auto evaluation.</p>
-              <div class="rt3d-chips">
-                <span>16 Passages</span>
-                <span>5 Question Types</span>
-                <span>60 Minutes</span>
+              <div class="rph-scene" aria-hidden="true">
+                <i class="rph-orb rph-o1"></i><i class="rph-orb rph-o2"></i><i class="rph-orb rph-o3"></i>
+                <div class="rph-book">
+                  <div class="rph-page l">
+                    <h6>Passage 1</h6>
+                    <div class="rph-ln" style="width:92%"></div>
+                    <div class="rph-ln hl" style="width:100%"></div>
+                    <div class="rph-ln" style="width:84%"></div>
+                    <div class="rph-ln hl d2" style="width:96%"></div>
+                    <div class="rph-ln" style="width:70%"></div>
+                    <div class="rph-ln" style="width:100%"></div>
+                    <div class="rph-ln hl d3" style="width:88%"></div>
+                    <div class="rph-ln" style="width:60%"></div>
+                    <span class="rph-tag">A</span>
+                  </div>
+                  <div class="rph-page r">
+                    <h6>Questions 1-13</h6>
+                    <div class="rph-ln" style="width:100%"></div>
+                    <div class="rph-ln" style="width:78%"></div>
+                    <div class="rph-ln hl d2" style="width:94%"></div>
+                    <div class="rph-ln" style="width:86%"></div>
+                    <div class="rph-ln" style="width:100%"></div>
+                    <div class="rph-ln hl" style="width:72%"></div>
+                    <div class="rph-ln" style="width:90%"></div>
+                    <div class="rph-ln" style="width:55%"></div>
+                    <span class="rph-tag">B</span>
+                  </div>
+                </div>
+                <span class="rph-chip c1">Skim &amp; scan</span>
+                <span class="rph-chip c2">Matching headings</span>
+                <span class="rph-chip c3">Band 7.5+</span>
+                <div class="rph-timer"><b>60&prime;</b></div>
+                <div class="rph-q"><small>Question 14</small><span>True</span><span class="on">False</span><span>Not Given</span></div>
               </div>
             </div>
-            <button type="button" class="rt3d-btn" onclick="window.ieltsApp.showRealReadingListView('reading-selection')">Start Practice &rarr;</button>
           </div>
         </section>
 
-        <h2 class="rt3d-h2">12 Official IELTS Reading Question Types</h2>
+        <h2 class="rt3d-h2" id="question-types">12 Official IELTS Reading Question Types</h2>
         <p class="rt3d-sub">Hover over a card to feel the 3D tilt, then pick a type to practise.</p>
         <div class="rt3d-grid" id="rt-cards-container">
           ${cardsHtml}

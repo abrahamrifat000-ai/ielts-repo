@@ -3754,18 +3754,16 @@
   }
 
   function toggleReadingSkillsGuide() {
+    stopTimer();
+    hideAllViews();
+    const view = document.getElementById('reading-skills-guide-view');
     const panel = document.getElementById('rs-guide-panel');
-    const btn = document.getElementById('btn-rs-guide');
-    if (!panel) return;
-    const isHidden = panel.style.display === 'none' || !panel.style.display;
-    if (isHidden) {
+    if (panel) {
       renderReadingSkillsGuidePanel(panel);
       panel.style.display = 'block';
-      if (btn) btn.classList.add('active');
-    } else {
-      panel.style.display = 'none';
-      if (btn) btn.classList.remove('active');
     }
+    if (view) view.classList.add('active-view');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function renderReadingSkillsGuidePanel(panel) {
@@ -3781,7 +3779,7 @@
             <h3>How to use this Reading Skill Builder</h3>
             <p>40 passages across 4 Band levels (5.5, 6–6.5, 7, 8) built on the 12 reading paragraph structures.</p>
           </div>
-          <button class="home-nav-btn" onclick="window.ieltsApp.toggleReadingSkillsGuide()" style="padding:6px 14px; font-size:0.85rem;">✕ Close</button>
+          <button class="home-nav-btn" onclick="window.ieltsApp.goBackOneStep('card-reading-skills-home')" style="padding:6px 14px; font-size:0.85rem;">✕ Close</button>
         </div>
         <ol class="rs-how-list">
           ${(g.howToUse || []).map(step => `<li>${escapeHtml(step)}</li>`).join('')}
@@ -6498,6 +6496,44 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function getCompletedSfFormulas() {
+    try { return JSON.parse(localStorage.getItem('ielts_sf_completed_v1') || '[]'); } catch (e) { return []; }
+  }
+  function saveCompletedSfFormulas(arr) {
+    try { localStorage.setItem('ielts_sf_completed_v1', JSON.stringify(arr)); } catch (e) {}
+  }
+
+  function renderSentenceFormulasGrid() {
+    const grid = document.getElementById('lw-calendar-grid');
+    if (!grid || typeof SENTENCE_FORMULAS_DATA === 'undefined') return;
+    const completed = getCompletedSfFormulas();
+    const formulas = SENTENCE_FORMULAS_DATA || [];
+    const total = formulas.length || 10;
+    const doneCount = completed.length;
+    const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+    const pctEl = document.getElementById('lw-progress-pct');
+    const barEl = document.getElementById('lw-progress-bar');
+    const txtEl = document.getElementById('lw-progress-text');
+    const descEl = document.querySelector('#linking-words-view .esb-meter-desc');
+    const titleEl = document.querySelector('#linking-words-view .plan .head h2');
+    const ctaSpan = document.querySelector('#linking-words-view .roadmap-nav-start-btn span');
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (barEl) barEl.style.width = pct + '%';
+    if (txtEl) txtEl.textContent = doneCount + ' of ' + total + ' formulas done';
+    if (titleEl) titleEl.textContent = '10 Sentence Formulas for IELTS Writing (Band 7.5–8)';
+    if (descEl) descEl.textContent = 'Long, correct sentences for Band 7.5 to 8. Every formula includes its structure, A1–A2 meaning, how to use it, 10 examples, and 10 put-the-pieces-in-order practice items with answer key.';
+    if (ctaSpan) ctaSpan.innerHTML = 'Next Formula &rarr;';
+
+    grid.innerHTML = formulas.map(function (f) {
+      const isDone = completed.includes(f.num);
+      return '<button type="button" aria-pressed="' + (isDone ? 'true' : 'false') + '" title="Formula ' + f.num + ': ' + escEsb(f.title) + '" onclick="window.ieltsApp.openSentenceFormula(' + f.num + ')">' +
+        '<span class="lw-num">' + f.num + '</span>' +
+        '<span class="lw-lbl">' + escEsb(f.title) + '</span>' +
+        '</button>';
+    }).join('');
+  }
+
   function toggleLinkingWordsRef(mode) {
     lwRefMode = mode || 'chapters';
     document.querySelectorAll('#linking-words-view .lw-nav-btn').forEach(function (b) {
@@ -6510,6 +6546,20 @@
     if (lwRefMode === 'chapters') {
       if (gridEl) gridEl.style.display = '';
       panelEl.style.display = 'none';
+      const titleEl = document.querySelector('#linking-words-view .plan .head h2');
+      const descEl = document.querySelector('#linking-words-view .esb-meter-desc');
+      const ctaSpan = document.querySelector('#linking-words-view .roadmap-nav-start-btn span');
+      if (titleEl) titleEl.textContent = 'Linking Words for IELTS Writing';
+      if (descEl) descEl.textContent = 'Ten focused chapters covering adding, comparing, contrast, concession, clarifying, cause, result, examples, order and conclusions. Every chapter includes rules, easy & long examples, common mistakes, a 2-question check and a practice bank.';
+      if (ctaSpan) ctaSpan.innerHTML = 'Next Chapter &rarr;';
+      renderLinkingWordsChaptersOnly();
+      return;
+    }
+
+    if (lwRefMode === 'formulas') {
+      if (gridEl) gridEl.style.display = '';
+      panelEl.style.display = 'none';
+      renderSentenceFormulasGrid();
       return;
     }
 
@@ -6529,7 +6579,7 @@
     }
   }
 
-  function renderLinkingWordsHub() {
+  function renderLinkingWordsChaptersOnly() {
     const grid = document.getElementById('lw-calendar-grid');
     if (!grid || typeof LINKING_WORDS_DATA === 'undefined') return;
     const completed = getCompletedLwChapters();
@@ -6545,8 +6595,6 @@
     if (barEl) barEl.style.width = pct + '%';
     if (txtEl) txtEl.textContent = doneCount + ' of ' + total + ' chapters done';
 
-    toggleLinkingWordsRef(lwRefMode);
-
     grid.innerHTML = chapters.map(function (c) {
       const isDone = completed.includes(c.num);
       return '<button type="button" aria-pressed="' + (isDone ? 'true' : 'false') + '" title="Chapter ' + c.num + ': ' + escEsb(c.title) + '" onclick="window.ieltsApp.openLinkingWordsChapter(' + c.num + ')">' +
@@ -6556,7 +6604,19 @@
     }).join('');
   }
 
+  function renderLinkingWordsHub() {
+    toggleLinkingWordsRef(lwRefMode);
+  }
+
   function resumeNextLinkingChapter() {
+    if (lwRefMode === 'formulas') {
+      const completed = getCompletedSfFormulas();
+      for (let i = 1; i <= 10; i++) {
+        if (!completed.includes(i)) { openSentenceFormula(i); return; }
+      }
+      openSentenceFormula(1);
+      return;
+    }
     const completed = getCompletedLwChapters();
     for (let i = 1; i <= 10; i++) {
       if (!completed.includes(i)) {
@@ -6565,6 +6625,135 @@
       }
     }
     openLinkingWordsChapter(1);
+  }
+
+  function toggleSentenceFormulaDone(num) {
+    const completed = getCompletedSfFormulas();
+    const idx = completed.indexOf(num);
+    if (idx === -1) completed.push(num);
+    else completed.splice(idx, 1);
+    saveCompletedSfFormulas(completed);
+    updateSfDetailNav(num);
+    if (lwRefMode === 'formulas') renderSentenceFormulasGrid();
+  }
+
+  function updateSfDetailNav(num) {
+    const f = (typeof SENTENCE_FORMULAS_DATA !== 'undefined' ? SENTENCE_FORMULAS_DATA : []).find(function (x) { return x.num === num; });
+    const titleEl = document.getElementById('lw-detail-nav-title');
+    if (titleEl) titleEl.textContent = 'Formula ' + num + (f ? ' · ' + f.title : '');
+    const backSpan = document.querySelector('#linking-words-detail-view .roadmap-nav-left .roadmap-nav-back-btn span');
+    if (backSpan) backSpan.innerHTML = '&larr; All 10 Formulas';
+    const prevBtn = document.getElementById('lw-prev-btn');
+    const nextBtn = document.getElementById('lw-next-btn');
+    const markBtn = document.getElementById('lw-mark-btn');
+    if (prevBtn) {
+      prevBtn.disabled = num <= 1;
+      prevBtn.onclick = function () { if (num > 1) openSentenceFormula(num - 1); };
+    }
+    if (nextBtn) {
+      nextBtn.disabled = num >= 10;
+      nextBtn.onclick = function () { if (num < 10) openSentenceFormula(num + 1); };
+    }
+    if (markBtn) {
+      const done = getCompletedSfFormulas().includes(num);
+      markBtn.innerHTML = done ? '&#10003; Completed' : '&#10003; Mark Done';
+      markBtn.style.background = done ? '#0e332d' : '';
+      markBtn.style.color = done ? '#ffffff' : '';
+      markBtn.onclick = function () { toggleSentenceFormulaDone(num); };
+    }
+  }
+
+  function openSentenceFormula(num) {
+    if (typeof SENTENCE_FORMULAS_DATA === 'undefined') return;
+    const f = SENTENCE_FORMULAS_DATA.find(function (x) { return x.num === num; });
+    if (!f) return;
+    lwRefMode = 'formulas';
+    stopTimer();
+    hideAllViews();
+    const v = document.getElementById('linking-words-detail-view');
+    if (v) v.classList.add('active-view');
+    updateSfDetailNav(num);
+
+    const host = document.getElementById('lw-sheet-host');
+    if (!host) return;
+    host.className = 'esb-sheet-host band-55' + (lwDarkMode ? ' esb-dark' : '');
+
+    const structHtml = (f.structures || []).map(function (st) { return '<p>' + st + '</p>'; }).join('');
+    const howHtml = (f.howToUse || []).map(function (h) { return '<li>' + escEsb(h) + '</li>'; }).join('');
+    const exHtml = (f.examples || []).map(function (ex) { return '<li>' + ex + '</li>'; }).join('');
+    const pracHtml = (f.practice || []).map(function (pr, idx) {
+      const chips = (pr.pieces || []).map(function (pc) {
+        return '<button type="button" class="sf-piece" data-piece="' + escEsb(pc) + '">' + escEsb(pc) + '</button>';
+      }).join('');
+      return '<li>' +
+        '<div class="sf-pieces">' + chips + '</div>' +
+        '<input type="text" class="sf-answer-input" placeholder="Click pieces above or type your full sentence here...">' +
+        '<details><summary>Show Answer</summary><p>' + pr.answer + '</p></details>' +
+        '</li>';
+    }).join('');
+
+    host.innerHTML =
+      '<main class="sheet" style="font-size:' + lwFontSize + 'px;">' +
+        '<header style="border-bottom:2px solid #0e332d; padding-bottom:16px; margin-bottom:20px;">' +
+          '<p style="margin:0 0 6px; font-size:0.8rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:#8c1c2b;">10 Sentence Formulas &middot; Band 7.5 to 8</p>' +
+          '<h1 style="margin:0 0 6px; font-size:1.9rem; font-weight:800; color:#0e332d;">Formula ' + f.num + ': ' + escEsb(f.title) + '</h1>' +
+        '</header>' +
+        '<div class="esb-toolbar">' +
+          '<button type="button" id="lw-tStart">Start timer</button>' +
+          '<span class="esb-timer" id="lw-clock">' + fmtLwTime(lwTimerSec) + '</span>' +
+          '<button type="button" id="lw-tReset">Reset</button>' +
+          '<span class="esb-spacer"></span>' +
+          '<button type="button" id="lw-fsDown" title="Smaller text">A&minus;</button>' +
+          '<button type="button" id="lw-fsUp" title="Bigger text">A+</button>' +
+          '<button type="button" id="lw-theme">Dark / Light</button>' +
+        '</div>' +
+        '<section><h2>Structure</h2><div class="sf-box">' + structHtml + '</div></section>' +
+        '<section><h2>What does it mean? (A1&ndash;A2)</h2><p style="line-height:1.65;">' + escEsb(f.meaning) + '</p></section>' +
+        '<section><h2>How to use it</h2><ol class="lw-rules">' + howHtml + '</ol></section>' +
+        '<section><h2>10 Examples</h2><ol class="sf-ex-list">' + exHtml + '</ol></section>' +
+        '<section><h2>Practice ' + f.num + ': Put the pieces in order</h2><p style="color:#475569; font-style:italic; margin-top:0;">Click pieces to build the sentence or type directly, then open Show Answer to check.</p><ol class="sf-prac-list">' + pracHtml + '</ol></section>' +
+      '</main>';
+
+    host.querySelectorAll('.sf-piece').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const li = btn.closest('li');
+        const input = li ? li.querySelector('.sf-answer-input') : null;
+        if (!input) return;
+        const val = btn.getAttribute('data-piece') || '';
+        input.value = input.value ? (input.value.trim() + ' ' + val) : (val.charAt(0).toUpperCase() + val.slice(1));
+      });
+    });
+
+    const sheetEl = host.querySelector('.sheet');
+    const tStartBtn = host.querySelector('#lw-tStart');
+    const tClock = host.querySelector('#lw-clock');
+    const tResetBtn = host.querySelector('#lw-tReset');
+    if (lwTimerInt) { clearInterval(lwTimerInt); lwTimerInt = null; }
+    if (tStartBtn && tClock) {
+      tStartBtn.onclick = function () {
+        if (lwTimerInt) {
+          clearInterval(lwTimerInt); lwTimerInt = null; tStartBtn.textContent = 'Start timer';
+        } else {
+          tStartBtn.textContent = 'Pause timer';
+          lwTimerInt = setInterval(function () { lwTimerSec += 1; tClock.textContent = fmtLwTime(lwTimerSec); }, 1000);
+        }
+      };
+    }
+    if (tResetBtn && tClock) {
+      tResetBtn.onclick = function () {
+        if (lwTimerInt) { clearInterval(lwTimerInt); lwTimerInt = null; }
+        lwTimerSec = 0; tClock.textContent = '0:00';
+        if (tStartBtn) tStartBtn.textContent = 'Start timer';
+      };
+    }
+    const fsDown = host.querySelector('#lw-fsDown');
+    const fsUp = host.querySelector('#lw-fsUp');
+    const themeBtn = host.querySelector('#lw-theme');
+    if (fsDown) fsDown.onclick = function () { lwFontSize = Math.max(13, lwFontSize - 1.5); if (sheetEl) sheetEl.style.fontSize = lwFontSize + 'px'; };
+    if (fsUp) fsUp.onclick = function () { lwFontSize = Math.min(22, lwFontSize + 1.5); if (sheetEl) sheetEl.style.fontSize = lwFontSize + 'px'; };
+    if (themeBtn) themeBtn.onclick = function () { lwDarkMode = !lwDarkMode; host.classList.toggle('esb-dark', lwDarkMode); };
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function toggleLinkingWordsDone(num) {
@@ -6581,6 +6770,8 @@
     const c = (typeof LINKING_WORDS_DATA !== 'undefined' && LINKING_WORDS_DATA.chapters || []).find(function (x) { return x.num === num; });
     const titleEl = document.getElementById('lw-detail-nav-title');
     if (titleEl) titleEl.textContent = 'Chapter ' + num + (c ? ' · ' + c.title : '');
+    const backSpan = document.querySelector('#linking-words-detail-view .roadmap-nav-left .roadmap-nav-back-btn span');
+    if (backSpan) backSpan.innerHTML = '&larr; All 10 Chapters';
     const prevBtn = document.getElementById('lw-prev-btn');
     const nextBtn = document.getElementById('lw-next-btn');
     const markBtn = document.getElementById('lw-mark-btn');
@@ -6910,7 +7101,9 @@
     toggleLinkingWordsRef,
     resumeNextLinkingChapter,
     openLinkingWordsChapter,
-    toggleLinkingWordsDone
+    toggleLinkingWordsDone,
+    openSentenceFormula,
+    toggleSentenceFormulaDone
   };
 
   // Initialize App on DOMContentLoaded
