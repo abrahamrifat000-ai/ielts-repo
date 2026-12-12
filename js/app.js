@@ -1293,6 +1293,13 @@
   function loadTest(testId) {
     const found = state.tests.find(t => t.id === testId);
     if (!found) return;
+    if (isTask2) {
+      markWritingDone('ielts_t2_completed_v1', found.id);
+      renderWritingTask2(state.currentTask2Filter || 'all');
+    } else {
+      markWritingDone('ielts_t1_completed_v1', found.id);
+      renderWritingTask1(state.currentTask1Filter || 'all');
+    }
 
     state.currentTest = found;
     state.currentPartIndex = 0;
@@ -3007,62 +3014,49 @@
     renderWritingTask2(cat);
   }
 
+  function getWritingDoneSet(key) {
+    try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch (e) { return new Set(); }
+  }
+  function markWritingDone(key, id) {
+    try {
+      const s = getWritingDoneSet(key);
+      s.add(id);
+      localStorage.setItem(key, JSON.stringify([...s]));
+    } catch (e) {}
+  }
+
   function renderWritingTask2(cat) {
     const grid = document.getElementById('task2-grid') || document.getElementById('writing-task2-grid');
     const wData = (typeof WRITING_DATA !== 'undefined') ? WRITING_DATA : (window.WRITING_DATA || null);
     if (!grid || !wData) return;
 
-    let items = wData.task2 || WRITING_DATA.task2Essays || [];
+    const allItems = wData.task2 || WRITING_DATA.task2Essays || [];
+    let items = allItems;
     if (cat && cat !== 'all') {
-      items = items.filter(function (e) {
+      items = allItems.filter(function (e) {
         return (e.type && e.type.toLowerCase() === cat.toLowerCase()) ||
           (e.topic && e.topic.toLowerCase() === cat.toLowerCase());
       });
     }
 
-    const stepColors = [
-      { name: 'crimson', bg: '#8B1E2D', light: '#FDF2F4', text: '#6C151E', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>' },
-      { name: 'teal', bg: '#134B45', light: '#F0F9F8', text: '#0F3D3A', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>' },
-      { name: 'amber', bg: '#C05621', light: '#FDF6EC', text: '#9C4221', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>' },
-      { name: 'navy', bg: '#1E3A8A', light: '#EFF6FF', text: '#1E3A8A', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' },
-      { name: 'forest', bg: '#2D6A4F', light: '#F0FDF4', text: '#1E4633', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' }
-    ];
+    const doneSet = getWritingDoneSet('ielts_t2_completed_v1');
+    const doneCount = allItems.filter(e => doneSet.has(e.id)).length;
+    const total = allItems.length || 79;
+    const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+    const pctEl = document.getElementById('t2-progress-pct');
+    const barEl = document.getElementById('t2-progress-bar');
+    const txtEl = document.getElementById('t2-progress-text');
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (barEl) barEl.style.width = pct + '%';
+    if (txtEl) txtEl.textContent = doneCount + ' of ' + total + ' essays done';
 
     let html = '';
     items.forEach(function (essay, idx) {
-      const c = stepColors[idx % stepColors.length];
-      const numStr = (idx + 1 < 10 ? '0' : '') + (idx + 1);
-      const promptSnippet = (essay.prompt || '').length > 140 ? essay.prompt.substring(0, 140) + '...' : essay.prompt;
-
-      html += '<div class="reading-step-card writing-step-card" onclick="window.ieltsApp.openWritingModal(\'' + essay.id + '\')">' +
-        '<div class="reading-step-left" style="background:' + c.bg + ';">' +
-        '<span class="reading-step-lbl">task 2</span>' +
-        '<span class="reading-step-num">' + numStr + '</span>' +
-        '<div class="reading-step-perforation"></div>' +
-        '</div>' +
-        '<div class="reading-step-right">' +
-        '<div class="reading-step-icon-badge" style="background:' + c.bg + ';" title="' + escapeHtml(essay.type || 'Task 2') + '">' +
-        '<span>' + c.icon + '</span>' +
-        '</div>' +
-        '<div class="reading-step-header-tag" style="color:' + c.text + ';">' +
-        '<span>' + escapeHtml(essay.type || 'Task 2 Essay') + ' &bull; ' + escapeHtml(essay.bandScore || 'Band 9.0') + ' Model</span>' +
-        '</div>' +
-        '<h3 class="reading-step-title">' + escapeHtml(essay.title || essay.topic || 'IELTS Advantage Model Essay') + '</h3>' +
-        '<p class="reading-step-desc">' + escapeHtml(promptSnippet) + '</p>' +
-        '<div class="reading-step-meta-chips">' +
-        '<span class="reading-chip">' + (essay.wordCount || 265) + ' Words</span>' +
-        '<span class="reading-chip" style="background:' + c.light + '; color:' + c.text + ';">Band 9 Vocabulary Included</span>' +
-        '</div>' +
-        '<div class="reading-step-actions">' +
-        '<button class="reading-step-btn-start" style="background:' + c.bg + ';" onclick="event.stopPropagation(); window.ieltsApp.openWritingModal(\'' + essay.id + '\')">' +
-        '<span>View Model Essay &rarr;</span>' +
-        '</button>' +
-        '</div>' +
-        '</div>' +
-        '</div>';
+      const isDone = doneSet.has(essay.id);
+      html += '<button type="button" aria-pressed="' + (isDone ? 'true' : 'false') + '" onclick="window.ieltsApp.openWritingModal(\'' + essay.id + '\')" title="' + (idx + 1) + '. ' + escapeHtml(essay.title || essay.topic || 'Task 2 Essay') + ' (' + escapeHtml(essay.type || 'Task 2') + ')">' + (idx + 1) + '</button>';
     });
 
-    grid.innerHTML = html || '<p style="padding:40px; color:#64748b; text-align:center;">No essays found.</p>';
+    grid.innerHTML = html || '<p style="grid-column:1/-1; padding:40px; color:#cbd5e1; text-align:center;">No essays found.</p>';
   }
 
   function filterWritingTask1(type) {
@@ -3083,56 +3077,32 @@
     const wData = (typeof WRITING_DATA !== 'undefined') ? WRITING_DATA : (window.WRITING_DATA || null);
     if (!grid || !wData) return;
 
-    let items = wData.task1 || WRITING_DATA.task1Reports || [];
+    const allItems = wData.task1 || WRITING_DATA.task1Reports || [];
+    let items = allItems;
     if (type && type !== 'all') {
-      items = items.filter(function (r) {
+      items = allItems.filter(function (r) {
         return (r.type && r.type.toLowerCase() === type.toLowerCase());
       });
     }
 
-    const stepColors = [
-      { name: 'crimson', bg: '#8B1E2D', light: '#FDF2F4', text: '#6C151E', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>' },
-      { name: 'teal', bg: '#134B45', light: '#F0F9F8', text: '#0F3D3A', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>' },
-      { name: 'amber', bg: '#C05621', light: '#FDF6EC', text: '#9C4221', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>' },
-      { name: 'navy', bg: '#1E3A8A', light: '#EFF6FF', text: '#1E3A8A', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' },
-      { name: 'forest', bg: '#2D6A4F', light: '#F0FDF4', text: '#1E4633', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>' }
-    ];
+    const doneSet = getWritingDoneSet('ielts_t1_completed_v1');
+    const doneCount = allItems.filter(r => doneSet.has(r.id)).length;
+    const total = allItems.length || 30;
+    const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+    const pctEl = document.getElementById('t1-progress-pct');
+    const barEl = document.getElementById('t1-progress-bar');
+    const txtEl = document.getElementById('t1-progress-text');
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (barEl) barEl.style.width = pct + '%';
+    if (txtEl) txtEl.textContent = doneCount + ' of ' + total + ' reports done';
 
     let html = '';
     items.forEach(function (report, idx) {
-      const c = stepColors[idx % stepColors.length];
-      const numStr = (idx + 1 < 10 ? '0' : '') + (idx + 1);
-      const promptSnippet = (report.prompt || '').length > 140 ? report.prompt.substring(0, 140) + '...' : report.prompt;
-
-      html += '<div class="reading-step-card writing-step-card" onclick="window.ieltsApp.openWritingModal(\'' + report.id + '\')">' +
-        '<div class="reading-step-left" style="background:' + c.bg + ';">' +
-        '<span class="reading-step-lbl">task 1</span>' +
-        '<span class="reading-step-num">' + numStr + '</span>' +
-        '<div class="reading-step-perforation"></div>' +
-        '</div>' +
-        '<div class="reading-step-right">' +
-        '<div class="reading-step-icon-badge" style="background:' + c.bg + ';" title="' + escapeHtml(report.type || 'Task 1') + '">' +
-        '<span>' + c.icon + '</span>' +
-        '</div>' +
-        '<div class="reading-step-header-tag" style="color:' + c.text + ';">' +
-        '<span>' + escapeHtml(report.type || 'Task 1 Report') + ' &bull; Band 9.0 Model</span>' +
-        '</div>' +
-        '<h3 class="reading-step-title">' + escapeHtml(report.title || 'IELTS Liz Task 1') + '</h3>' +
-        '<p class="reading-step-desc">' + escapeHtml(promptSnippet) + '</p>' +
-        '<div class="reading-step-meta-chips">' +
-        '<span class="reading-chip">' + (report.wordCount || 185) + ' Words</span>' +
-        '<span class="reading-chip" style="background:' + c.light + '; color:' + c.text + ';">Band 9 Vocabulary Included</span>' +
-        '</div>' +
-        '<div class="reading-step-actions">' +
-        '<button class="reading-step-btn-start" style="background:' + c.bg + ';" onclick="event.stopPropagation(); window.ieltsApp.openWritingModal(\'' + report.id + '\')">' +
-        '<span>View Model Report &rarr;</span>' +
-        '</button>' +
-        '</div>' +
-        '</div>' +
-        '</div>';
+      const isDone = doneSet.has(report.id);
+      html += '<button type="button" aria-pressed="' + (isDone ? 'true' : 'false') + '" onclick="window.ieltsApp.openWritingModal(\'' + report.id + '\')" title="' + (idx + 1) + '. ' + escapeHtml(report.title || 'Task 1 Report') + ' (' + escapeHtml(report.type || 'Task 1') + ')">' + (idx + 1) + '</button>';
     });
 
-    grid.innerHTML = html || '<p style="padding:40px; color:#64748b; text-align:center;">No reports found.</p>';
+    grid.innerHTML = html || '<p style="grid-column:1/-1; padding:40px; color:#cbd5e1; text-align:center;">No reports found.</p>';
   }
 
   function openWritingModal(itemId) {
@@ -3880,60 +3850,26 @@
     state.currentDifficultyFilter = level;
     const filtered = level === 'all' ? passages : passages.filter(function (p) { return p.level === level; });
 
-    const stepColors = [
-      { name: 'crimson', bg: '#8B1E2D', light: '#FDF2F4', text: '#6C151E', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' },
-      { name: 'teal', bg: '#134B45', light: '#F0F9F8', text: '#0F3D3A', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-7 7c0 2.5 1.5 4.5 3 6h8c1.5-1.5 3-3.5 3-6a7 7 0 0 0-7-7z"/></svg>' },
-      { name: 'amber', bg: '#C05621', light: '#FDF6EC', text: '#9C4221', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>' },
-      { name: 'navy', bg: '#1E3A8A', light: '#EFF6FF', text: '#1E3A8A', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' },
-      { name: 'forest', bg: '#2D6A4F', light: '#F0FDF4', text: '#1E4633', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' }
-    ];
+    const doneCount = passages.filter(function (p) {
+      return localStorage.getItem('ielts_reading_complete_' + p.id) === '1';
+    }).length;
+    const total = passages.length || 40;
+    const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+    const pctEl = document.getElementById('rs-progress-pct');
+    const barEl = document.getElementById('rs-progress-bar');
+    const txtEl = document.getElementById('rs-progress-text');
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (barEl) barEl.style.width = pct + '%';
+    if (txtEl) txtEl.textContent = doneCount + ' of ' + total + ' passages done';
 
     let html = '';
     filtered.forEach(function (p, idx) {
-      const c = stepColors[idx % stepColors.length];
       const pNum = p.number || (idx + 1);
-      const numStr = (pNum < 10 ? '0' : '') + pNum;
-      const bandTxt = 'BAND ' + (p.band || '5.5');
+      const bandTxt = 'Band ' + (p.band || '5.5');
       const isComplete = localStorage.getItem('ielts_reading_complete_' + p.id) === '1';
-      const completeBtnHtml = isComplete
-        ? '<button class="reading-step-btn-complete is-done" onclick="event.stopPropagation();" disabled><span>✓ Completed</span></button>'
-        : '<button class="reading-step-btn-complete" onclick="event.stopPropagation(); window.ieltsApp.markPassageComplete(\'' + p.id + '\')"><span>Mark Complete</span></button>';
-
-      const structSummary = (p.paragraphs || []).map(function (para) {
-        return (para.letter || '') + ': ' + (para.structure || '');
-      }).join(' • ');
-
-      html += '<div class="reading-step-card reading-drill-card' + (isComplete ? ' rs-card-complete' : '') + '" onclick="window.ieltsApp.showReaderView(\'' + p.id + '\')">' +
-        '<div class="reading-step-left" style="background:' + c.bg + ';">' +
-        '<span class="reading-step-lbl">' + escapeHtml(bandTxt) + '</span>' +
-        '<span class="reading-step-num">' + numStr + '</span>' +
-        '<div class="reading-step-perforation"></div>' +
-        '</div>' +
-        '<div class="reading-step-right">' +
-        '<div class="reading-step-icon-badge" style="background:' + c.bg + ';" title="' + escapeHtml(bandTxt) + '">' +
-        '<span>' + c.icon + '</span>' +
-        '</div>' +
-        '<div class="reading-step-header-tag" style="color:' + c.text + ';">' +
-        '<span>PASSAGE ' + numStr + ' &bull; ' + escapeHtml(p.topic || 'Academic') + '</span>' +
-        '</div>' +
-        '<h3 class="reading-step-title">' + escapeHtml(p.title) + '</h3>' +
-        '<p class="reading-step-desc">' + escapeHtml(structSummary) + '</p>' +
-        '<div class="reading-step-meta-chips">' +
-        '<span class="reading-chip">' + (p.wordCount || 350) + ' words</span>' +
-        '<span class="reading-chip">' + (p.estimatedMinutes || 5) + ' min</span>' +
-        '<span class="reading-chip" style="background:' + c.light + '; color:' + c.text + ';">Structure Map + 8 Bangla Vocab</span>' +
-        '</div>' +
-        '<div class="reading-step-actions">' +
-        '<button class="reading-step-btn-start" style="background:' + c.bg + ';" onclick="event.stopPropagation(); window.ieltsApp.showReaderView(\'' + p.id + '\')">' +
-        '<span>Read Passage</span>' +
-        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
-        '</button>' +
-        completeBtnHtml +
-        '</div>' +
-        '</div>' +
-        '</div>';
+      html += '<button type="button" aria-pressed="' + (isComplete ? 'true' : 'false') + '" onclick="window.ieltsApp.showReaderView(\'' + p.id + '\')" title="Passage ' + pNum + ' (' + escapeHtml(bandTxt) + '): ' + escapeHtml(p.title) + '">' + pNum + '</button>';
     });
-    grid.innerHTML = html || '<p style="color:var(--muted);padding:40px;text-align:center;">No passages found.</p>';
+    grid.innerHTML = html || '<p style="grid-column:1/-1; color:#cbd5e1; padding:40px; text-align:center;">No passages found.</p>';
   }
 
   function retakeTest() {

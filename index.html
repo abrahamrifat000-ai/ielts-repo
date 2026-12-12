@@ -13,7 +13,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261212w">
+  <link rel="stylesheet" href="css/style.css?v=20261212ac">
 
   <link rel="stylesheet" href="css/listening_trainer.css?v=2026112201">
   <link rel="stylesheet" href="css/reading_exam_trainer.css?v=1795412000000">
@@ -867,7 +867,19 @@
           summaries, and an 8-word vocabulary table with Bangla meanings &amp; synonyms.</p>
       </div>
       <div id="rs-guide-panel" class="rs-guide-panel" style="display:none;"></div>
-      <div class="editorial-practice-grid" id="reading-skills-selection-grid"></div>
+      <div class="plan" style="padding:12px 0 40px;">
+        <div class="grid">
+          <div class="tracker" id="reading-skills-selection-grid"></div>
+          <div class="esb-meter-col">
+            <div class="meter" id="rs-progress-card">
+              <strong id="rs-progress-pct">0%</strong>
+              <div class="bar"><i id="rs-progress-bar"></i></div>
+              <p id="rs-progress-text">0 of 40 passages done</p>
+            </div>
+            <p class="esb-meter-desc">40 practice passages built on the 12 reading paragraph structures &mdash; each with 4 paragraphs (A&ndash;D), a Structure Map, A1&ndash;A2 summaries, and an 8-word vocabulary table with Bangla meanings &amp; synonyms.</p>
+          </div>
+        </div>
+      </div>
     </main>
 
     <footer class="app-global-footer">
@@ -1155,7 +1167,19 @@
           <button class="cat-filter-btn" onclick="window.ieltsApp.filterWritingTask2('Double Question')">Double
             Question</button>
         </div>
-        <div class="writing-grid" id="task2-grid"></div>
+        <div class="plan" style="padding:12px 0 40px;">
+          <div class="grid">
+            <div class="tracker" id="task2-grid"></div>
+            <div class="esb-meter-col">
+              <div class="meter" id="t2-progress-card">
+                <strong id="t2-progress-pct">0%</strong>
+                <div class="bar"><i id="t2-progress-bar"></i></div>
+                <p id="t2-progress-text">0 of 79 essays done</p>
+              </div>
+              <p class="esb-meter-desc">Complete Band 9.0 Task 2 model essays across all 5 essay types with in-depth Band 9 scoring rationale breakdowns. Click any number to open its essay.</p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Task 1 Container -->
@@ -1180,7 +1204,19 @@
           <button class="cat-filter-btn" onclick="window.ieltsApp.filterWritingTask1('Mixed Chart')">Mixed
             Charts</button>
         </div>
-        <div class="writing-grid" id="task1-grid"></div>
+        <div class="plan" style="padding:12px 0 40px;">
+          <div class="grid">
+            <div class="tracker" id="task1-grid"></div>
+            <div class="esb-meter-col">
+              <div class="meter" id="t1-progress-card">
+                <strong id="t1-progress-pct">0%</strong>
+                <div class="bar"><i id="t1-progress-bar"></i></div>
+                <p id="t1-progress-text">0 of 30 reports done</p>
+              </div>
+              <p class="esb-meter-desc">Band 9 Academic Task 1 reports covering Line graphs, Bar charts, Pie charts, Tables, Process diagrams, Maps &amp; Mixed charts. Click any number to open its report.</p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Interactive Essay Simulator -->
@@ -3255,7 +3291,7 @@
   <script src="js/listening_trainer.js?v=2026112201"></script>
   <script src="js/essay_skill_builder_data.js?v=1"></script>
   <script src="js/linking_words_data.js?v=20261212a"></script>
-  <script src="js/app.js?v=20261212l"></script>
+  <script src="js/app.js?v=20261212m"></script>
   <script src="js/writing_practice.js?v=2026111809"></script>
 
   <!-- ========================================================================

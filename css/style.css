@@ -10855,10 +10855,12 @@ body:has(.view-screen.active-view:not(#home-view)) .reader-header,
 /* Task 1 & Task 2 Container & Model Box Backgrounds */
 #writing-task1-container,
 #writing-task2-container {
-  background-color: #fbf1e4 !important;
-  border-radius: 24px !important;
-  padding: 16px 20px 40px !important;
-  margin-top: 10px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 16px 0 40px !important;
+  margin-top: 0 !important;
 }
 
 .sim-model-box {
@@ -13846,7 +13848,7 @@ body,
    EXACT PASSAGE_01.HTML DESIGN FOR #reader-view (3D + WEBSITE PALETTE)
    ======================================================================== */
 #reader-view {
-  --desk: #fbf7ee;
+  --desk: #0a1f1b;
   --paper: #ffffff;
   --ink: #0e332d;
   --text: #1f2937;
@@ -13888,24 +13890,18 @@ body,
 }
 
 #reader-view #reader-body {
-  padding: 36px 16px 24px;
+  padding: 112px 16px 40px !important;
 }
 
 #reader-view .page {
   max-width: 840px;
   margin: 0 auto;
   background: var(--paper);
-  border: 1px solid var(--line);
-  border-top: 5px solid var(--accent);
-  border-radius: 14px;
+  border: 1px solid #d6e3de;
+  border-radius: 8px;
   padding: 36px 56px 56px;
   color: var(--text);
-  box-shadow:
-    0 2px 0 rgba(255, 255, 255, 0.85) inset,
-    0 6px 0 -2px #f3ecda,
-    0 7px 0 -2px #dcd2bc,
-    0 22px 48px rgba(14, 51, 45, 0.13),
-    0 8px 18px rgba(190, 18, 60, 0.07);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
 }
 
 #reader-view[data-theme="dark"] .page {
@@ -15209,15 +15205,50 @@ body,
 
 #roadmap-view .plan,
 #vocabulary-view .plan,
-#essay-skill-builder-view .plan {
+#essay-skill-builder-view .plan,
+#writing-task2-container .plan,
+#writing-task1-container .plan,
+#reading-skills-selection-view .plan,
+#reading-selection-view .rt-list-wrap.plan {
   --navy: #0E332D;
   --gold: #f59e0b;
   --display: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
   --body: 'Instrument Sans', 'Segoe UI', Arial, sans-serif;
   background: linear-gradient(160deg, #0E332D 0%, #08211D 100%) !important;
   color: #fff !important;
-  padding: 72px 0 88px !important;
+  padding: 40px 28px 56px !important;
+  border-radius: 12px !important;
   flex: 1 !important;
+}
+
+#roadmap-view .plan,
+#vocabulary-view .plan,
+#essay-skill-builder-view .plan {
+  padding: 72px 0 88px !important;
+  border-radius: 0 !important;
+}
+
+#writing-view,
+#reading-skills-selection-view,
+#reading-selection-view {
+  background: #0E332D !important;
+  background-color: #0E332D !important;
+}
+
+#writing-task2-container .plan,
+#writing-task1-container .plan,
+#reading-skills-selection-view .plan,
+#reading-selection-view .rt-list-wrap.plan {
+  background: transparent !important;
+  padding: 16px 0 56px !important;
+}
+
+#reading-skills-selection-view .sec-head h2 {
+  color: #ffffff !important;
+}
+
+#reading-skills-selection-view .sec-head p {
+  color: #D5E5DF !important;
 }
 
 #roadmap-view .plan .wrap,
@@ -15264,7 +15295,10 @@ body,
 #roadmap-view .plan .grid,
 #vocabulary-view .plan .grid,
 #essay-skill-builder-view .plan .grid,
-#reading-selection-view .rt-list-wrap .grid {
+#reading-selection-view .rt-list-wrap .grid,
+#writing-task2-container .plan .grid,
+#writing-task1-container .plan .grid,
+#reading-skills-selection-view .plan .grid {
   display: grid !important;
   grid-template-columns: 1fr 280px !important;
   gap: 48px !important;
@@ -15274,7 +15308,10 @@ body,
 #roadmap-view .tracker,
 #vocabulary-view .tracker,
 #essay-skill-builder-view .tracker,
-#reading-selection-view .rt-number-tracker {
+#reading-selection-view .rt-number-tracker,
+#writing-task2-container .tracker,
+#writing-task1-container .tracker,
+#reading-skills-selection-view .tracker {
   display: grid !important;
   grid-template-columns: repeat(10, 1fr) !important;
   gap: 8px !important;
@@ -15284,7 +15321,10 @@ body,
 #roadmap-view .tracker button,
 #vocabulary-view .tracker button,
 #essay-skill-builder-view .tracker button,
-#reading-selection-view .rt-number-tracker button {
+#reading-selection-view .rt-number-tracker button,
+#writing-task2-container .tracker button,
+#writing-task1-container .tracker button,
+#reading-skills-selection-view .tracker button {
   aspect-ratio: 1 !important;
   border-radius: 10px !important;
   border: 1.5px solid #2b5b52 !important;
@@ -15302,7 +15342,10 @@ body,
 #roadmap-view .tracker button:hover,
 #vocabulary-view .tracker button:hover,
 #essay-skill-builder-view .tracker button:hover,
-#reading-selection-view .rt-number-tracker button:hover {
+#reading-selection-view .rt-number-tracker button:hover,
+#writing-task2-container .tracker button:hover,
+#writing-task1-container .tracker button:hover,
+#reading-skills-selection-view .tracker button:hover {
   border-color: #ffffff !important;
   color: #ffffff !important;
 }
@@ -15310,7 +15353,10 @@ body,
 #roadmap-view .tracker button[aria-pressed="true"],
 #vocabulary-view .tracker button[aria-pressed="true"],
 #essay-skill-builder-view .tracker button[aria-pressed="true"],
-#reading-selection-view .rt-number-tracker button[aria-pressed="true"] {
+#reading-selection-view .rt-number-tracker button[aria-pressed="true"],
+#writing-task2-container .tracker button[aria-pressed="true"],
+#writing-task1-container .tracker button[aria-pressed="true"],
+#reading-skills-selection-view .tracker button[aria-pressed="true"] {
   background: #ffffff !important;
   border-color: #ffffff !important;
   color: #0e332d !important;
@@ -15320,7 +15366,10 @@ body,
 #roadmap-view .tracker button:focus-visible,
 #vocabulary-view .tracker button:focus-visible,
 #essay-skill-builder-view .tracker button:focus-visible,
-#reading-selection-view .rt-number-tracker button:focus-visible {
+#reading-selection-view .rt-number-tracker button:focus-visible,
+#writing-task2-container .tracker button:focus-visible,
+#writing-task1-container .tracker button:focus-visible,
+#reading-skills-selection-view .tracker button:focus-visible {
   outline: 3px solid #ffffff !important;
   outline-offset: 2px !important;
 }
@@ -15328,7 +15377,10 @@ body,
 #roadmap-view .meter,
 #vocabulary-view .meter,
 #essay-skill-builder-view .meter,
-#reading-selection-view .rt-list-wrap .meter {
+#reading-selection-view .rt-list-wrap .meter,
+#writing-task2-container .meter,
+#writing-task1-container .meter,
+#reading-skills-selection-view .meter {
   background: #14423a !important;
   border-radius: 18px !important;
   padding: 26px !important;
@@ -15338,7 +15390,10 @@ body,
 #roadmap-view .meter strong,
 #vocabulary-view .meter strong,
 #essay-skill-builder-view .meter strong,
-#reading-selection-view .rt-list-wrap .meter strong {
+#reading-selection-view .rt-list-wrap .meter strong,
+#writing-task2-container .meter strong,
+#writing-task1-container .meter strong,
+#reading-skills-selection-view .meter strong {
   font-family: var(--display) !important;
   font-size: 3.4rem !important;
   font-weight: 800 !important;
@@ -15350,7 +15405,10 @@ body,
 #roadmap-view .meter .bar,
 #vocabulary-view .meter .bar,
 #essay-skill-builder-view .meter .bar,
-#reading-selection-view .rt-list-wrap .meter .bar {
+#reading-selection-view .rt-list-wrap .meter .bar,
+#writing-task2-container .meter .bar,
+#writing-task1-container .meter .bar,
+#reading-skills-selection-view .meter .bar {
   height: 10px !important;
   border-radius: 99px !important;
   background: #08211D !important;
@@ -15361,7 +15419,10 @@ body,
 #roadmap-view .meter .bar i,
 #vocabulary-view .meter .bar i,
 #essay-skill-builder-view .meter .bar i,
-#reading-selection-view .rt-list-wrap .meter .bar i {
+#reading-selection-view .rt-list-wrap .meter .bar i,
+#writing-task2-container .meter .bar i,
+#writing-task1-container .meter .bar i,
+#reading-skills-selection-view .meter .bar i {
   display: block !important;
   height: 100% !important;
   width: 0;
@@ -15373,7 +15434,10 @@ body,
 #roadmap-view .meter p,
 #vocabulary-view .meter p,
 #essay-skill-builder-view .meter p,
-#reading-selection-view .rt-list-wrap .meter p {
+#reading-selection-view .rt-list-wrap .meter p,
+#writing-task2-container .meter p,
+#writing-task1-container .meter p,
+#reading-skills-selection-view .meter p {
   color: #D5E5DF !important;
   font-size: .93rem !important;
   margin: 0 !important;
@@ -15409,7 +15473,7 @@ body,
    ======================================================================== */
 #writing-view,
 #listening-view {
-  --bg: #0a1f1b;
+  --bg: #0E332D;
   --surface: #10302a;
   --ink: #e8f3ef;
   --muted: #9db9b0;
@@ -17226,7 +17290,10 @@ body,
 #roadmap-view .esb-meter-col,
 #vocabulary-view .esb-meter-col,
 #essay-skill-builder-view .esb-meter-col,
-#reading-selection-view .rt-list-wrap .esb-meter-col {
+#reading-selection-view .rt-list-wrap .esb-meter-col,
+#writing-task2-container .esb-meter-col,
+#writing-task1-container .esb-meter-col,
+#reading-skills-selection-view .esb-meter-col {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -17235,7 +17302,10 @@ body,
 #roadmap-view .esb-meter-desc,
 #vocabulary-view .esb-meter-desc,
 #essay-skill-builder-view .esb-meter-desc,
-#reading-selection-view .rt-list-wrap .esb-meter-desc {
+#reading-selection-view .rt-list-wrap .esb-meter-desc,
+#writing-task2-container .esb-meter-desc,
+#writing-task1-container .esb-meter-desc,
+#reading-skills-selection-view .esb-meter-desc {
   margin: 0;
   padding: 18px 20px;
   background: #14423a;
@@ -19321,4 +19391,14 @@ a.btn,
   #vocab-day-view .vp-grid {
     grid-template-columns: 1fr;
   }
+}
+
+#writing-task2-container .sec-head h2,
+#writing-task1-container .sec-head h2 {
+  color: #ffffff !important;
+}
+
+#writing-task2-container .sec-head p,
+#writing-task1-container .sec-head p {
+  color: #cbd5e1 !important;
 }
