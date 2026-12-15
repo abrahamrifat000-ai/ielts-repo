@@ -13,7 +13,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261212bh">
+  <link rel="stylesheet" href="css/style.css?v=20261215i">
 
   <link rel="stylesheet" href="css/listening_trainer.css?v=2026112201">
   <link rel="stylesheet" href="css/reading_exam_trainer.css?v=1795412000000">
@@ -26,11 +26,11 @@
   <link rel="stylesheet" href="css/pre_ielts.css?v=2026111809">
   <link rel="stylesheet" href="css/study_abroad.css?v=20261206c">
   <link rel="stylesheet" href="css/writing_practice.css?v=2026120305">
-  <link rel="icon" type="image/png" href="assets/images/ielts-warrior-favicon.png?v=7">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png?v=7">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192.png?v=7">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png?v=7">
-  <link rel="shortcut icon" href="favicon.png?v=7">
+  <link rel="icon" type="image/png" href="assets/images/ielts-warrior-favicon.png?v=10">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png?v=10">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192.png?v=10">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png?v=10">
+  <link rel="shortcut icon" href="favicon.png?v=10">
 </head>
 
 <body>
@@ -41,7 +41,7 @@
   <nav class="app-global-nav" id="main-nav">
     <div class="wrap">
       <a href="#top" class="brand nav-logo-link" onclick="window.ieltsApp.navigateToHomeSection('top'); return false;">
-        <img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior — Study Smart. Score Higher."
+        <img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior — Study Smart. Score Higher."
           class="nav-logo-img" style="background:transparent;">
       </a>
       <ul>
@@ -439,7 +439,7 @@
          ======================================================================== -->
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -556,7 +556,7 @@
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -629,7 +629,7 @@
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -649,34 +649,75 @@
         <button class="home-nav-btn" onclick="window.ieltsApp.handleRealReadingBack()"><span>&larr; Back</span></button>
       </div>
       <div class="header-actions">
-        <span
-          style="background:#fff1f2; color:#be123c; border:1px solid #fecdd3; font-weight:800; font-size:0.82rem; padding:6px 14px; border-radius:999px; display:inline-flex; align-items:center; gap:6px;">
-          16 Passages &bull; 5 Question Types
-        </span>
+        <button type="button" class="roadmap-nav-start-btn" onclick="window.ieltsApp.openCustomReadingMock(1)">
+          <span>Start Mock Test &rarr;</span>
+        </button>
       </div>
     </header>
 
-    <main class="iwrp-wrap">
-      <section class="iwrp-hero">
-        <span class="iwrp-pill">Official IELTS Warriors</span>
-        <h1>IELTS Warriors Reading Practice</h1>
-        <p>Real exam conditions with live countdown, text highlighter and auto evaluation.</p>
+    <main class="iwrp-wrap rmh-wrap">
+      <section class="rmh-hero" id="reading-mock-hero">
+        <div class="rmh-in">
+          <div class="rmh-top">
+            <div>
+              <span class="rmh-pill"><i></i>Official Cambridge Mock Exam</span>
+              <h1>IELTS Reading <em>Mock Test</em></h1>
+              <p class="rmh-lead">Experience full computer-delivered IELTS Reading mock exams with realistic 60-minute timing, interactive split-pane passages, and instant Band 9.0 evaluation.</p>
+              <button type="button" class="rmh-start" onclick="window.ieltsApp.openCustomReadingMock(1)">
+                Start Mock Test &rarr;
+              </button>
+            </div>
 
-        <div class="iwrp-stats">
-          <div class="iwrp-stat"><strong>16</strong><span>Passages</span></div>
-          <div class="iwrp-stat"><strong>5</strong><span>Question Types</span></div>
-          <div class="iwrp-stat"><strong>60</strong><span>Minutes</span></div>
+            <div class="rmh-scene" aria-hidden="true">
+              <div class="rmh-glow"></div>
+              <i class="rmh-ring"></i><i class="rmh-ring"></i><i class="rmh-ring"></i>
+              <i class="rmh-orb rmh-o1"></i><i class="rmh-orb rmh-o2"></i>
+
+              <div class="rmh-screen">
+                <div class="rmh-bar"><span><i></i><i></i><i></i></span><b>CD-IELTS READING</b></div>
+                <div class="rmh-split">
+                  <div class="rmh-pane">
+                    <small>Passage</small>
+                    <div class="rmh-ln" style="width:94%"></div>
+                    <div class="rmh-ln hl" style="width:100%"></div>
+                    <div class="rmh-ln" style="width:82%"></div>
+                    <div class="rmh-ln hl d2" style="width:90%"></div>
+                    <div class="rmh-ln" style="width:74%"></div>
+                  </div>
+                  <div class="rmh-pane">
+                    <small>Questions</small>
+                    <div class="rmh-qitem"><span>1</span><i>T / F / NG</i></div>
+                    <div class="rmh-qitem on"><span>2</span><i>MCQs</i></div>
+                    <div class="rmh-qitem"><span>3</span><i>Matching</i></div>
+                  </div>
+                </div>
+              </div>
+
+              <span class="rmh-chip c1">Split-pane view</span>
+              <span class="rmh-chip c2">Text highlighter</span>
+              <div class="rmh-timer"><b>60&prime;</b></div>
+              <div class="rmh-score"><small>Auto Evaluation</small><b>Instant Band Score</b></div>
+            </div>
+          </div>
         </div>
-
-        <button type="button" class="iwrp-btn" onclick="window.ieltsApp.openMoktadirReading('real-reading')">
-          <span>Start Practice &rarr;</span>
-        </button>
       </section>
+
+      <div class="rmh-cards-grid" id="rmh-cards-grid">
+        <div class="rmh-card" onclick="window.ieltsApp.openCustomReadingMock(1)" role="button" tabindex="0">
+          <div class="rmh-card-head">
+            <span class="rmh-card-num">1</span>
+            <span class="rmh-card-tag">PASSAGE 3 &bull; 20 MIN</span>
+          </div>
+          <h3>Robert Louis Stevenson</h3>
+          <p>Questions 27&ndash;40 &bull; Multiple Choice, Yes / No / Not Given &amp; Summary Completion with highlighter and instant scoring.</p>
+          <span class="rmh-card-btn">Start Mock Test 1 &rarr;</span>
+        </div>
+      </div>
     </main>
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -766,7 +807,7 @@
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -838,7 +879,7 @@
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -912,7 +953,7 @@
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -940,7 +981,7 @@
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -1010,6 +1051,18 @@
       <section class="pane questions-pane" id="questions-pane">
         <div class="pane-content" id="questions-content"></div>
       </section>
+
+      <div class="rmh-cards-grid" id="rmh-cards-grid">
+        <div class="rmh-card" onclick="window.ieltsApp.openCustomReadingMock(1)" role="button" tabindex="0">
+          <div class="rmh-card-head">
+            <span class="rmh-card-num">1</span>
+            <span class="rmh-card-tag">PASSAGE 3 &bull; 20 MIN</span>
+          </div>
+          <h3>Robert Louis Stevenson</h3>
+          <p>Questions 27&ndash;40 &bull; Multiple Choice, Yes / No / Not Given &amp; Summary Completion with highlighter and instant scoring.</p>
+          <span class="rmh-card-btn">Start Mock Test 1 &rarr;</span>
+        </div>
+      </div>
     </main>
 
     <footer class="bottom-nav">
@@ -1296,7 +1349,7 @@
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -1623,7 +1676,7 @@
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -1760,7 +1813,7 @@
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -2069,6 +2122,18 @@
             onclick="window.ReadingExamTrainer.navigatePart(1)" title="Next Part">&gt;</button>
         </div>
       </section>
+
+      <div class="rmh-cards-grid" id="rmh-cards-grid">
+        <div class="rmh-card" onclick="window.ieltsApp.openCustomReadingMock(1)" role="button" tabindex="0">
+          <div class="rmh-card-head">
+            <span class="rmh-card-num">1</span>
+            <span class="rmh-card-tag">PASSAGE 3 &bull; 20 MIN</span>
+          </div>
+          <h3>Robert Louis Stevenson</h3>
+          <p>Questions 27&ndash;40 &bull; Multiple Choice, Yes / No / Not Given &amp; Summary Completion with highlighter and instant scoring.</p>
+          <span class="rmh-card-btn">Start Mock Test 1 &rarr;</span>
+        </div>
+      </div>
     </main>
 
     <!-- Bottom Dock -->
@@ -2293,7 +2358,7 @@
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -2423,7 +2488,7 @@
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -2494,7 +2559,7 @@
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -2568,7 +2633,7 @@
     <!-- Vocabulary Section Global Footer (Matches Routine & Home Footer) -->
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -2626,7 +2691,7 @@
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -2910,6 +2975,18 @@
           <div class="linkrow" id="ieltsVideos"></div>
         </div>
       </section>
+
+      <div class="rmh-cards-grid" id="rmh-cards-grid">
+        <div class="rmh-card" onclick="window.ieltsApp.openCustomReadingMock(1)" role="button" tabindex="0">
+          <div class="rmh-card-head">
+            <span class="rmh-card-num">1</span>
+            <span class="rmh-card-tag">PASSAGE 3 &bull; 20 MIN</span>
+          </div>
+          <h3>Robert Louis Stevenson</h3>
+          <p>Questions 27&ndash;40 &bull; Multiple Choice, Yes / No / Not Given &amp; Summary Completion with highlighter and instant scoring.</p>
+          <span class="rmh-card-btn">Start Mock Test 1 &rarr;</span>
+        </div>
+      </div>
     </main>
 
     <main id="detail" hidden></main>
@@ -2917,7 +2994,7 @@
     <!-- IELTS Warrior Global Uniform Footer -->
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -2993,7 +3070,7 @@
     </section>
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -3030,7 +3107,7 @@
     <div id="esb-sheet-host" class="esb-sheet-host band-55"></div>
     <footer class="app-global-footer" id="esb-detail-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -3100,7 +3177,7 @@
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -3134,7 +3211,7 @@
 
     <footer class="app-global-footer">
       <div class="wrap">
-        <span><img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
           &nbsp;Authentic Cambridge Practice</span>
         <span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a
             href="tel:+8801314078510">+880 1314078510</a></span>
@@ -3392,7 +3469,7 @@
   <script src="js/essay_skill_builder_data.js?v=1"></script>
   <script src="js/linking_words_data.js?v=20261212a"></script>
   <script src="js/sentence_formulas_data.js?v=20261212a"></script>
-  <script src="js/app.js?v=20261212q"></script>
+  <script src="js/app.js?v=20261215j"></script>
   <script src="js/writing_practice.js?v=2026111809"></script>
 
   <!-- ========================================================================
@@ -3548,7 +3625,7 @@
 
       <!-- Brand Header -->
       <div class="auth-modal-brand-header">
-        <img src="assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="auth-modal-logo-img">
+        <img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="auth-modal-logo-img">
         <span class="auth-modal-tagline">Authentic Cambridge Practice</span>
         <h3 id="auth-modal-title" class="auth-right-title">Login</h3>
         <p id="auth-modal-subtitle" class="auth-right-subtitle">Prepare &amp; Practice with confidence</p>

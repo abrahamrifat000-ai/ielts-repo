@@ -3514,6 +3514,30 @@
       iframe.src = 'reading/moktadir/index.html';
     }
     if (frameView) {
+      const hdr = frameView.querySelector('.reading-frame-header');
+      if (hdr) hdr.style.removeProperty('display');
+      frameView.classList.remove('no-outer-nav');
+      frameView.classList.add('active-view');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openCustomReadingMock(num) {
+    stopTimer();
+    hideAllViews();
+    state.lastFrameFallbackCard = 'card-reading-home';
+    state.lastReadingOriginView = 'ielts-real-reading-list-view';
+    const frameView = document.getElementById('reading-test-frame-view');
+    const iframe = document.getElementById('reading-test-iframe');
+    const titleEl = document.getElementById('reading-frame-active-title');
+    const backSpan = frameView ? frameView.querySelector('.home-nav-btn span') : null;
+    if (backSpan) backSpan.innerHTML = '&larr; Back to Reading Mock Tests';
+    if (titleEl) titleEl.textContent = 'Mock Test ' + String(num || 1).padStart(2, '0') + ': Robert Louis Stevenson (Passage 3)';
+    if (iframe) iframe.src = 'assets/reading_mocks/mock_test_' + (num || 1) + '.html?v=9';
+    if (frameView) {
+      const hdr = frameView.querySelector('.reading-frame-header');
+      if (hdr) hdr.style.setProperty('display', 'none', 'important');
+      frameView.classList.add('no-outer-nav');
       frameView.classList.add('active-view');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3687,7 +3711,12 @@
     if (newTabBtn) newTabBtn.href = testUrl;
     if (iframe) iframe.src = testUrl;
 
-    if (frameView) frameView.classList.add('active-view');
+    if (frameView) {
+      const hdr = frameView.querySelector('.reading-frame-header');
+      if (hdr) hdr.style.removeProperty('display');
+      frameView.classList.remove('no-outer-nav');
+      frameView.classList.add('active-view');
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -7005,6 +7034,7 @@
     handleReadingBack,
     handleReadingFrameBack,
     openMoktadirReading,
+    openCustomReadingMock,
     handleWritingPracticeBack,
     handleWritingNavBack,
     toggleReadingFrameFullscreen,
