@@ -3122,6 +3122,7 @@
     const modal = document.getElementById('writing-modal') || document.getElementById('writing-detail-modal');
     if (!modal) return;
 
+    const navTitleEl = document.getElementById('writing-modal-nav-title');
     const typeEl = document.getElementById('writing-modal-type');
     const titleEl = document.getElementById('writing-modal-title');
     const chartEl = document.getElementById('writing-modal-chart');
@@ -3132,13 +3133,21 @@
     const vocabContainer = document.getElementById('writing-modal-vocab-container');
     const practiceBtn = document.getElementById('writing-modal-practice-btn');
 
+    if (navTitleEl) {
+      navTitleEl.textContent = isTask2 ? 'Task 2' : 'Task 1';
+    }
     if (typeEl) {
-      typeEl.textContent = isTask2 ? ('Task 2: ' + (found.type || 'Essay')) : ('Task 1: ' + (found.type || 'Report'));
-      typeEl.style.background = isTask2 ? '#dbeafe' : '#fef3c7';
-      typeEl.style.color = isTask2 ? '#1d4ed8' : '#92400e';
+      typeEl.textContent = (isTask2 ? 'TASK 2' : 'TASK 1') + (found.type ? ' · ' + found.type.toUpperCase() : '') + ' · OFFICIAL BAND 9.0';
+      typeEl.style.background = '';
+      typeEl.style.color = '';
     }
     if (titleEl) {
-      titleEl.textContent = found.title || found.topic || (isTask2 ? 'IELTS Task 2 Essay' : 'IELTS Task 1 Report');
+      const rawTitle = found.title || found.topic || (isTask2 ? 'IELTS Task 2 Essay' : 'IELTS Task 1 Report');
+      const cleanTitle = rawTitle
+        .replace(/^Task\s*[12]\s*#\d+\s*:\s*/i, '')
+        .replace(/\s*\(Model\s*\d+\)\s*$/i, '')
+        .trim();
+      titleEl.textContent = cleanTitle || rawTitle;
     }
     if (chartEl) {
       let figureHtml = '';
@@ -3148,11 +3157,8 @@
       if (figureHtml || found.chartDescription) {
         let descHtml = '';
         if (found.chartDescription) {
-          descHtml = '<div class="task1-desc-box" style="background:#f8fafc; padding:16px 20px; border-radius:12px; border:1px solid #e2e8f0; font-size:0.92rem; color:#334155; line-height:1.55; margin:20px auto 0 auto; max-width:820px; box-sizing:border-box;">' +
-            '<div style="font-weight:800; color:#0f172a; margin-bottom:4px; display:flex; align-items:center; gap:6px;">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>' +
-            '<span>Visual Data Overview:</span>' +
-            '</div>' +
+          descHtml = '<div class="task1-desc-box" style="background:#F7FAF7; padding:14px 18px; border-radius:4px; border:1px solid #C8E6C9; border-left:3px solid #2E7D32; font-size:0.94rem; color:#1A1A1A; line-height:1.55; margin:14px 0 0 0;">' +
+            '<p class="label" style="margin:0 0 4px; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#2E7D32;">Visual Data Overview</p>' +
             escapeHtml(found.chartDescription) +
             '</div>';
         }
@@ -3163,46 +3169,57 @@
       }
     }
     if (promptEl) {
-      promptEl.innerHTML = '<div style="font-weight:800; color:#0f172a; margin-bottom:8px; display:flex; align-items:center; gap:6px;">' +
-        '<span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#2563eb;"></span>' +
-        '<span>Official IELTS Exam Prompt:</span>' +
-        '</div>' +
-        '<p style="margin:0; line-height:1.6; font-size:1.02rem; color:#1e293b;">' + escapeHtml(found.prompt) + '</p>';
+      promptEl.innerHTML = '<p class="label">Question</p>' +
+        '<p>' + escapeHtml(found.prompt) + '</p>';
     }
     if (wordsEl) {
-      wordsEl.textContent = 'Word Count: ' + (found.wordCount || (isTask2 ? 260 : 185)) + ' words';
+      wordsEl.textContent = (found.wordCount || (isTask2 ? 260 : 185)) + ' words';
     }
     if (essayEl) {
       const rawText = found.modelEssay || found.modelAnswer || '';
       const paragraphs = rawText.split(/\n\s*\n/).filter(function (p) { return p.trim().length > 0; });
       if (paragraphs.length > 1) {
-        essayEl.innerHTML = paragraphs.map(function (p) {
-          return '<p style="margin: 0 0 16px 0; line-height: 1.85; font-size: 1.05rem; color: #1e293b;">' + escapeHtml(p.trim()) + '</p>';
+        essayEl.innerHTML = paragraphs.map(function (p, idx) {
+          let label = '';
+          if (isTask2) {
+            if (idx === 0) label = 'Introduction';
+            else if (idx === paragraphs.length - 1 && paragraphs.length >= 3) label = 'Conclusion';
+            else label = 'Body Paragraph ' + idx;
+          } else {
+            if (idx === 0) label = 'Introduction';
+            else if (idx === 1 && paragraphs.length >= 3) label = 'Overview';
+            else label = 'Detail Paragraph ' + (paragraphs.length >= 3 ? idx - 1 : idx);
+          }
+          return '<p class="part-label">' + label + '</p><p class="text">' + escapeHtml(p.trim()) + '</p>';
         }).join('');
       } else {
-        essayEl.innerHTML = '<p style="margin: 0 0 16px 0; line-height: 1.85; font-size: 1.05rem; color: #1e293b; white-space: pre-line;">' + escapeHtml(rawText.trim()) + '</p>';
+        essayEl.innerHTML = '<p class="part-label">Model Answer</p><p class="text" style="white-space:pre-line;">' + escapeHtml(rawText.trim()) + '</p>';
       }
     }
     if (rationaleEl) {
       const rationaleText = found.whyBestScore || found.rationale || 'Task Achievement (Band 9): Fully addresses all parts of the task with well-developed ideas. Coherence & Cohesion: Seamless transitions between paragraphs. Lexical Resource: Natural and sophisticated vocabulary. Grammatical Range & Accuracy: Full flexibility with wide variety of structures.';
-      const parts = rationaleText.split(/(?=[A-Z][a-zA-Z\s&]+(?:\(Band\s*9\)|\:))/);
+      const parts = rationaleText.split(/(?=[A-Z][a-zA-Z\s&]+(?:\(Band\s*9(?:\.0)?\)|\:))/);
       if (parts.length > 1) {
         rationaleEl.innerHTML = parts.map(function (pt) {
-          return '<p style="margin: 0 0 10px 0; line-height: 1.65; color: #1e293b;">' + escapeHtml(pt.trim()) + '</p>';
+          const clean = pt.trim();
+          const colonIdx = clean.indexOf(':');
+          if (colonIdx > 0 && colonIdx < 60) {
+            return '<p class="writing-rationale-item"><strong class="writing-rationale-key">' + escapeHtml(clean.slice(0, colonIdx + 1)) + '</strong> ' + escapeHtml(clean.slice(colonIdx + 1).trim()) + '</p>';
+          }
+          return '<p class="writing-rationale-item">' + escapeHtml(clean) + '</p>';
         }).join('');
       } else {
-        rationaleEl.innerHTML = '<p style="margin: 0; line-height: 1.65; color: #1e293b;">' + escapeHtml(rationaleText) + '</p>';
+        rationaleEl.innerHTML = '<p class="writing-rationale-item">' + escapeHtml(rationaleText) + '</p>';
       }
     }
     if (vocabContainer) {
       if (found.keyVocabulary && found.keyVocabulary.length > 0) {
-        let vocabHtml = '<div class="study-section-card" style="margin-top:24px; border-left:4px solid #3b82f6;">' +
-          '<div class="study-section-header"><div class="study-section-title"><span style="color:#1d4ed8; font-weight:800;">Key Band 9 Vocabulary & Collocations</span></div></div>' +
-          '<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">';
+        let vocabHtml = '<h2>Key Band 9 Vocabulary &amp; Collocations</h2>' +
+          '<div class="writing-vocab-pills">';
         found.keyVocabulary.forEach(function (word) {
-          vocabHtml += '<span style="background:#eff6ff; color:#1d4ed8; padding:6px 12px; border-radius:8px; font-weight:700; font-size:0.88rem; border:1px solid #bfdbfe;">' + escapeHtml(word) + '</span>';
+          vocabHtml += '<span class="writing-vocab-pill">' + escapeHtml(word) + '</span>';
         });
-        vocabHtml += '</div></div>';
+        vocabHtml += '</div>';
         vocabContainer.innerHTML = vocabHtml;
         vocabContainer.style.display = 'block';
       } else {
@@ -3221,6 +3238,13 @@
     document.body.style.overflow = 'hidden';
     const modalContent = modal.querySelector('.modal-content');
     if (modalContent) modalContent.scrollTop = 0;
+  }
+
+  let writingModalFontSize = 17;
+  function adjustWritingModalFont(delta) {
+    writingModalFontSize = Math.min(24, Math.max(14, writingModalFontSize + (delta || 0)));
+    const sheet = document.querySelector('#writing-modal .writing-esb-sheet');
+    if (sheet) sheet.style.setProperty('--wm-fs', writingModalFontSize + 'px');
   }
 
   function closeWritingModal() {
@@ -3531,9 +3555,20 @@
     const iframe = document.getElementById('reading-test-iframe');
     const titleEl = document.getElementById('reading-frame-active-title');
     const backSpan = frameView ? frameView.querySelector('.home-nav-btn span') : null;
+    const n = num || 1;
+    const mockTitles = {
+      1: 'Robert Louis Stevenson (Passage 3)',
+      2: 'Margaret Mahy (Passage 3)',
+      3: 'Whale Culture (Passage 3)',
+      4: 'Rebranding Art Museums (Passage 3)',
+      5: 'Herbal Medicines (Passage 2)',
+      6: 'The Origin & Development of Applause (Passage 2)',
+      7: 'Does Class Size Matter? (Passage 3)',
+      8: 'Tunnelling Under the Thames (Passage 1)'
+    };
     if (backSpan) backSpan.innerHTML = '&larr; Back to Reading Mock Tests';
-    if (titleEl) titleEl.textContent = 'Mock Test ' + String(num || 1).padStart(2, '0') + ': Robert Louis Stevenson (Passage 3)';
-    if (iframe) iframe.src = 'assets/reading_mocks/mock_test_' + (num || 1) + '.html?v=9';
+    if (titleEl) titleEl.textContent = 'Mock Test ' + String(n).padStart(2, '0') + ': ' + (mockTitles[n] || 'Academic Reading (Passage 3)');
+    if (iframe) iframe.src = 'assets/reading_mocks/mock_test_' + n + '.html?v=9';
     if (frameView) {
       const hdr = frameView.querySelector('.reading-frame-header');
       if (hdr) hdr.style.setProperty('display', 'none', 'important');
@@ -5689,7 +5724,393 @@
     return supabaseClient;
   }
 
+  const ADMIN_EMAILS = [
+    'hrrifat92@gmail.com',
+    'rifatmiah1992003@gmail.com',
+    'abrahamrifat000@gmail.com'
+  ];
+  let currentAccessInfo = null;
+  let gateAuthMode = 'login';
+
+  function switchGateAuthMode(mode) {
+    gateAuthMode = mode === 'register' ? 'register' : 'login';
+    const tabLogin = document.getElementById('ag-tab-login');
+    const tabReg = document.getElementById('ag-tab-register');
+    const btn = document.getElementById('ag-submit-btn');
+    const pwInput = document.getElementById('ag-password');
+    const msgEl = document.getElementById('ag-form-msg');
+    if (tabLogin) tabLogin.classList.toggle('active', gateAuthMode === 'login');
+    if (tabReg) tabReg.classList.toggle('active', gateAuthMode === 'register');
+    if (btn) btn.textContent = gateAuthMode === 'register' ? 'Register with Gmail' : 'Log In';
+    if (pwInput) pwInput.setAttribute('autocomplete', gateAuthMode === 'register' ? 'new-password' : 'current-password');
+    if (msgEl) msgEl.style.display = 'none';
+  }
+
+  function showGateFormMsg(text, isErr) {
+    const el = document.getElementById('ag-form-msg');
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'ag-form-msg ' + (isErr ? 'err' : 'ok');
+    el.style.display = 'block';
+  }
+
+  async function handleGateAuthSubmit(event) {
+    if (event) event.preventDefault();
+    const sp = getSupabaseClient();
+    if (!sp) {
+      showGateFormMsg('Authentication service is unavailable. Please refresh.', true);
+      return;
+    }
+    const emailEl = document.getElementById('ag-email');
+    const pwEl = document.getElementById('ag-password');
+    const btn = document.getElementById('ag-submit-btn');
+    const email = (emailEl ? emailEl.value : '').trim().toLowerCase();
+    const password = pwEl ? pwEl.value : '';
+
+    if (!email || !email.includes('@')) {
+      showGateFormMsg('Please enter a valid Gmail address.', true);
+      return;
+    }
+    if (!password || !password.trim() || password.length < 6) {
+      showGateFormMsg('Password is required (at least 6 characters).', true);
+      return;
+    }
+
+    if (btn) btn.disabled = true;
+    try {
+      if (gateAuthMode === 'register') {
+        const { data, error } = await sp.auth.signUp({ email, password });
+        if (error) throw error;
+        if (data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          showGateFormMsg('This Gmail is already registered. Please switch to Log In (or use Forgot Password).', true);
+        } else if (data && data.session && data.user) {
+          currentUser = data.user;
+          await verifyUserAccessGate();
+        } else {
+          showGateFormMsg('Registration successful! Please check your Gmail inbox (and Spam) to confirm, or switch to Log In.', false);
+        }
+      } else {
+        const { data, error } = await sp.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        if (data && data.user) {
+          currentUser = data.user;
+          await verifyUserAccessGate();
+        }
+      }
+    } catch (err) {
+      showGateFormMsg(err.message || 'Authentication failed.', true);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function isAdminEmail(email) {
+    return !!email && ADMIN_EMAILS.indexOf(String(email).trim().toLowerCase()) !== -1;
+  }
+
+  function setAccessGateState(mode, opts) {
+    const overlay = document.getElementById('access-gate-overlay');
+    if (!overlay) return;
+    if (mode === 'granted') {
+      overlay.style.display = 'none';
+      document.body.style.overflow = '';
+      return;
+    }
+    overlay.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+
+    const loadingEl = document.getElementById('ag-state-loading');
+    const loginEl = document.getElementById('ag-state-login');
+    const deniedEl = document.getElementById('ag-state-denied');
+    if (loadingEl) loadingEl.style.display = mode === 'loading' ? 'block' : 'none';
+    if (loginEl) loginEl.style.display = mode === 'login' ? 'block' : 'none';
+    if (deniedEl) deniedEl.style.display = mode === 'denied' ? 'block' : 'none';
+
+    if (mode === 'denied' && opts) {
+      const badgeEl = document.getElementById('ag-denied-badge');
+      const titleEl = document.getElementById('ag-denied-title');
+      const emailEl = document.getElementById('ag-denied-email');
+      const msgEl = document.getElementById('ag-denied-msg');
+      if (badgeEl) badgeEl.textContent = opts.badge || 'Permission Required';
+      if (titleEl) titleEl.textContent = opts.title || 'Access Not Active';
+      if (emailEl) emailEl.textContent = opts.email || '';
+      if (msgEl) msgEl.textContent = opts.message || 'Your Gmail account does not have active access.';
+    }
+  }
+
+  async function verifyUserAccessGate() {
+    if (!currentUser || !currentUser.email) {
+      currentAccessInfo = null;
+      setAccessGateState('login');
+      renderNavAuthState();
+      return false;
+    }
+
+    const email = String(currentUser.email).trim().toLowerCase();
+    if (isAdminEmail(email)) {
+      currentAccessInfo = { isAdmin: true, email };
+      setAccessGateState('granted');
+      renderNavAuthState();
+      return true;
+    }
+
+    setAccessGateState('loading');
+    const sp = getSupabaseClient();
+    if (!sp) {
+      currentAccessInfo = null;
+      setAccessGateState('denied', {
+        badge: 'Connection Error',
+        title: 'Unable to Verify Access',
+        email: email,
+        message: 'Could not reach the authentication server. Please refresh and try again.'
+      });
+      return false;
+    }
+
+    try {
+      const { data, error } = await sp
+        .from('user_access')
+        .select('email, expires_at, is_active')
+        .ilike('email', email)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (!data) {
+        currentAccessInfo = null;
+        setAccessGateState('denied', {
+          badge: 'Permission Required',
+          title: 'Account Not Permitted',
+          email: email,
+          message: 'This Gmail account does not have permission yet. Ask the admin to add your Gmail for access.'
+        });
+        renderNavAuthState();
+        return false;
+      }
+
+      if (data.is_active === false) {
+        currentAccessInfo = null;
+        setAccessGateState('denied', {
+          badge: 'Access Paused',
+          title: 'Access Temporarily Paused',
+          email: email,
+          message: 'Your access has been paused by the admin. Please contact the admin to reactivate it.'
+        });
+        renderNavAuthState();
+        return false;
+      }
+
+      const expMs = new Date(data.expires_at).getTime();
+      const nowMs = Date.now();
+      if (!expMs || expMs <= nowMs) {
+        currentAccessInfo = null;
+        const expDateStr = expMs ? new Date(expMs).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+        setAccessGateState('denied', {
+          badge: 'Access Expired',
+          title: 'Your Access Period Ended',
+          email: email,
+          message: (expDateStr ? 'Your permission expired on ' + expDateStr + '. ' : '') + 'Contact the admin to extend your Gmail access.'
+        });
+        renderNavAuthState();
+        return false;
+      }
+
+      const daysLeft = Math.max(1, Math.ceil((expMs - nowMs) / 86400000));
+      currentAccessInfo = { isAdmin: false, email, expiresAt: data.expires_at, daysLeft };
+      setAccessGateState('granted');
+      renderNavAuthState();
+      // Best-effort last login timestamp update (if column/policy exists)
+      sp.from('user_access').update({ last_login_at: new Date().toISOString() }).ilike('email', email).then(function () {}, function () {});
+      return true;
+    } catch (err) {
+      console.warn('Access verification error:', err.message);
+      currentAccessInfo = null;
+      setAccessGateState('denied', {
+        badge: 'Verification Error',
+        title: 'Could Not Verify Permission',
+        email: email,
+        message: 'Unable to check your access status right now. Please click Check Again.'
+      });
+      return false;
+    }
+  }
+
+  function showAdminStatus(msg, isError) {
+    const el = document.getElementById('adm-status');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'adm-status ' + (isError ? 'err' : 'ok');
+    el.style.display = 'block';
+  }
+
+  function openAdminAccessModal() {
+    if (!currentUser || !isAdminEmail(currentUser.email)) return;
+    const modal = document.getElementById('admin-access-modal');
+    if (!modal) return;
+    const statusEl = document.getElementById('adm-status');
+    if (statusEl) statusEl.style.display = 'none';
+    modal.style.display = 'flex';
+    modal.classList.add('active');
+    loadAdminAccessList();
+  }
+
+  function closeAdminAccessModal() {
+    const modal = document.getElementById('admin-access-modal');
+    if (!modal) return;
+    modal.style.display = 'none';
+    modal.classList.remove('active');
+  }
+
+  async function grantUserAccess(event) {
+    if (event) event.preventDefault();
+    const sp = getSupabaseClient();
+    if (!sp || !currentUser || !isAdminEmail(currentUser.email)) return;
+
+    const emailInput = document.getElementById('adm-email');
+    const daysInput = document.getElementById('adm-days');
+    const noteInput = document.getElementById('adm-note');
+    const submitBtn = document.getElementById('adm-submit-btn');
+
+    const targetEmail = (emailInput ? emailInput.value : '').trim().toLowerCase();
+    const days = parseInt(daysInput ? daysInput.value : '30', 10);
+    const note = (noteInput ? noteInput.value : '').trim();
+
+    if (!targetEmail || !targetEmail.includes('@')) {
+      showAdminStatus('Please enter a valid Gmail address.', true);
+      return;
+    }
+    if (!days || days < 1) {
+      showAdminStatus('Please enter at least 1 day.', true);
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const expiresAt = new Date(Date.now() + days * 86400000).toISOString();
+      const { error } = await sp.from('user_access').upsert({
+        email: targetEmail,
+        expires_at: expiresAt,
+        is_active: true,
+        note: note || null,
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'email' });
+
+      if (error) throw error;
+      showAdminStatus('Granted ' + days + ' day(s) access to ' + targetEmail + '.', false);
+      if (emailInput) emailInput.value = '';
+      if (noteInput) noteInput.value = '';
+      await loadAdminAccessList();
+    } catch (err) {
+      showAdminStatus('Error: ' + err.message, true);
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  }
+
+  async function loadAdminAccessList() {
+    const listEl = document.getElementById('adm-list');
+    const sp = getSupabaseClient();
+    if (!listEl || !sp) return;
+    listEl.innerHTML = '<p class="adm-empty">Loading accounts&hellip;</p>';
+
+    try {
+      // Automatically delete expired accounts from database & list
+      await sp.from('user_access').delete().lte('expires_at', new Date().toISOString());
+
+      const { data, error } = await sp
+        .from('user_access')
+        .select('*')
+        .order('updated_at', { ascending: false });
+
+      if (error) throw error;
+      if (!data || data.length === 0) {
+        listEl.innerHTML = '<p class="adm-empty">No active permitted Gmail accounts.</p>';
+        return;
+      }
+
+      const now = Date.now();
+      listEl.innerHTML = data.map(function (row) {
+        const expMs = new Date(row.expires_at).getTime();
+        const expDate = new Date(expMs).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        const active = row.is_active !== false && expMs > now;
+        const daysLeft = active ? Math.max(1, Math.ceil((expMs - now) / 86400000)) : 0;
+        const statusText = row.is_active === false
+          ? '<span style="color:#be123c; font-weight:700;">Paused</span>'
+          : '<span style="color:#2E7D32; font-weight:700;">Active (' + daysLeft + 'd left)</span>';
+        const lastLoginStr = row.last_login_at
+          ? ' &middot; Last login: ' + new Date(row.last_login_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+          : '';
+        const safeEmail = escapeHtml(row.email);
+        const safeNote = row.note ? ' &middot; ' + escapeHtml(row.note) : '';
+        return '<div class="adm-item">' +
+          '<div>' +
+            '<div class="adm-item-email">' + safeEmail + '</div>' +
+            '<div class="adm-item-meta">' + statusText + ' &middot; Until ' + expDate + lastLoginStr + safeNote + '</div>' +
+          '</div>' +
+          '<div class="adm-item-actions">' +
+            '<button type="button" class="adm-mini-btn" onclick="window.ieltsApp.extendUserAccessRow(\'' + safeEmail + '\', 7)">+7d</button>' +
+            '<button type="button" class="adm-mini-btn" onclick="window.ieltsApp.extendUserAccessRow(\'' + safeEmail + '\', 30)">+30d</button>' +
+            '<button type="button" class="adm-mini-btn" onclick="window.ieltsApp.toggleUserAccessRow(\'' + safeEmail + '\', ' + (row.is_active === false ? 'true' : 'false') + ')">' + (row.is_active === false ? 'Activate' : 'Pause') + '</button>' +
+            '<button type="button" class="adm-mini-btn danger" onclick="window.ieltsApp.deleteUserAccessRow(\'' + safeEmail + '\')">Remove</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    } catch (err) {
+      listEl.innerHTML = '<p class="adm-empty" style="color:#be123c;">Error loading list: ' + escapeHtml(err.message) + '</p>';
+    }
+  }
+
+  async function extendUserAccessRow(email, extraDays) {
+    const sp = getSupabaseClient();
+    if (!sp || !currentUser || !isAdminEmail(currentUser.email)) return;
+    try {
+      const { data } = await sp.from('user_access').select('expires_at').eq('email', email).maybeSingle();
+      const baseMs = Math.max(Date.now(), data && data.expires_at ? new Date(data.expires_at).getTime() : Date.now());
+      const nextExp = new Date(baseMs + extraDays * 86400000).toISOString();
+      const { error } = await sp.from('user_access').update({
+        expires_at: nextExp,
+        is_active: true,
+        updated_at: new Date().toISOString()
+      }).eq('email', email);
+      if (error) throw error;
+      showAdminStatus('Extended ' + email + ' by +' + extraDays + ' days.', false);
+      await loadAdminAccessList();
+    } catch (err) {
+      showAdminStatus('Error: ' + err.message, true);
+    }
+  }
+
+  async function toggleUserAccessRow(email, makeActive) {
+    const sp = getSupabaseClient();
+    if (!sp || !currentUser || !isAdminEmail(currentUser.email)) return;
+    try {
+      const { error } = await sp.from('user_access').update({
+        is_active: !!makeActive,
+        updated_at: new Date().toISOString()
+      }).eq('email', email);
+      if (error) throw error;
+      showAdminStatus((makeActive ? 'Activated ' : 'Paused ') + email + '.', false);
+      await loadAdminAccessList();
+    } catch (err) {
+      showAdminStatus('Error: ' + err.message, true);
+    }
+  }
+
+  async function deleteUserAccessRow(email) {
+    const sp = getSupabaseClient();
+    if (!sp || !currentUser || !isAdminEmail(currentUser.email)) return;
+    try {
+      const { error } = await sp.from('user_access').delete().eq('email', email);
+      if (error) throw error;
+      showAdminStatus('Removed ' + email + '.', false);
+      await loadAdminAccessList();
+    } catch (err) {
+      showAdminStatus('Error: ' + err.message, true);
+    }
+  }
+
   async function initAuth() {
+    setAccessGateState('loading');
     const sp = getSupabaseClient();
     if (!sp) {
       try {
@@ -5699,6 +6120,7 @@
           renderNavAuthState();
         }
       } catch (e) { }
+      await verifyUserAccessGate();
       return;
     }
 
@@ -5724,10 +6146,10 @@
         currentUser = null;
         localStorage.removeItem('ielts_cached_user');
       }
-      renderNavAuthState();
+      await verifyUserAccessGate();
 
       // 3. Real-time auth state listener (OAuth redirects, logins, logouts, password recovery)
-      sp.auth.onAuthStateChange((event, session) => {
+      sp.auth.onAuthStateChange(async (event, session) => {
         if (event === 'PASSWORD_RECOVERY') {
           openAuthModal('update_password');
           return;
@@ -5743,12 +6165,14 @@
           closeAuthModal();
         } else if (event === 'SIGNED_OUT') {
           currentUser = null;
+          currentAccessInfo = null;
           localStorage.removeItem('ielts_cached_user');
         }
-        renderNavAuthState();
+        await verifyUserAccessGate();
       });
     } catch (err) {
       console.warn('Auth init check:', err.message);
+      await verifyUserAccessGate();
     }
   }
 
@@ -5763,6 +6187,11 @@
         const fullName = meta.full_name || meta.name || email.split('@')[0];
         const avatarUrl = meta.avatar_url || meta.picture || '';
         const initial = fullName.charAt(0).toUpperCase();
+        const adminBtnHtml = isAdminEmail(email)
+          ? '<button type="button" class="nav-admin-btn" onclick="window.ieltsApp.openAdminAccessModal()" title="Manage Gmail Access">Admin</button>'
+          : (currentAccessInfo && currentAccessInfo.daysLeft
+            ? `<span class="nav-days-pill" title="Remaining access">${currentAccessInfo.daysLeft}d left</span>`
+            : '');
 
         slot.innerHTML = `
           <div class="nav-user-chip" title="${email}">
@@ -5770,6 +6199,7 @@
             ? `<img class="nav-user-avatar" src="${avatarUrl}" alt="${fullName}" referrerpolicy="no-referrer">`
             : `<span class="nav-user-initial">${initial}</span>`}
             <span class="nav-user-name">${fullName}</span>
+            ${adminBtnHtml}
             <button type="button" class="nav-signout-btn" onclick="window.ieltsApp.signOut()" title="Sign Out">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
             </button>
@@ -5846,15 +6276,15 @@
     const forgotLink = document.getElementById('auth-forgot-link');
     const optionsRow = document.getElementById('auth-options-row');
 
-    // Section Visibilities
-    if (tabRow) tabRow.style.display = (isSignIn || isSignUp) ? 'flex' : 'none';
-    if (googleBtn) googleBtn.style.display = (isSignIn || isSignUp) ? 'flex' : 'none';
-    if (divider) divider.style.display = (isSignIn || isSignUp) ? 'flex' : 'none';
-    if (nameField) nameField.style.display = isSignUp ? 'block' : 'none';
-    if (emailField) emailField.style.display = isUpdatePw ? 'none' : 'block';
-    if (pwField) pwField.style.display = isForgot ? 'none' : 'block';
-    if (forgotLink) forgotLink.style.display = isSignIn ? 'inline-block' : 'none';
-    if (optionsRow) optionsRow.style.display = isSignIn ? 'flex' : 'none';
+    // Section Visibilities (use !important so theme CSS cannot override)
+    if (tabRow) tabRow.style.setProperty('display', isSignIn ? 'flex' : 'none', 'important');
+    if (googleBtn) googleBtn.style.setProperty('display', isSignIn ? 'flex' : 'none', 'important');
+    if (divider) divider.style.setProperty('display', isSignIn ? 'flex' : 'none', 'important');
+    if (nameField) nameField.style.setProperty('display', isSignUp ? 'block' : 'none', 'important');
+    if (emailField) emailField.style.setProperty('display', isUpdatePw ? 'none' : 'block', 'important');
+    if (pwField) pwField.style.setProperty('display', isForgot ? 'none' : 'block', 'important');
+    if (forgotLink) forgotLink.style.setProperty('display', isSignIn ? 'inline-block' : 'none', 'important');
+    if (optionsRow) optionsRow.style.setProperty('display', isSignIn ? 'flex' : 'none', 'important');
 
     if (tabSignIn) tabSignIn.classList.toggle('active', isSignIn);
     if (tabSignUp) tabSignUp.classList.toggle('active', isSignUp);
@@ -6979,6 +7409,16 @@
 
   window.ieltsApp = {
     // Supabase Authentication
+    verifyUserAccessGate,
+    switchGateAuthMode,
+    handleGateAuthSubmit,
+    openAdminAccessModal,
+    closeAdminAccessModal,
+    grantUserAccess,
+    loadAdminAccessList,
+    extendUserAccessRow,
+    toggleUserAccessRow,
+    deleteUserAccessRow,
     openAuthModal,
     closeAuthModal,
     switchAuthTab,
@@ -7096,6 +7536,7 @@
     filterWritingTask1,
     renderWritingTask1,
     openWritingModal,
+    adjustWritingModalFont,
     openTask1Lightbox,
     closeLightbox,
     closeWritingModal,

@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Reading – Passage 2: The origin and development of applause</title>
+<style>
+:root{
+  --navy:#0e332d; --navy-2:#14423a; --blue:#be123c; --blue-soft:#eef6f2;
+  --bg:#f1f5f3; --panel:#ffffff; --line:#d3ded9; --ink:#0f172a; --muted:#4b635c;
+  --amber:#be123c; --green:#0e332d; --green-soft:#e6f2ec; --red:#be123c; --red-soft:#fff1f2;
+  --mark:#ffe36e; --fs:17px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* ---------- App frame ---------- */
+#app{display:grid;grid-template-rows:auto auto 1fr auto;height:100%}
+.topbar{background:#ffffff;color:#0f172a;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 20px;height:56px}
+.top-left,.top-right{display:flex;align-items:center;gap:10px}
+.top-center{display:flex;align-items:center;justify-content:center}
+.brand{display:flex;align-items:center;gap:6px;font-weight:800;font-size:17px;letter-spacing:-.2px;color:#be123c}
+.brand-arrow{color:#be123c;font-size:16px;line-height:1}
+.spacer{flex:1}
+.timer{display:flex;align-items:center;gap:6px;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;border-radius:999px;padding:6px 16px;font-variant-numeric:tabular-nums;font-weight:800;font-size:14px}
+.timer .t-total{font-weight:500;color:#64748b;font-size:12px}
+.timer.low{background:#be123c;border-color:#be123c;color:#ffffff}
+.timer.low .t-total{color:#ffe4e6}
+.timer svg{width:15px;height:15px;color:#64748b}
+.timer.low svg{color:#ffffff}
+.tbtn{background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:6px;padding:6px 11px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px}
+.tbtn:hover{background:#f1f5f9;border-color:#94a3b8}
+.tbtn.back-sq{padding:6px 10px;background:#f8fafc}
+.tbtn.submit{background:#be123c;color:#ffffff;border-color:#be123c;padding:7px 16px}
+.tbtn.submit:hover{background:#9f1239;border-color:#9f1239}
+
+.partbar{background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.partbar b{font-size:17px}
+.partbar span{color:var(--muted);font-size:14px}
+.mobtabs{display:none}
+
+/* ---------- Split panes ---------- */
+.split{display:flex;min-height:0;position:relative}
+.pane{background:var(--panel);overflow:auto;min-width:0}
+#passagePane{flex:0 0 50%;border-right:1px solid var(--line)}
+#questionPane{flex:1}
+.divider{flex:0 0 10px;background:var(--bg);cursor:col-resize;position:relative;touch-action:none}
+.divider::after{content:"";position:absolute;left:3px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:3px;background:#a5b0c3}
+.divider:hover::after,.divider.drag::after{background:var(--blue)}
+.inner{padding:18px 20px 50px;max-width:none;margin:0}
+#passagePane .inner{padding:20px 24px 50px 36px}
+#questionPane .inner{padding:28px 48px 64px 44px}
+.passage{font-size:var(--fs);line-height:1.7}
+.passage h1{font-size:1.55em;line-height:1.25;margin:0 0 6px;text-align:center}
+.passage .sub{text-align:center;font-style:italic;color:var(--muted);margin:0 auto 24px;max-width:34em;font-size:.92em;line-height:1.5}
+.passage p{margin:0 0 1.05em}
+.passage mark,.qs mark{background:var(--mark);color:inherit;cursor:pointer;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.passage mark{padding:.28em 0}
+.qs mark{padding:.21em 0}
+.passage .note{background:var(--blue-soft);border-left:4px solid var(--navy);padding:10px 14px;font-size:.88em;line-height:1.5;margin-bottom:22px;border-radius:0 4px 4px 0;color:var(--navy)}
+
+/* ---------- Questions ---------- */
+.qs{font-size:calc(var(--fs) - 1px);line-height:1.55}
+.group{margin-bottom:34px}
+.ghead{background:var(--blue-soft);border-left:4px solid var(--navy);padding:14px 18px;border-radius:0 4px 4px 0;margin-bottom:22px}
+.ghead h2{margin:0 0 4px;font-size:1.05em;color:var(--navy)}
+.ghead p{margin:3px 0 0;color:#1e3a34;font-size:.94em}
+.q{padding:20px 0 22px;border-bottom:1px solid #e6eaf1;scroll-margin-top:10px;position:relative}
+.q:last-child{border-bottom:0}
+.qtop{display:flex;gap:12px;align-items:flex-start}
+.qnum{flex:0 0 auto;min-width:34px;height:34px;border-radius:6px;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.q.current .qnum{background:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.qtext{flex:1;padding-top:5px;font-weight:700}
+.flag{flex:0 0 auto;background:none;border:1px solid transparent;border-radius:6px;padding:5px 8px;color:#8693a8;display:flex;align-items:center;gap:5px;font-size:13px}
+.flag:hover{background:#f1f4f9;color:var(--ink)}
+.flag svg{width:17px;height:17px}
+.flag[aria-pressed="true"]{color:#9a6700;background:#fff4d6;border-color:#f1d28a}
+.opts{margin:10px 0 0 46px;display:grid;gap:7px}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:9px 13px;border:1.5px solid var(--line);border-radius:7px;cursor:pointer;background:#fff;transition:border-color .12s,background .12s}
+.opt:hover{border-color:#8fa8d6;background:#f7faff}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .letter{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1.5px solid #8d99ae;display:grid;place-items:center;font-weight:700;font-size:13px;color:#46526a;margin-top:1px}
+.opt.on{border-color:var(--blue);background:var(--blue-soft)}
+.opt.mcq{cursor:text}
+.opt.mcq:hover{border-color:var(--line);background:#fff}
+.opt.mcq.on:hover{border-color:var(--blue);background:var(--blue-soft)}
+.opt.mcq .letter{background:#fff;padding:0;cursor:pointer;font-family:inherit;transition:background .12s,border-color .12s,transform .12s}
+.opt.mcq .letter:hover{border-color:var(--blue);background:var(--blue-soft)}
+.opt.mcq.on .letter{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt.mcq .otext{flex:1}
+.opt.on .letter{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.tf{display:flex;gap:9px;margin:12px 0 0 46px;flex-wrap:wrap}
+.tf .opt{padding:8px 18px;font-weight:700;font-size:.92em}
+
+/* summary completion */
+.sumbox{border:1.5px solid #9aa7bd;border-radius:6px;padding:20px 24px;margin-bottom:18px;background:#fff}
+.sumbox h3{text-align:center;margin:0 0 12px;font-size:1.05em}
+.sumbox p{margin:0;line-height:2.5}
+.gap{display:inline-flex;align-items:center;justify-content:center;min-width:128px;height:32px;padding:0 10px;margin:0 3px;border:2px dashed #8d99ae;border-radius:6px;background:#f6f8fc;font-weight:700;color:#5b6678;vertical-align:middle;font-size:.9em;cursor:pointer}
+.gap.over{border-color:var(--blue);background:var(--blue-soft)}
+.gap.armed{border-color:var(--blue);animation:pulse 1.1s ease-in-out infinite}
+.gap.filled{border-style:solid;border-color:var(--blue);background:var(--blue-soft);color:var(--navy);cursor:grab}
+.gap.current{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue)}
+@keyframes pulse{50%{background:var(--blue-soft)}}
+.bank{border:1.5px solid var(--line);border-radius:8px;padding:14px;background:#f8fafd}
+.bank h4{margin:0 0 10px;font-size:.92em;color:var(--muted);font-weight:700}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px;min-height:44px}
+.chip{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid #8fa0bd;border-radius:7px;padding:7px 11px;cursor:grab;user-select:none;font-size:.95em}
+.chip b{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px}
+.chip:hover{border-color:var(--blue)}
+.chip.picked{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 0 0 3px var(--blue-soft)}
+.bank.over{border-color:var(--blue);background:var(--blue-soft)}
+.hint{font-size:.85em;color:var(--muted);margin:10px 0 0}
+
+.fill{width:150px;height:32px;padding:0 10px;border:2px solid #8d99ae;border-radius:6px;background:#f6f8fc;font:inherit;font-weight:700;color:var(--navy);margin:0 3px;vertical-align:middle;font-size:.9em}
+.fill:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px var(--blue-soft)}
+.fill::placeholder{color:#8d99ae;font-weight:700;text-align:center}
+.flagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.qnum.wide{padding:0 11px}
+.pm{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 0 46px}
+.pbtn{width:40px;height:40px;border-radius:8px;border:1.5px solid #8d99ae;background:#fff;font-weight:700;font-size:15px;color:#46526a;padding:0}
+.pbtn:hover{border-color:var(--blue);background:var(--blue-soft)}
+.pbtn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.passage p b.pl{display:inline-block;min-width:1.7em;text-align:center;background:var(--navy);color:#fff;border-radius:4px;padding:0 .35em;margin-right:.6em;font-size:.85em;line-height:1.55}
+@media (max-width:860px){.pm{margin-left:0}}
+
+.gap.wide{display:flex;justify-content:flex-start;align-items:center;gap:10px;width:calc(100% - 46px);min-width:0;height:auto;min-height:44px;margin:10px 0 0 46px;padding:8px 12px;text-align:left;font-weight:700;font-size:1em;line-height:1.4;color:#7b879b}
+.gap.wide:not(.filled){justify-content:center}
+.gap.wide.filled{color:var(--ink);font-weight:600}
+.gap.wide b,.chip b{flex:0 0 auto;width:auto;min-width:26px;height:24px;padding:0 7px;border-radius:13px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px}
+.chips.wide{grid-template-columns:1fr}
+.passage p.cont{margin-left:0}
+.mnum{flex:0 0 auto;min-width:28px;padding:2px 6px;border:1.5px solid var(--ink);border-radius:3px;font-weight:700;font-size:.9em;text-align:center;background:#fff}
+.fsent{display:flex;gap:12px;align-items:baseline;margin:0 0 14px;line-height:2.3}
+.fsent:last-child{margin-bottom:0}
+@media (max-width:860px){.gap.wide{margin-left:0;width:100%}}
+
+/* ---------- Footer navigator ---------- */
+.footer{background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:10px 20px}
+.fpart{font-weight:700;white-space:nowrap}
+.fpart small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.nb{position:relative;width:36px;height:34px;border:1.5px solid #9aa7bd;background:#fff;border-radius:6px;font-weight:700;font-size:14px;color:var(--ink)}
+.nb:hover{border-color:var(--blue)}
+.nb.ans{background:var(--navy);border-color:var(--navy);color:#fff}
+.nb.cur{box-shadow:0 0 0 3px #a9c2f0;border-color:var(--blue)}
+.nb.flg::after{content:"";position:absolute;right:-1px;top:-1px;border-style:solid;border-width:0 12px 12px 0;border-color:transparent var(--amber) transparent transparent;border-top-right-radius:5px}
+.arrows{display:flex;gap:7px}
+.ab{width:42px;height:38px;border-radius:7px;border:0;background:var(--navy);color:#fff;font-size:18px;font-weight:700}
+.ab:disabled{background:#b9c2d1;cursor:default}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);white-space:nowrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* ---------- Overlays ---------- */
+.overlay{position:fixed;inset:0;background:rgba(10,31,27,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.overlay.show{display:flex}
+.card{background:#fff;border-radius:12px;max-width:560px;width:100%;padding:28px 30px;box-shadow:0 18px 50px rgba(0,0,0,.3);border-top:4px solid var(--red)}
+.card h2{margin:0 0 10px;color:var(--navy)}
+.card p{color:#334155;line-height:1.55;margin:8px 0}
+.card ul{margin:10px 0 18px;padding-left:20px;color:#334155;line-height:1.7}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.btn{padding:11px 22px;border-radius:6px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:700}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{filter:brightness(.95)}
+.exit-dialog{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:28px 26px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);border-top:4px solid var(--red)}
+.exit-ico{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:#fff1f2;color:#be123c;display:grid;place-items:center}
+.exit-dialog h3{margin:0 0 8px;font-size:20px;font-weight:800;color:#0e332d}
+.exit-dialog p{margin:0 0 22px;font-size:14px;line-height:1.55;color:#4b635c}
+.exit-btns{display:flex;gap:10px;justify-content:center}
+.exit-btns button{flex:1;padding:11px 14px;border-radius:6px;font-weight:700;font-size:14px}
+.exit-stay{background:#ffffff;border:1.5px solid #0e332d;color:#0e332d}
+.exit-stay:hover{background:#eef6f2}
+.exit-go{background:#be123c;border:1.5px solid #be123c;color:#ffffff}
+.exit-go:hover{background:#9f1239;border-color:#9f1239}
+#startScreen{background:linear-gradient(160deg,#0d2243,#1d4380);z-index:60}
+#startScreen .card{max-width:640px}
+#startScreen .meta{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+#startScreen .meta span{background:var(--blue-soft);color:var(--navy);padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px}
+
+.hl-pop{position:fixed;display:none;z-index:40;align-items:center;gap:6px}
+.hl-pop button{width:38px;height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:#2b2c30;color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hl-pop button:hover{background:#44464d}
+.passage mark.has-note,.qs mark.has-note{background:#dbeafe;border-bottom:2px solid var(--blue);cursor:pointer}
+.note-pop{position:fixed;display:none;z-index:45;width:290px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;box-shadow:0 12px 32px rgba(16,40,75,.28)}
+.note-pop.show{display:block}
+.note-pop label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.note-pop textarea{width:100%;height:74px;border:1.5px solid var(--line);border-radius:6px;padding:8px;font:13px/1.4 Arial,sans-serif;resize:vertical;color:var(--ink)}
+.note-pop textarea:focus{outline:none;border-color:var(--blue)}
+.note-pop .nrow{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+.note-pop .nbtn{padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:12px;font-weight:700}
+.note-pop .nbtn.save{background:var(--navy);border-color:var(--navy);color:#fff}
+.note-pop .nbtn.del{color:var(--red);border-color:#f3c4c0;margin-right:auto}
+
+/* ---------- Results ---------- */
+#results{position:fixed;inset:0;background:var(--bg);z-index:70;display:none;overflow:auto}
+#results.show{display:block}
+.rwrap{max-width:900px;margin:0 auto;padding:30px 20px 70px}
+.score{background:linear-gradient(135deg,#0b2b26,#0e332d);color:#fff;border-radius:14px;padding:28px 32px;display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;width:128px;height:128px;border-radius:50%;background:conic-gradient(#be123c calc(var(--p)*1%),rgba(255,255,255,.18) 0);display:grid;place-items:center;flex:0 0 auto}
+.ring div{width:100px;height:100px;border-radius:50%;background:var(--navy);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring b{font-size:30px;display:block}
+.ring small{opacity:.75;font-size:12px}
+.score h1{margin:0 0 8px;font-size:24px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.stats span{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+.rlist{margin-top:22px;display:grid;gap:12px}
+.rc{background:#fff;border-radius:10px;padding:16px 18px;border-left:6px solid var(--line)}
+.rc.ok{border-left-color:var(--green)}
+.rc.bad{border-left-color:var(--red)}
+.rc.skip{border-left-color:#98a2b3}
+.rc h3{margin:0 0 8px;font-size:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;font-weight:700}
+.ok .pill{background:var(--green-soft);color:var(--green)}
+.bad .pill{background:var(--red-soft);color:var(--red)}
+.skip .pill{background:#eceff4;color:#5b6678}
+.rc .qq{margin:0 0 8px;color:#33405a;font-size:14px;line-height:1.45}
+.ans-row{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-bottom:8px}
+.ans-row span b{display:inline-block;padding:2px 9px;border-radius:5px;margin-left:4px}
+.yours b{background:#eceff4}
+.bad .yours b{background:var(--red-soft);color:var(--red)}
+.ok .yours b{background:var(--green-soft);color:var(--green)}
+.right b{background:var(--green-soft);color:var(--green)}
+.why{font-size:14px;line-height:1.55;color:#33405a;background:#f6f8fc;border-radius:6px;padding:10px 12px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:860px){
+  .tester,.legend,.brand small{display:none}
+  .topbar{padding:0 12px;gap:10px}
+  .timer{min-width:0;padding:6px 11px;font-size:14px}
+  .partbar{padding:8px 14px}
+  .mobtabs{display:flex;background:#fff;border-bottom:1px solid var(--line)}
+  .mobtabs button{flex:1;padding:11px;border:0;background:none;font-weight:700;color:var(--muted);border-bottom:3px solid transparent}
+  .mobtabs button.on{color:var(--navy);border-bottom-color:var(--blue)}
+  .divider{display:none}
+  #passagePane,#questionPane{flex:1 1 100%;border:0}
+  body.tab-p #questionPane{display:none}
+  body.tab-q #passagePane{display:none}
+  .inner{padding:20px 16px 50px}
+  .opts,.tf{margin-left:0}
+  .footer{padding:8px 10px;gap:8px;flex-wrap:wrap}
+  .fpart{display:none}
+  .nb{width:30px;height:32px;font-size:13px}
+  .sumbox{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="tab-p">
+
+<div id="app">
+  <header class="topbar">
+    <div class="top-left">
+      <button class="tbtn back-sq" id="backBtn" title="Back to Reading Mock Tests" aria-label="Back">&larr;</button>
+      <div class="brand"><span class="brand-arrow">&#10148;</span><span>IELTS Warriors</span></div>
+    </div>
+    <div class="top-center">
+      <div class="timer" id="timer" role="timer" aria-live="off">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
+        <span id="timeText">20:00</span><span class="t-total">/ 20:00</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <button class="tbtn" id="clearAll" title="Remove all highlights">Clear highlights</button>
+      <button class="tbtn" id="fMinus" title="Smaller text" aria-label="Smaller text">A&minus;</button>
+      <button class="tbtn" id="fPlus" title="Larger text" aria-label="Larger text">A+</button>
+      <button class="tbtn" id="fsBtn" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      </button>
+      <button class="tbtn submit" id="submitBtn">Submit</button>
+    </div>
+  </header>
+
+  <div class="partbar">
+    <b>Reading Passage 2</b>
+    <span>You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2 below.</span>
+  </div>
+
+  <div class="mobtabs" id="mobtabs">
+    <button class="on" data-t="p">Passage</button>
+    <button data-t="q">Questions</button>
+  </div>
+
+  <main class="split" id="split">
+    <section class="pane" id="passagePane" aria-label="Reading passage">
+      <div class="inner passage" id="passage">
+        <div class="note">Tip: select any text in the passage or the questions, then use the <b>highlighter</b> or <b>eraser</b> icon. You can also click a highlight to remove it, or use <b>Clear highlights</b> at the top.</div>
+        <h1>The origin and development of applause</h1>
+        <p class="sub">Whether you clap, cheer or whistle a great public performance, you are following a long tradition.</p>
+
+
+        <p><b class="pl">A</b>Scholars aren’t quite sure about the origins of applause, but the form that is still most common, clapping the hands together, was formalized in Western culture during and after performances.</p>
+
+        <p class="cont">During the time of the Roman Republic (509 BC–27 BC), the common way to end a play was for a chief actor to yell plaudite! (‘Goodbye and applause!’), thus signalling to the audience that it was time to give praise by striking hands and making explosive noise. It’s no surprise that this became a means of crowd manipulation. Rome saw the rise of a professional class of plauditi, or ‘people who clapped for their dinner’, hired to infiltrate crowds and manipulate their reactions to performances. Actors would hire a dozen or so people to spread out among their audiences and prolong the applause, or, if they were feeling especially bold, to start ‘spontaneous’ chants and shouts of praise.</p>
+
+        <p><b class="pl">B</b>The Roman Republic came to an end and was replaced by the Roman Empire (27 BC – 476 AD) where applause became a way for leaders to interact directly with their citizens. One of the chief methods they used to estimate their standing with the people was gauging the greetings they got when they entered the arena. Leaders became astute at reading the volume, the rhythm, and the length of the crowd’s claps for clues about how well they were doing as officials and lawmakers. ‘We should think of it as an ancient type of opinion poll,’ says Greg Aldrete, a professor of history. ‘This is how you gauge the people.’ Roman leaders were gathering data about people by listening to applause.</p>
+
+        <p><b class="pl">C</b>Clever leaders of the ancient world researched their rivals, too. Cicero, the Roman lawyer, would send friends to stand around outside the arena, taking notes to see what kind of greeting each official got when he entered, the better to see who was beloved by the people, and who was not. They had a lot of information to assess. ‘Ancient crowds were more interactive than they are today,’ Aldrete points out. ‘There was a lot of back and forth between speakers and crowds. And particularly in the Greco-Roman world, crowds, especially in cities, were really good at communicating messages through rhythmic clapping, sometimes coupled with shouts.’ The clapping was, he says, invaluable when assessing an adversary’s fortunes.</p>
+
+        <p><b class="pl">D</b>Around the first centuries AD, those systems of applause became more and more elaborate.</p>
+
+        <p class="cont">Applause no longer meant simply ‘claps’. While Greco-Roman audiences certainly smacked their palms together the same way we do today, their overall strategies of applause were much more varied than clapping alone. Crowds expressed degrees of approval of the person or persons before them, ranging from claps, to snaps (of the finger and thumb), to waves (of the edge of the toga). The emperor Aurelian decided to replace this gesture by waving a special handkerchief instead, a prop which he then distributed to all Roman citizens, so they would never be without a way to praise him.</p>
+
+        <p><b class="pl">E</b>Although style of applause may have changed over the centuries, the need to manipulate remained. 16th-century French poet Jean Daurat is credited with bringing back the Roman practice of hiring professional applauders. In France, this group became known as a ‘claque’.</p>
+
+        <p class="cont">Daurat handed out tickets to his own performances to people who promised to applaud at the end. By the early 1820s, claques had become institutionalized, with an agency in Paris specializing in the distribution of the claqueurs’ services. The historian William B. Cohen describes the intricate price lists agencies of this kind would hand out to potential patrons: polite clapping would cost this many francs, enthusiastic applause would cost this many. The claque also underwent a kind of classification: rieurs (laughers) would laugh loudly at the jokes; the pleureurs (criers) would feign tears in reaction to performances; the commissaires (officers) would learn a play or a piece of music by heart and then call attention to its best parts.</p>
+
+        <p class="cont">The practice spread to Milan, to Vienna, and to London before falling out of fashion. The claque lost its power once people became aware of its tricks.</p>
+
+        <p><b class="pl">F</b>And clapping itself evolved. In the 18th century, symphonies and concerts became more serious, aligning themselves with the reverence and spirituality associated with religious ceremonies. Knowing when to maintain silence, as well as when to clap, became a mark of sophistication, a kind of code for audiences to learn. Applause became a matter of ‘do’ or ‘don’t’, thus losing many old shades of meaning. Those changes changed performers, too. Applause became much less of a true dialogue with an audience, especially so with opera, where the singers saw it as part of a basic transaction with the crowd. So by the time the 19th century arrived, applause had become standardized and institutionalized, and had become an expectation rather than the reward it used to be.</p>
+
+        <p><b class="pl">G</b>In the 21st century, we’re reinventing applause to make it what it’s always been: a coded form of communication. More and more, the digital world allows us to link and like and share through our devices. By connecting with others in this way, we become part of the performance by participating in it, demonstrating our appreciation by amplifying and extending the show through commenting and praising. Our kind of applause matters more now, in many ways, because it is no longer momentary and short-lived but is far more permanent instead.</p>
+      </div>
+    </section>
+
+    <div class="divider" id="divider" role="separator" aria-orientation="vertical" aria-label="Resize panels"></div>
+
+    <section class="pane" id="questionPane" aria-label="Questions">
+      <div class="inner qs" id="questions"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="fpart">Part 2<small id="progress">0 of 13 answered</small></div>
+    <div class="nav" id="nav" aria-label="Question navigator"></div>
+    <div class="legend">
+      <span><i style="background:var(--navy)"></i>Answered</span>
+      <span><i style="background:var(--amber)"></i>Flagged</span>
+    </div>
+    <div class="arrows">
+      <button class="ab" id="prev" aria-label="Previous question">‹</button>
+      <button class="ab" id="next" aria-label="Next question">›</button>
+    </div>
+  </footer>
+</div>
+
+<div class="hl-pop" id="hlPop" role="toolbar" aria-label="Text tools"><button id="hlOn" title="Highlight" aria-label="Highlight"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l6 6-4 1-3 2-2-2 2-3z"/><path d="M14 6l4 4-7 7-4-4z"/><path d="M14 6l3-3 4 4-3 3"/><path d="M3 22h8"/></svg></button><button id="hlNote" title="Add note / comment" aria-label="Add note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button><button id="hlOff" title="Clear highlight" aria-label="Clear highlight"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H9l-5.3-5.3a1.5 1.5 0 0 1 0-2.1l8.9-8.9a1.5 1.5 0 0 1 2.1 0l5.3 5.3a1.5 1.5 0 0 1 0 2.1L12 20"/><path d="M7 10l7 7"/></svg></button></div>
+<div class="note-pop" id="notePop" role="dialog" aria-label="Study note">
+  <label for="noteText">Note / Comment</label>
+  <textarea id="noteText" placeholder="Write a quick note about this text..."></textarea>
+  <div class="nrow">
+    <button type="button" class="nbtn del" id="noteDel" style="display:none">Delete</button>
+    <button type="button" class="nbtn" id="noteCancel">Cancel</button>
+    <button type="button" class="nbtn save" id="noteSave">Save</button>
+  </div>
+</div>
+
+<!-- Confirm submit -->
+<div class="overlay" id="confirm" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="card">
+    <h2 id="cTitle">Submit your answers?</h2>
+    <p id="cMsg"></p>
+    <div class="row">
+      <button class="btn" id="cBack">Keep working</button>
+      <button class="btn primary" id="cGo">Submit and see results</button>
+    </div>
+  </div>
+</div>
+
+<!-- Exit Reading Test Modal -->
+<div class="overlay" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+  <div class="exit-dialog">
+    <div class="exit-ico" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    </div>
+    <h3 id="exitTitle">Exit Reading Test?</h3>
+    <p>Are you sure you want to exit this mock test? Your unsubmitted answers and timer progress will be discarded.</p>
+    <div class="exit-btns">
+      <button type="button" class="exit-stay" id="exitContinue">Continue Test</button>
+      <button type="button" class="exit-go" id="exitLeave">Exit Test &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- Results -->
+<div id="results" aria-label="Results">
+  <div class="rwrap">
+    <div class="score">
+      <div class="ring" id="ring"><div><span><b id="rScore">0</b><small>out of 13</small></span></div></div>
+      <div>
+        <h1 id="rTitle">Your result</h1>
+        <div id="rSub" style="opacity:.85"></div>
+        <div class="stats" id="rStats"></div>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn primary" id="retake" style="border-color:#be123c">Retake test</button>
+    </div>
+    <div class="rlist" id="rlist"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- Data ---------------- */
+var TOTAL_SECONDS = 20*60;
+var Q = {};
+var BANK = {i:"The impact of musical performance on the etiquette of applause",ii:"The negative effects of applause on a kind of public performer",iii:"The initial emergence of applause as a behaviour",iv:"A form of applause that is more far-reaching than before",v:"The use of applause by political figures to evaluate their own popularity",vi:"How music can influence an audience’s level of applause",vii:"The different methods of applause employed in ancient times, besides clapping",viii:"The re-emergence and disappearance of fake appreciation",ix:"How the theatrical world copied the world of politics in giving applause",x:"The use of applause in working out how popular an opponent was"};
+var HEAD = [
+ {n:14,p:"A",a:"iii",x:"Paragraph A deals with where applause came from: the uncertain origins, the clapping form, and its use to end Roman plays (“plaudite!”). That fits the initial emergence of applause as a behaviour."},
+ {n:15,p:"B",a:"v",x:"Paragraph B: Roman leaders judged the greetings they received on entering the arena, “an ancient type of opinion poll”, to estimate their own standing with the people."},
+ {n:16,p:"C",a:"x",x:"Paragraph C: Cicero had friends note what greeting each rival received, and the clapping was “invaluable when assessing an adversary’s fortunes”. Applause was used to see how popular an opponent was."},
+ {n:17,p:"D",a:"vii",x:"Paragraph D: applause became more elaborate, with snaps of the fingers, waves of the toga and Aurelian’s handkerchief, so it no longer meant simply claps."},
+ {n:18,p:"E",a:"viii",x:"Paragraph E: the Roman practice of hiring professional applauders returned in France as the ‘claque’, then fell out of fashion once people became aware of its tricks."},
+ {n:19,p:"F",a:"i",x:"Paragraph F: as symphonies and concerts became more serious, knowing when to clap and when to stay silent became a mark of sophistication. Music changed the etiquette of applause."},
+ {n:20,p:"G",a:"iv",x:"Paragraph G: online linking, liking and commenting extend the show, and this applause is “far more permanent”. It reaches further than before."}
+];
+HEAD.forEach(function(m){m.q="Paragraph "+m.p;Q[m.n]={type:"sum",data:m,ans:m.a,show:m.a+" – "+BANK[m.a],x:m.x}});
+var MULTI_SET=["A","D"];
+var MULTI_X="Any order: A is true (paragraph E: the poet Jean Daurat brought the practice back in 16th-century France) and D is true (the claqueurs were classified as rieurs, pleureurs and commissaires). B is false (claques became institutionalized, with an agency in Paris), C is false (prices depended on the type of applause, not the client’s fame) and E is false (the practice spread to Milan, Vienna and London).";
+var MULTI_OPTS={A:"As a practice in France, it first appeared in the 16th century.",B:"It did not become a widespread practice within France.",C:"The cost of hire depended on the fame of the client.",D:"Claqueurs were divided into different categories.",E:"The practice did not exist beyond France."};
+[21,22].forEach(function(n){Q[n]={type:"multi",data:{q:"Which TWO of the following statements are true of the ‘claque’ in France? (answer "+(n-20)+" of 2, any order)"},set:MULTI_SET,show:"A and D (any order)",ans:"A and D",x:MULTI_X}});
+var FILL = [
+ {n:23,accept:["silence"],show:"silence",x:"Paragraph F: “knowing when to maintain silence, as well as when to clap, became a mark of sophistication”."},
+ {n:24,accept:["opera"],show:"opera",x:"Paragraph F: applause became much less of a true dialogue with an audience, “especially so with opera”."},
+ {n:25,accept:["reward"],show:"reward",x:"Paragraph F: by the 19th century applause had become “an expectation rather than the reward it used to be”."},
+ {n:26,accept:["more permanent","more important"],show:"more permanent",x:"Paragraph G: today’s applause matters more because it is “far more permanent” rather than momentary and short-lived. (“more important” also fits the idea that it matters more, so it is accepted.)"}
+];
+FILL.forEach(function(m){m.q="Sentence completion, blank "+m.n+" (no more than two words)";Q[m.n]={type:"fill",data:m,accept:m.accept,show:m.show,ans:m.show,x:m.x}});
+var FIRST=14, LAST=26;
+
+/* ---------------- State ---------------- */
+var S = {multi:[],answers:{},flags:{},cur:14,picked:null,submitted:false,left:TOTAL_SECONDS,timer:null};
+var $ = function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---------------- Build questions ---------------- */
+var FLAG_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>';
+function head(n,text){
+  return '<div class="qtop"><div class="qnum">'+n+'</div><div class="qtext">'+(text||"")+'</div>'+
+  '<button class="flag" data-flag="'+n+'" aria-pressed="false" title="Flag this question for review">'+FLAG_SVG+'<span>Flag</span></button></div>';
+}
+function ital(t){return esc(t).replace(/\*(.+?)\*/g,"<i>$1</i>")}
+function flagRow(a,b){var f='<div class="flagrow">';for(var n=a;n<=b;n++)f+='<button class="flag" data-flag="'+n+'" aria-pressed="false">'+FLAG_SVG+'<span>Flag '+n+'</span></button>';return f+'</div>'}
+function fillIn(n){return '<input class="fill" id="q'+n+'" data-n="'+n+'" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" placeholder="'+n+'" aria-label="Answer for question '+n+'">'}
+function fsent(n,html){return '<div class="fsent"><span class="mnum">'+n+'</span><span>'+html+'</span></div>'}
+function buildQuestions(){
+  var h='<div class="group"><div class="ghead"><h2>Questions 14–20</h2><p>Reading Passage 2 has seven paragraphs, <b>A–G</b>.</p><p>Choose the correct heading for each paragraph from the list of headings below.</p><p>Drag a heading into each box, or tap a heading and then tap a box.</p></div>'+
+     '<div class="bank" id="bank"><h4>List of headings</h4><div class="chips wide" id="chips"></div></div><div style="height:6px"></div>';
+  HEAD.forEach(function(m){
+    h+='<div class="q" id="q'+m.n+'" data-n="'+m.n+'">'+head(m.n,esc("Paragraph "+m.p))+'<div id="slot'+m.n+'"></div></div>';
+  });
+  h+='</div>';
+
+  h+='<div class="group"><div class="ghead"><h2>Questions 21 and 22</h2><p>Choose <b>TWO</b> letters, <b>A–E</b>.</p></div>'+
+     '<div class="q" id="q21" data-n="21"><div class="qtop"><div class="qnum wide">21–22</div><div class="qtext">Which TWO of the following statements are true of the ‘claque’ in France?</div></div>'+
+     '<span id="q22"></span><div class="opts">';
+  Object.keys(MULTI_OPTS).forEach(function(k){
+    h+='<div class="opt mcq multi" data-v="'+k+'"><button type="button" class="letter" aria-label="Choose '+k+'">'+k+'</button><span class="otext">'+esc(MULTI_OPTS[k])+'</span></div>';
+  });
+  h+='</div><p class="hint" id="multiHint">Choose two. Click a selected letter again to remove it.</p></div>'+flagRow(21,22)+'</div>';
+
+  h+='<div class="group"><div class="ghead"><h2>Questions 23–26</h2><p>Complete the sentences below.</p><p>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.</p></div>'+
+     '<div class="sumbox">'+
+     fsent(23,'In the 18th century, people could show their superiority by understanding when either '+fillIn(23)+' or applause was appropriate.')+
+     fsent(24,'Performers in the 18th century, in particular those working in the '+fillIn(24)+', no longer had a meaningful dialogue with their audiences.')+
+     fsent(25,'In the 19th century, applause was no longer offered as a '+fillIn(25)+' to performers.')+
+     fsent(26,'Nowadays, kinds of applause are considered '+fillIn(26)+' than those of the past.')+
+     '</div>'+flagRow(23,26)+'</div>';
+  $("questions").innerHTML=h;
+  renderSummary();
+}
+function gapHTML(n){
+  var L=S.answers[n];
+  if(L){return '<span class="gap filled'+(S.cur===n?' current':'')+'" data-gap="'+n+'" draggable="true" tabindex="0" role="button" aria-label="Gap '+n+': '+esc(BANK[L])+'. Activate to remove">'+esc(BANK[L])+'</span>'}
+  return '<span class="gap'+(S.picked?' armed':'')+(S.cur===n?' current':'')+'" data-gap="'+n+'" id="q'+n+'" tabindex="0" role="button" aria-label="Gap '+n+', empty">'+n+'</span>';
+}
+function endSlot(n){
+  var L=S.answers[n],cur=S.cur===n?' current':'';
+  if(L)return '<div class="gap wide filled'+cur+'" data-gap="'+n+'" draggable="true" tabindex="0" role="button" aria-label="Question '+n+': '+esc(BANK[L])+'. Activate to remove"><b>'+L+'</b><span>'+esc(BANK[L])+'</span></div>';
+  return '<div class="gap wide'+(S.picked?' armed':'')+cur+'" data-gap="'+n+'" tabindex="0" role="button" aria-label="Question '+n+', empty">Drop a heading here</div>';
+}
+function renderSummary(){
+  for(var n=14;n<=20;n++){var el=$("slot"+n);if(el)el.innerHTML=endSlot(n)}
+  var used={};for(var m=14;m<=20;m++){if(S.answers[m])used[S.answers[m]]=1}
+  var c='';Object.keys(BANK).forEach(function(k){
+    if(!used[k])c+='<div class="chip'+(S.picked===k?' picked':'')+'" draggable="true" data-chip="'+k+'" tabindex="0" role="button"><b>'+k+'</b>'+esc(BANK[k])+'</div>';
+  });
+  var ch=$("chips");if(ch)ch.innerHTML=c||'<span style="color:var(--muted)">All headings are placed. Drag one back here to change it.</span>';
+}
+
+/* ---------------- Updating ---------------- */
+function answeredCount(){var c=0;for(var n=FIRST;n<=LAST;n++)if(S.answers[n])c++;return c}
+function paint(){
+  // radios
+  document.querySelectorAll(".opt").forEach(function(l){
+    var n=l.dataset.n,on=l.classList.contains("multi")?S.multi.indexOf(l.dataset.v)>-1:S.answers[n]===l.dataset.v;
+    l.classList.toggle("on",on);var inp=l.querySelector("input");if(inp)inp.checked=on;
+    var lb=l.querySelector("button.letter");if(lb)lb.setAttribute("aria-pressed",on);
+  });
+  document.querySelectorAll(".pbtn").forEach(function(b){b.classList.toggle("on",S.answers[b.dataset.n]===b.dataset.v)});
+  document.querySelectorAll(".q").forEach(function(q){var c=+q.dataset.n===S.cur||(q.dataset.n==="21"&&S.cur>=21&&S.cur<=22);q.classList.toggle("current",c)});
+  document.querySelectorAll("[data-flag]").forEach(function(b){
+    var on=!!S.flags[b.dataset.flag];b.setAttribute("aria-pressed",on);
+    var sp=b.querySelector("span");if(sp)sp.textContent=(b.closest(".flagrow")?(on?"Flagged "+b.dataset.flag:"Flag "+b.dataset.flag):(on?"Flagged":"Flag"));
+  });
+  // nav
+  var h='';for(var n=FIRST;n<=LAST;n++){
+    h+='<button class="nb'+(S.answers[n]?' ans':'')+(S.flags[n]?' flg':'')+(S.cur===n?' cur':'')+'" data-go="'+n+'" aria-label="Question '+n+(S.answers[n]?', answered':'')+(S.flags[n]?', flagged':'')+'">'+n+'</button>';
+  }
+  $("nav").innerHTML=h;
+  $("progress").textContent=answeredCount()+" of 13 answered";
+  $("prev").disabled=S.cur<=FIRST;$("next").disabled=S.cur>=LAST;
+  renderSummary();
+}
+function setCur(n){S.cur=n;paint()}
+function goTo(n){
+  S.cur=n;paint();
+  var el=$("q"+n);if(el){el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}
+  if(document.body.classList.contains("tab-p")&&innerWidth<=860)switchTab("q");
+}
+function setAnswer(n,v){S.answers[n]=v;S.cur=n;paint()}
+function syncMulti(){var m=S.multi.slice().sort();[21,22].forEach(function(n,i){if(m[i])S.answers[n]=m[i];else delete S.answers[n]})}
+function toggleMulti(v){
+  var i=S.multi.indexOf(v),hint=$("multiHint");
+  if(i>-1)S.multi.splice(i,1);
+  else if(S.multi.length<2)S.multi.push(v);
+  else{if(hint)hint.textContent="You can choose only two letters. Click a selected letter to remove it first.";return}
+  if(hint)hint.textContent="Choose two. Click a selected letter again to remove it.";
+  syncMulti();S.cur=21;paint();
+}
+$("questions").addEventListener("input",function(e){
+  var t=e.target.closest&&e.target.closest("input.fill");if(!t||S.submitted)return;
+  var n=+t.dataset.n,v=t.value.trim();
+  if(v)S.answers[n]=v;else delete S.answers[n];
+  S.cur=n;paint();
+});
+$("questions").addEventListener("focusin",function(e){
+  var t=e.target.closest&&e.target.closest("input.fill");
+  if(t&&!S.submitted){S.cur=+t.dataset.n;paint()}
+});
+
+/* ---------------- Events ---------------- */
+$("questions").addEventListener("click",function(e){
+  if(S.submitted)return;
+  var fb=e.target.closest("[data-flag]");
+  if(fb){var n=fb.dataset.flag;S.flags[n]=!S.flags[n];S.cur=+n;paint();return}
+  var pb=e.target.closest(".pbtn");
+  if(pb){var pn=+pb.dataset.n;if(S.answers[pn]===pb.dataset.v){delete S.answers[pn];S.cur=pn;paint()}else setAnswer(pn,pb.dataset.v);return}
+  var mm=e.target.closest(".opt.multi");
+  if(mm){if(e.target.closest(".letter"))toggleMulti(mm.dataset.v);return}
+  var mc=e.target.closest(".opt.mcq");
+  if(mc){
+    var n0=+mc.dataset.n;
+    if(e.target.closest(".letter")){
+      if(S.answers[n0]===mc.dataset.v){delete S.answers[n0];S.cur=n0;paint()}
+      else setAnswer(n0,mc.dataset.v);
+    }else{setCur(n0)}
+    return;
+  }
+  var o=e.target.closest(".opt");
+  if(o){e.preventDefault();setAnswer(+o.dataset.n,o.dataset.v);return}
+  var chip=e.target.closest("[data-chip]");
+  if(chip){S.picked=(S.picked===chip.dataset.chip)?null:chip.dataset.chip;paint();return}
+  var gap=e.target.closest("[data-gap]");
+  if(gap){
+    var g=+gap.dataset.gap;
+    if(S.picked){placeWord(S.picked,g);S.picked=null;paint()}
+    else if(S.answers[g]){delete S.answers[g];S.cur=g;paint()}
+    else{S.cur=g;paint()}
+    return;
+  }
+  var q=e.target.closest(".q");if(q){setCur(+q.dataset.n)}
+});
+$("questions").addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ")return;
+  var t=e.target.closest("[data-chip],[data-gap]");if(t){e.preventDefault();t.click()}
+});
+function placeWord(letter,n){
+  for(var k=14;k<=20;k++){if(S.answers[k]===letter)delete S.answers[k]}
+  S.answers[n]=letter;S.cur=n;
+}
+/* drag and drop */
+var dragData=null;
+$("questions").addEventListener("dragstart",function(e){
+  var chip=e.target.closest("[data-chip]"),gap=e.target.closest("[data-gap].filled");
+  if(chip){dragData={letter:chip.dataset.chip,from:null}}
+  else if(gap){dragData={letter:S.answers[gap.dataset.gap],from:+gap.dataset.gap}}
+  else return;
+  e.dataTransfer.setData("text/plain",dragData.letter);e.dataTransfer.effectAllowed="move";
+});
+$("questions").addEventListener("dragover",function(e){
+  if(!dragData)return;
+  var gap=e.target.closest("[data-gap]"),bank=e.target.closest("#bank");
+  if(gap||bank){e.preventDefault();
+    document.querySelectorAll(".over").forEach(function(x){x.classList.remove("over")});
+    (gap||bank).classList.add("over");}
+});
+$("questions").addEventListener("dragleave",function(e){var t=e.target.closest(".over");if(t&&!t.contains(e.relatedTarget))t.classList.remove("over")});
+$("questions").addEventListener("drop",function(e){
+  if(!dragData||S.submitted)return;
+  var gap=e.target.closest("[data-gap]"),bank=e.target.closest("#bank");
+  if(!gap&&!bank)return;
+  e.preventDefault();
+  if(gap){
+    var g=+gap.dataset.gap;
+    if(dragData.from!==null&&S.answers[g]&&dragData.from!==g){var other=S.answers[g];S.answers[dragData.from]=other;}
+    else if(dragData.from!==null){delete S.answers[dragData.from]}
+    placeWord(dragData.letter,g);
+    if(dragData.from!==null&&dragData.from!==g&&S.answers[dragData.from]===dragData.letter){}
+  }else if(dragData.from!==null){delete S.answers[dragData.from]}
+  dragData=null;S.picked=null;paint();
+});
+$("questions").addEventListener("dragend",function(){dragData=null;document.querySelectorAll(".over").forEach(function(x){x.classList.remove("over")})});
+
+$("nav").addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)goTo(+b.dataset.go)});
+$("prev").onclick=function(){if(S.cur>FIRST)goTo(S.cur-1)};
+$("next").onclick=function(){if(S.cur<LAST)goTo(S.cur+1)};
+
+/* font size */
+var fs=17;
+$("fPlus").onclick=function(){fs=Math.min(24,fs+1);document.documentElement.style.setProperty("--fs",fs+"px")};
+$("fMinus").onclick=function(){fs=Math.max(14,fs-1);document.documentElement.style.setProperty("--fs",fs+"px")};
+
+/* mobile tabs */
+function switchTab(t){
+  document.body.classList.remove("tab-p","tab-q");document.body.classList.add("tab-"+t);
+  document.querySelectorAll("#mobtabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});
+}
+$("mobtabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)switchTab(b.dataset.t)});
+
+/* resizable divider */
+(function(){
+  var d=$("divider"),pp=$("passagePane"),sp=$("split"),on=false;
+  function move(x){var r=sp.getBoundingClientRect();var p=Math.min(75,Math.max(25,(x-r.left)/r.width*100));pp.style.flex="0 0 "+p+"%"}
+  d.addEventListener("pointerdown",function(e){on=true;d.classList.add("drag");d.setPointerCapture(e.pointerId);document.body.style.userSelect="none"});
+  d.addEventListener("pointermove",function(e){if(on)move(e.clientX)});
+  d.addEventListener("pointerup",function(){on=false;d.classList.remove("drag");document.body.style.userSelect=""});
+})();
+
+(function(){
+  var pop=$("hlPop"),notePop=$("notePop"),noteText=$("noteText"),noteDel=$("noteDel"),saved=null,savedRoot=null,activeNoteMark=null;
+  var BLOCK="#sumText,#bank,button,.qnum,.mnum,.gap,.chip";
+  function rootOf(node){
+    var el=node&&node.nodeType===3?node.parentNode:node;
+    if(!el||!el.closest)return null;
+    return el.closest("#passage")||el.closest("#questions");
+  }
+  function hide(){pop.style.display="none";saved=null;savedRoot=null}
+  function hideNote(){notePop.classList.remove("show");activeNoteMark=null}
+  function unwrap(m){var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()}
+  function wrapRange(r, noteVal){
+    var root=r.commonAncestorContainer;if(root.nodeType===3)root=root.parentNode;
+    var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      if(!r.intersectsNode(n))return NodeFilter.FILTER_SKIP;
+      var el=n.parentNode;if(el.closest("mark")||el.closest(BLOCK))return NodeFilter.FILTER_SKIP;
+      return NodeFilter.FILTER_ACCEPT;}});
+    var nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+    var firstMark=null;
+    nodes.forEach(function(n){
+      var st=0,en=n.nodeValue.length;
+      if(n===r.startContainer)st=r.startOffset;
+      if(n===r.endContainer)en=r.endOffset;
+      if(en<=st||!n.nodeValue.slice(st,en).trim())return;
+      var t=n;if(en<n.nodeValue.length)n.splitText(en);if(st>0)t=n.splitText(st);
+      var m=document.createElement("mark");
+      if(noteVal){m.className="has-note";m.setAttribute("data-note",noteVal);m.title="Note: "+noteVal;}
+      else{m.title="Click to remove highlight";}
+      t.parentNode.insertBefore(m,t);m.appendChild(t);
+      if(!firstMark)firstMark=m;
+    });
+    return firstMark;
+  }
+  function openNoteAt(rect, existingMark){
+    activeNoteMark=existingMark||null;
+    noteText.value=existingMark?(existingMark.getAttribute("data-note")||""):"";
+    noteDel.style.display=existingMark?"inline-block":"none";
+    notePop.classList.add("show");
+    var left=Math.max(8,Math.min(innerWidth-300,rect.left));
+    var top=(rect.bottom+150<innerHeight)?(rect.bottom+8):Math.max(8,rect.top-150);
+    notePop.style.left=left+"px";
+    notePop.style.top=top+"px";
+    setTimeout(function(){noteText.focus()},20);
+  }
+  function show(){
+    setTimeout(function(){
+      var sel=getSelection();
+      if(!sel||sel.isCollapsed||!sel.rangeCount){hide();return}
+      var ra=rootOf(sel.anchorNode),rf=rootOf(sel.focusNode);
+      if(!ra||ra!==rf){hide();return}
+      saved=sel.getRangeAt(0).cloneRange();savedRoot=ra;
+      var r=saved.getBoundingClientRect();
+      pop.style.display="flex";
+      var w=pop.offsetWidth;
+      pop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";
+      pop.style.top=Math.max(8,r.top-42)+"px";
+    },0);
+  }
+  var split=$("split");
+  split.addEventListener("mouseup",show);
+  split.addEventListener("touchend",show);
+  pop.addEventListener("mousedown",function(e){e.preventDefault()});
+  $("hlOn").addEventListener("click",function(){
+    if(!saved)return;
+    wrapRange(saved);getSelection().removeAllRanges();hide();
+  });
+  $("hlNote").addEventListener("click",function(){
+    if(!saved)return;
+    var r=saved.getBoundingClientRect();
+    openNoteAt(r, null);
+    pop.style.display="none";
+  });
+  $("hlOff").addEventListener("click",function(){
+    if(!saved)return;
+    var r=saved;
+    savedRoot.querySelectorAll("mark").forEach(function(m){if(r.intersectsNode(m))unwrap(m)});
+    getSelection().removeAllRanges();hide();
+  });
+  $("noteCancel").addEventListener("click",function(){hideNote();hide();getSelection().removeAllRanges()});
+  $("noteSave").addEventListener("click",function(){
+    var txt=noteText.value.trim();
+    if(!txt){hideNote();return}
+    if(activeNoteMark){
+      activeNoteMark.setAttribute("data-note",txt);
+      activeNoteMark.title="Note: "+txt;
+    }else if(saved){
+      wrapRange(saved,txt);
+      getSelection().removeAllRanges();
+    }
+    hideNote();hide();
+  });
+  $("noteDel").addEventListener("click",function(){
+    if(activeNoteMark)unwrap(activeNoteMark);
+    hideNote();
+  });
+  document.addEventListener("mousedown",function(e){
+    if(!pop.contains(e.target)&&!rootOf(e.target))hide();
+    if(notePop.classList.contains("show")&&!notePop.contains(e.target)&&!pop.contains(e.target)&&!(e.target.closest&&e.target.closest("mark.has-note")))hideNote();
+  });
+  split.addEventListener("click",function(e){
+    var m=e.target.closest("mark");if(!m)return;
+    if(!getSelection().isCollapsed)return;
+    if(m.classList.contains("has-note")){openNoteAt(m.getBoundingClientRect(),m);return}
+    unwrap(m);
+  });
+  $("clearAll").addEventListener("click",function(){
+    document.querySelectorAll("#passage mark,#questions mark").forEach(unwrap);hide();hideNote();
+  });
+  function doExit(){
+    clearInterval(S.timer);
+    if(window.parent&&window.parent.ieltsApp&&window.parent.ieltsApp.handleReadingFrameBack){
+      window.parent.ieltsApp.handleReadingFrameBack();
+    }else{history.back();}
+  }
+  var backBtn=$("backBtn"), exitModal=$("exitModal");
+  if(backBtn){
+    backBtn.addEventListener("click",function(){
+      if(S.submitted){doExit();return;}
+      if(exitModal)exitModal.classList.add("show");
+    });
+  }
+  if($("exitContinue")) $("exitContinue").onclick=function(){if(exitModal)exitModal.classList.remove("show");};
+  if($("exitLeave")) $("exitLeave").onclick=function(){if(exitModal)exitModal.classList.remove("show");doExit();};
+  if(exitModal) exitModal.addEventListener("click",function(e){if(e.target===exitModal)exitModal.classList.remove("show");});
+  var fsBtn=$("fsBtn");
+  if(fsBtn){
+    fsBtn.addEventListener("click",function(){
+      if(!document.fullscreenElement){
+        if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+      }else{
+        if(document.exitFullscreen) document.exitFullscreen();
+      }
+    });
+  }
+})();
+
+function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function tick(){
+  S.left--;$("timeText").textContent=fmt(Math.max(0,S.left));
+  $("timer").classList.toggle("low",S.left<=300);
+  if(S.left<=0){clearInterval(S.timer);submit(true)}
+}
+function startTest(){
+  S.left=TOTAL_SECONDS;$("timeText").textContent=fmt(S.left);
+  clearInterval(S.timer);S.timer=setInterval(tick,1000);
+}
+
+$("submitBtn").onclick=function(){
+  var left=14-answeredCount();
+  $("cMsg").textContent=left?("You have "+left+" unanswered question"+(left>1?"s":"")+". Once you submit, you cannot change your answers."):"You have answered all 14 questions. Once you submit, you cannot change your answers.";
+  $("confirm").classList.add("show");
+};
+$("cBack").onclick=function(){$("confirm").classList.remove("show")};
+$("cGo").onclick=function(){$("confirm").classList.remove("show");submit(false)};
+
+function label(n,v){
+  if(!v)return "No answer";
+  return Q[n].type==="sum"?(v+" – "+BANK[v]):v;
+}
+function submit(auto){
+  clearInterval(S.timer);S.submitted=true;
+  var ok=0,bad=0,skip=0,h='';
+  for(var n=FIRST;n<=LAST;n++){
+    var q=Q[n],a=S.answers[n],cls,tag;
+    if(!a){skip++;cls="skip";tag="Unanswered"}
+    else if(a===q.ans){ok++;cls="ok";tag="Correct"}
+    else{bad++;cls="bad";tag="Incorrect"}
+    var text;
+    if(q.type==="mcq")text=q.data.q;
+    else if(q.type==="tf")text=q.data.q;
+    else text="Summary completion, gap "+n;
+    h+='<div class="rc '+cls+'"><h3>Question '+n+' <span class="pill">'+tag+'</span></h3>'+
+       '<p class="qq">'+esc(text)+'</p>'+
+       '<div class="ans-row"><span class="yours">Your answer:<b>'+esc(label(n,a))+'</b></span>'+
+       (cls==="ok"?'':'<span class="right">Correct answer:<b>'+esc(label(n,q.ans))+'</b></span>')+'</div>'+
+       '<div class="why">'+esc(q.x)+'</div></div>';
+  }
+  $("rlist").innerHTML=h;
+  $("rScore").textContent=ok;
+  $("ring").style.setProperty("--p",Math.round(ok/14*100));
+  var pct=Math.round(ok/14*100);
+  $("rTitle").textContent=ok>=11?"Excellent work":ok>=8?"Good effort":ok>=5?"Keep practising":"Review the explanations";
+  $("rSub").textContent=(auto?"Time is up. ":"")+"You scored "+ok+" out of 14 ("+pct+"%) on Passage 3.";
+  $("rStats").innerHTML='<span>Correct '+ok+'</span><span>Incorrect '+bad+'</span><span>Unanswered '+skip+'</span>';
+  $("results").classList.add("show");$("results").scrollTop=0;
+}
+$("retake").onclick=function(){
+  S.answers={};S.flags={};S.cur=27;S.picked=null;S.submitted=false;
+  $("clearAll").click();
+  $("results").classList.remove("show");$("timer").classList.remove("low");
+  $("questions").parentNode.scrollTop=0;$("passagePane").scrollTop=0;
+  paint();startTest();
+};
+
+buildQuestions();paint();startTest();
+})();
+</script>
+</body>
+</html>/* ---------------- Submit & results ---------------- */
+$("submitBtn").onclick=function(){
+  var left=13-answeredCount();
+  $("cMsg").textContent=left?("You have "+left+" unanswered question"+(left>1?"s":"")+". Once you submit, you cannot change your answers."):"You have answered all 13 questions. Once you submit, you cannot change your answers.";
+  $("confirm").classList.add("show");
+};
+$("cBack").onclick=function(){$("confirm").classList.remove("show")};
+$("cGo").onclick=function(){$("confirm").classList.remove("show");submit(false)};
+
+function norm(t){return String(t||"").toLowerCase().replace(/[^a-z\s'-]/g,"").replace(/\s+/g," ").trim()}
+function check(n,a){
+  var q=Q[n];if(!a)return false;
+  if(q.type==="fill"){var v=norm(a);return q.accept.some(function(x){return norm(x)===v})}
+  if(q.type==="multi")return q.set.indexOf(a)>-1;
+  return a===q.ans;
+}
+function correctText(n){return Q[n].show||Q[n].ans}
+function label(n,v){return v?(Q[n]&&Q[n].type==="sum"?v+" – "+BANK[v]:v):"No answer"}
+function submit(auto){
+  clearInterval(S.timer);S.submitted=true;
+  var ok=0,bad=0,skip=0,h='';
+  for(var n=FIRST;n<=LAST;n++){
+    var q=Q[n],a=S.answers[n],cls,tag;
+    if(!a){skip++;cls="skip";tag="Unanswered"}
+    else if(check(n,a)){ok++;cls="ok";tag="Correct"}
+    else{bad++;cls="bad";tag="Incorrect"}
+    var text=q.data.q;
+    h+='<div class="rc '+cls+'"><h3>Question '+n+' <span class="pill">'+tag+'</span></h3>'+
+       '<p class="qq">'+esc(text.replace(/\*/g,""))+'</p>'+
+       '<div class="ans-row"><span class="yours">Your answer:<b>'+esc(label(n,a))+'</b></span>'+
+       (cls==="ok"?'':'<span class="right">Correct answer:<b>'+esc(correctText(n))+'</b></span>')+'</div>'+
+       '<div class="why">'+esc(q.x)+'</div></div>';
+  }
+  $("rlist").innerHTML=h;
+  $("rScore").textContent=ok;
+  $("ring").style.setProperty("--p",Math.round(ok/13*100));
+  var pct=Math.round(ok/13*100);
+  $("rTitle").textContent=ok>=10?"Excellent work":ok>=7?"Good effort":ok>=4?"Keep practising":"Review the explanations";
+  $("rSub").textContent=(auto?"Time is up. ":"")+"You scored "+ok+" out of 13 ("+pct+"%) on Passage 2.";
+  $("rStats").innerHTML='<span>Correct '+ok+'</span><span>Incorrect '+bad+'</span><span>Unanswered '+skip+'</span>';
+  $("results").classList.add("show");$("results").scrollTop=0;
+}
+$("retake").onclick=function(){
+  S.answers={};S.multi=[];S.flags={};S.cur=14;S.picked=null;S.submitted=false;buildQuestions();
+  $("clearAll").click();
+  $("results").classList.remove("show");$("timer").classList.remove("low");
+  $("questions").parentNode.scrollTop=0;$("passagePane").scrollTop=0;
+  paint();startTest();
+};
+
+buildQuestions();paint();startTest();
+})();
+</script>
+</body>
+</html>

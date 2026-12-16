@@ -1158,7 +1158,8 @@ body {
 #essay-skill-builder-view .roadmap-global-nav,
 #essay-builder-detail-view .roadmap-global-nav,
 #linking-words-view .roadmap-global-nav,
-#linking-words-detail-view .roadmap-global-nav {
+#linking-words-detail-view .roadmap-global-nav,
+#writing-modal .roadmap-global-nav {
   position: sticky !important;
   top: 0 !important;
   z-index: 1000 !important;
@@ -1182,7 +1183,8 @@ body {
 #essay-skill-builder-view .roadmap-nav-wrap,
 #essay-builder-detail-view .roadmap-nav-wrap,
 #linking-words-view .roadmap-nav-wrap,
-#linking-words-detail-view .roadmap-nav-wrap {
+#linking-words-detail-view .roadmap-nav-wrap,
+#writing-modal .roadmap-nav-wrap {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -1201,7 +1203,8 @@ body {
 #essay-skill-builder-view .roadmap-nav-left,
 #essay-builder-detail-view .roadmap-nav-left,
 #linking-words-view .roadmap-nav-left,
-#linking-words-detail-view .roadmap-nav-left {
+#linking-words-detail-view .roadmap-nav-left,
+#writing-modal .roadmap-nav-left {
   display: flex !important;
   align-items: center !important;
   flex: none !important;
@@ -1213,7 +1216,8 @@ body {
 #essay-skill-builder-view .roadmap-nav-back-btn,
 #essay-builder-detail-view .roadmap-nav-back-btn,
 #linking-words-view .roadmap-nav-back-btn,
-#linking-words-detail-view .roadmap-nav-back-btn {
+#linking-words-detail-view .roadmap-nav-back-btn,
+#writing-modal .roadmap-nav-back-btn {
   display: inline-flex !important;
   align-items: center !important;
   gap: 6px !important;
@@ -1238,7 +1242,8 @@ body {
 #essay-skill-builder-view .roadmap-nav-back-btn:hover,
 #essay-builder-detail-view .roadmap-nav-back-btn:hover,
 #linking-words-view .roadmap-nav-back-btn:hover,
-#linking-words-detail-view .roadmap-nav-back-btn:hover {
+#linking-words-detail-view .roadmap-nav-back-btn:hover,
+#writing-modal .roadmap-nav-back-btn:hover {
   background: #f8fafc !important;
   border-color: #9ca3af !important;
   color: #0f172a !important;
@@ -1293,7 +1298,8 @@ body {
 #essay-skill-builder-view .roadmap-nav-right,
 #essay-builder-detail-view .roadmap-nav-right,
 #linking-words-view .roadmap-nav-right,
-#linking-words-detail-view .roadmap-nav-right {
+#linking-words-detail-view .roadmap-nav-right,
+#writing-modal .roadmap-nav-right {
   display: flex !important;
   align-items: center !important;
   flex: none !important;
@@ -1306,7 +1312,8 @@ body {
 #essay-skill-builder-view .roadmap-nav-start-btn,
 #essay-builder-detail-view .roadmap-nav-start-btn,
 #linking-words-view .roadmap-nav-start-btn,
-#linking-words-detail-view .roadmap-nav-start-btn {
+#linking-words-detail-view .roadmap-nav-start-btn,
+#writing-modal .roadmap-nav-start-btn {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1330,7 +1337,8 @@ body {
 #essay-skill-builder-view .roadmap-nav-start-btn:hover,
 #essay-builder-detail-view .roadmap-nav-start-btn:hover,
 #linking-words-view .roadmap-nav-start-btn:hover,
-#linking-words-detail-view .roadmap-nav-start-btn:hover {
+#linking-words-detail-view .roadmap-nav-start-btn:hover,
+#writing-modal .roadmap-nav-start-btn:hover {
   background: #14463e !important;
   transform: translateY(-1px) !important;
   box-shadow: 0 4px 12px rgba(14, 51, 45, 0.35) !important;

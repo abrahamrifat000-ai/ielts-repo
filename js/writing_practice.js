@@ -226,7 +226,7 @@
       } else {
         dom.submitBtn.disabled = true;
         if (dom.submitTooltip) {
-          dom.submitTooltip.style.display = 'block';
+          dom.submitTooltip.style.display = 'inline-flex';
           dom.submitTooltip.textContent = `Write at least 50 words to submit (${count}/50 words)`;
         }
       }

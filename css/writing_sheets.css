@@ -1,0 +1,1592 @@
+/* ==========================================================================
+   WRITING MODAL, WRITING SIMULATOR & WRITING PRACTICE — ESSAY SKILL BUILDER
+   ========================================================================== */
+
+/* 1. Writing Task 1 & Task 2 Detail Modal (#writing-modal) */
+#writing-modal.fullscreen-reader .modal-content {
+  background-color: #F1F3F1 !important;
+  background: #F1F3F1 !important;
+}
+
+#writing-modal .writing-fullscreen-header.roadmap-global-nav {
+  height: 72px !important;
+  min-height: 72px !important;
+  max-height: 72px !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: 0 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+}
+
+#writing-modal .writing-fs-btn {
+  padding: 8px 12px !important;
+  font-weight: 700 !important;
+  min-width: 38px !important;
+  justify-content: center !important;
+}
+
+#writing-modal #writing-modal-practice-btn {
+  background: #be123c !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(190, 18, 60, 0.28) !important;
+}
+
+#writing-modal #writing-modal-practice-btn:hover {
+  background: #9f1239 !important;
+  box-shadow: 0 4px 12px rgba(190, 18, 60, 0.38) !important;
+}
+
+#writing-modal .writing-fullscreen-container {
+  max-width: 892px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 28px 16px 56px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+#writing-modal .writing-esb-sheet {
+  --accent: #2E7D32;
+  --tint: #E8F5E9;
+  --ink: #1A1A1A;
+  --muted: #777777;
+  --faint: #AAAAAA;
+  --wm-fs: 17px;
+  max-width: 860px !important;
+  margin: 0 auto !important;
+  padding: 36px 48px 56px !important;
+  background: #FFFFFF !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08) !important;
+  color: var(--ink) !important;
+  font-family: Calibri, Carlito, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: var(--wm-fs) !important;
+  line-height: 1.6 !important;
+}
+
+#writing-modal .writing-esb-sheet .running-head {
+  text-align: right !important;
+  font-size: 12px !important;
+  color: var(--faint) !important;
+  margin: 0 0 18px !important;
+}
+
+#writing-modal .writing-esb-sheet .eyebrow {
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: #be123c !important;
+}
+
+#writing-modal .writing-esb-sheet h1,
+#writing-modal .writing-esb-sheet #writing-modal-title {
+  margin: 4px 0 2px !important;
+  font-size: 30px !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  text-align: left !important;
+  max-width: none !important;
+}
+
+#writing-modal .writing-esb-sheet .words {
+  margin: 0 0 10px !important;
+  font-size: 13px !important;
+  color: var(--muted) !important;
+}
+
+#writing-modal .writing-esb-sheet .rule {
+  border: 0 !important;
+  border-top: 2px solid #be123c !important;
+  margin: 0 0 18px !important;
+}
+
+#writing-modal .writing-esb-sheet #writing-modal-prompt,
+#writing-modal .writing-esb-sheet .question {
+  background: #E8F5E9 !important;
+  border: 1px solid #C8E6C9 !important;
+  border-left: 3px solid #2E7D32 !important;
+  border-radius: 3px !important;
+  padding: 12px 16px 14px !important;
+  margin: 0 0 26px !important;
+  box-shadow: none !important;
+  max-width: none !important;
+}
+
+#writing-modal .writing-esb-sheet .question .label {
+  margin: 0 0 4px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: #2E7D32 !important;
+}
+
+#writing-modal .writing-esb-sheet .question p:last-child {
+  margin: 0 !important;
+  font-style: italic !important;
+  color: #1A1A1A !important;
+  font-size: calc(var(--wm-fs, 17px) - 0.5px) !important;
+  line-height: 1.55 !important;
+}
+
+#writing-modal .writing-esb-sheet .writing-essay-hint {
+  margin: 0 0 8px !important;
+  font-size: 12px !important;
+  font-style: italic !important;
+  color: var(--muted) !important;
+}
+
+#writing-modal .writing-esb-sheet .part-label {
+  margin: 22px 0 3px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .05em !important;
+  text-transform: uppercase !important;
+  color: #2E7D32 !important;
+}
+
+#writing-modal .writing-esb-sheet #writing-modal-essay,
+#writing-modal .writing-esb-sheet .model-essay-text {
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#writing-modal .writing-esb-sheet .essay p.text {
+  margin: 0 !important;
+  text-align: justify !important;
+  hyphens: auto !important;
+  color: #1A1A1A !important;
+  font-size: var(--wm-fs, 17px) !important;
+  line-height: 1.65 !important;
+}
+
+#writing-modal .writing-esb-sheet h2 {
+  margin: 34px 0 10px !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  color: #2E7D32 !important;
+  text-align: left !important;
+}
+
+#writing-modal .writing-esb-sheet #writing-modal-rationale {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+#writing-modal .writing-esb-sheet .writing-rationale-item {
+  margin: 0 0 10px !important;
+  font-size: calc(var(--wm-fs, 17px) - 1.5px) !important;
+  line-height: 1.6 !important;
+  color: #1A1A1A !important;
+}
+
+#writing-modal .writing-esb-sheet .writing-rationale-key {
+  color: #be123c !important;
+  font-weight: 700 !important;
+}
+
+#writing-modal .writing-esb-sheet .writing-vocab-pills {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: 8px !important;
+}
+
+#writing-modal .writing-esb-sheet .writing-vocab-pill {
+  background: #E8F5E9 !important;
+  color: #2E7D32 !important;
+  border: 1px solid #C8E6C9 !important;
+  padding: 5px 12px !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+}
+
+@media (max-width: 640px) {
+  #writing-modal .writing-esb-sheet {
+    padding: 24px 20px 40px !important;
+  }
+  #writing-modal .writing-esb-sheet h1,
+  #writing-modal .writing-esb-sheet #writing-modal-title {
+    font-size: 24px !important;
+  }
+}
+
+/* 2. Writing Simulator (#writing-simulator-container) */
+#writing-simulator-container {
+  max-width: 1080px !important;
+  margin: 0 auto !important;
+  padding: 24px 16px 56px !important;
+}
+
+#writing-simulator-container .simulator-card {
+  background: #FFFFFF !important;
+  border-radius: 6px !important;
+  padding: 32px 40px 44px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08) !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1A1A1A !important;
+  font-family: Calibri, Carlito, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+}
+
+#writing-simulator-container .sim-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-end !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+  padding-bottom: 16px !important;
+  margin-bottom: 24px !important;
+  border-bottom: 2px solid #be123c !important;
+}
+
+#writing-simulator-container .sim-header .meta-pill {
+  display: inline-block !important;
+  background: transparent !important;
+  color: #be123c !important;
+  padding: 0 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
+
+#writing-simulator-container #sim-prompt-title {
+  margin: 4px 0 0 !important;
+  font-size: 26px !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  color: #1A1A1A !important;
+}
+
+#writing-simulator-container .timer-box {
+  background: #E8F5E9 !important;
+  color: #0e332d !important;
+  border: 1px solid #C8E6C9 !important;
+  border-radius: 6px !important;
+  padding: 8px 16px !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+#writing-simulator-container #sim-timer-toggle {
+  background: #be123c !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 10px 20px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 6px rgba(190, 18, 60, 0.25) !important;
+}
+
+#writing-simulator-container #sim-timer-toggle:hover {
+  background: #9f1239 !important;
+}
+
+#writing-simulator-container .form-label {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .05em !important;
+  text-transform: uppercase !important;
+  color: #2E7D32 !important;
+  margin-bottom: 8px !important;
+}
+
+#writing-simulator-container .sim-textarea {
+  background: #FFFFFF !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 4px !important;
+  padding: 16px !important;
+  font-size: 16.5px !important;
+  line-height: 1.65 !important;
+  color: #1A1A1A !important;
+  min-height: 380px !important;
+}
+
+#writing-simulator-container .sim-textarea:focus {
+  outline: none !important;
+  border-color: #2E7D32 !important;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12) !important;
+}
+
+#writing-simulator-container .sim-model-box {
+  background: #F7FAF7 !important;
+  border: 1px solid #C8E6C9 !important;
+  border-left: 3px solid #2E7D32 !important;
+  border-radius: 4px !important;
+  padding: 16px 18px !important;
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+  color: #1A1A1A !important;
+  min-height: 380px !important;
+}
+
+/* 3. Writing Practice View (#writing-practice-view) */
+#writing-practice-view {
+  background: #F1F3F1 !important;
+  color: #1A1A1A !important;
+}
+
+#writing-practice-view .writing-secondary-nav {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+#writing-practice-view .writing-nav-primary-btn {
+  background: #be123c !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+}
+
+#writing-practice-view .writing-nav-primary-btn:hover {
+  background: #9f1239 !important;
+}
+
+#writing-practice-view .wp-practice-container {
+  max-width: 960px !important;
+  padding: 28px 16px 56px !important;
+}
+
+#writing-practice-view .wp-sticky-topbar {
+  background: #FFFFFF !important;
+  border: 1px solid #e2e8f0 !important;
+  border-bottom: 2px solid #be123c !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .06) !important;
+  padding: 14px 24px !important;
+  margin-bottom: 18px !important;
+}
+
+#writing-practice-view .wp-topbar-title {
+  font-size: 1.1rem !important;
+  font-weight: 800 !important;
+  color: #1A1A1A !important;
+}
+
+#writing-practice-view .wp-tbtn-start {
+  background: #0e332d !important;
+  color: #ffffff !important;
+  border-color: #0e332d !important;
+}
+
+#writing-practice-view .wp-submit-btn:not(:disabled) {
+  background: #be123c !important;
+  color: #ffffff !important;
+  border-color: #be123c !important;
+}
+
+#writing-practice-view .wp-submit-btn:not(:disabled):hover {
+  background: #9f1239 !important;
+}
+
+#writing-practice-view .wp-editor-box {
+  background: #FFFFFF !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 6px !important;
+  padding: 32px 40px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08) !important;
+}
+
+#writing-practice-view .wp-section-label {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: #2E7D32 !important;
+}
+
+#writing-practice-view #wp-submit-tooltip.wp-q-submit-hint {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  display: inline-flex;
+  align-items: center !important;
+  background: #fff1f2 !important;
+  color: #be123c !important;
+  border: 1px solid #fecdd3 !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+
+#writing-practice-view #wp-submit-tooltip.wp-q-submit-hint::before,
+#writing-practice-view #wp-submit-tooltip.wp-q-submit-hint::after {
+  display: none !important;
+}
+
+#writing-practice-view .wp-q-textarea {
+  background: #E8F5E9 !important;
+  border: 1px solid #C8E6C9 !important;
+  border-radius: 4px !important;
+  color: #1A1A1A !important;
+  font-style: italic !important;
+  font-size: 16px !important;
+  line-height: 1.55 !important;
+}
+
+#writing-practice-view .wp-gen-btn {
+  background: #ffffff !important;
+  color: #be123c !important;
+  border: 1.5px solid #be123c !important;
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+}
+
+#writing-practice-view .wp-gen-btn:hover {
+  background: #be123c !important;
+  color: #ffffff !important;
+}
+
+#writing-practice-view .wp-box-divider {
+  border: 0 !important;
+  border-top: 2px solid #be123c !important;
+  margin: 24px 0 !important;
+}
+
+#writing-practice-view .wp-a-textarea {
+  background: #FFFFFF !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 4px !important;
+  font-size: 17px !important;
+  line-height: 1.65 !important;
+  color: #1A1A1A !important;
+}
+
+#writing-practice-view .wp-a-textarea:focus {
+  outline: none !important;
+  border-color: #2E7D32 !important;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12) !important;
+}
+
+@media (max-width: 640px) {
+  #writing-simulator-container .simulator-card,
+  #writing-practice-view .wp-editor-box {
+    padding: 20px 16px !important;
+  }
+}
+
+/* 4. Writing Practice Result View (#wp-result-view: Cards A -> E) */
+#writing-practice-view #wp-result-view {
+  font-family: Calibri, Carlito, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  color: #1A1A1A !important;
+}
+
+#writing-practice-view #wp-result-view .wp-card-score,
+#writing-practice-view #wp-result-view .wp-card-mistakes,
+#writing-practice-view #wp-result-view .wp-card-upgraded,
+#writing-practice-view #wp-result-view .wp-card-feedback {
+  background: #FFFFFF !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 6px !important;
+  padding: 28px 32px !important;
+  margin-bottom: 22px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08) !important;
+}
+
+#writing-practice-view #wp-result-view .wp-card-score {
+  border-top: 3px solid #be123c !important;
+}
+
+#writing-practice-view #wp-result-view .wp-score-header {
+  background: linear-gradient(135deg, #0b2b26, #0e332d) !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  padding: 22px 26px !important;
+  margin-bottom: 22px !important;
+  border: none !important;
+}
+
+#writing-practice-view #wp-result-view .wp-band-number {
+  background: #be123c !important;
+  color: #ffffff !important;
+  border: 2px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 10px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 12px rgba(190, 18, 60, 0.35) !important;
+}
+
+#writing-practice-view #wp-result-view .wp-band-meta h3 {
+  color: #ffffff !important;
+  margin: 0 0 8px 0 !important;
+}
+
+#writing-practice-view #wp-result-view .wp-meta-pill {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+#writing-practice-view #wp-result-view .wp-criteria-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+#writing-practice-view #wp-result-view .wp-criterion-card {
+  background: #FFFFFF !important;
+  border: 1px solid #d3ded9 !important;
+  border-left: 3px solid #2E7D32 !important;
+  border-radius: 6px !important;
+  padding: 18px 20px !important;
+  box-shadow: none !important;
+}
+
+#writing-practice-view #wp-result-view .wp-criterion-title,
+#writing-practice-view #wp-result-view .wp-criterion-head h4 {
+  color: #0e332d !important;
+  font-weight: 700 !important;
+}
+
+#writing-practice-view #wp-result-view .wp-criterion-score {
+  background: #fff1f2 !important;
+  color: #be123c !important;
+  border: 1px solid #fecdd3 !important;
+  border-radius: 6px !important;
+  font-weight: 800 !important;
+}
+
+#writing-practice-view #wp-result-view .wp-card-title {
+  color: #0e332d !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  padding-bottom: 10px !important;
+  border-bottom: 2px solid #be123c !important;
+  margin-bottom: 16px !important;
+}
+
+#writing-practice-view #wp-result-view .wp-card-header-row {
+  border-bottom: 2px solid #be123c !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 16px !important;
+}
+
+#writing-practice-view #wp-result-view .wp-card-header-row .wp-card-title {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+#writing-practice-view #wp-result-view .wp-filter-row {
+  background: #F7FAF7 !important;
+  border: 1px solid #d3ded9 !important;
+  border-radius: 6px !important;
+  padding: 10px 14px !important;
+}
+
+#writing-practice-view #wp-result-view .wp-annotated-essay {
+  font-size: 16.5px !important;
+  line-height: 1.7 !important;
+  color: #1A1A1A !important;
+}
+
+#writing-practice-view #wp-result-view #wp-copy-upgraded-btn {
+  background: #be123c !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+}
+
+#writing-practice-view #wp-result-view #wp-copy-upgraded-btn:hover {
+  background: #9f1239 !important;
+}
+
+#writing-practice-view #wp-result-view #wp-toggle-diff-btn,
+#writing-practice-view #wp-result-view #wp-toggle-layout-btn,
+#writing-practice-view #wp-result-view #wp-expand-all-acc {
+  background: #ffffff !important;
+  color: #0e332d !important;
+  border: 1.5px solid #0e332d !important;
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+}
+
+#writing-practice-view #wp-result-view #wp-toggle-diff-btn:hover,
+#writing-practice-view #wp-result-view #wp-toggle-layout-btn:hover,
+#writing-practice-view #wp-result-view #wp-expand-all-acc:hover {
+  background: #E8F5E9 !important;
+}
+
+#writing-practice-view #wp-result-view .wp-compare-col {
+  border: 1px solid #C8E6C9 !important;
+  border-radius: 6px !important;
+  background: #FFFFFF !important;
+}
+
+#writing-practice-view #wp-result-view .wp-compare-col-head {
+  background: #0e332d !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  letter-spacing: .03em !important;
+  text-transform: uppercase !important;
+}
+
+#writing-practice-view #wp-result-view .wp-card-actions {
+  background: #FFFFFF !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 6px !important;
+  padding: 20px 24px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .06) !important;
+}
+
+#writing-practice-view #wp-result-view #wp-try-again-btn {
+  background: #be123c !important;
+  color: #ffffff !important;
+  border-color: #be123c !important;
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+}
+
+#writing-practice-view #wp-result-view #wp-try-again-btn:hover {
+  background: #9f1239 !important;
+}
+
+#writing-practice-view #wp-result-view #wp-save-progress-btn {
+  background: #0e332d !important;
+  color: #ffffff !important;
+  border-color: #0e332d !important;
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+}
+
+#writing-practice-view #wp-result-view #wp-save-progress-btn:hover {
+  background: #14423a !important;
+}
+
+#writing-practice-view #wp-result-view #wp-new-question-btn,
+#writing-practice-view #wp-result-view #wp-print-pdf-btn {
+  background: #ffffff !important;
+  color: #0e332d !important;
+  border: 1.5px solid #0e332d !important;
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+}
+
+#writing-practice-view #wp-result-view #wp-new-question-btn:hover,
+#writing-practice-view #wp-result-view #wp-print-pdf-btn:hover {
+  background: #E8F5E9 !important;
+}
+
+@media (max-width: 760px) {
+  #writing-practice-view #wp-result-view .wp-criteria-grid {
+    grid-template-columns: 1fr !important;
+  }
+  #writing-practice-view #wp-result-view .wp-card-score,
+  #writing-practice-view #wp-result-view .wp-card-mistakes,
+  #writing-practice-view #wp-result-view .wp-card-upgraded,
+  #writing-practice-view #wp-result-view .wp-card-feedback {
+    padding: 20px 16px !important;
+  }
+}
+
+/* 5. 10 Sentence Formulas Detail View (#lw-sheet-host .sf-book) — Website Palette */
+#lw-sheet-host main.sheet.sf-book {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --muted: #4b635c;
+  --navy: #0e332d;
+  --blue: #2E7D32;
+  --red: #be123c;
+  --box: #fff1f2;
+  --rule: #d3ded9;
+  --piece: #E8F5E9;
+}
+
+#lw-sheet-host.esb-dark main.sheet.sf-book {
+  --bg: #0b1f1b;
+  --text: #eef6f2;
+  --muted: #9ec0b6;
+  --navy: #86efac;
+  --blue: #4ade80;
+  --red: #fb7185;
+  --box: #2b141c;
+  --rule: #1f443b;
+  --piece: #12332b;
+}
+
+#lw-sheet-host .sf-book-tag {
+  border-bottom-color: #be123c !important;
+}
+
+#lw-sheet-host .sf-piece {
+  border-color: rgba(14, 51, 45, 0.25) !important;
+  color: var(--navy) !important;
+  font-weight: 600 !important;
+}
+
+#lw-sheet-host .sf-piece:hover {
+  border-color: var(--blue) !important;
+  background: #d7eed9 !important;
+}
+
+#lw-sheet-host.esb-dark .sf-piece:hover {
+  background: #1a473c !important;
+}
+
+/* ==========================================================================
+   6. ACCESS GATE OVERLAY & ADMIN ACCESS MANAGER
+   ========================================================================== */
+#auth-modal.auth-modal-overlay {
+  z-index: 10000 !important;
+}
+
+.ag-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: radial-gradient(900px 520px at 50% 20%, rgba(20, 70, 58, 0.92), rgba(11, 43, 38, 0.98));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ag-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 14px;
+  border-top: 4px solid #be123c;
+  padding: 32px 28px 28px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  color: #0f172a;
+}
+
+.ag-logo {
+  height: 44px;
+  width: auto;
+  margin: 0 auto 14px;
+  display: block;
+  object-fit: contain;
+}
+
+.ag-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.ag-badge-green {
+  background: #E8F5E9;
+  color: #0e332d;
+  border: 1px solid #C8E6C9;
+}
+
+.ag-badge-red {
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+}
+
+.ag-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0e332d;
+}
+
+.ag-sub {
+  margin: 0 0 20px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #4b635c;
+}
+
+.ag-email-pill {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: #f1f5f3;
+  border: 1px solid #d3ded9;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #0e332d;
+}
+
+.ag-google-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.ag-google-btn:hover {
+  background: #f8fafc;
+  border-color: #0e332d;
+  transform: translateY(-1px);
+}
+
+.ag-link-btn {
+  margin-top: 12px;
+  background: none;
+  border: none;
+  color: #0e332d;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.ag-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #f1f5f3;
+  border: 1px solid #d3ded9;
+  border-radius: 8px;
+  padding: 4px;
+  margin-bottom: 14px;
+}
+
+.ag-tab {
+  border: none;
+  background: transparent;
+  color: #4b635c;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ag-tab.active {
+  background: #0e332d;
+  color: #ffffff;
+}
+
+.ag-form {
+  text-align: left;
+}
+
+.ag-field {
+  margin-bottom: 12px;
+}
+
+.ag-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0e332d;
+  margin-bottom: 4px;
+}
+
+.ag-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 0.94rem;
+  color: #0f172a;
+  box-sizing: border-box;
+}
+
+.ag-field input:focus {
+  outline: none;
+  border-color: #0e332d;
+}
+
+.ag-pw-wrap {
+  position: relative;
+}
+
+.ag-pw-wrap input {
+  padding-right: 40px;
+}
+
+.ag-pw-eye {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #4b635c;
+  padding: 4px;
+}
+
+.ag-form-msg {
+  margin-bottom: 10px;
+  padding: 8px 11px;
+  border-radius: 6px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ag-form-msg.ok {
+  background: #E8F5E9;
+  color: #0e332d;
+  border: 1px solid #C8E6C9;
+}
+
+.ag-form-msg.err {
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+}
+
+.ag-submit-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #be123c;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.ag-submit-btn:hover {
+  background: #9f1239;
+}
+
+.ag-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.ag-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ag-or::before,
+.ag-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.ag-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.ag-btn-primary,
+.ag-btn-outline {
+  flex: 1;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.ag-btn-primary {
+  background: #be123c;
+  color: #ffffff;
+  border: 1.5px solid #be123c;
+}
+
+.ag-btn-primary:hover {
+  background: #9f1239;
+}
+
+.ag-btn-outline {
+  background: #ffffff;
+  color: #0e332d;
+  border: 1.5px solid #0e332d;
+}
+
+.ag-btn-outline:hover {
+  background: #E8F5E9;
+}
+
+.ag-contact {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.82rem;
+  color: #4b635c;
+}
+
+.ag-contact a {
+  color: #be123c;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ag-spinner {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 14px;
+  border: 3px solid #d3ded9;
+  border-top-color: #be123c;
+  border-radius: 50%;
+  animation: agSpin 0.8s linear infinite;
+}
+
+@keyframes agSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Navbar Admin Button & Days Left Pill */
+.nav-admin-btn {
+  background: #be123c;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-admin-btn:hover {
+  background: #9f1239;
+}
+
+.nav-days-pill {
+  background: #E8F5E9;
+  color: #0e332d;
+  border: 1px solid #C8E6C9;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Admin Access Modal */
+.adm-dialog {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 12px;
+  border-top: 4px solid #be123c;
+  padding: 24px 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  color: #0f172a;
+}
+
+.adm-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 18px;
+}
+
+.adm-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #be123c;
+}
+
+.adm-head h3 {
+  margin: 2px 0 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0e332d;
+}
+
+.adm-close {
+  background: #f1f5f3;
+  border: 1px solid #d3ded9;
+  color: #0e332d;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.adm-form {
+  background: #f7faf8;
+  border: 1px solid #d3ded9;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.adm-row {
+  display: grid;
+  grid-template-columns: 1.5fr 0.6fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.adm-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #0e332d;
+  margin-bottom: 4px;
+}
+
+.adm-field input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  box-sizing: border-box;
+}
+
+.adm-field input:focus {
+  outline: none;
+  border-color: #0e332d;
+}
+
+.adm-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.adm-presets span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4b635c;
+  margin-right: 4px;
+}
+
+.adm-presets button[type="button"] {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0e332d;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adm-presets button[type="button"]:hover {
+  background: #E8F5E9;
+  border-color: #2E7D32;
+}
+
+.adm-submit-btn {
+  margin-left: auto;
+  background: #be123c;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.adm-submit-btn:hover {
+  background: #9f1239;
+}
+
+.adm-status {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.adm-status.ok {
+  background: #E8F5E9;
+  color: #0e332d;
+  border: 1px solid #C8E6C9;
+}
+
+.adm-status.err {
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+}
+
+.adm-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.adm-list-head h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0e332d;
+}
+
+.adm-refresh-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0e332d;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adm-list {
+  display: grid;
+  gap: 8px;
+}
+
+.adm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.adm-item-email {
+  font-weight: 800;
+  color: #0f172a;
+  font-size: 0.92rem;
+}
+
+.adm-item-meta {
+  font-size: 0.8rem;
+  color: #4b635c;
+  margin-top: 2px;
+}
+
+.adm-item-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.adm-mini-btn {
+  padding: 5px 9px;
+  border-radius: 5px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0e332d;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adm-mini-btn:hover {
+  background: #E8F5E9;
+}
+
+.adm-mini-btn.danger {
+  color: #be123c;
+  border-color: #fecdd3;
+}
+
+.adm-mini-btn.danger:hover {
+  background: #fff1f2;
+}
+
+.adm-empty {
+  margin: 12px 0;
+  color: #4b635c;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .adm-row {
+    grid-template-columns: 1fr;
+  }
+  .adm-submit-btn {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* #auth-modal White Card Theme (matches #access-gate-overlay & green-text logo) */
+#auth-modal .auth-modal-dialog {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #d3ded9 !important;
+  border-top: 4px solid #be123c !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+}
+
+#auth-modal .auth-modal-close {
+  background: #0e332d !important;
+  color: #ffffff !important;
+  border: 1px solid #0e332d !important;
+}
+
+#auth-modal .auth-modal-close:hover {
+  background: #14463e !important;
+  border-color: #14463e !important;
+}
+
+#auth-modal .auth-modal-tagline {
+  background: #E8F5E9 !important;
+  color: #0e332d !important;
+  border: 1px solid #C8E6C9 !important;
+}
+
+#auth-modal .auth-right-title {
+  color: #0e332d !important;
+}
+
+#auth-modal .auth-right-subtitle,
+#auth-modal .auth-divider span,
+#auth-modal .auth-remember-label,
+#auth-modal .auth-footer-help {
+  color: #4b635c !important;
+}
+
+#auth-modal .auth-tab-row {
+  background: #0e332d !important;
+  border: 1px solid #0e332d !important;
+  gap: 6px !important;
+}
+
+#auth-modal .auth-tab-btn {
+  background: #0e332d !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+#auth-modal .auth-tab-btn.active {
+  background: #145348 !important;
+  color: #ffffff !important;
+}
+
+#auth-modal .auth-field label {
+  color: #0e332d !important;
+}
+
+#auth-modal .auth-input {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+
+#auth-modal .auth-input:focus {
+  border-color: #0e332d !important;
+  outline: none !important;
+}
+
+#auth-modal .auth-pw-toggle {
+  color: #4b635c !important;
+}
+
+#auth-modal .auth-submit-btn {
+  background: #be123c !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+#auth-modal .auth-submit-btn:hover {
+  background: #9f1239 !important;
+}
+
+#auth-modal .auth-forgot-link,
+#auth-modal .auth-toggle-link {
+  color: #0e332d !important;
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   7. COMPREHENSIVE RESPONSIVE DESIGN (MOBILE, TABLET, DESKTOP)
+   ========================================================================== */
+html,
+body {
+  overflow-x: hidden;
+}
+
+img,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  #writing-simulator-container .sim-body {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  #writing-simulator-container .sim-textarea,
+  #writing-simulator-container .sim-model-box {
+    min-height: 260px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Writing Modal Mobile Header */
+  #writing-modal .writing-fullscreen-header.roadmap-global-nav {
+    height: auto !important;
+    min-height: 56px !important;
+    max-height: none !important;
+    padding: 8px 0 !important;
+  }
+  #writing-modal .roadmap-nav-wrap {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding: 0 12px !important;
+  }
+  #writing-modal .roadmap-nav-center {
+    display: none !important;
+  }
+  #writing-modal .roadmap-nav-right {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  #writing-modal .roadmap-nav-back-btn,
+  #writing-modal #writing-modal-practice-btn {
+    padding: 7px 11px !important;
+    font-size: 0.8rem !important;
+    min-height: 36px !important;
+  }
+
+  /* Writing Practice Mobile Header & Topbar */
+  #writing-practice-view .writing-nav-wrap {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+  }
+  #writing-practice-view .writing-nav-center {
+    order: 3;
+    width: 100%;
+    display: flex !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+    padding-bottom: 2px;
+  }
+  #writing-practice-view .wp-sticky-topbar {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    padding: 12px 14px !important;
+  }
+  #writing-practice-view .wp-topbar-center,
+  #writing-practice-view .wp-topbar-right {
+    width: 100%;
+    justify-content: space-between !important;
+  }
+  #writing-practice-view .wp-submit-btn {
+    width: 100% !important;
+  }
+  #writing-practice-view #wp-result-view .wp-compare-container {
+    flex-direction: column !important;
+  }
+  #writing-practice-view #wp-result-view .wp-card-actions,
+  #writing-practice-view #wp-result-view .wp-actions-left,
+  #writing-practice-view #wp-result-view .wp-actions-right {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+  #writing-practice-view #wp-result-view .wp-card-actions button {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #writing-modal .writing-esb-sheet .essay p.text {
+    text-align: left !important;
+  }
+  #writing-simulator-container #sim-prompt-title {
+    font-size: 20px !important;
+  }
+  #writing-practice-view .wp-section-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+  }
+  #writing-practice-view #wp-result-view .wp-band-block {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+  #writing-practice-view #wp-result-view .wp-score-header {
+    padding: 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .ag-overlay {
+    padding: 12px !important;
+  }
+  .ag-card {
+    padding: 24px 16px 20px !important;
+    border-radius: 10px !important;
+  }
+  .ag-actions {
+    flex-direction: column !important;
+  }
+  .adm-dialog {
+    padding: 18px 14px !important;
+    max-height: 94vh !important;
+  }
+  .adm-item {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  .adm-item-actions {
+    width: 100%;
+  }
+  #auth-modal .auth-modal-dialog {
+    padding: 24px 16px !important;
+    margin: 10px !important;
+    max-height: 94vh !important;
+    overflow-y: auto !important;
+  }
+}
