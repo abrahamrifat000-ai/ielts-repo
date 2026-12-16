@@ -1590,3 +1590,211 @@ canvas {
     overflow-y: auto !important;
   }
 }
+
+/* ==========================================================================
+   8. IELTS GRAMMAR VIDEO RESOURCES (#grammar-video-resources-view)
+   ========================================================================== */
+#grammar-video-resources-view {
+  background: #f1f5f3 !important;
+  min-height: 75vh;
+  padding: 0 0 64px 0 !important;
+}
+
+#grammar-video-resources-view .gvr-global-nav {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  width: 100% !important;
+  height: 72px !important;
+  min-height: 72px !important;
+  max-height: 72px !important;
+  display: flex !important;
+  align-items: center !important;
+  margin: 0 0 32px 0 !important;
+  padding: 0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+#grammar-video-resources-view .roadmap-nav-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  height: 100% !important;
+  max-width: 1140px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  gap: 16px !important;
+}
+
+#grammar-video-resources-view .roadmap-nav-left,
+#grammar-video-resources-view .roadmap-nav-right {
+  display: flex !important;
+  align-items: center !important;
+  flex: none !important;
+}
+
+#grammar-video-resources-view .roadmap-nav-back-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #ffffff !important;
+  color: #0e332d !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  padding: 8px 18px !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+
+#grammar-video-resources-view .roadmap-nav-back-btn:hover {
+  background: #E8F5E9 !important;
+  border-color: #0e332d !important;
+}
+
+#grammar-video-resources-view .roadmap-nav-start-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #be123c !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 10px 20px !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 6px rgba(190, 18, 60, 0.25) !important;
+}
+
+#grammar-video-resources-view .roadmap-nav-start-btn:hover {
+  background: #9f1239 !important;
+}
+
+@media (max-width: 768px) {
+  #grammar-video-resources-view .roadmap-nav-center {
+    display: none !important;
+  }
+  #grammar-video-resources-view .roadmap-nav-wrap {
+    padding: 0 12px !important;
+    gap: 8px !important;
+  }
+  #grammar-video-resources-view .roadmap-nav-back-btn,
+  #grammar-video-resources-view .roadmap-nav-start-btn {
+    padding: 7px 12px !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+#grammar-video-resources-view .gvr-eyebrow {
+  display: inline-block !important;
+  background: #fff1f2 !important;
+  color: #be123c !important;
+  border: 1px solid #fecdd3 !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  margin-bottom: 12px !important;
+  padding: 6px 16px !important;
+  border-radius: 999px !important;
+  text-transform: uppercase !important;
+  font-size: 0.74rem !important;
+}
+
+#grammar-video-resources-view .gvr-sec-head h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem) !important;
+  font-weight: 800 !important;
+  color: #0e332d !important;
+  margin: 0 0 10px !important;
+}
+
+#grammar-video-resources-view .gvr-sec-head p {
+  color: #4b635c !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  max-width: 700px !important;
+  margin: 0 auto !important;
+}
+
+#grammar-video-resources-view .gvr-filter-tabs {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 0 16px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#grammar-video-resources-view .gvr-filter-tabs .mode-tab-btn {
+  background: #ffffff !important;
+  color: #0e332d !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  padding: 9px 16px !important;
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+#grammar-video-resources-view .gvr-filter-tabs .mode-tab-btn:hover {
+  background: #E8F5E9 !important;
+  border-color: #0e332d !important;
+}
+
+#grammar-video-resources-view .gvr-filter-tabs .mode-tab-btn.active {
+  background: #be123c !important;
+  color: #ffffff !important;
+  border-color: #be123c !important;
+  box-shadow: 0 3px 10px rgba(190, 18, 60, 0.25) !important;
+}
+
+#grammar-video-resources-view #grammar-video-cards-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+}
+
+#grammar-video-resources-view #grammar-video-cards-grid .topic-card,
+#grammar-video-resources-view #grammar-video-cards-grid > div {
+  background: #ffffff !important;
+  border: 1px solid #d3ded9 !important;
+  border-top: 3px solid #be123c !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 10px rgba(14, 51, 45, 0.06) !important;
+}
+
+#grammar-video-resources-view .gclass-video-link .gclass-action-pill {
+  background: #fff1f2 !important;
+  color: #be123c !important;
+  border: 1px solid #fecdd3 !important;
+}
+
+#grammar-video-resources-view .gclass-pdf-link .gclass-action-pill {
+  background: #E8F5E9 !important;
+  color: #0e332d !important;
+  border: 1px solid #C8E6C9 !important;
+}
+
+@media (max-width: 960px) {
+  #grammar-video-resources-view #grammar-video-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #grammar-video-resources-view #grammar-video-cards-grid {
+    grid-template-columns: 1fr !important;
+  }
+  #grammar-video-resources-view .gvr-filter-tabs .mode-tab-btn {
+    padding: 8px 12px !important;
+    font-size: 0.8rem !important;
+  }
+}
