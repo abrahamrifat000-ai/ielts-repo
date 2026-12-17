@@ -427,7 +427,7 @@
       'home-view', 'exam-view', 'reader-view', 'writing-view',
       'listening-view', 'shadowing-view', 'podcast-view', 'roadmap-view', 'grammar-view',
       'reading-selection-view', 'reading-skills-selection-view', 'listening-exam-view', 'vocabulary-view', 'reading-test-frame-view', 'ielts-practice-view', 'reading-exam-view', 'ielts-real-listening-list-view', 'ielts-real-reading-list-view', 'ielts-real-test-hub-view',
-      'study-abroad-view', 'writing-practice-view', 'essay-skill-builder-view', 'essay-builder-detail-view', 'vocab-day-view', 'linking-words-view', 'linking-words-detail-view'
+      'study-abroad-view', 'writing-practice-view', 'essay-skill-builder-view', 'essay-builder-detail-view', 'vocab-day-view', 'speaking-routine-view', 'speaking-day-view', 'admin-attendance-view', 'linking-words-view', 'linking-words-detail-view'
     ];
     viewIds.forEach(id => {
       const el = document.getElementById(id);
@@ -3363,6 +3363,680 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  /* ==========================================================================
+     60-DAY SPEAKING ROUTINE & PER-DAY PRACTICE ENGINE
+     ========================================================================== */
+  const SPEAKING_60_DONE_KEY = 'ielts_speaking_60_done_v1';
+  let speakingRoutineRange = 'all';
+  let currentSpeakingDayNum = 1;
+  let speakingSheetFontSize = 16;
+  let speakingSheetDark = false;
+  let speakingAllShown = false;
+  let speakingTimerSec = 0;
+  let speakingTimerHandle = null;
+
+  function getCompletedSpeakingDays() {
+    try {
+      const raw = localStorage.getItem(SPEAKING_60_DONE_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveCompletedSpeakingDays(arr) {
+    try {
+      localStorage.setItem(SPEAKING_60_DONE_KEY, JSON.stringify(arr));
+    } catch (e) {}
+  }
+
+  function stopSpeakingPracticeTimer() {
+    if (speakingTimerHandle) {
+      clearInterval(speakingTimerHandle);
+      speakingTimerHandle = null;
+    }
+  }
+
+  function formatSpeakingClock(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function showSpeakingRoutineView() {
+    stopTimer();
+    stopSpeakingPracticeTimer();
+    hideAllViews();
+    const v = document.getElementById('speaking-routine-view');
+    if (v) v.classList.add('active-view');
+    renderSpeakingRoutineHub();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function filterSpeakingRoutineRange(range) {
+    speakingRoutineRange = range || 'all';
+    document.querySelectorAll('#speaking-routine-view .sp60-filter-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-sp60-range') === speakingRoutineRange);
+    });
+    renderSpeakingRoutineHub();
+  }
+
+  function toggleSpeakingGuide() {
+    const panel = document.getElementById('sp60-guide-panel');
+    if (!panel) return;
+    panel.hidden = !panel.hidden;
+  }
+
+  function resumeNextSpeakingDay() {
+    const list = window.SPEAKING_60_DATA || [];
+    if (!list.length) return;
+    const completed = getCompletedSpeakingDays();
+    let nextDay = 1;
+    for (let i = 1; i <= list.length; i++) {
+      if (!completed.includes(i)) {
+        nextDay = i;
+        break;
+      }
+    }
+    openSpeakingDay(nextDay);
+  }
+
+  function renderSpeakingRoutineHub() {
+    const calGrid = document.getElementById('speaking-calendar-grid');
+    const pctEl = document.getElementById('speaking-progress-pct');
+    const barEl = document.getElementById('speaking-progress-bar');
+    const textEl = document.getElementById('speaking-progress-text');
+
+    const data = window.SPEAKING_60_DATA || [];
+    const completed = getCompletedSpeakingDays();
+    const total = data.length || 60;
+    const doneCount = completed.filter(d => d >= 1 && d <= total).length;
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (barEl) barEl.style.width = pct + '%';
+    if (textEl) textEl.textContent = doneCount + ' of ' + total + ' days done';
+
+    if (calGrid) {
+      if (!data.length) {
+        calGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:32px; color:#b7d0c7;">Speaking routine loading...</div>';
+        return;
+      }
+      const filtered = data.filter(d => {
+        if (speakingRoutineRange === '1-20') return d.day >= 1 && d.day <= 20;
+        if (speakingRoutineRange === '21-40') return d.day >= 21 && d.day <= 40;
+        if (speakingRoutineRange === '41-60') return d.day >= 41 && d.day <= 60;
+        return true;
+      });
+      calGrid.innerHTML = filtered.map(d => {
+        const isDone = completed.includes(d.day);
+        return '<button type="button" id="sp60-cal-' + d.day + '" aria-pressed="' + (isDone ? 'true' : 'false') + '" title="Day ' + d.day + ': ' + escapeHtml(d.topic) + '" onclick="window.ieltsApp.openSpeakingDay(' + d.day + ')">' + d.day + '</button>';
+      }).join('');
+    }
+  }
+
+  function openSpeakingDay(dayNum) {
+    const data = window.SPEAKING_60_DATA || [];
+    const dayObj = data.find(d => d.day === Number(dayNum));
+    if (!dayObj) return;
+    currentSpeakingDayNum = dayObj.day;
+    speakingAllShown = false;
+    stopSpeakingPracticeTimer();
+    speakingTimerSec = 0;
+
+    stopTimer();
+    hideAllViews();
+    const view = document.getElementById('speaking-day-view');
+    if (!view) return;
+
+    const completed = getCompletedSpeakingDays();
+    const isDone = completed.includes(dayObj.day);
+    const hasPrev = dayObj.day > 1;
+    const hasNext = dayObj.day < data.length;
+
+    const p1Html = (dayObj.part1 || []).map(item => {
+      const aid = 'sp60-a-' + dayObj.day + '-' + item.num.replace('.', '-');
+      return '<div class="sp60-row">' +
+        '<div class="sp60-rowtop">' +
+          '<div class="sp60-left"><p class="sp60-q"><span class="sp60-qn">' + escapeHtml(item.num) + '</span>' + escapeHtml(item.q) + '</p></div>' +
+          '<button class="sp60-btn" type="button" aria-expanded="false" aria-controls="' + aid + '" data-label="answer" onclick="window.ieltsApp.toggleSpeakingAnswer(this)">Show answer</button>' +
+        '</div>' +
+        '<div class="sp60-ans" id="' + aid + '" hidden><p>' + escapeHtml(item.a) + '</p></div>' +
+      '</div>';
+    }).join('');
+
+    const p2 = dayObj.part2 || {};
+    const p2Id = 'sp60-a-' + dayObj.day + '-2';
+    const bulletsHtml = (p2.bullets || []).map(b => '<li>' + escapeHtml(b) + '</li>').join('');
+    const modelHtml = (p2.model || []).map(m => '<p>' + escapeHtml(m) + '</p>').join('');
+    const p2Html = '<div class="sp60-row">' +
+      '<div class="sp60-rowtop">' +
+        '<div class="sp60-left">' +
+          '<p class="sp60-cp">' + escapeHtml(p2.prompt || '') + '</p>' +
+          '<p class="sp60-ys">You should say:</p>' +
+          '<ul class="sp60-cue-ul">' + bulletsHtml + '</ul>' +
+          '<p class="sp60-note">' + escapeHtml(p2.note || 'One minute to prepare, then speak for one to two minutes.') + '</p>' +
+        '</div>' +
+        '<button class="sp60-btn" type="button" aria-expanded="false" aria-controls="' + p2Id + '" data-label="model answer" onclick="window.ieltsApp.toggleSpeakingAnswer(this)">Show model answer</button>' +
+      '</div>' +
+      '<div class="sp60-ans" id="' + p2Id + '" hidden>' + modelHtml + '</div>' +
+    '</div>';
+
+    const p3Html = (dayObj.part3 || []).map(item => {
+      const aid = 'sp60-a-' + dayObj.day + '-' + item.num.replace('.', '-');
+      return '<div class="sp60-row">' +
+        '<div class="sp60-rowtop">' +
+          '<div class="sp60-left"><p class="sp60-q"><span class="sp60-qn">' + escapeHtml(item.num) + '</span>' + escapeHtml(item.q) + '</p></div>' +
+          '<button class="sp60-btn" type="button" aria-expanded="false" aria-controls="' + aid + '" data-label="answer" onclick="window.ieltsApp.toggleSpeakingAnswer(this)">Show answer</button>' +
+        '</div>' +
+        '<div class="sp60-ans" id="' + aid + '" hidden><p>' + escapeHtml(item.a) + '</p></div>' +
+      '</div>';
+    }).join('');
+
+    view.innerHTML =
+      '<header class="roadmap-global-nav">' +
+        '<div class="wrap roadmap-nav-wrap">' +
+          '<div class="roadmap-nav-left">' +
+            '<button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.showSpeakingRoutineView(); return false;" title="Back to All 60 Days">' +
+              '<span>&larr; All 60 Days</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="sp60-nav-center-title">Day ' + dayObj.day + ' &bull; ' + escapeHtml(dayObj.topic) + '</div>' +
+          '<div class="roadmap-nav-right sp60-nav-actions">' +
+            '<button type="button" class="sp60-nav-action-btn"' + (hasPrev ? '' : ' disabled') + ' onclick="window.ieltsApp.openSpeakingDay(' + (dayObj.day - 1) + ')">&larr; Prev</button>' +
+            '<button type="button" id="sp60-done-toggle" class="sp60-nav-action-btn' + (isDone ? ' is-done' : '') + '" onclick="window.ieltsApp.toggleSpeakingDayDone(' + dayObj.day + ')">' +
+              (isDone ? '&#10003; Done' : '&#10003; Mark Done') +
+            '</button>' +
+            '<button type="button" class="roadmap-nav-start-btn"' + (hasNext ? '' : ' disabled') + ' onclick="window.ieltsApp.openSpeakingDay(' + (dayObj.day + 1) + ')">Next &rarr;</button>' +
+          '</div>' +
+        '</div>' +
+      '</header>' +
+      '<main class="sp60-reader-body">' +
+        '<article class="sp60-sheet' + (speakingSheetDark ? ' sp60-sheet-dark' : '') + '" id="sp60-sheet-card" style="--sp60-fs:' + speakingSheetFontSize + 'px;">' +
+          '<div class="sp60-sheet-topbrand">IELTS Speaking 60-Day Routine</div>' +
+          '<span class="sp60-kicker">DAY ' + dayObj.day + ' &bull; BAND 9 MODEL</span>' +
+          '<h1>Day ' + dayObj.day + ': ' + escapeHtml(dayObj.topic) + '</h1>' +
+          '<p class="sp60-lead">IELTS Speaking, Band 9 practice. Answer aloud first, then check the model answer.</p>' +
+          '<div class="sp60-red-rule"></div>' +
+          '<div class="sp60-toolbar">' +
+            '<div class="sp60-tb-left">' +
+              '<button type="button" class="sp60-tb-timer-btn" id="sp60-timer-btn" onclick="window.ieltsApp.toggleSpeakingTimer()">Start timer</button>' +
+              '<span class="sp60-tb-clock" id="sp60-timer-clock">0:00</span>' +
+              '<button type="button" class="sp60-tb-btn" onclick="window.ieltsApp.resetSpeakingTimer()">Reset</button>' +
+            '</div>' +
+            '<div class="sp60-tb-right">' +
+              '<button type="button" class="sp60-tb-primary" id="sp60-toggle-all-btn" onclick="window.ieltsApp.toggleAllSpeakingAnswers()">Show all answers</button>' +
+              '<button type="button" class="sp60-tb-btn" onclick="window.ieltsApp.changeSpeakingFontSize(-1)" title="Decrease text size">A&minus;</button>' +
+              '<button type="button" class="sp60-tb-btn" onclick="window.ieltsApp.changeSpeakingFontSize(1)" title="Increase text size">A+</button>' +
+              '<button type="button" class="sp60-tb-btn" onclick="window.ieltsApp.toggleSpeakingSheetTheme()">Dark / Light</button>' +
+            '</div>' +
+          '</div>' +
+          '<h2 class="sp60-part-title"><span class="sp60-part-badge"></span>Part 1: Introduction and interview</h2>' +
+          '<section class="sp60-sec">' + p1Html + '</section>' +
+          '<h2 class="sp60-part-title"><span class="sp60-part-badge"></span>Part 2: Cue card</h2>' +
+          '<section class="sp60-sec">' + p2Html + '</section>' +
+          '<h2 class="sp60-part-title"><span class="sp60-part-badge"></span>Part 3: Discussion</h2>' +
+          '<section class="sp60-sec">' + p3Html + '</section>' +
+          '<div class="sp60-sheet-footer-nav">' +
+            '<button type="button" class="sp60-tb-btn"' + (hasPrev ? '' : ' disabled') + ' onclick="window.ieltsApp.openSpeakingDay(' + (dayObj.day - 1) + ')">&larr; Prev Day</button>' +
+            '<button type="button" id="sp60-done-toggle" class="sp60-done-btn' + (isDone ? ' is-done' : '') + '" onclick="window.ieltsApp.toggleSpeakingDayDone(' + dayObj.day + ')">' +
+              (isDone ? '&#10003; Completed' : 'Mark Day Done') +
+            '</button>' +
+            '<button type="button" class="sp60-tb-btn"' + (hasNext ? '' : ' disabled') + ' onclick="window.ieltsApp.openSpeakingDay(' + (dayObj.day + 1) + ')">Next Day &rarr;</button>' +
+          '</div>' +
+        '</article>' +
+      '</main>' +
+      '<footer class="app-global-footer">' +
+        '<div class="wrap">' +
+          '<span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo"> &nbsp;Authentic Cambridge Practice</span>' +
+          '<span><a href="mailto:ieltswarriors71@gmail.com">ieltswarriors71@gmail.com</a> &nbsp; <a href="tel:+8801805997295">+880 1805997295</a></span>' +
+          '<span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top" onclick="window.scrollTo({top:0, behavior:\'smooth\'}); return false;">&uarr; Top</a></span>' +
+        '</div>' +
+      '</footer>';
+
+    view.classList.add('active-view');
+    window.scrollTo(0, 0);
+  }
+
+  function toggleSpeakingTimer() {
+    const btn = document.getElementById('sp60-timer-btn');
+    const clock = document.getElementById('sp60-timer-clock');
+    if (speakingTimerHandle) {
+      stopSpeakingPracticeTimer();
+      if (btn) {
+        btn.textContent = 'Resume timer';
+        btn.classList.remove('running');
+      }
+      return;
+    }
+    if (btn) {
+      btn.textContent = 'Pause timer';
+      btn.classList.add('running');
+    }
+    speakingTimerHandle = setInterval(() => {
+      speakingTimerSec += 1;
+      if (clock) clock.textContent = formatSpeakingClock(speakingTimerSec);
+    }, 1000);
+  }
+
+  function resetSpeakingTimer() {
+    stopSpeakingPracticeTimer();
+    speakingTimerSec = 0;
+    const btn = document.getElementById('sp60-timer-btn');
+    const clock = document.getElementById('sp60-timer-clock');
+    if (btn) {
+      btn.textContent = 'Start timer';
+      btn.classList.remove('running');
+    }
+    if (clock) clock.textContent = '0:00';
+  }
+
+  function changeSpeakingFontSize(delta) {
+    speakingSheetFontSize = Math.min(22, Math.max(13, speakingSheetFontSize + delta));
+    const sheet = document.getElementById('sp60-sheet-card');
+    if (sheet) sheet.style.setProperty('--sp60-fs', speakingSheetFontSize + 'px');
+  }
+
+  function toggleSpeakingSheetTheme() {
+    speakingSheetDark = !speakingSheetDark;
+    const sheet = document.getElementById('sp60-sheet-card');
+    if (sheet) sheet.classList.toggle('sp60-sheet-dark', speakingSheetDark);
+  }
+
+  function toggleSpeakingAnswer(btn) {
+    if (!btn) return;
+    const targetId = btn.getAttribute('aria-controls');
+    const box = targetId ? document.getElementById(targetId) : null;
+    if (!box) return;
+    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    const nextState = !isExpanded;
+    btn.setAttribute('aria-expanded', nextState ? 'true' : 'false');
+    box.hidden = !nextState;
+    const label = btn.getAttribute('data-label') || 'answer';
+    btn.textContent = (nextState ? 'Hide ' : 'Show ') + label;
+  }
+
+  function toggleAllSpeakingAnswers(forceShow) {
+    const view = document.getElementById('speaking-day-view');
+    if (!view) return;
+    const show = typeof forceShow === 'boolean' ? forceShow : !speakingAllShown;
+    speakingAllShown = show;
+    const masterBtn = document.getElementById('sp60-toggle-all-btn');
+    if (masterBtn) masterBtn.textContent = show ? 'Hide all answers' : 'Show all answers';
+    view.querySelectorAll('.sp60-btn[aria-controls]').forEach(btn => {
+      const targetId = btn.getAttribute('aria-controls');
+      const box = targetId ? document.getElementById(targetId) : null;
+      if (!box) return;
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+      box.hidden = !show;
+      const label = btn.getAttribute('data-label') || 'answer';
+      btn.textContent = (show ? 'Hide ' : 'Show ') + label;
+    });
+  }
+
+  function toggleSpeakingDayDone(dayNum) {
+    const n = Number(dayNum || currentSpeakingDayNum);
+    let completed = getCompletedSpeakingDays();
+    const exists = completed.includes(n);
+    if (exists) {
+      completed = completed.filter(d => d !== n);
+    } else {
+      completed.push(n);
+    }
+    saveCompletedSpeakingDays(completed);
+
+    const btn = document.getElementById('sp60-done-toggle');
+    if (btn) {
+      const isDone = !exists;
+      btn.classList.toggle('is-done', isDone);
+      btn.innerHTML = isDone ? '&#10003; Completed' : 'Mark Day Done';
+    }
+  }
+
+  /* ==========================================================================
+     ADMIN ATTENDANCE REGISTER (30 Students x 2 Months [2 Pages x 30 Days])
+     ========================================================================== */
+  const ATTENDANCE_STORAGE_KEY = 'ielts_admin_attendance_batches_v1';
+  let attendanceState = {
+    batches: [],
+    activeId: null,
+    page: 1,
+    isEditing: true,
+    toast: '',
+    modalAction: null
+  };
+
+  function makeEmptyMatrix30x30() {
+    return Array.from({ length: 30 }, () => Array(30).fill(''));
+  }
+
+  function createDefaultBatchObj(num) {
+    const today = new Date().toISOString().slice(0, 10);
+    return {
+      id: 'batch_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      batchName: 'IELTS Warriors Batch',
+      batchNumber: 'Batch #' + String(num || 1).padStart(2, '0'),
+      startDate: today,
+      endDate: '',
+      students: Array(30).fill(''),
+      month1: makeEmptyMatrix30x30(),
+      month2: makeEmptyMatrix30x30(),
+      updatedAt: ''
+    };
+  }
+
+  function loadAttendanceBatchesFromStorage() {
+    try {
+      const raw = localStorage.getItem(ATTENDANCE_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.batches) && parsed.batches.length) {
+          attendanceState.batches = parsed.batches;
+          attendanceState.activeId = parsed.activeId || parsed.batches[0].id;
+          attendanceState.isEditing = false;
+          return;
+        }
+      }
+    } catch (e) {}
+    const first = createDefaultBatchObj(1);
+    attendanceState.batches = [first];
+    attendanceState.activeId = first.id;
+    attendanceState.isEditing = true;
+  }
+
+  function persistAttendanceBatches() {
+    try {
+      localStorage.setItem(ATTENDANCE_STORAGE_KEY, JSON.stringify({
+        batches: attendanceState.batches,
+        activeId: attendanceState.activeId
+      }));
+    } catch (e) {}
+  }
+
+  function getActiveAttendanceBatch() {
+    if (!attendanceState.batches.length) loadAttendanceBatchesFromStorage();
+    let b = attendanceState.batches.find(item => item.id === attendanceState.activeId);
+    if (!b) {
+      b = attendanceState.batches[0];
+      attendanceState.activeId = b.id;
+    }
+    return b;
+  }
+
+  function openAdminAttendanceView() {
+    closeAdminAccessModal();
+    stopTimer();
+    stopSpeakingPracticeTimer();
+    hideAllViews();
+    loadAttendanceBatchesFromStorage();
+    attendanceState.toast = '';
+    const v = document.getElementById('admin-attendance-view');
+    if (v) v.classList.add('active-view');
+    renderAdminAttendanceView();
+    window.scrollTo(0, 0);
+  }
+
+  function switchAttendancePage(pageNum) {
+    attendanceState.page = pageNum === 2 ? 2 : 1;
+    renderAdminAttendanceView();
+  }
+
+  function toggleAttendanceEditMode() {
+    attendanceState.isEditing = true;
+    renderAdminAttendanceView();
+  }
+
+  function saveAttendanceBatch() {
+    const batch = getActiveAttendanceBatch();
+    batch.updatedAt = new Date().toLocaleString();
+    persistAttendanceBatches();
+    attendanceState.isEditing = false;
+    renderAdminAttendanceView();
+  }
+
+  function createNewAttendanceBatch() {
+    const nextNum = attendanceState.batches.length + 1;
+    const nb = createDefaultBatchObj(nextNum);
+    attendanceState.batches.push(nb);
+    attendanceState.activeId = nb.id;
+    attendanceState.page = 1;
+    attendanceState.isEditing = true;
+    persistAttendanceBatches();
+    renderAdminAttendanceView();
+  }
+
+  function removeCurrentAttendanceBatch() {
+    const cur = getActiveAttendanceBatch();
+    attendanceState.batches = attendanceState.batches.filter(b => b.id !== cur.id);
+    if (!attendanceState.batches.length) {
+      const fresh = createDefaultBatchObj(1);
+      attendanceState.batches = [fresh];
+      attendanceState.activeId = fresh.id;
+      attendanceState.isEditing = true;
+    } else {
+      attendanceState.activeId = attendanceState.batches[0].id;
+      attendanceState.isEditing = false;
+    }
+    attendanceState.page = 1;
+    persistAttendanceBatches();
+    renderAdminAttendanceView();
+  }
+
+  function openAttendanceConfirmModal(action) {
+    attendanceState.modalAction = action === 'remove' ? 'remove' : 'create';
+    renderAdminAttendanceView();
+  }
+
+  function closeAttendanceConfirmModal() {
+    attendanceState.modalAction = null;
+    renderAdminAttendanceView();
+  }
+
+  function confirmAttendanceModalAction() {
+    const act = attendanceState.modalAction;
+    attendanceState.modalAction = null;
+    if (act === 'create') {
+      createNewAttendanceBatch();
+    } else if (act === 'remove') {
+      removeCurrentAttendanceBatch();
+    } else {
+      renderAdminAttendanceView();
+    }
+  }
+
+  function selectAttendanceBatch(batchId) {
+    attendanceState.activeId = batchId;
+    attendanceState.isEditing = false;
+    attendanceState.toast = '';
+    renderAdminAttendanceView();
+  }
+
+  function updateAttendanceMeta(field, value) {
+    const batch = getActiveAttendanceBatch();
+    batch[field] = value;
+  }
+
+  function updateAttendanceStudentName(idx, value) {
+    const batch = getActiveAttendanceBatch();
+    if (!batch.students) batch.students = Array(30).fill('');
+    batch.students[idx] = value;
+  }
+
+  function cycleAttendanceCell(studentIdx, dayIdx) {
+    if (!attendanceState.isEditing) return;
+    const batch = getActiveAttendanceBatch();
+    const key = attendanceState.page === 2 ? 'month2' : 'month1';
+    const order = ['', 'P', 'A', 'L'];
+    const cur = (batch[key][studentIdx] && batch[key][studentIdx][dayIdx]) || '';
+    const next = order[(order.indexOf(cur) + 1) % order.length];
+    batch[key][studentIdx][dayIdx] = next;
+
+    const btn = document.getElementById('att-cell-' + studentIdx + '-' + dayIdx);
+    if (btn) {
+      btn.className = 'att-cell-btn' + (next ? ' val-' + next : '');
+      btn.textContent = next || '';
+    }
+    const rowTotalEl = document.getElementById('att-row-total-' + studentIdx);
+    if (rowTotalEl) {
+      const pCount = batch[key][studentIdx].filter(v => v === 'P').length;
+      rowTotalEl.textContent = pCount;
+    }
+    const monthTotalEl = document.getElementById('att-month-total-p');
+    if (monthTotalEl) {
+      let sumP = 0;
+      batch[key].forEach(row => { sumP += row.filter(v => v === 'P').length; });
+      monthTotalEl.textContent = sumP;
+    }
+  }
+
+  function renderAdminAttendanceView() {
+    const view = document.getElementById('admin-attendance-view');
+    if (!view) return;
+    const batch = getActiveAttendanceBatch();
+    const page = attendanceState.page === 2 ? 2 : 1;
+    const dayOffset = page === 2 ? 30 : 0;
+    const matrix = page === 2 ? batch.month2 : batch.month1;
+    const disabledAttr = attendanceState.isEditing ? '' : ' disabled';
+
+    const batchOptionsHtml = attendanceState.batches.map(b =>
+      '<option value="' + escapeHtml(b.id) + '"' + (b.id === batch.id ? ' selected' : '') + '>' +
+        escapeHtml((b.batchNumber || 'Batch') + ' — ' + (b.batchName || 'IELTS')) +
+      '</option>'
+    ).join('');
+
+    let dayHeadersHtml = '';
+    for (let d = 1; d <= 30; d++) {
+      dayHeadersHtml += '<th class="att-day-cell">' + (d + dayOffset) + '</th>';
+    }
+
+    let totalPresentMonth = 0;
+    let rowsHtml = '';
+    for (let r = 0; r < 30; r++) {
+      const rowData = matrix[r] || Array(30).fill('');
+      const rowP = rowData.filter(v => v === 'P').length;
+      totalPresentMonth += rowP;
+      let cellsHtml = '';
+      for (let c = 0; c < 30; c++) {
+        const val = rowData[c] || '';
+        cellsHtml += '<td class="att-day-cell">' +
+          '<button type="button" id="att-cell-' + r + '-' + c + '" class="att-cell-btn' + (val ? ' val-' + val : '') + '"' + disabledAttr +
+            ' onclick="window.ieltsApp.cycleAttendanceCell(' + r + ',' + c + ')" title="Day ' + (c + 1 + dayOffset) + '">' +
+            escapeHtml(val) +
+          '</button>' +
+        '</td>';
+      }
+      rowsHtml += '<tr>' +
+        '<td class="col-sl">' + String(r + 1).padStart(2, '0') + '</td>' +
+        '<td class="col-name">' +
+          '<input type="text" class="att-name-input" placeholder="Student ' + String(r + 1).padStart(2, '0') + ' Name" value="' + escapeHtml((batch.students && batch.students[r]) || '') + '"' + disabledAttr +
+            ' oninput="window.ieltsApp.updateAttendanceStudentName(' + r + ', this.value)">' +
+        '</td>' +
+        cellsHtml +
+        '<td class="col-total" id="att-row-total-' + r + '">' + rowP + '</td>' +
+      '</tr>';
+    }
+
+    view.innerHTML =
+      '<header class="att-topbar">' +
+        '<div class="att-topbar-inner">' +
+          '<div class="att-tb-group">' +
+            '<button type="button" class="att-btn" onclick="window.ieltsApp.showHomeView()">&larr; Home</button>' +
+            '<button type="button" class="att-btn" onclick="window.ieltsApp.openAdminAccessModal()">Gmail Access</button>' +
+            '<select class="att-batch-select" onchange="window.ieltsApp.selectAttendanceBatch(this.value)" title="Select Saved Batch">' + batchOptionsHtml + '</select>' +
+            '<button type="button" class="att-btn" onclick="window.ieltsApp.openAttendanceConfirmModal(\'create\')">+ New Batch</button>' +
+            '<button type="button" class="att-btn danger-outline" onclick="window.ieltsApp.openAttendanceConfirmModal(\'remove\')">Remove Batch</button>' +
+          '</div>' +
+          '<div class="att-tb-group">' +
+            '<button type="button" class="att-btn' + (page === 1 ? ' active' : '') + '" onclick="window.ieltsApp.switchAttendancePage(1)">Page 1: Month 1 (Days 1&ndash;30)</button>' +
+            '<button type="button" class="att-btn' + (page === 2 ? ' active' : '') + '" onclick="window.ieltsApp.switchAttendancePage(2)">Page 2: Month 2 (Days 31&ndash;60)</button>' +
+          '</div>' +
+        '</div>' +
+      '</header>' +
+      '<main class="att-page-wrap">' +
+        '<section class="att-sheet">' +
+          '<div class="att-sheet-head">' +
+            '<div class="att-brand-box">' +
+              '<img src="assets/images/ielts-warrior-logo-green.png?v=8" alt="IELTS Warriors" class="att-brand-logo">' +
+              '<div class="att-brand-text">' +
+                '<h1>Student Attendance Register</h1>' +
+                '<p>2-Month Official Batch Record &bull; 30 Students</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="att-head-badges">' +
+              '<button type="button" class="att-btn crimson" onclick="window.ieltsApp.toggleAttendanceEditMode()">Update</button>' +
+              '<button type="button" class="att-btn save-btn" onclick="window.ieltsApp.saveAttendanceBatch()">Save</button>' +
+              '<button type="button" class="att-btn" onclick="window.print()">Print / PDF</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="att-meta-grid">' +
+            '<div class="att-meta-field">' +
+              '<label for="att-batch-name">Batch Name</label>' +
+              '<input type="text" id="att-batch-name" value="' + escapeHtml(batch.batchName || '') + '"' + disabledAttr + ' oninput="window.ieltsApp.updateAttendanceMeta(\'batchName\', this.value)">' +
+            '</div>' +
+            '<div class="att-meta-field">' +
+              '<label for="att-batch-number">Batch Number</label>' +
+              '<input type="text" id="att-batch-number" value="' + escapeHtml(batch.batchNumber || '') + '"' + disabledAttr + ' oninput="window.ieltsApp.updateAttendanceMeta(\'batchNumber\', this.value)">' +
+            '</div>' +
+            '<div class="att-meta-field">' +
+              '<label for="att-start-date">Starting Date</label>' +
+              '<input type="date" id="att-start-date" value="' + escapeHtml(batch.startDate || '') + '"' + disabledAttr + ' oninput="window.ieltsApp.updateAttendanceMeta(\'startDate\', this.value)">' +
+            '</div>' +
+            '<div class="att-meta-field">' +
+              '<label for="att-end-date">Ending Date</label>' +
+              '<input type="date" id="att-end-date" value="' + escapeHtml(batch.endDate || '') + '"' + disabledAttr + ' oninput="window.ieltsApp.updateAttendanceMeta(\'endDate\', this.value)">' +
+            '</div>' +
+          '</div>' +
+          '<div class="att-legend">' +
+            '<span><strong>Tip:</strong> Click any day box in Editing Mode to mark attendance (or click <strong>Update</strong> to edit saved records).</span>' +
+            '<div class="att-legend-pills">' +
+              '<span class="att-pill"><i class="att-dot p">P</i> Present</span>' +
+              '<span class="att-pill"><i class="att-dot a">A</i> Absent</span>' +
+              '<span class="att-pill"><i class="att-dot l">L</i> Late</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="att-table-wrap">' +
+            '<table class="att-table">' +
+              '<thead><tr><th class="col-sl">SL</th><th class="col-name" style="padding-left:9px;">Student Name</th>' + dayHeadersHtml + '<th class="col-total">Total P</th></tr></thead>' +
+              '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+          '</div>' +
+          '<div class="att-sheet-foot">' +
+            '<div class="att-summary-box">' +
+              '<div><strong>Total Seats:</strong> 30 Students &nbsp;|&nbsp; <strong>Month ' + page + ' Total Present Marks:</strong> <span id="att-month-total-p">' + totalPresentMonth + '</span></div>' +
+              '<div><strong>Last Saved:</strong> ' + (batch.updatedAt ? escapeHtml(batch.updatedAt) : 'Not saved yet') + '</div>' +
+            '</div>' +
+            '<div class="att-auth-block">' +
+              '<div class="att-sig-wrap">' +
+                '<img src="assets/images/admin-signature.png?v=2" alt="Authorized Signature" class="att-sig-img">' +
+                '<div class="att-sig-line">Authorized Signature</div>' +
+              '</div>' +
+              '<div class="att-seal-wrap">' +
+                '<img src="assets/images/ielts-warriors-seal.png?v=1" alt="IELTS Warriors Official Seal" class="att-seal-img">' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+      '</main>' +
+      (attendanceState.modalAction ? (
+        '<div class="att-modal-overlay" onclick="if(event.target===this) window.ieltsApp.closeAttendanceConfirmModal()">' +
+          '<div class="att-modal-card' + (attendanceState.modalAction === 'remove' ? ' is-danger' : '') + '">' +
+            '<span class="att-modal-kicker">' + (attendanceState.modalAction === 'remove' ? 'Confirm Removal' : 'New Attendance Register') + '</span>' +
+            '<h3>' + (attendanceState.modalAction === 'remove' ? 'Remove Batch Form?' : 'Create New Batch Form?') + '</h3>' +
+            '<p>' + (attendanceState.modalAction === 'remove'
+              ? 'Are you sure you want to remove <strong>' + escapeHtml((batch.batchNumber || 'Batch') + ' — ' + (batch.batchName || 'IELTS')) + '</strong>? This action cannot be undone.'
+              : 'Do you want to create a new 2-month (30 students) attendance form?') + '</p>' +
+            '<div class="att-modal-actions">' +
+              '<button type="button" class="att-modal-btn exit" onclick="window.ieltsApp.closeAttendanceConfirmModal()">Exit</button>' +
+              '<button type="button" class="att-modal-btn ' + (attendanceState.modalAction === 'remove' ? 'remove' : 'create') + '" onclick="window.ieltsApp.confirmAttendanceModalAction()">' +
+                (attendanceState.modalAction === 'remove' ? 'Remove' : 'Create') +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      ) : '');
+  }
+
   function filterShadowing(type) {
     state.currentShadowingFilter = type;
     renderShadowingGrid(type);
@@ -5959,6 +6633,47 @@
     modal.classList.remove('active');
   }
 
+  let pendingAdminConfirmFn = null;
+
+  function closeAdminConfirmModal() {
+    const el = document.getElementById('adm-confirm-modal');
+    if (el) el.remove();
+    pendingAdminConfirmFn = null;
+  }
+
+  function showAdminConfirmModal(opts) {
+    closeAdminConfirmModal();
+    pendingAdminConfirmFn = opts.onConfirm || null;
+    const overlay = document.createElement('div');
+    overlay.id = 'adm-confirm-modal';
+    overlay.className = 'att-modal-overlay';
+    overlay.style.zIndex = '10900';
+    overlay.onclick = function (e) {
+      if (e.target === overlay) closeAdminConfirmModal();
+    };
+    overlay.innerHTML =
+      '<div class="att-modal-card' + (opts.isDanger ? ' is-danger' : '') + '">' +
+        '<span class="att-modal-kicker">' + escapeHtml(opts.kicker || 'Confirm Action') + '</span>' +
+        '<h3>' + escapeHtml(opts.title || 'Are you sure?') + '</h3>' +
+        '<p>' + (opts.htmlMessage || '') + '</p>' +
+        '<div class="att-modal-actions">' +
+          '<button type="button" class="att-modal-btn exit" id="adm-cfm-exit">Exit</button>' +
+          '<button type="button" class="att-modal-btn ' + (opts.isDanger ? 'remove' : 'create') + '" id="adm-cfm-ok">' + escapeHtml(opts.confirmLabel || 'Confirm') + '</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    const exitBtn = document.getElementById('adm-cfm-exit');
+    const okBtn = document.getElementById('adm-cfm-ok');
+    if (exitBtn) exitBtn.onclick = closeAdminConfirmModal;
+    if (okBtn) {
+      okBtn.onclick = function () {
+        const fn = pendingAdminConfirmFn;
+        closeAdminConfirmModal();
+        if (typeof fn === 'function') fn();
+      };
+    }
+  }
+
   async function grantUserAccess(event) {
     if (event) event.preventDefault();
     const sp = getSupabaseClient();
@@ -5982,27 +6697,36 @@
       return;
     }
 
-    if (submitBtn) submitBtn.disabled = true;
-    try {
-      const expiresAt = new Date(Date.now() + days * 86400000).toISOString();
-      const { error } = await sp.from('user_access').upsert({
-        email: targetEmail,
-        expires_at: expiresAt,
-        is_active: true,
-        note: note || null,
-        updated_at: new Date().toISOString()
-      }, { onConflict: 'email' });
+    showAdminConfirmModal({
+      kicker: 'Gmail Access Permission',
+      title: 'Grant Permission?',
+      htmlMessage: 'Grant access to <strong>' + escapeHtml(targetEmail) + '</strong> for <strong>' + days + ' days</strong>?',
+      confirmLabel: 'Grant Permission',
+      isDanger: false,
+      onConfirm: async function () {
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          const expiresAt = new Date(Date.now() + days * 86400000).toISOString();
+          const { error } = await sp.from('user_access').upsert({
+            email: targetEmail,
+            expires_at: expiresAt,
+            is_active: true,
+            note: note || null,
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'email' });
 
-      if (error) throw error;
-      showAdminStatus('Granted ' + days + ' day(s) access to ' + targetEmail + '.', false);
-      if (emailInput) emailInput.value = '';
-      if (noteInput) noteInput.value = '';
-      await loadAdminAccessList();
-    } catch (err) {
-      showAdminStatus('Error: ' + err.message, true);
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
-    }
+          if (error) throw error;
+          showAdminStatus('Granted ' + days + ' day(s) access to ' + targetEmail + '.', false);
+          if (emailInput) emailInput.value = '';
+          if (noteInput) noteInput.value = '';
+          await loadAdminAccessList();
+        } catch (err) {
+          showAdminStatus('Error: ' + err.message, true);
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      }
+    });
   }
 
   async function loadAdminAccessList() {
@@ -6097,14 +6821,23 @@
   async function deleteUserAccessRow(email) {
     const sp = getSupabaseClient();
     if (!sp || !currentUser || !isAdminEmail(currentUser.email)) return;
-    try {
-      const { error } = await sp.from('user_access').delete().eq('email', email);
-      if (error) throw error;
-      showAdminStatus('Removed ' + email + '.', false);
-      await loadAdminAccessList();
-    } catch (err) {
-      showAdminStatus('Error: ' + err.message, true);
-    }
+    showAdminConfirmModal({
+      kicker: 'Confirm Removal',
+      title: 'Remove Gmail Permission?',
+      htmlMessage: 'Are you sure you want to remove access for <strong>' + escapeHtml(email) + '</strong>?',
+      confirmLabel: 'Remove',
+      isDanger: true,
+      onConfirm: async function () {
+        try {
+          const { error } = await sp.from('user_access').delete().eq('email', email);
+          if (error) throw error;
+          showAdminStatus('Removed ' + email + '.', false);
+          await loadAdminAccessList();
+        } catch (err) {
+          showAdminStatus('Error: ' + err.message, true);
+        }
+      }
+    });
   }
 
   async function initAuth() {
@@ -6672,7 +7405,7 @@
       '</ul></main></div>' +
       '<footer class="app-global-footer"><div class="wrap">' +
       '<span><img src="' + origin + '/assets/images/ielts-warrior-logo.png?v=3" alt="IELTS Warrior" class="footer-inline-logo"> &nbsp;Authentic Cambridge Practice</span>' +
-      '<span><a href="mailto:rifatmiah1992003@gmail.com">rifatmiah1992003@gmail.com</a> &nbsp; <a href="tel:+8801314078510">+880 1314078510</a></span>' +
+      '<span><a href="mailto:ieltswarriors71@gmail.com">ieltswarriors71@gmail.com</a> &nbsp; <a href="tel:+8801805997295">+880 1805997295</a></span>' +
       '<span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top" onclick="window.scrollTo({top:0,behavior:\x27smooth\x27});return false;">&uarr; Top</a></span>' +
       '</div></footer></body></html>';
 
@@ -7194,7 +7927,24 @@
           '<h3>Practice ' + f.num + '</h3>' +
           '<ol>' + keyHtml + '</ol>' +
         '</section>' +
-      '</main>';
+      '</main>' +
+      (attendanceState.modalAction ? (
+        '<div class="att-modal-overlay" onclick="if(event.target===this) window.ieltsApp.closeAttendanceConfirmModal()">' +
+          '<div class="att-modal-card' + (attendanceState.modalAction === 'remove' ? ' is-danger' : '') + '">' +
+            '<span class="att-modal-kicker">' + (attendanceState.modalAction === 'remove' ? 'Confirm Removal' : 'New Attendance Register') + '</span>' +
+            '<h3>' + (attendanceState.modalAction === 'remove' ? 'Remove Batch Form?' : 'Create New Batch Form?') + '</h3>' +
+            '<p>' + (attendanceState.modalAction === 'remove'
+              ? 'Are you sure you want to remove <strong>' + escapeHtml((batch.batchNumber || 'Batch') + ' — ' + (batch.batchName || 'IELTS')) + '</strong>? This action cannot be undone.'
+              : 'Do you want to create a new 2-month (30 students) attendance form?') + '</p>' +
+            '<div class="att-modal-actions">' +
+              '<button type="button" class="att-modal-btn exit" onclick="window.ieltsApp.closeAttendanceConfirmModal()">Exit</button>' +
+              '<button type="button" class="att-modal-btn ' + (attendanceState.modalAction === 'remove' ? 'remove' : 'create') + '" onclick="window.ieltsApp.confirmAttendanceModalAction()">' +
+                (attendanceState.modalAction === 'remove' ? 'Remove' : 'Create') +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      ) : '');
 
     host.querySelectorAll('.sf-piece').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -7411,6 +8161,19 @@
     switchGateAuthMode,
     handleGateAuthSubmit,
     openAdminAccessModal,
+    openAdminAttendanceView,
+    switchAttendancePage,
+    toggleAttendanceEditMode,
+    saveAttendanceBatch,
+    createNewAttendanceBatch,
+    removeCurrentAttendanceBatch,
+    openAttendanceConfirmModal,
+    closeAttendanceConfirmModal,
+    confirmAttendanceModalAction,
+    selectAttendanceBatch,
+    updateAttendanceMeta,
+    updateAttendanceStudentName,
+    cycleAttendanceCell,
     closeAdminAccessModal,
     grantUserAccess,
     loadAdminAccessList,
@@ -7460,6 +8223,18 @@
     showWritingProgressView,
     showListeningView,
     showShadowingView,
+    showSpeakingRoutineView,
+    filterSpeakingRoutineRange,
+    toggleSpeakingGuide,
+    openSpeakingDay,
+    resumeNextSpeakingDay,
+    toggleSpeakingDayDone,
+    toggleSpeakingAnswer,
+    toggleAllSpeakingAnswers,
+    toggleSpeakingTimer,
+    resetSpeakingTimer,
+    changeSpeakingFontSize,
+    toggleSpeakingSheetTheme,
     showPodcastView,
     showRoadmapView,
     showVocabularyView,
