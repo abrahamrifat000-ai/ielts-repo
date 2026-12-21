@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="css/pre_ielts.css?v=2026111809">
   <link rel="stylesheet" href="css/study_abroad.css?v=20261206c">
   <link rel="stylesheet" href="css/writing_practice.css?v=2026120305">
-  <link rel="stylesheet" href="css/writing_sheets.css?v=20261217l">
+  <link rel="stylesheet" href="css/writing_sheets.css?v=20261222c">
   <link rel="icon" type="image/png" href="assets/images/ielts-warrior-favicon.png?v=10">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png?v=10">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192.png?v=10">
@@ -1403,24 +1403,21 @@
       <!-- Task 1 Container -->
       <div id="writing-task1-container" style="display:none;">
         <div class="sec-head"
-          style="text-align:center; max-width:840px; margin:28px auto 24px auto; padding:0 16px; display:block;">
-          <h2 style="font-size:1.85rem; font-weight:800; color:#0e332d; margin-bottom:10px;">IELTS Liz Task 1: Academic
-            Model Answers</h2>
-          <p style="color:var(--muted); font-size:1.02rem; line-height:1.6; max-width:700px; margin:0 auto;">Band 9
-            reports covering Line graphs, Bar charts, Pie charts, Tables, Process diagrams, Maps &amp; Mixed charts.</p>
+          style="text-align:center; max-width:860px; margin:28px auto 22px auto; padding:0 16px; display:block;">
+          <h2 style="font-size:1.85rem; font-weight:800; color:#0e332d; margin-bottom:10px;">IELTS Writing Task 1
+            &mdash; Suggestions, Questions &amp; Practice</h2>
+          <p style="color:var(--muted); font-size:1.02rem; line-height:1.6; max-width:720px; margin:0 auto;">16 Band 9
+            Task 1 Suggestions with vocabulary tables &amp; sentence structures, 17 Official Sample Questions, and 9 Guided Practice Problems.</p>
         </div>
         <div class="category-filter-bar" id="t1-filter-bar">
-          <button class="cat-filter-btn active" onclick="window.ieltsApp.filterWritingTask1('all')">All Charts
-            (30)</button>
-          <button class="cat-filter-btn" onclick="window.ieltsApp.filterWritingTask1('Line Graph')">Line Graphs</button>
-          <button class="cat-filter-btn" onclick="window.ieltsApp.filterWritingTask1('Bar Chart')">Bar Charts</button>
-          <button class="cat-filter-btn" onclick="window.ieltsApp.filterWritingTask1('Pie Chart')">Pie Charts</button>
-          <button class="cat-filter-btn" onclick="window.ieltsApp.filterWritingTask1('Table')">Tables</button>
-          <button class="cat-filter-btn" onclick="window.ieltsApp.filterWritingTask1('Process Diagram')">Process
-            Diagrams</button>
-          <button class="cat-filter-btn" onclick="window.ieltsApp.filterWritingTask1('Map')">Maps</button>
-          <button class="cat-filter-btn" onclick="window.ieltsApp.filterWritingTask1('Mixed Chart')">Mixed
-            Charts</button>
+          <button class="cat-filter-btn active" onclick="window.ieltsApp.filterWritingTask1('all')">All Tasks
+            (42)</button>
+          <button class="cat-filter-btn" onclick="window.ieltsApp.filterWritingTask1('suggestion')">Suggestions
+            (16)</button>
+          <button class="cat-filter-btn" onclick="window.ieltsApp.filterWritingTask1('question')">Sample Questions
+            (17)</button>
+          <button class="cat-filter-btn" onclick="window.ieltsApp.filterWritingTask1('practice')">Practice Problems
+            (9)</button>
         </div>
         <div class="plan" style="padding:12px 0 40px;">
           <div class="grid">
@@ -1429,9 +1426,9 @@
               <div class="meter" id="t1-progress-card">
                 <strong id="t1-progress-pct">0%</strong>
                 <div class="bar"><i id="t1-progress-bar"></i></div>
-                <p id="t1-progress-text">0 of 30 reports done</p>
+                <p id="t1-progress-text">0 of 42 tasks done</p>
               </div>
-              <p class="esb-meter-desc">Band 9 Academic Task 1 reports covering Line graphs, Bar charts, Pie charts, Tables, Process diagrams, Maps &amp; Mixed charts. Click any number to open its report.</p>
+              <p class="esb-meter-desc">Includes 16 complete Task 1 Suggestions (words to write, sentence-by-sentence templates &amp; Band 9 samples), 17 real exam Sample Questions, and 9 step-by-step Practice Problems. Click any item to open its full sheet.</p>
             </div>
           </div>
         </div>
@@ -2847,14 +2844,16 @@
       <div class="wrap roadmap-nav-wrap">
         <div class="roadmap-nav-left">
           <button type="button" class="roadmap-nav-back-btn"
-            onclick="window.ieltsApp.goBackOneStep('card-vocab-home'); return false;">
+            onclick="window.ieltsApp.showHomeView('card-vocab-home'); return false;">
             <span>&larr; Back to Home</span>
           </button>
         </div>
         <nav class="roadmap-nav-center" aria-label="Vocabulary Navigation">
-          <a href="#vocab-matrix-card" class="roadmap-nav-link"
-            onclick="const el=document.getElementById('vocab-matrix-card'); if(el) el.scrollIntoView({behavior:'smooth'}); return false;">Programme
+          <a href="#vocab-top" class="roadmap-nav-link active" id="vocab-nav-routine"
+            onclick="window.ieltsApp.showVocabularyView(); return false;">Programme
             (60 Days)</a>
+          <a href="#vocab-notes" class="roadmap-nav-link" id="vocab-nav-notes"
+            onclick="window.ieltsApp.showVocabNotesView(); return false;">Reading Paraphrase</a>
           <a href="#phrasals" class="roadmap-nav-link"
             onclick="window.ieltsApp.openVocabCheatSheet('phrasals'); return false;">100 Phrasals</a>
           <a href="#idioms" class="roadmap-nav-link"
@@ -2881,7 +2880,7 @@
           </div>
         </div>
 
-        <div class="grid">
+        <div class="grid" id="vocab-routine-grid-wrap">
           <div class="tracker" id="vocab-calendar-grid"></div>
 
           <div class="esb-meter-col">
@@ -2909,6 +2908,125 @@
             onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">&uarr; Top</a></span>
       </div>
     </footer>
+  </div>
+
+  <!-- Dedicated Vocabulary Notes Page (28 Slide Cards) -->
+  <div id="vocab-notes-view" class="view-screen">
+    <header class="roadmap-global-nav" id="vocab-notes-nav">
+      <div class="wrap roadmap-nav-wrap">
+        <div class="roadmap-nav-left">
+          <button type="button" class="roadmap-nav-back-btn"
+            onclick="window.ieltsApp.backFromVocabNotes(); return false;">
+            <span>&larr; Back to Vocabulary</span>
+          </button>
+        </div>
+        <nav class="roadmap-nav-center" aria-label="Vocabulary Notes Filter">
+          <button type="button" class="roadmap-nav-link vn-filter-btn active" data-vn-filter="all"
+            onclick="window.ieltsApp.filterVocabNotesCategory('all')">All (28)</button>
+          <button type="button" class="roadmap-nav-link vn-filter-btn" data-vn-filter="paraphrase"
+            onclick="window.ieltsApp.filterVocabNotesCategory('paraphrase')">Paraphrase (23)</button>
+          <button type="button" class="roadmap-nav-link vn-filter-btn" data-vn-filter="connectors"
+            onclick="window.ieltsApp.filterVocabNotesCategory('connectors')">Connectors (3)</button>
+          <button type="button" class="roadmap-nav-link vn-filter-btn" data-vn-filter="synonyms"
+            onclick="window.ieltsApp.filterVocabNotesCategory('synonyms')">Synonyms &amp; Tips (2)</button>
+        </nav>
+        <div class="roadmap-nav-right">
+          <button type="button" class="roadmap-nav-start-btn"
+            onclick="window.ieltsApp.resumeNextVocabNoteSlide(); return false;">
+            <span>Next Slide &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="plan" id="vocab-notes-top">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2>Reading Paraphrase</h2>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="tracker" id="vocab-notes-grid"></div>
+
+          <div class="esb-meter-col">
+            <div class="meter" id="vn-progress-card">
+              <strong id="vn-progress-pct">0%</strong>
+              <div class="bar"><i id="vn-progress-bar"></i></div>
+              <p id="vn-progress-text">0 of 28 slides done</p>
+            </div>
+            <p class="esb-meter-desc">23 Reading Paraphrase slides, Connectors, Linking Phrases (Parts 1 &amp; 2), Synonyms (Part 11), and Use with Care notes. Click any slide number to open its sheet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-global-footer">
+      <div class="wrap">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
+          &nbsp;Authentic Cambridge Practice</span>
+        <span><a href="mailto:ieltswarriors71@gmail.com">ieltswarriors71@gmail.com</a> &nbsp; <a
+            href="tel:+8801805997295">+880 1805997295</a></span>
+        <span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top"
+            onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">&uarr; Top</a></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Vocabulary Note Slide Modal -->
+  <div id="vocab-notes-modal" class="modal-overlay fullscreen-reader" style="display:none;"
+    onclick="if(event.target===this) window.ieltsApp.closeVocabNoteModal()">
+    <div class="modal-content">
+      <header class="writing-fullscreen-header roadmap-global-nav">
+        <div class="wrap roadmap-nav-wrap">
+          <div class="roadmap-nav-left">
+            <button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.closeVocabNoteModal()">
+              <span>&larr; All 28 Slides</span>
+            </button>
+          </div>
+          <div class="roadmap-nav-center" style="border:none; background:transparent; padding:0;">
+            <span id="vn-modal-nav-title" style="font-weight:800; color:#0f172a; font-size:0.95rem;">Slide 1</span>
+          </div>
+          <div class="roadmap-nav-right" style="display:flex; gap:8px; align-items:center;">
+            <button type="button" class="roadmap-nav-back-btn" id="vn-modal-prev-btn">&larr; Prev</button>
+            <button type="button" class="roadmap-nav-back-btn" id="vn-modal-next-btn">Next &rarr;</button>
+            <button type="button" class="roadmap-nav-back-btn writing-fs-btn" onclick="window.ieltsApp.adjustVocabNoteFont(-1)"
+              title="Smaller text" aria-label="Smaller text">A&minus;</button>
+            <button type="button" class="roadmap-nav-back-btn writing-fs-btn" onclick="window.ieltsApp.adjustVocabNoteFont(1)"
+              title="Larger text" aria-label="Larger text">A+</button>
+            <button type="button" class="roadmap-nav-back-btn writing-done-btn" id="vn-modal-done-btn"
+              title="Mark slide as done">&#10003; Mark Done</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="writing-fullscreen-container">
+        <article class="sheet writing-esb-sheet" id="vn-modal-sheet">
+          <p class="running-head">Reading Paraphrase</p>
+          <p class="eyebrow" id="vn-modal-eyebrow">READING PARAPHRASE &middot; SLIDE 1 OF 28</p>
+          <h1 id="vn-modal-title">Slide 1</h1>
+          <hr class="rule">
+          <input type="search" id="vn-modal-search" class="notes-search-input" placeholder="Search a word in this slide..."
+            aria-label="Search a word in this slide" oninput="window.ieltsApp.filterVocabNotes(this.value)" style="margin-bottom:16px;">
+          <div id="vn-modal-body" class="vn-modal-body"></div>
+          <div style="display:flex; justify-content:center; margin-top:32px;">
+            <button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.closeVocabNoteModal()"
+              style="padding:10px 26px;">Return to Slides</button>
+          </div>
+        </article>
+      </div>
+      <footer class="app-global-footer">
+        <div class="wrap">
+          <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
+            &nbsp;Authentic Cambridge Practice</span>
+          <span><a href="mailto:ieltswarriors71@gmail.com">ieltswarriors71@gmail.com</a> &nbsp; <a
+              href="tel:+8801805997295">+880 1805997295</a></span>
+          <span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top"
+              onclick="const mc=document.querySelector('#vocab-notes-modal .modal-content'); if(mc) mc.scrollTo({top:0, behavior:'smooth'}); return false;">&uarr; Top</a></span>
+        </div>
+      </footer>
+    </div>
   </div>
 
   <div id="grammar-view" class="view-screen">
@@ -3252,81 +3370,6 @@
           <div class="linkrow" id="ieltsVideos"></div>
         </div>
       </section>
-
-      <div class="rmh-cards-grid" id="rmh-cards-grid">
-        <div class="rmh-card" onclick="window.ieltsApp.openCustomReadingMock(1)" role="button" tabindex="0">
-          <div class="rmh-card-head">
-            <span class="rmh-card-num">1</span>
-            <span class="rmh-card-tag">PASSAGE 3 &bull; 20 MIN</span>
-          </div>
-          <h3>Robert Louis Stevenson</h3>
-          <p>Questions 27&ndash;40 &bull; Multiple Choice, Yes / No / Not Given &amp; Summary Completion with highlighter and instant scoring.</p>
-          <span class="rmh-card-btn">Start Mock Test 1 &rarr;</span>
-        </div>
-        <div class="rmh-card" onclick="window.ieltsApp.openCustomReadingMock(2)" role="button" tabindex="0">
-          <div class="rmh-card-head">
-            <span class="rmh-card-num">2</span>
-            <span class="rmh-card-tag">PASSAGE 3 &bull; 20 MIN</span>
-          </div>
-          <h3>Margaret Mahy</h3>
-          <p>Questions 27&ndash;40 &bull; Yes / No / Not Given, Summary Completion &amp; Multiple Choice with highlighter and instant scoring.</p>
-          <span class="rmh-card-btn">Start Mock Test 2 &rarr;</span>
-        </div>
-        <div class="rmh-card" onclick="window.ieltsApp.openCustomReadingMock(3)" role="button" tabindex="0">
-          <div class="rmh-card-head">
-            <span class="rmh-card-num">3</span>
-            <span class="rmh-card-tag">PASSAGE 3 &bull; 20 MIN</span>
-          </div>
-          <h3>Whale Culture</h3>
-          <p>Questions 27&ndash;40 &bull; True / False / Not Given, Summary Completion, Choose Three &amp; Matching Paragraphs with highlighter and instant scoring.</p>
-          <span class="rmh-card-btn">Start Mock Test 3 &rarr;</span>
-        </div>
-        <div class="rmh-card" onclick="window.ieltsApp.openCustomReadingMock(4)" role="button" tabindex="0">
-          <div class="rmh-card-head">
-            <span class="rmh-card-num">4</span>
-            <span class="rmh-card-tag">PASSAGE 3 &bull; 20 MIN</span>
-          </div>
-          <h3>Rebranding art museums</h3>
-          <p>Questions 27&ndash;40 &bull; Multiple Choice, Yes / No / Not Given &amp; Matching Sentence Endings with highlighter and instant scoring.</p>
-          <span class="rmh-card-btn">Start Mock Test 4 &rarr;</span>
-        </div>
-        <div class="rmh-card" onclick="window.ieltsApp.openCustomReadingMock(5)" role="button" tabindex="0">
-          <div class="rmh-card-head">
-            <span class="rmh-card-num">5</span>
-            <span class="rmh-card-tag">PASSAGE 2 &bull; 20 MIN</span>
-          </div>
-          <h3>Herbal Medicines</h3>
-          <p>Questions 14&ndash;26 &bull; Matching Information, Summary Completion &amp; Matching People with highlighter and instant scoring.</p>
-          <span class="rmh-card-btn">Start Mock Test 5 &rarr;</span>
-        </div>
-        <div class="rmh-card" onclick="window.ieltsApp.openCustomReadingMock(6)" role="button" tabindex="0">
-          <div class="rmh-card-head">
-            <span class="rmh-card-num">6</span>
-            <span class="rmh-card-tag">PASSAGE 2 &bull; 20 MIN</span>
-          </div>
-          <h3>The origin and development of applause</h3>
-          <p>Questions 14&ndash;26 &bull; Matching Headings, Choose Two &amp; Sentence Completion with highlighter and instant scoring.</p>
-          <span class="rmh-card-btn">Start Mock Test 6 &rarr;</span>
-        </div>
-        <div class="rmh-card" onclick="window.ieltsApp.openCustomReadingMock(7)" role="button" tabindex="0">
-          <div class="rmh-card-head">
-            <span class="rmh-card-num">7</span>
-            <span class="rmh-card-tag">PASSAGE 3 &bull; 20 MIN</span>
-          </div>
-          <h3>Does Class Size Matter?</h3>
-          <p>Questions 27&ndash;40 &bull; Matching Information &amp; Classification with highlighter and instant scoring.</p>
-          <span class="rmh-card-btn">Start Mock Test 7 &rarr;</span>
-        </div>
-        <div class="rmh-card" onclick="window.ieltsApp.openCustomReadingMock(8)" role="button" tabindex="0">
-          <div class="rmh-card-head">
-            <span class="rmh-card-num">8</span>
-            <span class="rmh-card-tag">PASSAGE 1 &bull; 20 MIN</span>
-          </div>
-          <h3>Tunnelling under the Thames</h3>
-          <p>Questions 1&ndash;13 &bull; True / False / Not Given &amp; Notes Completion with highlighter and instant scoring.</p>
-          <span class="rmh-card-btn">Start Mock Test 8 &rarr;</span>
-        </div>
-      </div>
     </main>
 
     <main id="detail" hidden></main>
@@ -3469,7 +3512,7 @@
       <div class="wrap roadmap-nav-wrap">
         <div class="roadmap-nav-left">
           <button type="button" class="roadmap-nav-back-btn"
-            onclick="window.ieltsApp.goBackOneStep('card-writing-skills-home'); return false;">
+            onclick="window.ieltsApp.showHomeView('card-writing-skills-home'); return false;">
             <span>&larr; Back to Home</span>
           </button>
         </div>
@@ -3482,6 +3525,8 @@
             onclick="window.ieltsApp.toggleLinkingWordsRef('traps')">4 Traps</button>
           <button type="button" class="roadmap-nav-link lw-nav-btn" id="lw-nav-sheet"
             onclick="window.ieltsApp.toggleLinkingWordsRef('sheet')">Cheat Sheet</button>
+          <button type="button" class="roadmap-nav-link lw-nav-btn" id="lw-nav-notes"
+            onclick="window.ieltsApp.showWritingNotesView(); return false;">Writing Notes</button>
         </nav>
         <div class="roadmap-nav-right">
           <button type="button" class="roadmap-nav-start-btn"
@@ -3550,6 +3595,56 @@
     </header>
 
     <div id="lw-sheet-host" class="esb-sheet-host band-55"></div>
+
+    <footer class="app-global-footer">
+      <div class="wrap">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
+          &nbsp;Authentic Cambridge Practice</span>
+        <span><a href="mailto:ieltswarriors71@gmail.com">ieltswarriors71@gmail.com</a> &nbsp; <a
+            href="tel:+8801805997295">+880 1805997295</a></span>
+        <span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top"
+            onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">&uarr; Top</a></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Dedicated Writing Notes Page (Linking Words Reference Guide) -->
+  <div id="writing-notes-view" class="view-screen">
+    <header class="roadmap-global-nav" id="wn-nav">
+      <div class="wrap roadmap-nav-wrap">
+        <div class="roadmap-nav-left">
+          <button type="button" class="roadmap-nav-back-btn"
+            onclick="window.ieltsApp.backFromWritingNotes(); return false;">
+            <span>&larr; Back to Linking Words</span>
+          </button>
+        </div>
+        <div class="roadmap-nav-center" style="border:none; background:transparent; padding:0;">
+          <span style="font-weight:800; color:#0f172a; font-size:0.95rem;">Writing Notes &middot; Linking Words</span>
+        </div>
+        <div class="roadmap-nav-right" style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="roadmap-nav-back-btn writing-fs-btn"
+            onclick="window.ieltsApp.adjustWritingNotesFont(-1)" title="Smaller text" aria-label="Smaller text">A&minus;</button>
+          <button type="button" class="roadmap-nav-back-btn writing-fs-btn"
+            onclick="window.ieltsApp.adjustWritingNotesFont(1)" title="Larger text" aria-label="Larger text">A+</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="wn-sheet-stage">
+      <article class="wn-sheet" id="wn-sheet">
+        <p class="running-head">IELTS Writing Notes</p>
+        <p class="eyebrow">COHESION &amp; LINKING GUIDE &middot; 7 SECTIONS</p>
+        <h1>IELTS Writing Notes: Linking Words</h1>
+        <hr class="rule">
+        <div id="wn-sheet-body" class="wn-sheet-body"></div>
+        <div style="display:flex; justify-content:center; margin-top:34px;">
+          <button type="button" class="roadmap-nav-back-btn"
+            onclick="window.ieltsApp.backFromWritingNotes(); return false;" style="padding:10px 26px;">
+            &larr; Return to Linking Words
+          </button>
+        </div>
+      </article>
+    </div>
 
     <footer class="app-global-footer">
       <div class="wrap">
@@ -3677,6 +3772,8 @@
               title="Larger text" aria-label="Larger text">A+</button>
             <button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.clearAllWritingHighlights()"
               title="Clear all text highlights in this essay">&#8634; Clear Highlights</button>
+            <button type="button" class="roadmap-nav-back-btn writing-done-btn" id="writing-modal-done-btn"
+              title="Mark as done">&#10003; Mark Done</button>
             <button type="button" class="roadmap-nav-start-btn" id="writing-modal-practice-btn">Practice in Simulator</button>
           </div>
         </div>
@@ -3810,7 +3907,9 @@
   <script src="js/linking_words_data.js?v=20261212a"></script>
   <script src="js/sentence_formulas_data.js?v=20261212a"></script>
   <script src="js/speaking_60_data.js?v=20261217a"></script>
-  <script src="js/app.js?v=20261217m"></script>
+  <script src="js/task1_new_data.js?v=20261221a"></script>
+  <script src="js/notes_pack_data.js?v=20261221a"></script>
+  <script src="js/app.js?v=20261222a"></script>
   <script src="js/writing_practice.js?v=2026111809"></script>
 
   <!-- ========================================================================

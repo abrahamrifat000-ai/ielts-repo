@@ -143,6 +143,7 @@
     setupTimer();
     setupHighlighter();
     setupGlobalEventListeners();
+    setupMobileNavThreeDot();
     initFeedbackSection();
     initAuth();
 
@@ -427,7 +428,7 @@
       'home-view', 'exam-view', 'reader-view', 'writing-view',
       'listening-view', 'shadowing-view', 'podcast-view', 'roadmap-view', 'grammar-view',
       'reading-selection-view', 'reading-skills-selection-view', 'listening-exam-view', 'vocabulary-view', 'reading-test-frame-view', 'ielts-practice-view', 'reading-exam-view', 'ielts-real-listening-list-view', 'ielts-real-reading-list-view', 'ielts-real-test-hub-view',
-      'study-abroad-view', 'writing-practice-view', 'essay-skill-builder-view', 'essay-builder-detail-view', 'vocab-day-view', 'speaking-routine-view', 'speaking-day-view', 'admin-attendance-view', 'linking-words-view', 'linking-words-detail-view'
+      'study-abroad-view', 'writing-practice-view', 'essay-skill-builder-view', 'essay-builder-detail-view', 'vocab-day-view', 'speaking-routine-view', 'speaking-day-view', 'admin-attendance-view', 'linking-words-view', 'linking-words-detail-view', 'vocab-notes-view', 'writing-notes-view'
     ];
     viewIds.forEach(id => {
       const el = document.getElementById(id);
@@ -2761,6 +2762,149 @@
   }
 
   // --- Global Event Listeners ---
+  function setupMobileNavThreeDot() {
+    try {
+      // 1. Main Home Navbar (#main-nav) three-dot menu for small devices
+      const mainNav = document.getElementById('main-nav');
+      if (mainNav && !mainNav.querySelector('.main-threedot-btn')) {
+        const mainWrap = mainNav.querySelector('.wrap');
+        const mainUl = mainNav.querySelector('ul');
+        if (mainWrap && mainUl) {
+          const mBtn = document.createElement('button');
+          mBtn.type = 'button';
+          mBtn.className = 'main-threedot-btn';
+          mBtn.setAttribute('aria-label', 'Open navigation menu');
+          mBtn.setAttribute('aria-expanded', 'false');
+          mBtn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg>';
+
+          mBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const open = !mainNav.classList.contains('main-nav-open');
+            mainNav.classList.toggle('main-nav-open', open);
+            mBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+
+          mainWrap.appendChild(mBtn);
+
+          mainUl.addEventListener('click', function (ev) {
+            if (ev.target.closest('a, button')) {
+              setTimeout(function () {
+                mainNav.classList.remove('main-nav-open');
+                mBtn.setAttribute('aria-expanded', 'false');
+              }, 80);
+            }
+          });
+
+          document.addEventListener('click', function (ev) {
+            if (!ev.target.closest('#main-nav')) {
+              mainNav.classList.remove('main-nav-open');
+              mBtn.setAttribute('aria-expanded', 'false');
+            }
+          });
+
+          document.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Escape') {
+              mainNav.classList.remove('main-nav-open');
+              mBtn.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+      }
+
+      // 2. All sub-page navbars (.roadmap-global-nav, .writing-secondary-nav, .sa-global-nav, Reading .reader-header, Grammar #preielts-app header.top)
+      const navSelectors = [
+        { nav: '.roadmap-global-nav', wrap: '.roadmap-nav-wrap', center: '.roadmap-nav-center', right: '.roadmap-nav-right' },
+        { nav: '.writing-secondary-nav', wrap: '.writing-nav-wrap', center: '.writing-nav-center', right: '.writing-nav-right' },
+        { nav: '.sa-global-nav', wrap: '.sa-nav-wrap', center: '.sa-nav-center', right: '.sa-nav-right' },
+        { nav: '#reading-selection-view .reader-header', wrap: null, center: '.roadmap-nav-center', right: '.header-actions' },
+        { nav: '#preielts-app header.top', wrap: '.top-in', center: 'nav.nav', right: '.top-actions' }
+      ];
+      function attachThreeDotToNavs(root) {
+        const scope = root || document;
+        navSelectors.forEach(function (cfg) {
+          scope.querySelectorAll(cfg.nav).forEach(function (nav) {
+            if (nav.querySelector('.nav-threedot-btn')) return;
+            const wrap = cfg.wrap ? nav.querySelector(cfg.wrap) : nav;
+            const center = nav.querySelector(cfg.center);
+            const right = cfg.right ? nav.querySelector(cfg.right) : null;
+            const hasCenterActions = center && center.querySelectorAll('a, button').length > 0;
+            const hasRightActions = right && right.querySelectorAll('a, button').length > 0;
+            if (!wrap || (!hasCenterActions && !hasRightActions)) return;
+
+            nav.classList.add('has-threedot');
+
+            const dotBtn = document.createElement('button');
+            dotBtn.type = 'button';
+            dotBtn.className = 'nav-threedot-btn';
+            dotBtn.setAttribute('aria-label', 'Open navigation menu');
+            dotBtn.setAttribute('aria-expanded', 'false');
+            dotBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+
+            dotBtn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              const willOpen = !nav.classList.contains('nav-menu-open');
+              document.querySelectorAll('.has-threedot.nav-menu-open').forEach(function (other) {
+                if (other !== nav) {
+                  other.classList.remove('nav-menu-open');
+                  const ob = other.querySelector('.nav-threedot-btn');
+                  if (ob) ob.setAttribute('aria-expanded', 'false');
+                }
+              });
+              nav.classList.toggle('nav-menu-open', willOpen);
+              dotBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            });
+
+            wrap.appendChild(dotBtn);
+
+            [center, right].forEach(function (zone) {
+              if (!zone) return;
+              zone.addEventListener('click', function (ev) {
+                const target = ev.target.closest('a, button');
+                if (target && !target.classList.contains('writing-fs-btn')) {
+                  setTimeout(function () {
+                    nav.classList.remove('nav-menu-open');
+                    dotBtn.setAttribute('aria-expanded', 'false');
+                  }, 80);
+                }
+              });
+            });
+          });
+        });
+      }
+
+      attachThreeDotToNavs(document);
+
+      // Re-attach for dynamically rendered Grammar Practice (#preielts-app)
+      const piHost = document.getElementById('preielts-app');
+      if (piHost && typeof MutationObserver !== 'undefined') {
+        const piObs = new MutationObserver(function () {
+          attachThreeDotToNavs(document);
+        });
+        piObs.observe(piHost, { childList: true, subtree: true });
+      }
+
+      document.addEventListener('click', function (ev) {
+        if (!ev.target.closest('.has-threedot')) {
+          document.querySelectorAll('.has-threedot.nav-menu-open').forEach(function (nav) {
+            nav.classList.remove('nav-menu-open');
+            const b = nav.querySelector('.nav-threedot-btn');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+          document.querySelectorAll('.has-threedot.nav-menu-open').forEach(function (nav) {
+            nav.classList.remove('nav-menu-open');
+            const b = nav.querySelector('.nav-threedot-btn');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
+    } catch (e) {}
+  }
+
   function setupGlobalEventListeners() {
     if (dom.homeBtn) {
       dom.homeBtn.addEventListener('click', () => {
@@ -3024,6 +3168,30 @@
       localStorage.setItem(key, JSON.stringify([...s]));
     } catch (e) {}
   }
+  function toggleWritingDone(key, id) {
+    try {
+      const s = getWritingDoneSet(key);
+      const nowDone = !s.has(id);
+      if (nowDone) s.add(id);
+      else s.delete(id);
+      localStorage.setItem(key, JSON.stringify([...s]));
+      return nowDone;
+    } catch (e) { return false; }
+  }
+  function syncWritingDoneBtn(btn, key, id, onToggle) {
+    if (!btn) return;
+    function apply(isDone) {
+      btn.classList.toggle('is-done', isDone);
+      btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+      btn.innerHTML = isDone ? '&#10003; Done' : '&#10003; Mark Done';
+    }
+    apply(getWritingDoneSet(key).has(id));
+    btn.onclick = function () {
+      const nowDone = toggleWritingDone(key, id);
+      apply(nowDone);
+      if (typeof onToggle === 'function') onToggle(nowDone);
+    };
+  }
 
   function renderWritingTask2(cat) {
     const grid = document.getElementById('task2-grid') || document.getElementById('writing-task2-grid');
@@ -3072,40 +3240,175 @@
     renderWritingTask1(type);
   }
 
+  function findTask1NewItem(itemId) {
+    const d = window.TASK1_NEW_DATA;
+    if (!d || !itemId) return null;
+    let item = (d.suggestions || []).find(function (s) { return s.id === itemId; });
+    if (item) return { kind: 'suggestion', item: item };
+    item = (d.questions || []).find(function (q) { return q.id === itemId; });
+    if (item) return { kind: 'question', item: item };
+    item = (d.practice || []).find(function (p) { return p.id === itemId; });
+    if (item) return { kind: 'practice', item: item };
+    return null;
+  }
+
   function renderWritingTask1(type) {
     const grid = document.getElementById('task1-grid') || document.getElementById('writing-task1-grid');
-    const wData = (typeof WRITING_DATA !== 'undefined') ? WRITING_DATA : (window.WRITING_DATA || null);
-    if (!grid || !wData) return;
+    const d = window.TASK1_NEW_DATA;
+    if (!grid || !d) return;
 
-    const allItems = wData.task1 || WRITING_DATA.task1Reports || [];
+    const allItems = [];
+    (d.suggestions || []).forEach(function (s) {
+      allItems.push({ id: s.id, kind: 'suggestion', badge: 'S' + s.num, label: s.title, sub: 'Suggestion ' + s.num });
+    });
+    (d.questions || []).forEach(function (q) {
+      allItems.push({ id: q.id, kind: 'question', badge: 'Q' + q.num, label: q.title, sub: 'Sample Question ' + q.num });
+    });
+    (d.practice || []).forEach(function (p) {
+      allItems.push({ id: p.id, kind: 'practice', badge: 'P' + p.num, label: p.title, sub: 'Practice ' + p.num });
+    });
+
     let items = allItems;
     if (type && type !== 'all') {
-      items = allItems.filter(function (r) {
-        return (r.type && r.type.toLowerCase() === type.toLowerCase());
+      items = allItems.filter(function (it) {
+        return it.kind === type.toLowerCase();
       });
     }
 
-    const doneSet = getWritingDoneSet('ielts_t1_completed_v1');
-    const doneCount = allItems.filter(r => doneSet.has(r.id)).length;
-    const total = allItems.length || 30;
+    const doneSet = getWritingDoneSet('ielts_t1_completed_v2');
+    const doneCount = allItems.filter(function (r) { return doneSet.has(r.id); }).length;
+    const total = allItems.length || 42;
     const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
     const pctEl = document.getElementById('t1-progress-pct');
     const barEl = document.getElementById('t1-progress-bar');
     const txtEl = document.getElementById('t1-progress-text');
     if (pctEl) pctEl.textContent = pct + '%';
     if (barEl) barEl.style.width = pct + '%';
-    if (txtEl) txtEl.textContent = doneCount + ' of ' + total + ' reports done';
+    if (txtEl) txtEl.textContent = doneCount + ' of ' + total + ' tasks done';
 
     let html = '';
-    items.forEach(function (report, idx) {
-      const isDone = doneSet.has(report.id);
-      html += '<button type="button" aria-pressed="' + (isDone ? 'true' : 'false') + '" onclick="window.ieltsApp.openWritingModal(\'' + report.id + '\')" title="' + (idx + 1) + '. ' + escapeHtml(report.title || 'Task 1 Report') + ' (' + escapeHtml(report.type || 'Task 1') + ')">' + (idx + 1) + '</button>';
+    items.forEach(function (it, idx) {
+      const isDone = doneSet.has(it.id);
+      html += '<button type="button" aria-pressed="' + (isDone ? 'true' : 'false') + '" onclick="window.ieltsApp.openWritingModal(\'' + it.id + '\')" title="' + escapeHtml((idx + 1) + '. ' + it.sub + ': ' + it.label) + '">' + (idx + 1) + '</button>';
     });
 
-    grid.innerHTML = html || '<p style="grid-column:1/-1; padding:40px; color:#cbd5e1; text-align:center;">No reports found.</p>';
+    grid.innerHTML = html || '<p style="grid-column:1/-1; padding:40px; color:#cbd5e1; text-align:center;">No tasks found.</p>';
   }
 
   function openWritingModal(itemId) {
+    const t1Match = findTask1NewItem(itemId);
+    const modal = document.getElementById('writing-modal') || document.getElementById('writing-detail-modal');
+    if (!modal) return;
+
+    const navTitleEl = document.getElementById('writing-modal-nav-title');
+    const typeEl = document.getElementById('writing-modal-type');
+    const titleEl = document.getElementById('writing-modal-title');
+    const chartEl = document.getElementById('writing-modal-chart');
+    const promptEl = document.getElementById('writing-modal-prompt');
+    const wordsEl = document.getElementById('writing-modal-words');
+    const essayEl = document.getElementById('writing-modal-essay');
+    const rationaleEl = document.getElementById('writing-modal-rationale');
+    const rationaleHeading = rationaleEl ? rationaleEl.previousElementSibling : null;
+    const vocabContainer = document.getElementById('writing-modal-vocab-container');
+    const practiceBtn = document.getElementById('writing-modal-practice-btn');
+    const essayWrap = essayEl ? essayEl.parentElement : null;
+
+    if (t1Match) {
+      const kind = t1Match.kind;
+      const item = t1Match.item;
+      const doneBtn = document.getElementById('writing-modal-done-btn');
+      syncWritingDoneBtn(doneBtn, 'ielts_t1_completed_v2', item.id, function () {
+        renderWritingTask1(state.currentTask1Filter || 'all');
+      });
+
+      if (navTitleEl) {
+        navTitleEl.textContent = kind === 'suggestion' ? ('Task 1 · Suggestion ' + item.num) :
+          (kind === 'question' ? ('Task 1 · Sample Question ' + item.num) : ('Task 1 · Practice ' + item.num));
+      }
+      if (typeEl) {
+        typeEl.textContent = kind === 'suggestion' ? 'TASK 1 · BAND 9 SUGGESTION & STRUCTURE' :
+          (kind === 'question' ? 'TASK 1 · OFFICIAL SAMPLE QUESTION' : 'TASK 1 · GUIDED PRACTICE PROBLEM');
+        typeEl.style.background = '';
+        typeEl.style.color = '';
+      }
+      if (titleEl) {
+        titleEl.textContent = item.title;
+      }
+      if (wordsEl) {
+        if (kind === 'suggestion' && item.sampleTitle) {
+          const wm = item.sampleTitle.match(/\(([^)]+)\)/);
+          wordsEl.textContent = wm ? wm[1] : '150+ words target';
+        } else {
+          wordsEl.textContent = 'Minimum 150 words · 20 minutes';
+        }
+      }
+      if (promptEl) {
+        promptEl.innerHTML = '<p class="label">The Question</p><p>' + escapeHtml(item.question) + '</p>';
+      }
+      if (chartEl) {
+        if (item.image) {
+          chartEl.innerHTML = '<img class="t1-sheet-img" src="' + item.image + '" alt="' + escapeHtml(item.title) + '">';
+          chartEl.style.display = 'block';
+        } else {
+          chartEl.innerHTML = '';
+          chartEl.style.display = 'none';
+        }
+      }
+
+      if (kind === 'suggestion') {
+        if (essayWrap) essayWrap.style.display = '';
+        if (essayEl) {
+          essayEl.innerHTML = '<div class="t1-sample-box"><div class="t1-sample-head">' + escapeHtml(item.sampleTitle || 'Sample Answer') + '</div>' + item.sampleHtml + '</div>';
+        }
+        if (rationaleHeading) {
+          rationaleHeading.style.display = '';
+          rationaleHeading.textContent = 'Words to Write & Sentence Structure';
+        }
+        if (rationaleEl) {
+          rationaleEl.innerHTML =
+            (item.wordsTableHtml ? '<div class="t1-words-wrap"><h3 class="t1-subhead">Words to write</h3>' + item.wordsTableHtml + '</div>' : '') +
+            (item.structureHtml ? '<div class="t1-struct-wrap"><h3 class="t1-subhead">Sentence structure</h3>' + item.structureHtml + '</div>' : '');
+        }
+      } else if (kind === 'practice') {
+        if (essayWrap) essayWrap.style.display = '';
+        if (essayEl) {
+          essayEl.innerHTML = '<div class="t1-info-note">Follow the guided paragraph plan below, then click <strong>Practice in Simulator</strong> above to write your response under exam timing.</div>';
+        }
+        if (rationaleHeading) {
+          rationaleHeading.style.display = '';
+          rationaleHeading.textContent = 'Guided Paragraph Plan';
+        }
+        if (rationaleEl) {
+          rationaleEl.innerHTML = '<div class="t1-guide-wrap">' + (item.guideHtml || '') + '</div>';
+        }
+      } else {
+        if (essayWrap) essayWrap.style.display = '';
+        if (essayEl) {
+          essayEl.innerHTML = '<div class="t1-info-note"><strong>Exam Prompt:</strong> Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Click <strong>Practice in Simulator</strong> above to write your response with the 20-minute timer.</div>';
+        }
+        if (rationaleHeading) rationaleHeading.style.display = 'none';
+        if (rationaleEl) rationaleEl.innerHTML = '';
+      }
+
+      if (vocabContainer) {
+        vocabContainer.innerHTML = '';
+        vocabContainer.style.display = 'none';
+      }
+      if (practiceBtn) {
+        practiceBtn.onclick = function () {
+          closeWritingModal();
+          loadWritingPromptIntoSim(item.id);
+        };
+      }
+
+      modal.style.display = 'block';
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      const modalContent = modal.querySelector('.modal-content');
+      if (modalContent) modalContent.scrollTop = 0;
+      return;
+    }
+
     const wData = (typeof WRITING_DATA !== 'undefined') ? WRITING_DATA : (window.WRITING_DATA || null);
     if (!wData) return;
     const task2List = wData.task2 || wData.task2Essays || [];
@@ -3119,19 +3422,11 @@
     }
     if (!found) return;
 
-    const modal = document.getElementById('writing-modal') || document.getElementById('writing-detail-modal');
-    if (!modal) return;
-
-    const navTitleEl = document.getElementById('writing-modal-nav-title');
-    const typeEl = document.getElementById('writing-modal-type');
-    const titleEl = document.getElementById('writing-modal-title');
-    const chartEl = document.getElementById('writing-modal-chart');
-    const promptEl = document.getElementById('writing-modal-prompt');
-    const wordsEl = document.getElementById('writing-modal-words');
-    const essayEl = document.getElementById('writing-modal-essay');
-    const rationaleEl = document.getElementById('writing-modal-rationale');
-    const vocabContainer = document.getElementById('writing-modal-vocab-container');
-    const practiceBtn = document.getElementById('writing-modal-practice-btn');
+    if (essayWrap) essayWrap.style.display = '';
+    if (rationaleHeading) {
+      rationaleHeading.style.display = '';
+      rationaleHeading.textContent = 'Why This Achieved Band 9.0 (Scoring Breakdown)';
+    }
 
     if (navTitleEl) {
       navTitleEl.textContent = isTask2 ? 'Task 2' : 'Task 1';
@@ -3232,6 +3527,11 @@
         loadWritingPromptIntoSim(found.id);
       };
     }
+    const doneBtnT2 = document.getElementById('writing-modal-done-btn');
+    syncWritingDoneBtn(doneBtnT2, isTask2 ? 'ielts_t2_completed_v1' : 'ielts_t1_completed_v2', found.id, function () {
+      if (isTask2) renderWritingTask2(state.currentTask2Category || 'all');
+      else renderWritingTask1(state.currentTask1Filter || 'all');
+    });
 
     modal.style.display = 'block';
     modal.classList.add('active');
@@ -3271,16 +3571,41 @@
     let promptTitle = 'Writing Practice Simulator';
     let promptText = '';
     let modelText = '';
+    let figureHtml = '';
 
-    const wData = (typeof WRITING_DATA !== 'undefined') ? WRITING_DATA : (window.WRITING_DATA || null);
-    if (wData) {
-      const task2List = wData.task2 || WRITING_DATA.task2Essays || [];
-      const task1List = WRITING_DATA.task1 || WRITING_DATA.task1Reports || [];
-      const found = task2List.find(function (e) { return e.id === itemId; }) || task1List.find(function (r) { return r.id === itemId; });
-      if (found) {
-        promptTitle = found.title || found.topic || 'Practice Prompt';
-        promptText = found.prompt || '';
-        modelText = found.modelEssay || found.modelAnswer || '';
+    const t1Match = findTask1NewItem(itemId);
+    if (t1Match) {
+      const it = t1Match.item;
+      promptTitle = it.title || 'Task 1 Prompt';
+      promptText = it.question || '';
+      if (it.image) {
+        figureHtml = '<div style="margin-top:14px; margin-bottom:14px; overflow-x:auto;"><img class="t1-sheet-img" src="' + it.image + '" alt="' + escapeHtml(promptTitle) + '"></div>';
+      }
+      if (it.sampleHtml) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = it.sampleHtml;
+        modelText = tmp.textContent || tmp.innerText || '';
+      } else if (it.guideHtml) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = it.guideHtml;
+        modelText = tmp.textContent || tmp.innerText || '';
+      } else {
+        modelText = 'Write at least 150 words summarising the main features and making relevant comparisons.';
+      }
+    } else {
+      const wData = (typeof WRITING_DATA !== 'undefined') ? WRITING_DATA : (window.WRITING_DATA || null);
+      if (wData) {
+        const task2List = wData.task2 || WRITING_DATA.task2Essays || [];
+        const task1List = WRITING_DATA.task1 || WRITING_DATA.task1Reports || [];
+        const found = task2List.find(function (e) { return e.id === itemId; }) || task1List.find(function (r) { return r.id === itemId; });
+        if (found) {
+          promptTitle = found.title || found.topic || 'Practice Prompt';
+          promptText = found.prompt || '';
+          modelText = found.modelEssay || found.modelAnswer || '';
+        }
+      }
+      if (typeof window.TASK1_FIGURES !== 'undefined' && window.TASK1_FIGURES[itemId]) {
+        figureHtml = '<div style="margin-top:14px; margin-bottom:14px; overflow-x:auto;">' + window.TASK1_FIGURES[itemId] + '</div>';
       }
     }
 
@@ -3289,10 +3614,6 @@
     const textArea = document.getElementById('sim-textarea');
 
     if (titleEl) {
-      let figureHtml = '';
-      if (typeof window.TASK1_FIGURES !== 'undefined' && window.TASK1_FIGURES[itemId]) {
-        figureHtml = '<div style="margin-top:14px; margin-bottom:14px; overflow-x:auto;">' + window.TASK1_FIGURES[itemId] + '</div>';
-      }
       titleEl.innerHTML = escapeHtml(promptTitle) +
         (promptText ? '<div style="font-size:0.95rem; font-weight:normal; color:#475569; margin-top:8px; line-height:1.45; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;"><strong>Prompt:</strong> ' + escapeHtml(promptText) + '</div>' : '') +
         figureHtml;
@@ -4701,13 +5022,238 @@
     } catch (e) { }
   }
 
+  let vocabNotesSlidesCache = null;
+  let currentVocabNotesFilter = 'all';
+  let vocabNoteModalFontSize = 16;
+
+  function getVocabNotesSlides() {
+    if (vocabNotesSlidesCache) return vocabNotesSlidesCache;
+    const sections = window.VOCAB_NOTES_PACK || [];
+    const slides = [];
+    let num = 1;
+
+    sections.forEach(function (sec) {
+      if (sec.id === 'a') {
+        const re = /<h3>([\s\S]*?)<\/h3>\s*(<table>[\s\S]*?<\/table>)/g;
+        let m;
+        while ((m = re.exec(sec.html)) !== null) {
+          const slideLabel = m[1].replace(/<[^>]+>/g, '').trim();
+          slides.push({
+            num: num++,
+            id: 'vn-slide-' + (num - 1),
+            category: 'paraphrase',
+            eyebrow: 'Reading Paraphrase',
+            title: slideLabel,
+            html: m[2]
+          });
+        }
+      } else if (sec.id === 'c') {
+        const parts = sec.html.split(/<h2>([\s\S]*?)<\/h2>/);
+        if (parts[0] && parts[0].trim()) {
+          slides.push({
+            num: num++,
+            id: 'vn-linking-1',
+            category: 'connectors',
+            eyebrow: 'Academic Linking',
+            title: sec.title || 'Linking phrases: Part 1',
+            html: parts[0].trim()
+          });
+        }
+        for (let i = 1; i < parts.length; i += 2) {
+          const subTitle = parts[i].replace(/<[^>]+>/g, '').trim();
+          const subHtml = (parts[i + 1] || '').trim();
+          if (subHtml) {
+            slides.push({
+              num: num++,
+              id: 'vn-linking-' + (i + 1),
+              category: 'connectors',
+              eyebrow: 'Academic Linking',
+              title: subTitle,
+              html: subHtml
+            });
+          }
+        }
+      } else if (sec.id === 'b') {
+        slides.push({
+          num: num++,
+          id: 'vn-connectors',
+          category: 'connectors',
+          eyebrow: 'Connectors',
+          title: sec.title || 'Connectors',
+          html: sec.html
+        });
+      } else {
+        slides.push({
+          num: num++,
+          id: 'vn-' + sec.id,
+          category: 'synonyms',
+          eyebrow: sec.id === 'e' ? 'Usage Tips' : 'Vocabulary Bank',
+          title: sec.title,
+          html: sec.html
+        });
+      }
+    });
+
+    vocabNotesSlidesCache = slides;
+    return slides;
+  }
+
   function showVocabularyView() {
     stopTimer();
+    closeVocabNoteModal();
+    closeVocabCheatSheet();
     hideAllViews();
     const v = document.getElementById('vocabulary-view');
     if (v) v.classList.add('active-view');
+    const routineBtn = document.getElementById('vocab-nav-routine');
+    const notesBtn = document.getElementById('vocab-nav-notes');
+    if (routineBtn) routineBtn.classList.add('active');
+    if (notesBtn) notesBtn.classList.remove('active');
+    viewHistoryStack.length = 0;
+    document.body.style.overflow = '';
     renderVocabTopicsHub();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showVocabNotesView() {
+    stopTimer();
+    closeVocabNoteModal();
+    closeVocabCheatSheet();
+    hideAllViews();
+    const v = document.getElementById('vocab-notes-view');
+    if (v) v.classList.add('active-view');
+    document.body.style.overflow = '';
+    renderVocabNotesGrid(currentVocabNotesFilter || 'all');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function backFromVocabNotes() {
+    closeVocabNoteModal();
+    closeVocabCheatSheet();
+    showVocabularyView();
+  }
+
+  function filterVocabNotesCategory(cat) {
+    currentVocabNotesFilter = cat || 'all';
+    document.querySelectorAll('#vocab-notes-view .vn-filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-vn-filter') === currentVocabNotesFilter);
+    });
+    renderVocabNotesGrid(currentVocabNotesFilter);
+  }
+
+  function renderVocabNotesGrid(cat) {
+    const grid = document.getElementById('vocab-notes-grid');
+    if (!grid) return;
+    const allSlides = getVocabNotesSlides();
+    const filtered = (!cat || cat === 'all') ? allSlides : allSlides.filter(function (s) { return s.category === cat; });
+    const doneSet = getWritingDoneSet('ielts_vocab_notes_done_v1');
+    const doneCount = allSlides.filter(function (s) { return doneSet.has(s.id); }).length;
+    const total = allSlides.length || 28;
+    const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+    const pctEl = document.getElementById('vn-progress-pct');
+    const barEl = document.getElementById('vn-progress-bar');
+    const txtEl = document.getElementById('vn-progress-text');
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (barEl) barEl.style.width = pct + '%';
+    if (txtEl) txtEl.textContent = doneCount + ' of ' + total + ' slides done';
+
+    grid.innerHTML = filtered.map(function (s, idx) {
+      const isDone = doneSet.has(s.id);
+      return '<button type="button" aria-pressed="' + (isDone ? 'true' : 'false') + '" onclick="window.ieltsApp.openVocabNoteSlide(' + s.num + ')" title="' + escapeHtml(s.num + '. ' + s.eyebrow + ' — ' + s.title) + '">' + (idx + 1) + '</button>';
+    }).join('');
+  }
+
+  function resumeNextVocabNoteSlide() {
+    const allSlides = getVocabNotesSlides();
+    const doneSet = getWritingDoneSet('ielts_vocab_notes_done_v1');
+    for (let i = 0; i < allSlides.length; i++) {
+      if (!doneSet.has(allSlides[i].id)) {
+        openVocabNoteSlide(allSlides[i].num);
+        return;
+      }
+    }
+    if (allSlides.length > 0) openVocabNoteSlide(allSlides[0].num);
+  }
+
+  function openVocabNoteSlide(num) {
+    const allSlides = getVocabNotesSlides();
+    const slide = allSlides.find(function (s) { return s.num === num; });
+    const modal = document.getElementById('vocab-notes-modal');
+    if (!slide || !modal) return;
+
+    const navTitle = document.getElementById('vn-modal-nav-title');
+    const eyebrow = document.getElementById('vn-modal-eyebrow');
+    const title = document.getElementById('vn-modal-title');
+    const body = document.getElementById('vn-modal-body');
+    const search = document.getElementById('vn-modal-search');
+    const prevBtn = document.getElementById('vn-modal-prev-btn');
+    const nextBtn = document.getElementById('vn-modal-next-btn');
+    const doneBtn = document.getElementById('vn-modal-done-btn');
+
+    if (navTitle) navTitle.textContent = slide.title + ' (' + slide.num + '/' + allSlides.length + ')';
+    if (eyebrow) eyebrow.textContent = slide.eyebrow.toUpperCase() + ' · SLIDE ' + slide.num + ' OF ' + allSlides.length;
+    if (title) title.textContent = slide.title;
+    if (body) {
+      body.innerHTML = slide.html;
+      body.style.fontSize = vocabNoteModalFontSize + 'px';
+    }
+    if (search) {
+      search.value = '';
+      search.style.display = slide.html.indexOf('tr class="r"') !== -1 ? 'block' : 'none';
+    }
+    if (prevBtn) {
+      prevBtn.disabled = slide.num <= 1;
+      prevBtn.onclick = function () { if (slide.num > 1) openVocabNoteSlide(slide.num - 1); };
+    }
+    if (nextBtn) {
+      nextBtn.disabled = slide.num >= allSlides.length;
+      nextBtn.onclick = function () { if (slide.num < allSlides.length) openVocabNoteSlide(slide.num + 1); };
+    }
+
+    syncWritingDoneBtn(doneBtn, 'ielts_vocab_notes_done_v1', slide.id, function () {
+      renderVocabNotesGrid(currentVocabNotesFilter || 'all');
+    });
+
+    modal.style.display = 'block';
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    const mc = modal.querySelector('.modal-content');
+    if (mc) mc.scrollTop = 0;
+  }
+
+  function closeVocabNoteModal() {
+    const modal = document.getElementById('vocab-notes-modal');
+    if (modal) {
+      modal.style.display = 'none';
+      modal.classList.remove('active');
+    }
+    document.body.style.overflow = '';
+  }
+
+  function adjustVocabNoteFont(delta) {
+    vocabNoteModalFontSize = Math.min(24, Math.max(13, vocabNoteModalFontSize + (delta || 0)));
+    const body = document.getElementById('vn-modal-body');
+    if (body) body.style.fontSize = vocabNoteModalFontSize + 'px';
+  }
+
+  function toggleVocabNotesView(show) {
+    if (show) showVocabNotesView();
+    else showVocabularyView();
+  }
+
+  function filterVocabNotes(query) {
+    const q = String(query || '').trim().toLowerCase();
+    const container = document.getElementById('vn-modal-body') || document.getElementById('vocab-notes-panel');
+    if (!container) return;
+    container.querySelectorAll('tr.r').forEach(function (row) {
+      row.hidden = q ? row.textContent.toLowerCase().indexOf(q) < 0 : false;
+    });
+  }
+
+  function scrollToVocabNotesSec(secId) {
+    const el = document.getElementById('vn-' + secId);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
 
@@ -7724,7 +8270,54 @@
     }).join('');
   }
 
+  let writingNotesFontSize = 17;
+
+  function showWritingNotesView() {
+    stopTimer();
+    hideAllViews();
+    const v = document.getElementById('writing-notes-view');
+    if (v) v.classList.add('active-view');
+    document.body.style.overflow = '';
+
+    const sections = window.LINKING_NOTES_PACK || [];
+    const bodyEl = document.getElementById('wn-sheet-body');
+    if (bodyEl) {
+      bodyEl.innerHTML = sections.map(function (s, idx) {
+        const numStr = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+        return '<section class="wn-sec" id="wn-sec-' + s.id + '">' +
+          '<h2 class="wn-sec-title"><span class="wn-sec-num">' + numStr + '</span>' + escapeHtml(s.title) + '</h2>' +
+          '<div class="wn-sec-content">' + s.html + '</div>' +
+          '</section>';
+      }).join('');
+      bodyEl.style.fontSize = writingNotesFontSize + 'px';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function backFromWritingNotes() {
+    viewHistoryStack.length = 0;
+    showLinkingWordsView();
+  }
+
+  function scrollToWritingNoteSec(id, btn) {
+    document.querySelectorAll('#wn-nav-pills .wn-pill-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    const el = document.getElementById('wn-sec-' + id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function adjustWritingNotesFont(delta) {
+    writingNotesFontSize = Math.min(24, Math.max(14, writingNotesFontSize + (delta || 0)));
+    const bodyEl = document.getElementById('wn-sheet-body');
+    if (bodyEl) bodyEl.style.fontSize = writingNotesFontSize + 'px';
+  }
+
   function toggleLinkingWordsRef(mode) {
+    if (mode === 'notes') {
+      showWritingNotesView();
+      return;
+    }
     lwRefMode = mode || 'chapters';
     document.querySelectorAll('#linking-words-view .lw-nav-btn').forEach(function (b) {
       b.classList.toggle('active', b.id === 'lw-nav-' + lwRefMode);
@@ -7766,6 +8359,21 @@
         return '<tr><td>' + escEsb(r.job) + '</td><td>' + escEsb(r.newSentence) + '</td><td>' + escEsb(r.insideSentence) + '</td><td>' + escEsb(r.nounOrIng) + '</td></tr>';
       }).join('');
       panelEl.innerHTML = '<h3>Linking Words Cheat Sheet</h3><p class="lw-ref-sub">Quick reference by job and punctuation position.</p><div style="overflow-x:auto;"><table class="lw-sheet-tbl"><thead><tr><th>Job</th><th>New sentence + comma</th><th>Inside a sentence</th><th>Noun phrase or -ing</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+    } else if (lwRefMode === 'notes') {
+      const titleEl = document.querySelector('#linking-words-view .plan .head h2');
+      if (titleEl) titleEl.textContent = 'IELTS Writing Notes: Linking Words';
+      const sections = window.LINKING_NOTES_PACK || [];
+      const navHtml = sections.map(function (s) {
+        return '<button type="button" class="notes-jump-pill" onclick="const el=document.getElementById(\'ln-' + s.id + '\'); if(el) el.scrollIntoView({behavior:\'smooth\',block:\'start\'});">' + escapeHtml(s.title) + '</button>';
+      }).join('');
+      const secsHtml = sections.map(function (s) {
+        return '<section class="notes-card-sec lw-notes-sec" id="ln-' + s.id + '"><h4>' + escapeHtml(s.title) + '</h4>' + s.html + '</section>';
+      }).join('');
+      panelEl.innerHTML =
+        '<h3>IELTS Writing Notes: Linking Words</h3>' +
+        '<p class="lw-ref-sub">Essential rules, contrast, concession, conclusions, punctuation &amp; 7 common mistakes.</p>' +
+        '<div class="notes-jump-row" style="margin-bottom:16px;">' + navHtml + '</div>' +
+        '<div class="lw-notes-stack">' + secsHtml + '</div>';
     }
   }
 
@@ -8356,6 +8964,16 @@
     navigateVocabModal,
     openVocabCheatSheet,
     closeVocabCheatSheet,
+    toggleVocabNotesView,
+    showVocabNotesView,
+    backFromVocabNotes,
+    filterVocabNotesCategory,
+    resumeNextVocabNoteSlide,
+    openVocabNoteSlide,
+    closeVocabNoteModal,
+    adjustVocabNoteFont,
+    filterVocabNotes,
+    scrollToVocabNotesSec,
 
     // Grammar Practice Lab Engine
     returnToGrammarTopics,
@@ -8378,6 +8996,10 @@
     resumeNextEssayBuilder,
     openEssayBuilderSheet,
     showLinkingWordsView,
+    showWritingNotesView,
+    backFromWritingNotes,
+    scrollToWritingNoteSec,
+    adjustWritingNotesFont,
     toggleLinkingWordsRef,
     resumeNextLinkingChapter,
     openLinkingWordsChapter,
