@@ -6,6 +6,15 @@
 #writing-modal.fullscreen-reader .modal-content {
   background-color: #F1F3F1 !important;
   background: #F1F3F1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh !important;
+}
+
+#writing-modal .app-global-footer {
+  flex-shrink: 0 !important;
+  width: 100% !important;
+  margin-top: auto !important;
 }
 
 #writing-modal .writing-fullscreen-header.roadmap-global-nav {
@@ -4350,7 +4359,30 @@ video {
 .writing-esb-sheet,
 #vn-modal-sheet {
   box-sizing: border-box;
-  max-width: 100%;
+}
+
+.wn-sheet-stage {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 28px 16px 56px !important;
+  box-sizing: border-box !important;
+}
+
+.wn-sheet {
+  width: 100% !important;
+  max-width: 860px !important;
+  margin: 0 auto !important;
+  padding: 36px 48px 56px !important;
+  border-radius: 6px !important;
+  box-sizing: border-box !important;
+}
+
+#vocab-notes-modal #vn-modal-sheet {
+  width: 100% !important;
+  max-width: 860px !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
 }
 
 /* Tablet & smaller laptops (<= 960px) */
