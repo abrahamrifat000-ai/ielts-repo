@@ -353,6 +353,42 @@
     }
   }
 
+  let pendingReaderExitTarget = 'passages';
+
+  function requestReaderExit(target) {
+    pendingReaderExitTarget = target || 'passages';
+    const modal = document.getElementById('reader-exit-modal');
+    if (modal) {
+      modal.hidden = false;
+    } else {
+      confirmReaderExit();
+    }
+  }
+
+  function cancelReaderExit() {
+    const modal = document.getElementById('reader-exit-modal');
+    if (modal) modal.hidden = true;
+  }
+
+  function confirmReaderExit() {
+    const modal = document.getElementById('reader-exit-modal');
+    if (modal) modal.hidden = true;
+    viewHistoryStack.length = 0;
+    if (pendingReaderExitTarget === 'home') {
+      showHomeView('card-reading-skills-home');
+    } else {
+      showReadingSkillsSelection();
+    }
+  }
+
+  function backFromReadingSkillsGuide() {
+    viewHistoryStack.length = 0;
+    const modal = document.getElementById('reader-exit-modal');
+    if (modal) modal.hidden = true;
+    document.body.style.overflow = '';
+    showReadingSkillsSelection();
+  }
+
   function showReaderView(passageId) {
     stopTimer();
     hideAllViews();
@@ -428,7 +464,7 @@
       'home-view', 'exam-view', 'reader-view', 'writing-view',
       'listening-view', 'shadowing-view', 'podcast-view', 'roadmap-view', 'grammar-view',
       'reading-selection-view', 'reading-skills-selection-view', 'listening-exam-view', 'vocabulary-view', 'reading-test-frame-view', 'ielts-practice-view', 'reading-exam-view', 'ielts-real-listening-list-view', 'ielts-real-reading-list-view', 'ielts-real-test-hub-view',
-      'study-abroad-view', 'writing-practice-view', 'essay-skill-builder-view', 'essay-builder-detail-view', 'vocab-day-view', 'speaking-routine-view', 'speaking-day-view', 'admin-attendance-view', 'linking-words-view', 'linking-words-detail-view', 'vocab-notes-view', 'writing-notes-view'
+      'study-abroad-view', 'writing-practice-view', 'essay-skill-builder-view', 'essay-builder-detail-view', 'vocab-day-view', 'speaking-routine-view', 'speaking-day-view', 'admin-attendance-view', 'linking-words-view', 'linking-words-detail-view', 'vocab-notes-view', 'writing-notes-view', 'spelling-practice-view', 'lw-traps-view', 'lw-sheet-view'
     ];
     viewIds.forEach(id => {
       const el = document.getElementById(id);
@@ -4510,7 +4546,37 @@
   }
 
   function handleReadingFrameBack() {
-    goBackOneStep(state.lastFrameFallbackCard || 'card-reading-home');
+    const iframe = document.getElementById('reading-test-iframe');
+    // If embedded reading/moktadir app is on a sub-page (#practice, #progress, #guide), step back 1 step inside it first
+    try {
+      if (iframe && iframe.contentWindow && iframe.src && iframe.src.includes('reading/moktadir')) {
+        const iwHash = iframe.contentWindow.location.hash || '';
+        if (iwHash.startsWith('#practice/') || iwHash === '#progress' || iwHash === '#guide') {
+          if (iwHash.startsWith('#practice/')) {
+            iframe.contentWindow.postMessage({ type: 'moktadir-back' }, '*');
+          } else {
+            iframe.contentWindow.location.hash = '#library';
+          }
+          return;
+        }
+      }
+    } catch (_) {
+      // Cross-origin or unavailable; fall through to closing frame
+    }
+    stopTimer();
+    const origin = state.lastReadingOriginView || 'reading-selection';
+    if (iframe) {
+      iframe.src = 'about:blank';
+    }
+    hideAllViews();
+    if (origin === 'ielts-real-reading-list-view' && document.getElementById('ielts-real-reading-list-view')) {
+      document.getElementById('ielts-real-reading-list-view').classList.add('active-view');
+    } else if (origin === 'reading-selection' && document.getElementById('reading-selection-view')) {
+      document.getElementById('reading-selection-view').classList.add('active-view');
+    } else {
+      showHomeView(state.lastFrameFallbackCard || 'card-reading-home');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function openMoktadirReading(originView) {
@@ -5133,6 +5199,28 @@
     showVocabularyView();
   }
 
+  function showSpellingPracticeView() {
+    stopTimer();
+    closeVocabNoteModal();
+    closeVocabCheatSheet();
+    hideAllViews();
+    const v = document.getElementById('spelling-practice-view');
+    if (v) v.classList.add('active-view');
+    document.body.style.overflow = '';
+    if (window.spellingPracticeApp && window.spellingPracticeApp.init) {
+      window.spellingPracticeApp.init();
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function backFromSpellingPractice() {
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+    viewHistoryStack.length = 0;
+    showVocabularyView();
+  }
+
   function filterVocabNotesCategory(cat) {
     currentVocabNotesFilter = cat || 'all';
     document.querySelectorAll('#vocab-notes-view .vn-filter-btn').forEach(function (b) {
@@ -5512,6 +5600,29 @@
           <p class="vp-empty" id="vp-empty">Nothing matches your search.</p>
         </main>
       </div>
+
+      <div id="vp-exit-modal" class="sp-exit-overlay" hidden>
+        <div class="sp-exit-card" role="dialog" aria-modal="true" aria-labelledby="vp-exit-title">
+          <p class="sp-exit-eyebrow">VOCABULARY &middot; DAY ${numStr}</p>
+          <h3 id="vp-exit-title">Leave Day ${numStr}?</h3>
+          <p class="sp-exit-desc">Your known words progress is saved automatically. Do you want to continue studying or exit to all 60 days?</p>
+          <div class="sp-exit-actions">
+            <button type="button" class="sp-btn sp-btn-primary" id="vp-exit-continue">Continue</button>
+            <button type="button" class="sp-btn sp-btn-crimson" id="vp-exit-confirm">Exit</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="app-global-footer">
+        <div class="wrap">
+          <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
+            &nbsp;Authentic Cambridge Practice</span>
+          <span><a href="mailto:ieltswarriors71@gmail.com">ieltswarriors71@gmail.com</a> &nbsp; <a
+              href="tel:+8801805997295">+880 1805997295</a></span>
+          <span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top"
+              onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">&uarr; Top</a></span>
+        </div>
+      </footer>
     `;
 
     const footBtn = id => `<div class="vp-foot"><button type="button" class="vp-know ${known.has(id) ? 'on' : ''}" data-k="${id}">${known.has(id) ? '✓ I know this' : 'Mark as known'}</button></div>`;
@@ -5609,9 +5720,30 @@
       };
     }
 
-    // Back / Prev / Next / Complete
+    // Back / Prev / Next / Complete (with Continue / Exit confirmation popup)
+    const vpExitModal = view.querySelector('#vp-exit-modal');
+    const vpExitCont = view.querySelector('#vp-exit-continue');
+    const vpExitConf = view.querySelector('#vp-exit-confirm');
     const backBtn = view.querySelector('#vp-back');
-    if (backBtn) backBtn.onclick = () => goBackOneStep('card-vocab-home');
+    if (backBtn) {
+      backBtn.onclick = () => {
+        if (vpExitModal) vpExitModal.hidden = false;
+        else showVocabularyView();
+      };
+    }
+    if (vpExitCont && vpExitModal) {
+      vpExitCont.onclick = () => { vpExitModal.hidden = true; };
+    }
+    if (vpExitConf && vpExitModal) {
+      vpExitConf.onclick = () => {
+        vpExitModal.hidden = true;
+        viewHistoryStack.length = 0;
+        showVocabularyView();
+      };
+    }
+    if (vpExitModal) {
+      vpExitModal.onclick = (ev) => { if (ev.target === vpExitModal) vpExitModal.hidden = true; };
+    }
     const prevBtn = view.querySelector('#vp-prev');
     if (prevBtn) prevBtn.onclick = () => openVocabDayModal(dayData.day - 1);
     const nextBtn = view.querySelector('#vp-next');
@@ -8313,9 +8445,64 @@
     if (bodyEl) bodyEl.style.fontSize = writingNotesFontSize + 'px';
   }
 
+  let lwRefFontSize = 17;
+
+  function adjustLwRefFont(bodyId, delta) {
+    lwRefFontSize = Math.min(24, Math.max(13, lwRefFontSize + (delta || 0)));
+    const el = document.getElementById(bodyId);
+    if (el) el.style.fontSize = lwRefFontSize + 'px';
+  }
+
+  function showLwTrapsView() {
+    stopTimer();
+    hideAllViews();
+    const v = document.getElementById('lw-traps-view');
+    if (v) v.classList.add('active-view');
+    document.body.style.overflow = '';
+    const bodyEl = document.getElementById('lw-traps-body');
+    if (bodyEl && typeof LINKING_WORDS_DATA !== 'undefined') {
+      const traps = LINKING_WORDS_DATA.traps || [];
+      bodyEl.innerHTML = traps.map(function (t, idx) {
+        const num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+        return '<div class="lw-trap-item">' +
+          '<span class="lw-trap-num">TRAP ' + num + '</span>' +
+          '<div class="lw-trap-bad">&#10007; <s>' + escEsb(t.bad) + '</s></div>' +
+          '<div class="lw-trap-good">&#10003; ' + escEsb(t.good) + '</div>' +
+          '</div>';
+      }).join('');
+      bodyEl.style.fontSize = lwRefFontSize + 'px';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showLwSheetView() {
+    stopTimer();
+    hideAllViews();
+    const v = document.getElementById('lw-sheet-view');
+    if (v) v.classList.add('active-view');
+    document.body.style.overflow = '';
+    const bodyEl = document.getElementById('lw-sheet-body');
+    if (bodyEl && typeof LINKING_WORDS_DATA !== 'undefined') {
+      const rowsHtml = (LINKING_WORDS_DATA.cheatSheet || []).map(function (r) {
+        return '<tr><td>' + escEsb(r.job) + '</td><td>' + escEsb(r.newSentence) + '</td><td>' + escEsb(r.insideSentence) + '</td><td>' + escEsb(r.nounOrIng) + '</td></tr>';
+      }).join('');
+      bodyEl.innerHTML = '<table class="lw-page-table"><thead><tr><th>Job</th><th>New sentence + comma</th><th>Inside a sentence</th><th>Noun phrase or -ing</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>';
+      bodyEl.style.fontSize = lwRefFontSize + 'px';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   function toggleLinkingWordsRef(mode) {
     if (mode === 'notes') {
       showWritingNotesView();
+      return;
+    }
+    if (mode === 'traps') {
+      showLwTrapsView();
+      return;
+    }
+    if (mode === 'sheet') {
+      showLwSheetView();
       return;
     }
     lwRefMode = mode || 'chapters';
@@ -8909,6 +9096,10 @@
     retakeTest,
     startTestFromHome,
     openReadingPassage,
+    requestReaderExit,
+    cancelReaderExit,
+    confirmReaderExit,
+    backFromReadingSkillsGuide,
 
     // Writing Module
     switchWritingTab,
@@ -8967,6 +9158,8 @@
     toggleVocabNotesView,
     showVocabNotesView,
     backFromVocabNotes,
+    showSpellingPracticeView,
+    backFromSpellingPractice,
     filterVocabNotesCategory,
     resumeNextVocabNoteSlide,
     openVocabNoteSlide,
@@ -8997,6 +9190,9 @@
     openEssayBuilderSheet,
     showLinkingWordsView,
     showWritingNotesView,
+    showLwTrapsView,
+    showLwSheetView,
+    adjustLwRefFont,
     backFromWritingNotes,
     scrollToWritingNoteSec,
     adjustWritingNotesFont,

@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="css/pre_ielts.css?v=2026111809">
   <link rel="stylesheet" href="css/study_abroad.css?v=20261206c">
   <link rel="stylesheet" href="css/writing_practice.css?v=2026120305">
-  <link rel="stylesheet" href="css/writing_sheets.css?v=20261222f">
+  <link rel="stylesheet" href="css/writing_sheets.css?v=20261222t">
   <link rel="icon" type="image/png" href="assets/images/ielts-warrior-favicon.png?v=10">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png?v=10">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192.png?v=10">
@@ -981,7 +981,7 @@
     <header class="reader-header">
       <div class="reader-header-left">
         <button class="home-nav-btn"
-          onclick="window.ieltsApp.goBackOneStep('card-reading-skills-home'); return false;"><span>&larr;
+          onclick="window.ieltsApp.showHomeView('card-reading-skills-home'); return false;"><span>&larr;
             Back to Home</span></button>
       </div>
       <div class="header-actions">
@@ -1033,8 +1033,8 @@
     <header class="reader-header">
       <div class="reader-header-left">
         <button class="home-nav-btn"
-          onclick="window.ieltsApp.goBackOneStep('card-reading-skills-home'); return false;"><span>&larr;
-            Back</span></button>
+          onclick="window.ieltsApp.backFromReadingSkillsGuide(); return false;"><span>&larr;
+            Back to 40 Passages</span></button>
       </div>
     </header>
 
@@ -1214,11 +1214,11 @@
   <div id="reader-view" class="view-screen signals">
     <header class="reader-header">
       <div class="reader-header-left">
-        <button class="home-nav-btn" onclick="window.ieltsApp.goBackOneStep('card-reading-skills-home')"
+        <button class="home-nav-btn" onclick="window.ieltsApp.requestReaderExit('passages')"
           title="Back to All 40 Passages">
           <span>&larr; All 40 Passages</span>
         </button>
-        <button class="home-nav-btn" onclick="window.ieltsApp.showHomeView()" title="Back to Home"
+        <button class="home-nav-btn" onclick="window.ieltsApp.requestReaderExit('home')" title="Back to Home"
           style="padding: 6px 14px; font-size: 0.85rem; margin-left: 6px;">
           <span>Home</span>
         </button>
@@ -1229,6 +1229,29 @@
       </div>
     </header>
     <main id="reader-body"></main>
+
+    <div id="reader-exit-modal" class="sp-exit-overlay" hidden onclick="if(event.target===this) window.ieltsApp.cancelReaderExit()">
+      <div class="sp-exit-card" role="dialog" aria-modal="true" aria-labelledby="reader-exit-title">
+        <p class="sp-exit-eyebrow">READING SKILL BUILDER</p>
+        <h3 id="reader-exit-title">Leave this passage?</h3>
+        <p class="sp-exit-desc">Your reading progress is saved automatically. Do you want to continue reading or exit?</p>
+        <div class="sp-exit-actions">
+          <button type="button" class="sp-btn sp-btn-primary" onclick="window.ieltsApp.cancelReaderExit()">Continue</button>
+          <button type="button" class="sp-btn sp-btn-crimson" onclick="window.ieltsApp.confirmReaderExit()">Exit</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="app-global-footer">
+      <div class="wrap">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
+          &nbsp;Authentic Cambridge Practice</span>
+        <span><a href="mailto:ieltswarriors71@gmail.com">ieltswarriors71@gmail.com</a> &nbsp; <a
+            href="tel:+8801805997295">+880 1805997295</a></span>
+        <span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top"
+            onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">&uarr; Top</a></span>
+      </div>
+    </footer>
   </div>
 
   <!-- ========================================================================
@@ -2541,6 +2564,19 @@
             <div><span>PLAYLIST</span><b class="d5-go">Open &#8599;</b></div>
           </div>
         </a>
+
+        <a href="https://www.youtube.com/watch?v=mI12EsScIVI&amp;list=PLVhmSjw4wVyZ_CH27PVBW_D-iccAmL3_8" target="_blank"
+          rel="noopener noreferrer" class="d5" id="media-card-shadowing-2">
+          <div class="tp"><span>YOUTUBE PLAYLIST</span><span class="d5-tag">TRACK 03</span></div>
+          <h4>Shadowing 2</h4>
+          <div class="rt">Extra native shadowing practice &amp; fluency</div>
+          <div class="tear" aria-hidden="true"></div>
+          <div class="bt">
+            <div><span>FORMAT</span><b>Daily Drill</b></div>
+            <div><span>SPEED</span><b>1x Native</b></div>
+            <div><span>PLAYLIST</span><b class="d5-go">Play &#8599;</b></div>
+          </div>
+        </a>
       </div>
     </main>
 
@@ -2854,6 +2890,8 @@
             (60 Days)</a>
           <a href="#vocab-notes" class="roadmap-nav-link" id="vocab-nav-notes"
             onclick="window.ieltsApp.showVocabNotesView(); return false;">Reading Paraphrase</a>
+          <a href="#spelling-practice" class="roadmap-nav-link" id="vocab-nav-spelling"
+            onclick="window.ieltsApp.showSpellingPracticeView(); return false;">Spelling Practice</a>
           <a href="#phrasals" class="roadmap-nav-link"
             onclick="window.ieltsApp.openVocabCheatSheet('phrasals'); return false;">100 Phrasals</a>
           <a href="#idioms" class="roadmap-nav-link"
@@ -3027,6 +3065,161 @@
         </div>
       </footer>
     </div>
+  </div>
+
+  <!-- Dedicated Spelling Practice Page (60-Day Grid matching Essay Skill Builder) -->
+  <div id="spelling-practice-view" class="view-screen">
+    <header class="roadmap-global-nav" id="sp-nav">
+      <div class="wrap roadmap-nav-wrap">
+        <div class="roadmap-nav-left">
+          <button type="button" class="roadmap-nav-back-btn" id="sp-nav-back-btn"
+            onclick="window.spellingPracticeApp && window.spellingPracticeApp.handleBack ? window.spellingPracticeApp.handleBack() : window.ieltsApp.backFromSpellingPractice(); return false;">
+            <span>&larr; Back to Vocabulary</span>
+          </button>
+        </div>
+        <nav class="roadmap-nav-center" id="sp-nav-filters" aria-label="Spelling Practice Days Filter">
+          <button type="button" class="roadmap-nav-link sp-filter-btn active" data-sp-range="all"
+            onclick="window.spellingPracticeApp.filterDays('all')">All (60)</button>
+          <button type="button" class="roadmap-nav-link sp-filter-btn" data-sp-range="1-20"
+            onclick="window.spellingPracticeApp.filterDays('1-20')">Days 1&ndash;20</button>
+          <button type="button" class="roadmap-nav-link sp-filter-btn" data-sp-range="21-40"
+            onclick="window.spellingPracticeApp.filterDays('21-40')">Days 21&ndash;40</button>
+          <button type="button" class="roadmap-nav-link sp-filter-btn" data-sp-range="41-60"
+            onclick="window.spellingPracticeApp.filterDays('41-60')">Days 41&ndash;60</button>
+        </nav>
+        <div class="roadmap-nav-right">
+          <button type="button" class="roadmap-nav-start-btn"
+            onclick="if(window.spellingPracticeApp) window.spellingPracticeApp.startOrContinue(); return false;">
+            <span>Next Day &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Home 60-Day Tracker (Exact Essay Skill Builder Look) -->
+    <section class="plan" id="sp-start">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2>IELTS Spelling Practice</h2>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="tracker" id="sp-days-grid" aria-label="60-Day Spelling Practice Days"></div>
+
+          <div class="esb-meter-col">
+            <div class="meter" id="sp-meter-card">
+              <strong id="sp-progress-pct">0%</strong>
+              <div class="bar"><i id="sp-progress-bar"></i></div>
+              <p id="sp-days-summary">0 of 60 days done</p>
+            </div>
+            <p class="esb-meter-desc">1,000 commonly misspelled English words divided across 60 days (16&ndash;17 words a day). Click any day number to listen, type, and practise with audio dictation, Settings, and Backup.</p>
+            <div class="sp-side-actions">
+              <button type="button" class="sp-side-btn primary" id="sp-go">Start Practice &rarr;</button>
+              <button type="button" class="sp-side-btn outline" id="sp-mist">Practise my mistakes</button>
+            </div>
+            <p id="sp-intro" class="sp-side-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Active Day Practice Sheet -->
+    <div class="sp-stage" id="sp-play-wrap" hidden>
+      <div class="sp-sheet">
+        <p class="sp-running-head">IELTS Vocabulary &middot; 1,000 Misspelled Words</p>
+        <p class="sp-eyebrow" id="sp-day-eyebrow">DAILY AUDIO DICTATION &middot; DAY 1 OF 60</p>
+        <h1 class="sp-title" id="sp-day-title">Spelling Practice</h1>
+        <div id="sp-top" class="sp-top-line">Day 1 &middot; 0 of 1000 words done (0%) &middot; Streak: 0 day(s)</div>
+        <progress id="sp-bar" class="sp-progress" max="1000" value="0"></progress>
+        <hr class="sp-rule">
+
+        <div class="sp-stats-grid">
+          <div class="sp-stat"><span class="sp-stat-lbl">Current</span><b id="sp-stat-day">Day 1</b></div>
+          <div class="sp-stat"><span class="sp-stat-lbl">Completed</span><b id="sp-stat-done">0 / 1000</b></div>
+          <div class="sp-stat"><span class="sp-stat-lbl">Streak</span><b id="sp-stat-streak">0d</b></div>
+          <div class="sp-stat"><span class="sp-stat-lbl">Review Due</span><b id="sp-stat-due">0</b></div>
+        </div>
+
+        <section class="sp-card" id="sp-play">
+          <div class="sp-row">
+            <button type="button" class="sp-btn sp-btn-primary" id="sp-say">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span>Play sound</span>
+            </button>
+            <button type="button" class="sp-btn sp-btn-outline" id="sp-slow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+              <span>Slow (0.5x)</span>
+            </button>
+            <button type="button" class="sp-btn sp-btn-ghost" id="sp-back-start">&larr; All 60 Days</button>
+          </div>
+          <div id="sp-hint" class="sp-hint"></div>
+          <input id="sp-box" class="sp-input" aria-label="Type the word you hear" placeholder="type the word you hear..."
+            autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          <div class="sp-row">
+            <button type="button" class="sp-btn sp-btn-crimson" id="sp-check">Check (Enter)</button>
+            <button type="button" class="sp-btn sp-btn-outline" id="sp-show">Show word</button>
+          </div>
+          <div id="sp-word" class="sp-word"></div>
+          <div id="sp-msg" class="sp-msg" aria-live="polite"></div>
+          <div id="sp-tally" class="sp-tally"></div>
+          <div id="sp-left" class="sp-left"></div>
+        </section>
+
+        <details class="sp-details">
+          <summary>Settings</summary>
+          <div class="sp-settings-grid">
+            <label>Times to write each new word <input type="number" id="sp-reps" min="1" max="20"></label>
+            <label>Times to write each review word <input type="number" id="sp-rreps" min="1" max="20"></label>
+            <label>New words per day <input type="number" id="sp-per" min="5" max="50"></label>
+            <label>Voice <select id="sp-voice"></select></label>
+            <label class="sp-full">Speed <input type="range" id="sp-rate" min="0.5" max="1.2" step="0.05"></label>
+            <label class="sp-check-row sp-full"><input type="checkbox" id="sp-hard"> <span>Strict mode: a mistake resets the count for that word to 0</span></label>
+          </div>
+          <div class="sp-row" style="justify-content:flex-start; margin-top:14px;">
+            <button type="button" class="sp-btn sp-btn-primary" id="sp-save-settings">Save Settings</button>
+            <button type="button" class="sp-btn sp-btn-outline" id="sp-reset-settings">Reset to Default (5&times;)</button>
+            <span id="sp-save-status" class="sp-save-status" aria-live="polite"></span>
+          </div>
+        </details>
+
+        <details class="sp-details">
+          <summary>My mistakes and backup</summary>
+          <p id="sp-list" class="sp-mist-list">No mistakes recorded yet.</p>
+          <p class="sp-small-note">Copy the backup text and keep it safe. To restore on another device, paste it below and click Restore.</p>
+          <textarea id="sp-bk" class="sp-textarea" placeholder="Backup JSON will appear here..."></textarea>
+          <div class="sp-row" style="margin-top:10px;">
+            <button type="button" class="sp-btn sp-btn-primary" id="sp-exp">Make backup</button>
+            <button type="button" class="sp-btn sp-btn-outline" id="sp-imp">Restore</button>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Exit Confirmation Popup (Continue or Exit) -->
+    <div id="sp-exit-modal" class="sp-exit-overlay" hidden onclick="if(event.target===this) window.spellingPracticeApp.cancelExit()">
+      <div class="sp-exit-card" role="dialog" aria-modal="true" aria-labelledby="sp-exit-title">
+        <p class="sp-exit-eyebrow">SPELLING PRACTICE</p>
+        <h3 id="sp-exit-title">Leave this practice session?</h3>
+        <p class="sp-exit-desc">Your current word progress is saved automatically. Do you want to continue practising or exit to the 60-day grid?</p>
+        <div class="sp-exit-actions">
+          <button type="button" class="sp-btn sp-btn-primary" id="sp-exit-continue" onclick="window.spellingPracticeApp.cancelExit()">Continue</button>
+          <button type="button" class="sp-btn sp-btn-crimson" id="sp-exit-confirm" onclick="window.spellingPracticeApp.confirmExit()">Exit</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="app-global-footer">
+      <div class="wrap">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
+          &nbsp;Authentic Cambridge Practice</span>
+        <span><a href="mailto:ieltswarriors71@gmail.com">ieltswarriors71@gmail.com</a> &nbsp; <a
+            href="tel:+8801805997295">+880 1805997295</a></span>
+        <span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top"
+            onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">&uarr; Top</a></span>
+      </div>
+    </footer>
   </div>
 
   <div id="grammar-view" class="view-screen">
@@ -3522,9 +3715,9 @@
           <button type="button" class="roadmap-nav-link lw-nav-btn" id="lw-nav-formulas"
             onclick="window.ieltsApp.toggleLinkingWordsRef('formulas')">10 Formulas</button>
           <button type="button" class="roadmap-nav-link lw-nav-btn" id="lw-nav-traps"
-            onclick="window.ieltsApp.toggleLinkingWordsRef('traps')">4 Traps</button>
+            onclick="window.ieltsApp.showLwTrapsView(); return false;">4 Traps</button>
           <button type="button" class="roadmap-nav-link lw-nav-btn" id="lw-nav-sheet"
-            onclick="window.ieltsApp.toggleLinkingWordsRef('sheet')">Cheat Sheet</button>
+            onclick="window.ieltsApp.showLwSheetView(); return false;">Cheat Sheet</button>
           <button type="button" class="roadmap-nav-link lw-nav-btn" id="lw-nav-notes"
             onclick="window.ieltsApp.showWritingNotesView(); return false;">Writing Notes</button>
         </nav>
@@ -3595,6 +3788,108 @@
     </header>
 
     <div id="lw-sheet-host" class="esb-sheet-host band-55"></div>
+
+    <footer class="app-global-footer">
+      <div class="wrap">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
+          &nbsp;Authentic Cambridge Practice</span>
+        <span><a href="mailto:ieltswarriors71@gmail.com">ieltswarriors71@gmail.com</a> &nbsp; <a
+            href="tel:+8801805997295">+880 1805997295</a></span>
+        <span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top"
+            onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">&uarr; Top</a></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Dedicated 4 Traps Page (#lw-traps-view) -->
+  <div id="lw-traps-view" class="view-screen wn-shared-view">
+    <header class="roadmap-global-nav" id="lwt-nav">
+      <div class="wrap roadmap-nav-wrap">
+        <div class="roadmap-nav-left">
+          <button type="button" class="roadmap-nav-back-btn"
+            onclick="window.ieltsApp.backFromWritingNotes(); return false;">
+            <span>&larr; Back to Linking Words</span>
+          </button>
+        </div>
+        <div class="roadmap-nav-center" style="border:none; background:transparent; padding:0;">
+          <span style="font-weight:800; color:#0f172a; font-size:0.95rem;">4 Traps That Cost Marks</span>
+        </div>
+        <div class="roadmap-nav-right" style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="roadmap-nav-back-btn writing-fs-btn"
+            onclick="window.ieltsApp.adjustLwRefFont('lw-traps-body', -1)" title="Smaller text" aria-label="Smaller text">A&minus;</button>
+          <button type="button" class="roadmap-nav-back-btn writing-fs-btn"
+            onclick="window.ieltsApp.adjustLwRefFont('lw-traps-body', 1)" title="Larger text" aria-label="Larger text">A+</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="wn-sheet-stage">
+      <article class="wn-sheet">
+        <p class="running-head">Linking Words Guide</p>
+        <p class="eyebrow">PUNCTUATION &amp; GRAMMAR &middot; 4 COMMON TRAPS</p>
+        <h1>Four traps that cost marks</h1>
+        <hr class="rule">
+        <p class="lw-page-sub">A comma cannot join two full sentences, and one connecting word per idea is enough.</p>
+        <div id="lw-traps-body" class="wn-sheet-body"></div>
+        <div style="display:flex; justify-content:center; margin-top:34px;">
+          <button type="button" class="roadmap-nav-back-btn"
+            onclick="window.ieltsApp.backFromWritingNotes(); return false;" style="padding:10px 26px;">
+            &larr; Return to Linking Words
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <footer class="app-global-footer">
+      <div class="wrap">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
+          &nbsp;Authentic Cambridge Practice</span>
+        <span><a href="mailto:ieltswarriors71@gmail.com">ieltswarriors71@gmail.com</a> &nbsp; <a
+            href="tel:+8801805997295">+880 1805997295</a></span>
+        <span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top"
+            onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">&uarr; Top</a></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Dedicated Cheat Sheet Page (#lw-sheet-view) -->
+  <div id="lw-sheet-view" class="view-screen wn-shared-view">
+    <header class="roadmap-global-nav" id="lws-nav">
+      <div class="wrap roadmap-nav-wrap">
+        <div class="roadmap-nav-left">
+          <button type="button" class="roadmap-nav-back-btn"
+            onclick="window.ieltsApp.backFromWritingNotes(); return false;">
+            <span>&larr; Back to Linking Words</span>
+          </button>
+        </div>
+        <div class="roadmap-nav-center" style="border:none; background:transparent; padding:0;">
+          <span style="font-weight:800; color:#0f172a; font-size:0.95rem;">Linking Words Cheat Sheet</span>
+        </div>
+        <div class="roadmap-nav-right" style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="roadmap-nav-back-btn writing-fs-btn"
+            onclick="window.ieltsApp.adjustLwRefFont('lw-sheet-body', -1)" title="Smaller text" aria-label="Smaller text">A&minus;</button>
+          <button type="button" class="roadmap-nav-back-btn writing-fs-btn"
+            onclick="window.ieltsApp.adjustLwRefFont('lw-sheet-body', 1)" title="Larger text" aria-label="Larger text">A+</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="wn-sheet-stage">
+      <article class="wn-sheet">
+        <p class="running-head">Linking Words Guide</p>
+        <p class="eyebrow">QUICK REFERENCE &middot; BY JOB &amp; PUNCTUATION</p>
+        <h1>Linking Words Cheat Sheet</h1>
+        <hr class="rule">
+        <p class="lw-page-sub">Quick reference showing where each connector goes inside or between sentences.</p>
+        <div id="lw-sheet-body" class="wn-sheet-body" style="overflow-x:auto;"></div>
+        <div style="display:flex; justify-content:center; margin-top:34px;">
+          <button type="button" class="roadmap-nav-back-btn"
+            onclick="window.ieltsApp.backFromWritingNotes(); return false;" style="padding:10px 26px;">
+            &larr; Return to Linking Words
+          </button>
+        </div>
+      </article>
+    </div>
 
     <footer class="app-global-footer">
       <div class="wrap">
@@ -3920,7 +4215,8 @@
   <script src="js/speaking_60_data.js?v=20261217a"></script>
   <script src="js/task1_new_data.js?v=20261221a"></script>
   <script src="js/notes_pack_data.js?v=20261221a"></script>
-  <script src="js/app.js?v=20261222a"></script>
+  <script src="js/spelling_practice.js?v=20261222s"></script>
+  <script src="js/app.js?v=20261222p"></script>
   <script src="js/writing_practice.js?v=2026111809"></script>
 
   <!-- ========================================================================
