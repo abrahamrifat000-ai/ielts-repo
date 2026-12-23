@@ -452,7 +452,7 @@
       readingFrame.src = 'about:blank';
     }
     if (document.fullscreenElement && document.exitFullscreen) {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().catch(() => { });
     }
     closeMobileMenu();
     if (typeof window !== 'undefined' && window.speechSynthesis) {
@@ -811,6 +811,7 @@
       dom.readerHeaderBadge.className = 'reading-badge reading-badge-easy';
       dom.readerHeaderBadge.textContent = `PASSAGE ${pNum} · BAND ${passage.band || '5.5'}`;
     }
+    syncReaderMarkDoneBtn(passage.id);
 
     const STRUCTS = [
       ['Negative Words', 'not, never, no, hardly, rarely, neither'],
@@ -2938,7 +2939,7 @@
           });
         }
       });
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function setupGlobalEventListeners() {
@@ -3202,7 +3203,7 @@
       const s = getWritingDoneSet(key);
       s.add(id);
       localStorage.setItem(key, JSON.stringify([...s]));
-    } catch (e) {}
+    } catch (e) { }
   }
   function toggleWritingDone(key, id) {
     try {
@@ -3745,7 +3746,7 @@
   function saveCompletedSpeakingDays(arr) {
     try {
       localStorage.setItem(SPEAKING_60_DONE_KEY, JSON.stringify(arr));
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function stopSpeakingPracticeTimer() {
@@ -3856,11 +3857,11 @@
       const aid = 'sp60-a-' + dayObj.day + '-' + item.num.replace('.', '-');
       return '<div class="sp60-row">' +
         '<div class="sp60-rowtop">' +
-          '<div class="sp60-left"><p class="sp60-q"><span class="sp60-qn">' + escapeHtml(item.num) + '</span>' + escapeHtml(item.q) + '</p></div>' +
-          '<button class="sp60-btn" type="button" aria-expanded="false" aria-controls="' + aid + '" data-label="answer" onclick="window.ieltsApp.toggleSpeakingAnswer(this)">Show answer</button>' +
+        '<div class="sp60-left"><p class="sp60-q"><span class="sp60-qn">' + escapeHtml(item.num) + '</span>' + escapeHtml(item.q) + '</p></div>' +
+        '<button class="sp60-btn" type="button" aria-expanded="false" aria-controls="' + aid + '" data-label="answer" onclick="window.ieltsApp.toggleSpeakingAnswer(this)">Show answer</button>' +
         '</div>' +
         '<div class="sp60-ans" id="' + aid + '" hidden><p>' + escapeHtml(item.a) + '</p></div>' +
-      '</div>';
+        '</div>';
     }).join('');
 
     const p2 = dayObj.part2 || {};
@@ -3869,87 +3870,87 @@
     const modelHtml = (p2.model || []).map(m => '<p>' + escapeHtml(m) + '</p>').join('');
     const p2Html = '<div class="sp60-row">' +
       '<div class="sp60-rowtop">' +
-        '<div class="sp60-left">' +
-          '<p class="sp60-cp">' + escapeHtml(p2.prompt || '') + '</p>' +
-          '<p class="sp60-ys">You should say:</p>' +
-          '<ul class="sp60-cue-ul">' + bulletsHtml + '</ul>' +
-          '<p class="sp60-note">' + escapeHtml(p2.note || 'One minute to prepare, then speak for one to two minutes.') + '</p>' +
-        '</div>' +
-        '<button class="sp60-btn" type="button" aria-expanded="false" aria-controls="' + p2Id + '" data-label="model answer" onclick="window.ieltsApp.toggleSpeakingAnswer(this)">Show model answer</button>' +
+      '<div class="sp60-left">' +
+      '<p class="sp60-cp">' + escapeHtml(p2.prompt || '') + '</p>' +
+      '<p class="sp60-ys">You should say:</p>' +
+      '<ul class="sp60-cue-ul">' + bulletsHtml + '</ul>' +
+      '<p class="sp60-note">' + escapeHtml(p2.note || 'One minute to prepare, then speak for one to two minutes.') + '</p>' +
+      '</div>' +
+      '<button class="sp60-btn" type="button" aria-expanded="false" aria-controls="' + p2Id + '" data-label="model answer" onclick="window.ieltsApp.toggleSpeakingAnswer(this)">Show model answer</button>' +
       '</div>' +
       '<div class="sp60-ans" id="' + p2Id + '" hidden>' + modelHtml + '</div>' +
-    '</div>';
+      '</div>';
 
     const p3Html = (dayObj.part3 || []).map(item => {
       const aid = 'sp60-a-' + dayObj.day + '-' + item.num.replace('.', '-');
       return '<div class="sp60-row">' +
         '<div class="sp60-rowtop">' +
-          '<div class="sp60-left"><p class="sp60-q"><span class="sp60-qn">' + escapeHtml(item.num) + '</span>' + escapeHtml(item.q) + '</p></div>' +
-          '<button class="sp60-btn" type="button" aria-expanded="false" aria-controls="' + aid + '" data-label="answer" onclick="window.ieltsApp.toggleSpeakingAnswer(this)">Show answer</button>' +
+        '<div class="sp60-left"><p class="sp60-q"><span class="sp60-qn">' + escapeHtml(item.num) + '</span>' + escapeHtml(item.q) + '</p></div>' +
+        '<button class="sp60-btn" type="button" aria-expanded="false" aria-controls="' + aid + '" data-label="answer" onclick="window.ieltsApp.toggleSpeakingAnswer(this)">Show answer</button>' +
         '</div>' +
         '<div class="sp60-ans" id="' + aid + '" hidden><p>' + escapeHtml(item.a) + '</p></div>' +
-      '</div>';
+        '</div>';
     }).join('');
 
     view.innerHTML =
       '<header class="roadmap-global-nav">' +
-        '<div class="wrap roadmap-nav-wrap">' +
-          '<div class="roadmap-nav-left">' +
-            '<button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.showSpeakingRoutineView(); return false;" title="Back to All 60 Days">' +
-              '<span>&larr; All 60 Days</span>' +
-            '</button>' +
-          '</div>' +
-          '<div class="sp60-nav-center-title">Day ' + dayObj.day + ' &bull; ' + escapeHtml(dayObj.topic) + '</div>' +
-          '<div class="roadmap-nav-right sp60-nav-actions">' +
-            '<button type="button" class="sp60-nav-action-btn"' + (hasPrev ? '' : ' disabled') + ' onclick="window.ieltsApp.openSpeakingDay(' + (dayObj.day - 1) + ')">&larr; Prev</button>' +
-            '<button type="button" id="sp60-done-toggle" class="sp60-nav-action-btn' + (isDone ? ' is-done' : '') + '" onclick="window.ieltsApp.toggleSpeakingDayDone(' + dayObj.day + ')">' +
-              (isDone ? '&#10003; Done' : '&#10003; Mark Done') +
-            '</button>' +
-            '<button type="button" class="roadmap-nav-start-btn"' + (hasNext ? '' : ' disabled') + ' onclick="window.ieltsApp.openSpeakingDay(' + (dayObj.day + 1) + ')">Next &rarr;</button>' +
-          '</div>' +
-        '</div>' +
+      '<div class="wrap roadmap-nav-wrap">' +
+      '<div class="roadmap-nav-left">' +
+      '<button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.showSpeakingRoutineView(); return false;" title="Back to All 60 Days">' +
+      '<span>&larr; All 60 Days</span>' +
+      '</button>' +
+      '</div>' +
+      '<div class="sp60-nav-center-title">Day ' + dayObj.day + ' &bull; ' + escapeHtml(dayObj.topic) + '</div>' +
+      '<div class="roadmap-nav-right sp60-nav-actions">' +
+      '<button type="button" class="sp60-nav-action-btn"' + (hasPrev ? '' : ' disabled') + ' onclick="window.ieltsApp.openSpeakingDay(' + (dayObj.day - 1) + ')">&larr; Prev</button>' +
+      '<button type="button" id="sp60-done-toggle" class="sp60-nav-action-btn' + (isDone ? ' is-done' : '') + '" onclick="window.ieltsApp.toggleSpeakingDayDone(' + dayObj.day + ')">' +
+      (isDone ? '&#10003; Done' : '&#10003; Mark Done') +
+      '</button>' +
+      '<button type="button" class="roadmap-nav-start-btn"' + (hasNext ? '' : ' disabled') + ' onclick="window.ieltsApp.openSpeakingDay(' + (dayObj.day + 1) + ')">Next &rarr;</button>' +
+      '</div>' +
+      '</div>' +
       '</header>' +
       '<main class="sp60-reader-body">' +
-        '<article class="sp60-sheet' + (speakingSheetDark ? ' sp60-sheet-dark' : '') + '" id="sp60-sheet-card" style="--sp60-fs:' + speakingSheetFontSize + 'px;">' +
-          '<div class="sp60-sheet-topbrand">IELTS Speaking 60-Day Routine</div>' +
-          '<span class="sp60-kicker">DAY ' + dayObj.day + ' &bull; BAND 9 MODEL</span>' +
-          '<h1>Day ' + dayObj.day + ': ' + escapeHtml(dayObj.topic) + '</h1>' +
-          '<p class="sp60-lead">IELTS Speaking, Band 9 practice. Answer aloud first, then check the model answer.</p>' +
-          '<div class="sp60-red-rule"></div>' +
-          '<div class="sp60-toolbar">' +
-            '<div class="sp60-tb-left">' +
-              '<button type="button" class="sp60-tb-timer-btn" id="sp60-timer-btn" onclick="window.ieltsApp.toggleSpeakingTimer()">Start timer</button>' +
-              '<span class="sp60-tb-clock" id="sp60-timer-clock">0:00</span>' +
-              '<button type="button" class="sp60-tb-btn" onclick="window.ieltsApp.resetSpeakingTimer()">Reset</button>' +
-            '</div>' +
-            '<div class="sp60-tb-right">' +
-              '<button type="button" class="sp60-tb-primary" id="sp60-toggle-all-btn" onclick="window.ieltsApp.toggleAllSpeakingAnswers()">Show all answers</button>' +
-              '<button type="button" class="sp60-tb-btn" onclick="window.ieltsApp.changeSpeakingFontSize(-1)" title="Decrease text size">A&minus;</button>' +
-              '<button type="button" class="sp60-tb-btn" onclick="window.ieltsApp.changeSpeakingFontSize(1)" title="Increase text size">A+</button>' +
-              '<button type="button" class="sp60-tb-btn" onclick="window.ieltsApp.toggleSpeakingSheetTheme()">Dark / Light</button>' +
-            '</div>' +
-          '</div>' +
-          '<h2 class="sp60-part-title"><span class="sp60-part-badge"></span>Part 1: Introduction and interview</h2>' +
-          '<section class="sp60-sec">' + p1Html + '</section>' +
-          '<h2 class="sp60-part-title"><span class="sp60-part-badge"></span>Part 2: Cue card</h2>' +
-          '<section class="sp60-sec">' + p2Html + '</section>' +
-          '<h2 class="sp60-part-title"><span class="sp60-part-badge"></span>Part 3: Discussion</h2>' +
-          '<section class="sp60-sec">' + p3Html + '</section>' +
-          '<div class="sp60-sheet-footer-nav">' +
-            '<button type="button" class="sp60-tb-btn"' + (hasPrev ? '' : ' disabled') + ' onclick="window.ieltsApp.openSpeakingDay(' + (dayObj.day - 1) + ')">&larr; Prev Day</button>' +
-            '<button type="button" id="sp60-done-toggle" class="sp60-done-btn' + (isDone ? ' is-done' : '') + '" onclick="window.ieltsApp.toggleSpeakingDayDone(' + dayObj.day + ')">' +
-              (isDone ? '&#10003; Completed' : 'Mark Day Done') +
-            '</button>' +
-            '<button type="button" class="sp60-tb-btn"' + (hasNext ? '' : ' disabled') + ' onclick="window.ieltsApp.openSpeakingDay(' + (dayObj.day + 1) + ')">Next Day &rarr;</button>' +
-          '</div>' +
-        '</article>' +
+      '<article class="sp60-sheet' + (speakingSheetDark ? ' sp60-sheet-dark' : '') + '" id="sp60-sheet-card" style="--sp60-fs:' + speakingSheetFontSize + 'px;">' +
+      '<div class="sp60-sheet-topbrand">IELTS Speaking 60-Day Routine</div>' +
+      '<span class="sp60-kicker">DAY ' + dayObj.day + ' &bull; BAND 9 MODEL</span>' +
+      '<h1>Day ' + dayObj.day + ': ' + escapeHtml(dayObj.topic) + '</h1>' +
+      '<p class="sp60-lead">IELTS Speaking, Band 9 practice. Answer aloud first, then check the model answer.</p>' +
+      '<div class="sp60-red-rule"></div>' +
+      '<div class="sp60-toolbar">' +
+      '<div class="sp60-tb-left">' +
+      '<button type="button" class="sp60-tb-timer-btn" id="sp60-timer-btn" onclick="window.ieltsApp.toggleSpeakingTimer()">Start timer</button>' +
+      '<span class="sp60-tb-clock" id="sp60-timer-clock">0:00</span>' +
+      '<button type="button" class="sp60-tb-btn" onclick="window.ieltsApp.resetSpeakingTimer()">Reset</button>' +
+      '</div>' +
+      '<div class="sp60-tb-right">' +
+      '<button type="button" class="sp60-tb-primary" id="sp60-toggle-all-btn" onclick="window.ieltsApp.toggleAllSpeakingAnswers()">Show all answers</button>' +
+      '<button type="button" class="sp60-tb-btn" onclick="window.ieltsApp.changeSpeakingFontSize(-1)" title="Decrease text size">A&minus;</button>' +
+      '<button type="button" class="sp60-tb-btn" onclick="window.ieltsApp.changeSpeakingFontSize(1)" title="Increase text size">A+</button>' +
+      '<button type="button" class="sp60-tb-btn" onclick="window.ieltsApp.toggleSpeakingSheetTheme()">Dark / Light</button>' +
+      '</div>' +
+      '</div>' +
+      '<h2 class="sp60-part-title"><span class="sp60-part-badge"></span>Part 1: Introduction and interview</h2>' +
+      '<section class="sp60-sec">' + p1Html + '</section>' +
+      '<h2 class="sp60-part-title"><span class="sp60-part-badge"></span>Part 2: Cue card</h2>' +
+      '<section class="sp60-sec">' + p2Html + '</section>' +
+      '<h2 class="sp60-part-title"><span class="sp60-part-badge"></span>Part 3: Discussion</h2>' +
+      '<section class="sp60-sec">' + p3Html + '</section>' +
+      '<div class="sp60-sheet-footer-nav">' +
+      '<button type="button" class="sp60-tb-btn"' + (hasPrev ? '' : ' disabled') + ' onclick="window.ieltsApp.openSpeakingDay(' + (dayObj.day - 1) + ')">&larr; Prev Day</button>' +
+      '<button type="button" id="sp60-done-toggle" class="sp60-done-btn' + (isDone ? ' is-done' : '') + '" onclick="window.ieltsApp.toggleSpeakingDayDone(' + dayObj.day + ')">' +
+      (isDone ? '&#10003; Completed' : 'Mark Day Done') +
+      '</button>' +
+      '<button type="button" class="sp60-tb-btn"' + (hasNext ? '' : ' disabled') + ' onclick="window.ieltsApp.openSpeakingDay(' + (dayObj.day + 1) + ')">Next Day &rarr;</button>' +
+      '</div>' +
+      '</article>' +
       '</main>' +
       '<footer class="app-global-footer">' +
-        '<div class="wrap">' +
-          '<span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo"> &nbsp;Authentic Cambridge Practice</span>' +
-          '<span><a href="mailto:ieltswarriors71@gmail.com">ieltswarriors71@gmail.com</a> &nbsp; <a href="tel:+8801805997295">+880 1805997295</a></span>' +
-          '<span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top" onclick="window.scrollTo({top:0, behavior:\'smooth\'}); return false;">&uarr; Top</a></span>' +
-        '</div>' +
+      '<div class="wrap">' +
+      '<span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo"> &nbsp;Authentic Cambridge Practice</span>' +
+      '<span><a href="mailto:ieltswarriors71@gmail.com">ieltswarriors71@gmail.com</a> &nbsp; <a href="tel:+8801805997295">+880 1805997295</a></span>' +
+      '<span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top" onclick="window.scrollTo({top:0, behavior:\'smooth\'}); return false;">&uarr; Top</a></span>' +
+      '</div>' +
       '</footer>';
 
     view.classList.add('active-view');
@@ -4095,7 +4096,7 @@
           return;
         }
       }
-    } catch (e) {}
+    } catch (e) { }
     const first = createDefaultBatchObj(1);
     attendanceState.batches = [first];
     attendanceState.activeId = first.id;
@@ -4108,7 +4109,7 @@
         batches: attendanceState.batches,
         activeId: attendanceState.activeId
       }));
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function getActiveAttendanceBatch() {
@@ -4258,7 +4259,7 @@
 
     const batchOptionsHtml = attendanceState.batches.map(b =>
       '<option value="' + escapeHtml(b.id) + '"' + (b.id === batch.id ? ' selected' : '') + '>' +
-        escapeHtml((b.batchNumber || 'Batch') + ' — ' + (b.batchName || 'IELTS')) +
+      escapeHtml((b.batchNumber || 'Batch') + ' — ' + (b.batchName || 'IELTS')) +
       '</option>'
     ).join('');
 
@@ -4278,118 +4279,118 @@
         const val = rowData[c] || '';
         cellsHtml += '<td class="att-day-cell">' +
           '<button type="button" id="att-cell-' + r + '-' + c + '" class="att-cell-btn' + (val ? ' val-' + val : '') + '"' + disabledAttr +
-            ' onclick="window.ieltsApp.cycleAttendanceCell(' + r + ',' + c + ')" title="Day ' + (c + 1 + dayOffset) + '">' +
-            escapeHtml(val) +
+          ' onclick="window.ieltsApp.cycleAttendanceCell(' + r + ',' + c + ')" title="Day ' + (c + 1 + dayOffset) + '">' +
+          escapeHtml(val) +
           '</button>' +
-        '</td>';
+          '</td>';
       }
       rowsHtml += '<tr>' +
         '<td class="col-sl">' + String(r + 1).padStart(2, '0') + '</td>' +
         '<td class="col-name">' +
-          '<input type="text" class="att-name-input" placeholder="Student ' + String(r + 1).padStart(2, '0') + ' Name" value="' + escapeHtml((batch.students && batch.students[r]) || '') + '"' + disabledAttr +
-            ' oninput="window.ieltsApp.updateAttendanceStudentName(' + r + ', this.value)">' +
+        '<input type="text" class="att-name-input" placeholder="Student ' + String(r + 1).padStart(2, '0') + ' Name" value="' + escapeHtml((batch.students && batch.students[r]) || '') + '"' + disabledAttr +
+        ' oninput="window.ieltsApp.updateAttendanceStudentName(' + r + ', this.value)">' +
         '</td>' +
         cellsHtml +
         '<td class="col-total" id="att-row-total-' + r + '">' + rowP + '</td>' +
-      '</tr>';
+        '</tr>';
     }
 
     view.innerHTML =
       '<header class="att-topbar">' +
-        '<div class="att-topbar-inner">' +
-          '<div class="att-tb-group">' +
-            '<button type="button" class="att-btn" onclick="window.ieltsApp.showHomeView()">&larr; Home</button>' +
-            '<button type="button" class="att-btn" onclick="window.ieltsApp.openAdminAccessModal()">Gmail Access</button>' +
-            '<select class="att-batch-select" onchange="window.ieltsApp.selectAttendanceBatch(this.value)" title="Select Saved Batch">' + batchOptionsHtml + '</select>' +
-            '<button type="button" class="att-btn" onclick="window.ieltsApp.openAttendanceConfirmModal(\'create\')">+ New Batch</button>' +
-            '<button type="button" class="att-btn danger-outline" onclick="window.ieltsApp.openAttendanceConfirmModal(\'remove\')">Remove Batch</button>' +
-          '</div>' +
-          '<div class="att-tb-group">' +
-            '<button type="button" class="att-btn' + (page === 1 ? ' active' : '') + '" onclick="window.ieltsApp.switchAttendancePage(1)">Page 1: Month 1 (Days 1&ndash;30)</button>' +
-            '<button type="button" class="att-btn' + (page === 2 ? ' active' : '') + '" onclick="window.ieltsApp.switchAttendancePage(2)">Page 2: Month 2 (Days 31&ndash;60)</button>' +
-          '</div>' +
-        '</div>' +
+      '<div class="att-topbar-inner">' +
+      '<div class="att-tb-group">' +
+      '<button type="button" class="att-btn" onclick="window.ieltsApp.showHomeView()">&larr; Home</button>' +
+      '<button type="button" class="att-btn" onclick="window.ieltsApp.openAdminAccessModal()">Gmail Access</button>' +
+      '<select class="att-batch-select" onchange="window.ieltsApp.selectAttendanceBatch(this.value)" title="Select Saved Batch">' + batchOptionsHtml + '</select>' +
+      '<button type="button" class="att-btn" onclick="window.ieltsApp.openAttendanceConfirmModal(\'create\')">+ New Batch</button>' +
+      '<button type="button" class="att-btn danger-outline" onclick="window.ieltsApp.openAttendanceConfirmModal(\'remove\')">Remove Batch</button>' +
+      '</div>' +
+      '<div class="att-tb-group">' +
+      '<button type="button" class="att-btn' + (page === 1 ? ' active' : '') + '" onclick="window.ieltsApp.switchAttendancePage(1)">Page 1: Month 1 (Days 1&ndash;30)</button>' +
+      '<button type="button" class="att-btn' + (page === 2 ? ' active' : '') + '" onclick="window.ieltsApp.switchAttendancePage(2)">Page 2: Month 2 (Days 31&ndash;60)</button>' +
+      '</div>' +
+      '</div>' +
       '</header>' +
       '<main class="att-page-wrap">' +
-        '<section class="att-sheet">' +
-          '<div class="att-sheet-head">' +
-            '<div class="att-brand-box">' +
-              '<img src="assets/images/ielts-warrior-logo-green.png?v=8" alt="IELTS Warriors" class="att-brand-logo">' +
-              '<div class="att-brand-text">' +
-                '<h1>Student Attendance Register</h1>' +
-                '<p>2-Month Official Batch Record &bull; 30 Students</p>' +
-              '</div>' +
-            '</div>' +
-            '<div class="att-head-badges">' +
-              '<button type="button" class="att-btn crimson" onclick="window.ieltsApp.toggleAttendanceEditMode()">Update</button>' +
-              '<button type="button" class="att-btn save-btn" onclick="window.ieltsApp.saveAttendanceBatch()">Save</button>' +
-              '<button type="button" class="att-btn" onclick="window.print()">Print / PDF</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="att-meta-grid">' +
-            '<div class="att-meta-field">' +
-              '<label for="att-batch-name">Batch Name</label>' +
-              '<input type="text" id="att-batch-name" value="' + escapeHtml(batch.batchName || '') + '"' + disabledAttr + ' oninput="window.ieltsApp.updateAttendanceMeta(\'batchName\', this.value)">' +
-            '</div>' +
-            '<div class="att-meta-field">' +
-              '<label for="att-batch-number">Batch Number</label>' +
-              '<input type="text" id="att-batch-number" value="' + escapeHtml(batch.batchNumber || '') + '"' + disabledAttr + ' oninput="window.ieltsApp.updateAttendanceMeta(\'batchNumber\', this.value)">' +
-            '</div>' +
-            '<div class="att-meta-field">' +
-              '<label for="att-start-date">Starting Date</label>' +
-              '<input type="date" id="att-start-date" value="' + escapeHtml(batch.startDate || '') + '"' + disabledAttr + ' oninput="window.ieltsApp.updateAttendanceMeta(\'startDate\', this.value)">' +
-            '</div>' +
-            '<div class="att-meta-field">' +
-              '<label for="att-end-date">Ending Date</label>' +
-              '<input type="date" id="att-end-date" value="' + escapeHtml(batch.endDate || '') + '"' + disabledAttr + ' oninput="window.ieltsApp.updateAttendanceMeta(\'endDate\', this.value)">' +
-            '</div>' +
-          '</div>' +
-          '<div class="att-legend">' +
-            '<span><strong>Tip:</strong> Click any day box in Editing Mode to mark attendance (or click <strong>Update</strong> to edit saved records).</span>' +
-            '<div class="att-legend-pills">' +
-              '<span class="att-pill"><i class="att-dot p">P</i> Present</span>' +
-              '<span class="att-pill"><i class="att-dot a">A</i> Absent</span>' +
-              '<span class="att-pill"><i class="att-dot l">L</i> Late</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="att-table-wrap">' +
-            '<table class="att-table">' +
-              '<thead><tr><th class="col-sl">SL</th><th class="col-name" style="padding-left:9px;">Student Name</th>' + dayHeadersHtml + '<th class="col-total">Total P</th></tr></thead>' +
-              '<tbody>' + rowsHtml + '</tbody>' +
-            '</table>' +
-          '</div>' +
-          '<div class="att-sheet-foot">' +
-            '<div class="att-summary-box">' +
-              '<div><strong>Total Seats:</strong> 30 Students &nbsp;|&nbsp; <strong>Month ' + page + ' Total Present Marks:</strong> <span id="att-month-total-p">' + totalPresentMonth + '</span></div>' +
-              '<div><strong>Last Saved:</strong> ' + (batch.updatedAt ? escapeHtml(batch.updatedAt) : 'Not saved yet') + '</div>' +
-            '</div>' +
-            '<div class="att-auth-block">' +
-              '<div class="att-sig-wrap">' +
-                '<img src="assets/images/admin-signature.png?v=2" alt="Authorized Signature" class="att-sig-img">' +
-                '<div class="att-sig-line">Authorized Signature</div>' +
-              '</div>' +
-              '<div class="att-seal-wrap">' +
-                '<img src="assets/images/ielts-warriors-seal.png?v=1" alt="IELTS Warriors Official Seal" class="att-seal-img">' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</section>' +
+      '<section class="att-sheet">' +
+      '<div class="att-sheet-head">' +
+      '<div class="att-brand-box">' +
+      '<img src="assets/images/ielts-warrior-logo-green.png?v=8" alt="IELTS Warriors" class="att-brand-logo">' +
+      '<div class="att-brand-text">' +
+      '<h1>Student Attendance Register</h1>' +
+      '<p>2-Month Official Batch Record &bull; 30 Students</p>' +
+      '</div>' +
+      '</div>' +
+      '<div class="att-head-badges">' +
+      '<button type="button" class="att-btn crimson" onclick="window.ieltsApp.toggleAttendanceEditMode()">Update</button>' +
+      '<button type="button" class="att-btn save-btn" onclick="window.ieltsApp.saveAttendanceBatch()">Save</button>' +
+      '<button type="button" class="att-btn" onclick="window.print()">Print / PDF</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="att-meta-grid">' +
+      '<div class="att-meta-field">' +
+      '<label for="att-batch-name">Batch Name</label>' +
+      '<input type="text" id="att-batch-name" value="' + escapeHtml(batch.batchName || '') + '"' + disabledAttr + ' oninput="window.ieltsApp.updateAttendanceMeta(\'batchName\', this.value)">' +
+      '</div>' +
+      '<div class="att-meta-field">' +
+      '<label for="att-batch-number">Batch Number</label>' +
+      '<input type="text" id="att-batch-number" value="' + escapeHtml(batch.batchNumber || '') + '"' + disabledAttr + ' oninput="window.ieltsApp.updateAttendanceMeta(\'batchNumber\', this.value)">' +
+      '</div>' +
+      '<div class="att-meta-field">' +
+      '<label for="att-start-date">Starting Date</label>' +
+      '<input type="date" id="att-start-date" value="' + escapeHtml(batch.startDate || '') + '"' + disabledAttr + ' oninput="window.ieltsApp.updateAttendanceMeta(\'startDate\', this.value)">' +
+      '</div>' +
+      '<div class="att-meta-field">' +
+      '<label for="att-end-date">Ending Date</label>' +
+      '<input type="date" id="att-end-date" value="' + escapeHtml(batch.endDate || '') + '"' + disabledAttr + ' oninput="window.ieltsApp.updateAttendanceMeta(\'endDate\', this.value)">' +
+      '</div>' +
+      '</div>' +
+      '<div class="att-legend">' +
+      '<span><strong>Tip:</strong> Click any day box in Editing Mode to mark attendance (or click <strong>Update</strong> to edit saved records).</span>' +
+      '<div class="att-legend-pills">' +
+      '<span class="att-pill"><i class="att-dot p">P</i> Present</span>' +
+      '<span class="att-pill"><i class="att-dot a">A</i> Absent</span>' +
+      '<span class="att-pill"><i class="att-dot l">L</i> Late</span>' +
+      '</div>' +
+      '</div>' +
+      '<div class="att-table-wrap">' +
+      '<table class="att-table">' +
+      '<thead><tr><th class="col-sl">SL</th><th class="col-name" style="padding-left:9px;">Student Name</th>' + dayHeadersHtml + '<th class="col-total">Total P</th></tr></thead>' +
+      '<tbody>' + rowsHtml + '</tbody>' +
+      '</table>' +
+      '</div>' +
+      '<div class="att-sheet-foot">' +
+      '<div class="att-summary-box">' +
+      '<div><strong>Total Seats:</strong> 30 Students &nbsp;|&nbsp; <strong>Month ' + page + ' Total Present Marks:</strong> <span id="att-month-total-p">' + totalPresentMonth + '</span></div>' +
+      '<div><strong>Last Saved:</strong> ' + (batch.updatedAt ? escapeHtml(batch.updatedAt) : 'Not saved yet') + '</div>' +
+      '</div>' +
+      '<div class="att-auth-block">' +
+      '<div class="att-sig-wrap">' +
+      '<img src="assets/images/admin-signature.png?v=2" alt="Authorized Signature" class="att-sig-img">' +
+      '<div class="att-sig-line">Authorized Signature</div>' +
+      '</div>' +
+      '<div class="att-seal-wrap">' +
+      '<img src="assets/images/ielts-warriors-seal.png?v=1" alt="IELTS Warriors Official Seal" class="att-seal-img">' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
+      '</section>' +
       '</main>' +
       (attendanceState.modalAction ? (
         '<div class="att-modal-overlay" onclick="if(event.target===this) window.ieltsApp.closeAttendanceConfirmModal()">' +
-          '<div class="att-modal-card' + (attendanceState.modalAction === 'remove' ? ' is-danger' : '') + '">' +
-            '<span class="att-modal-kicker">' + (attendanceState.modalAction === 'remove' ? 'Confirm Removal' : 'New Attendance Register') + '</span>' +
-            '<h3>' + (attendanceState.modalAction === 'remove' ? 'Remove Batch Form?' : 'Create New Batch Form?') + '</h3>' +
-            '<p>' + (attendanceState.modalAction === 'remove'
-              ? 'Are you sure you want to remove <strong>' + escapeHtml((batch.batchNumber || 'Batch') + ' — ' + (batch.batchName || 'IELTS')) + '</strong>? This action cannot be undone.'
-              : 'Do you want to create a new 2-month (30 students) attendance form?') + '</p>' +
-            '<div class="att-modal-actions">' +
-              '<button type="button" class="att-modal-btn exit" onclick="window.ieltsApp.closeAttendanceConfirmModal()">Exit</button>' +
-              '<button type="button" class="att-modal-btn ' + (attendanceState.modalAction === 'remove' ? 'remove' : 'create') + '" onclick="window.ieltsApp.confirmAttendanceModalAction()">' +
-                (attendanceState.modalAction === 'remove' ? 'Remove' : 'Create') +
-              '</button>' +
-            '</div>' +
-          '</div>' +
+        '<div class="att-modal-card' + (attendanceState.modalAction === 'remove' ? ' is-danger' : '') + '">' +
+        '<span class="att-modal-kicker">' + (attendanceState.modalAction === 'remove' ? 'Confirm Removal' : 'New Attendance Register') + '</span>' +
+        '<h3>' + (attendanceState.modalAction === 'remove' ? 'Remove Batch Form?' : 'Create New Batch Form?') + '</h3>' +
+        '<p>' + (attendanceState.modalAction === 'remove'
+          ? 'Are you sure you want to remove <strong>' + escapeHtml((batch.batchNumber || 'Batch') + ' — ' + (batch.batchName || 'IELTS')) + '</strong>? This action cannot be undone.'
+          : 'Do you want to create a new 2-month (30 students) attendance form?') + '</p>' +
+        '<div class="att-modal-actions">' +
+        '<button type="button" class="att-modal-btn exit" onclick="window.ieltsApp.closeAttendanceConfirmModal()">Exit</button>' +
+        '<button type="button" class="att-modal-btn ' + (attendanceState.modalAction === 'remove' ? 'remove' : 'create') + '" onclick="window.ieltsApp.confirmAttendanceModalAction()">' +
+        (attendanceState.modalAction === 'remove' ? 'Remove' : 'Create') +
+        '</button>' +
+        '</div>' +
+        '</div>' +
         '</div>'
       ) : '');
   }
@@ -4515,7 +4516,7 @@
 
   function goBackOneStep(fallbackHomeCardId) {
     if (document.fullscreenElement && document.exitFullscreen) {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().catch(() => { });
     }
     stopTimer();
     const currentActive = document.querySelector('.view-screen.active-view');
@@ -4568,6 +4569,12 @@
     if (iframe) {
       iframe.src = 'about:blank';
     }
+    const frameView = document.getElementById('reading-test-frame-view');
+    if (frameView) {
+      const hdr = frameView.querySelector('.reading-frame-header');
+      if (hdr) hdr.style.removeProperty('display');
+      frameView.classList.remove('no-outer-nav');
+    }
     hideAllViews();
     if (origin === 'ielts-real-reading-list-view' && document.getElementById('ielts-real-reading-list-view')) {
       document.getElementById('ielts-real-reading-list-view').classList.add('active-view');
@@ -4578,6 +4585,21 @@
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+
+  // Listen for iframe mode changes from reading/moktadir so only 1 navbar shows inside a test
+  window.addEventListener('message', function (ev) {
+    if (!ev || !ev.data || ev.data.type !== 'moktadir-frame-mode') return;
+    const frameView = document.getElementById('reading-test-frame-view');
+    if (!frameView) return;
+    const hdr = frameView.querySelector('.reading-frame-header');
+    if (ev.data.inExam) {
+      if (hdr) hdr.style.display = 'none';
+      frameView.classList.add('no-outer-nav');
+    } else {
+      if (hdr) hdr.style.removeProperty('display');
+      frameView.classList.remove('no-outer-nav');
+    }
+  });
 
   function openMoktadirReading(originView) {
     stopTimer();
@@ -5010,11 +5032,47 @@
     showReaderView(passageId);
   }
 
+  function syncReaderMarkDoneBtn(passageId) {
+    const btn = document.getElementById('reader-mark-done-btn');
+    if (!btn) return;
+    const isDone = passageId && localStorage.getItem('ielts_reading_complete_' + passageId) === '1';
+    if (isDone) {
+      btn.textContent = '✓ Marked as Done';
+      btn.style.background = '#0e332d';
+      btn.style.borderColor = '#0e332d';
+      btn.style.color = '#ffffff';
+      btn.setAttribute('aria-pressed', 'true');
+    } else {
+      btn.textContent = 'Mark as Done';
+      btn.style.background = '#ffffff';
+      btn.style.borderColor = '#0e332d';
+      btn.style.color = '#0e332d';
+      btn.setAttribute('aria-pressed', 'false');
+    }
+  }
+
+  function toggleCurrentPassageDone() {
+    const passage = state.currentReadingPassage;
+    if (!passage || !passage.id) return;
+    const key = 'ielts_reading_complete_' + passage.id;
+    const isDone = localStorage.getItem(key) === '1';
+    if (isDone) {
+      localStorage.removeItem(key);
+      if (typeof showReaderToast === 'function') showReaderToast('Marked as not done');
+    } else {
+      localStorage.setItem(key, '1');
+      if (typeof showReaderToast === 'function') showReaderToast('✓ Passage marked as done!');
+    }
+    syncReaderMarkDoneBtn(passage.id);
+    renderReadingSkillsCards(state.currentDifficultyFilter || 'all');
+  }
+
   function markPassageComplete(passageId) {
     const key = 'ielts_reading_complete_' + passageId;
     localStorage.setItem(key, '1');
+    syncReaderMarkDoneBtn(passageId);
     renderReadingSkillsCards(state.currentDifficultyFilter || 'all');
-    showReaderToast('✓ Passage marked as complete!');
+    if (typeof showReaderToast === 'function') showReaderToast('✓ Passage marked as complete!');
   }
 
   // ========================================================================
@@ -7270,7 +7328,7 @@
       setAccessGateState('granted');
       renderNavAuthState();
       // Best-effort last login timestamp update (if column/policy exists)
-      sp.from('user_access').update({ last_login_at: new Date().toISOString() }).ilike('email', email).then(function () {}, function () {});
+      sp.from('user_access').update({ last_login_at: new Date().toISOString() }).ilike('email', email).then(function () { }, function () { });
       return true;
     } catch (err) {
       console.warn('Access verification error:', err.message);
@@ -7331,13 +7389,13 @@
     };
     overlay.innerHTML =
       '<div class="att-modal-card' + (opts.isDanger ? ' is-danger' : '') + '">' +
-        '<span class="att-modal-kicker">' + escapeHtml(opts.kicker || 'Confirm Action') + '</span>' +
-        '<h3>' + escapeHtml(opts.title || 'Are you sure?') + '</h3>' +
-        '<p>' + (opts.htmlMessage || '') + '</p>' +
-        '<div class="att-modal-actions">' +
-          '<button type="button" class="att-modal-btn exit" id="adm-cfm-exit">Exit</button>' +
-          '<button type="button" class="att-modal-btn ' + (opts.isDanger ? 'remove' : 'create') + '" id="adm-cfm-ok">' + escapeHtml(opts.confirmLabel || 'Confirm') + '</button>' +
-        '</div>' +
+      '<span class="att-modal-kicker">' + escapeHtml(opts.kicker || 'Confirm Action') + '</span>' +
+      '<h3>' + escapeHtml(opts.title || 'Are you sure?') + '</h3>' +
+      '<p>' + (opts.htmlMessage || '') + '</p>' +
+      '<div class="att-modal-actions">' +
+      '<button type="button" class="att-modal-btn exit" id="adm-cfm-exit">Exit</button>' +
+      '<button type="button" class="att-modal-btn ' + (opts.isDanger ? 'remove' : 'create') + '" id="adm-cfm-ok">' + escapeHtml(opts.confirmLabel || 'Confirm') + '</button>' +
+      '</div>' +
       '</div>';
     document.body.appendChild(overlay);
     const exitBtn = document.getElementById('adm-cfm-exit');
@@ -7444,16 +7502,16 @@
         const safeNote = row.note ? ' &middot; ' + escapeHtml(row.note) : '';
         return '<div class="adm-item">' +
           '<div>' +
-            '<div class="adm-item-email">' + safeEmail + '</div>' +
-            '<div class="adm-item-meta">' + statusText + ' &middot; Until ' + expDate + lastLoginStr + safeNote + '</div>' +
+          '<div class="adm-item-email">' + safeEmail + '</div>' +
+          '<div class="adm-item-meta">' + statusText + ' &middot; Until ' + expDate + lastLoginStr + safeNote + '</div>' +
           '</div>' +
           '<div class="adm-item-actions">' +
-            '<button type="button" class="adm-mini-btn" onclick="window.ieltsApp.extendUserAccessRow(\'' + safeEmail + '\', 7)">+7d</button>' +
-            '<button type="button" class="adm-mini-btn" onclick="window.ieltsApp.extendUserAccessRow(\'' + safeEmail + '\', 30)">+30d</button>' +
-            '<button type="button" class="adm-mini-btn" onclick="window.ieltsApp.toggleUserAccessRow(\'' + safeEmail + '\', ' + (row.is_active === false ? 'true' : 'false') + ')">' + (row.is_active === false ? 'Activate' : 'Pause') + '</button>' +
-            '<button type="button" class="adm-mini-btn danger" onclick="window.ieltsApp.deleteUserAccessRow(\'' + safeEmail + '\')">Remove</button>' +
+          '<button type="button" class="adm-mini-btn" onclick="window.ieltsApp.extendUserAccessRow(\'' + safeEmail + '\', 7)">+7d</button>' +
+          '<button type="button" class="adm-mini-btn" onclick="window.ieltsApp.extendUserAccessRow(\'' + safeEmail + '\', 30)">+30d</button>' +
+          '<button type="button" class="adm-mini-btn" onclick="window.ieltsApp.toggleUserAccessRow(\'' + safeEmail + '\', ' + (row.is_active === false ? 'true' : 'false') + ')">' + (row.is_active === false ? 'Activate' : 'Pause') + '</button>' +
+          '<button type="button" class="adm-mini-btn danger" onclick="window.ieltsApp.deleteUserAccessRow(\'' + safeEmail + '\')">Remove</button>' +
           '</div>' +
-        '</div>';
+          '</div>';
       }).join('');
     } catch (err) {
       listEl.innerHTML = '<p class="adm-empty" style="color:#be123c;">Error loading list: ' + escapeHtml(err.message) + '</p>';
@@ -7571,7 +7629,11 @@
             email: currentUser.email,
             user_metadata: currentUser.user_metadata
           }));
-          closeAuthModal();
+          // Only close the auth modal if it is actually open — NEVER kick user back to home on tab switch / minimize / TOKEN_REFRESHED
+          const authModalEl = document.getElementById('auth-modal');
+          if (authModalEl && authModalEl.classList.contains('active')) {
+            closeAuthModal(false);
+          }
         } else if (event === 'SIGNED_OUT') {
           currentUser = null;
           currentAccessInfo = null;
@@ -7636,7 +7698,7 @@
     document.body.style.overflow = 'hidden';
   }
 
-  function closeAuthModal() {
+  function closeAuthModal(goHome = false) {
     const modal = document.getElementById('auth-modal');
     if (modal) {
       modal.classList.remove('active');
@@ -7644,8 +7706,10 @@
       document.body.style.overflow = '';
       clearAuthStatus();
     }
-    showHomeView();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (goHome) {
+      showHomeView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   function switchAuthTab(mode) {
@@ -7996,7 +8060,7 @@
   function saveCompletedEsbEssays(arr) {
     try {
       localStorage.setItem('ielts_esb_completed_v1', JSON.stringify(arr));
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function escEsb(s) {
@@ -8204,42 +8268,42 @@
 
       host.innerHTML =
         '<main class="sheet">' +
-          '<p class="running-head">IELTS Essay Skill Builder</p>' +
-          '<header>' +
-            '<p class="eyebrow">Essay ' + e.num + ' &nbsp;&middot;&nbsp; Band ' + escEsb(e.band) + ' &nbsp;&middot;&nbsp; ' + escEsb(e.type) + '</p>' +
-            '<h1>' + escEsb(e.title) + '</h1>' +
-            '<p class="words">' + e.words + ' words</p>' +
-            '<hr class="rule">' +
-          '</header>' +
-          '<div class="esb-toolbar">' +
-            '<button type="button" id="esb-tStart">Start timer</button>' +
-            '<span class="esb-timer" id="esb-clock">0:00</span>' +
-            '<button type="button" id="esb-tReset">Reset</button>' +
-            '<span class="esb-spacer"></span>' +
-            '<button type="button" id="esb-sig" class="on">Hide signal words</button>' +
-            '<button type="button" id="esb-fsDown" title="Smaller text">A&minus;</button>' +
-            '<button type="button" id="esb-fsUp" title="Bigger text">A+</button>' +
-            '<button type="button" id="esb-theme">Dark / Light</button>' +
-          '</div>' +
-          '<section class="question">' +
-            '<p class="label">Question</p>' +
-            '<p>' + escEsb(e.question) + '</p>' +
-          '</section>' +
-          '<section class="essay">' +
-            '<p class="part-label">Introduction</p><p class="text">' + escEsb(e.intro) + '</p>' +
-            '<p class="part-label">Body paragraph 1</p><p class="text">' + escEsb(e.body1) + '</p>' +
-            '<p class="part-label">Body paragraph 2</p><p class="text">' + escEsb(e.body2) + '</p>' +
-            '<p class="part-label">Conclusion</p><p class="text">' + escEsb(e.conclusion) + '</p>' +
-          '</section>' +
-          '<section>' +
-            '<h2>Sentence Growth: how one idea becomes a full sentence</h2>' +
-            '<p class="hint">Each line keeps the line above and adds the coloured, underlined words.</p>' +
-            laddersHtml +
-          '</section>' +
-          '<section><h2>Grammar Focus</h2><table class="tbl grammar"><thead><tr><th>Point</th><th>From the essay</th><th>Tip</th></tr></thead><tbody>' + grammarHtml + '</tbody></table></section>' +
-          '<section><h2>Common Mistakes</h2><table class="tbl mistakes"><thead><tr><th>Wrong</th><th>Correct</th><th>Why</th></tr></thead><tbody>' + mistakesHtml + '</tbody></table></section>' +
-          '<section><h2>Spelling Watch</h2><table class="tbl spelling"><thead><tr><th>Word</th><th>Memory trick</th></tr></thead><tbody>' + spellingHtml + '</tbody></table></section>' +
-          '<section><h2>Reusable Phrases</h2><ul class="phrases">' + phrasesHtml + '</ul></section>' +
+        '<p class="running-head">IELTS Essay Skill Builder</p>' +
+        '<header>' +
+        '<p class="eyebrow">Essay ' + e.num + ' &nbsp;&middot;&nbsp; Band ' + escEsb(e.band) + ' &nbsp;&middot;&nbsp; ' + escEsb(e.type) + '</p>' +
+        '<h1>' + escEsb(e.title) + '</h1>' +
+        '<p class="words">' + e.words + ' words</p>' +
+        '<hr class="rule">' +
+        '</header>' +
+        '<div class="esb-toolbar">' +
+        '<button type="button" id="esb-tStart">Start timer</button>' +
+        '<span class="esb-timer" id="esb-clock">0:00</span>' +
+        '<button type="button" id="esb-tReset">Reset</button>' +
+        '<span class="esb-spacer"></span>' +
+        '<button type="button" id="esb-sig" class="on">Hide signal words</button>' +
+        '<button type="button" id="esb-fsDown" title="Smaller text">A&minus;</button>' +
+        '<button type="button" id="esb-fsUp" title="Bigger text">A+</button>' +
+        '<button type="button" id="esb-theme">Dark / Light</button>' +
+        '</div>' +
+        '<section class="question">' +
+        '<p class="label">Question</p>' +
+        '<p>' + escEsb(e.question) + '</p>' +
+        '</section>' +
+        '<section class="essay">' +
+        '<p class="part-label">Introduction</p><p class="text">' + escEsb(e.intro) + '</p>' +
+        '<p class="part-label">Body paragraph 1</p><p class="text">' + escEsb(e.body1) + '</p>' +
+        '<p class="part-label">Body paragraph 2</p><p class="text">' + escEsb(e.body2) + '</p>' +
+        '<p class="part-label">Conclusion</p><p class="text">' + escEsb(e.conclusion) + '</p>' +
+        '</section>' +
+        '<section>' +
+        '<h2>Sentence Growth: how one idea becomes a full sentence</h2>' +
+        '<p class="hint">Each line keeps the line above and adds the coloured, underlined words.</p>' +
+        laddersHtml +
+        '</section>' +
+        '<section><h2>Grammar Focus</h2><table class="tbl grammar"><thead><tr><th>Point</th><th>From the essay</th><th>Tip</th></tr></thead><tbody>' + grammarHtml + '</tbody></table></section>' +
+        '<section><h2>Common Mistakes</h2><table class="tbl mistakes"><thead><tr><th>Wrong</th><th>Correct</th><th>Why</th></tr></thead><tbody>' + mistakesHtml + '</tbody></table></section>' +
+        '<section><h2>Spelling Watch</h2><table class="tbl spelling"><thead><tr><th>Word</th><th>Memory trick</th></tr></thead><tbody>' + spellingHtml + '</tbody></table></section>' +
+        '<section><h2>Reusable Phrases</h2><ul class="phrases">' + phrasesHtml + '</ul></section>' +
         '</main>';
     }
     // Reset/init toolbar state on essay open
@@ -8351,7 +8415,7 @@
   function saveCompletedLwChapters(arr) {
     try {
       localStorage.setItem('ielts_lw_completed_v1', JSON.stringify(arr));
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function showLinkingWordsView() {
@@ -8368,7 +8432,7 @@
     try { return JSON.parse(localStorage.getItem('ielts_sf_completed_v1') || '[]'); } catch (e) { return []; }
   }
   function saveCompletedSfFormulas(arr) {
-    try { localStorage.setItem('ielts_sf_completed_v1', JSON.stringify(arr)); } catch (e) {}
+    try { localStorage.setItem('ielts_sf_completed_v1', JSON.stringify(arr)); } catch (e) { }
   }
 
   function renderSentenceFormulasGrid() {
@@ -8673,8 +8737,8 @@
       return '<li>' +
         '<div class="pieces sf-pieces">' + chips + '</div>' +
         '<div class="sf-input-row">' +
-          '<input type="text" class="sf-answer-input" placeholder="Click pieces or write the full sentence here...">' +
-          '<button type="button" class="sf-clear-btn">Clear</button>' +
+        '<input type="text" class="sf-answer-input" placeholder="Click pieces or write the full sentence here...">' +
+        '<button type="button" class="sf-clear-btn">Clear</button>' +
         '</div>' +
         '</li>';
     }).join('');
@@ -8684,60 +8748,60 @@
 
     host.innerHTML =
       '<main class="sheet sf-book" style="font-size:' + lwFontSize + 'px;">' +
-        '<div class="esb-toolbar">' +
-          '<button type="button" id="lw-tStart">Start timer</button>' +
-          '<span class="esb-timer" id="lw-clock">' + fmtLwTime(lwTimerSec) + '</span>' +
-          '<button type="button" id="lw-tReset">Reset</button>' +
-          '<span class="esb-spacer"></span>' +
-          '<button type="button" id="lw-fsDown" title="Smaller text">A&minus;</button>' +
-          '<button type="button" id="lw-fsUp" title="Bigger text">A+</button>' +
-          '<button type="button" id="lw-theme">Dark / Light</button>' +
-        '</div>' +
-        '<h1 class="sf-book-title">10 Sentence Formulas</h1>' +
-        '<p class="sf-book-sub">for IELTS Writing Band 7.5 to 8</p>' +
-        '<p class="sf-book-tag">Long, correct sentences. Structure, meaning, examples and practice.</p>' +
-        '<details class="sf-how-book"><summary>How to use this book</summary><ol>' +
-          '<li>Read the formula and the meaning. The explanation uses simple English (A1-A2).</li>' +
-          '<li>Read the 10 examples. The <span class="r">red words</span> are the formula. Copy the shape, not the topic.</li>' +
-          '<li>Do the practice. Put the pieces in the right order and write the full sentence on the line.</li>' +
-          '<li>Check your answers in the <a href="#sf-answer-key">Answer key</a> at the bottom.</li>' +
-          '<li>In your essay, use one or two formulas in each paragraph. Do not use all of them in one paragraph.</li>' +
-        '</ol></details>' +
-        '<section class="sf-formula-sec">' +
-          '<h2>Formula ' + f.num + ': ' + escEsb(f.title) + '</h2>' +
-          '<h3>Structure</h3>' +
-          '<div class="sf-box">' + structHtml + '</div>' +
-          '<h3>What does it mean? (A1-A2)</h3>' +
-          '<p>' + escEsb(f.meaning) + '</p>' +
-          '<h3>How to use it</h3>' +
-          '<ol>' + howHtml + '</ol>' +
-          '<h3>10 examples</h3>' +
-          '<ol class="sf-ex-list">' + exHtml + '</ol>' +
-          '<h3>Practice ' + f.num + ': put the pieces in order</h3>' +
-          '<p class="sf-hint">Use the formula. Join the pieces to make one long sentence. Start with a capital letter and end with a full stop.</p>' +
-          '<ol class="sf-prac-list">' + pracHtml + '</ol>' +
-        '</section>' +
-        '<section class="sf-key" id="sf-answer-key">' +
-          '<h2>Answer key</h2>' +
-          '<h3>Practice ' + f.num + '</h3>' +
-          '<ol>' + keyHtml + '</ol>' +
-        '</section>' +
+      '<div class="esb-toolbar">' +
+      '<button type="button" id="lw-tStart">Start timer</button>' +
+      '<span class="esb-timer" id="lw-clock">' + fmtLwTime(lwTimerSec) + '</span>' +
+      '<button type="button" id="lw-tReset">Reset</button>' +
+      '<span class="esb-spacer"></span>' +
+      '<button type="button" id="lw-fsDown" title="Smaller text">A&minus;</button>' +
+      '<button type="button" id="lw-fsUp" title="Bigger text">A+</button>' +
+      '<button type="button" id="lw-theme">Dark / Light</button>' +
+      '</div>' +
+      '<h1 class="sf-book-title">10 Sentence Formulas</h1>' +
+      '<p class="sf-book-sub">for IELTS Writing Band 7.5 to 8</p>' +
+      '<p class="sf-book-tag">Long, correct sentences. Structure, meaning, examples and practice.</p>' +
+      '<details class="sf-how-book"><summary>How to use this book</summary><ol>' +
+      '<li>Read the formula and the meaning. The explanation uses simple English (A1-A2).</li>' +
+      '<li>Read the 10 examples. The <span class="r">red words</span> are the formula. Copy the shape, not the topic.</li>' +
+      '<li>Do the practice. Put the pieces in the right order and write the full sentence on the line.</li>' +
+      '<li>Check your answers in the <a href="#sf-answer-key">Answer key</a> at the bottom.</li>' +
+      '<li>In your essay, use one or two formulas in each paragraph. Do not use all of them in one paragraph.</li>' +
+      '</ol></details>' +
+      '<section class="sf-formula-sec">' +
+      '<h2>Formula ' + f.num + ': ' + escEsb(f.title) + '</h2>' +
+      '<h3>Structure</h3>' +
+      '<div class="sf-box">' + structHtml + '</div>' +
+      '<h3>What does it mean? (A1-A2)</h3>' +
+      '<p>' + escEsb(f.meaning) + '</p>' +
+      '<h3>How to use it</h3>' +
+      '<ol>' + howHtml + '</ol>' +
+      '<h3>10 examples</h3>' +
+      '<ol class="sf-ex-list">' + exHtml + '</ol>' +
+      '<h3>Practice ' + f.num + ': put the pieces in order</h3>' +
+      '<p class="sf-hint">Use the formula. Join the pieces to make one long sentence. Start with a capital letter and end with a full stop.</p>' +
+      '<ol class="sf-prac-list">' + pracHtml + '</ol>' +
+      '</section>' +
+      '<section class="sf-key" id="sf-answer-key">' +
+      '<h2>Answer key</h2>' +
+      '<h3>Practice ' + f.num + '</h3>' +
+      '<ol>' + keyHtml + '</ol>' +
+      '</section>' +
       '</main>' +
       (attendanceState.modalAction ? (
         '<div class="att-modal-overlay" onclick="if(event.target===this) window.ieltsApp.closeAttendanceConfirmModal()">' +
-          '<div class="att-modal-card' + (attendanceState.modalAction === 'remove' ? ' is-danger' : '') + '">' +
-            '<span class="att-modal-kicker">' + (attendanceState.modalAction === 'remove' ? 'Confirm Removal' : 'New Attendance Register') + '</span>' +
-            '<h3>' + (attendanceState.modalAction === 'remove' ? 'Remove Batch Form?' : 'Create New Batch Form?') + '</h3>' +
-            '<p>' + (attendanceState.modalAction === 'remove'
-              ? 'Are you sure you want to remove <strong>' + escapeHtml((batch.batchNumber || 'Batch') + ' — ' + (batch.batchName || 'IELTS')) + '</strong>? This action cannot be undone.'
-              : 'Do you want to create a new 2-month (30 students) attendance form?') + '</p>' +
-            '<div class="att-modal-actions">' +
-              '<button type="button" class="att-modal-btn exit" onclick="window.ieltsApp.closeAttendanceConfirmModal()">Exit</button>' +
-              '<button type="button" class="att-modal-btn ' + (attendanceState.modalAction === 'remove' ? 'remove' : 'create') + '" onclick="window.ieltsApp.confirmAttendanceModalAction()">' +
-                (attendanceState.modalAction === 'remove' ? 'Remove' : 'Create') +
-              '</button>' +
-            '</div>' +
-          '</div>' +
+        '<div class="att-modal-card' + (attendanceState.modalAction === 'remove' ? ' is-danger' : '') + '">' +
+        '<span class="att-modal-kicker">' + (attendanceState.modalAction === 'remove' ? 'Confirm Removal' : 'New Attendance Register') + '</span>' +
+        '<h3>' + (attendanceState.modalAction === 'remove' ? 'Remove Batch Form?' : 'Create New Batch Form?') + '</h3>' +
+        '<p>' + (attendanceState.modalAction === 'remove'
+          ? 'Are you sure you want to remove <strong>' + escapeHtml((batch.batchNumber || 'Batch') + ' — ' + (batch.batchName || 'IELTS')) + '</strong>? This action cannot be undone.'
+          : 'Do you want to create a new 2-month (30 students) attendance form?') + '</p>' +
+        '<div class="att-modal-actions">' +
+        '<button type="button" class="att-modal-btn exit" onclick="window.ieltsApp.closeAttendanceConfirmModal()">Exit</button>' +
+        '<button type="button" class="att-modal-btn ' + (attendanceState.modalAction === 'remove' ? 'remove' : 'create') + '" onclick="window.ieltsApp.confirmAttendanceModalAction()">' +
+        (attendanceState.modalAction === 'remove' ? 'Remove' : 'Create') +
+        '</button>' +
+        '</div>' +
+        '</div>' +
         '</div>'
       ) : '');
 
@@ -8864,25 +8928,25 @@
 
     host.innerHTML =
       '<main class="sheet" style="font-size:' + lwFontSize + 'px;">' +
-        '<header style="border-bottom:2px solid #0e332d; padding-bottom:16px; margin-bottom:20px;">' +
-          '<p style="margin:0 0 6px; font-size:0.8rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:#8c1c2b;">Chapter ' + c.num + ' of 10</p>' +
-          '<h1 style="margin:0 0 6px; font-size:2rem; font-weight:800; color:#0e332d;">' + escEsb(c.title) + '</h1>' +
-          '<p style="margin:0; color:#475569;">' + escEsb(c.job) + '</p>' +
-        '</header>' +
-        '<div class="esb-toolbar">' +
-          '<button type="button" id="lw-tStart">Start timer</button>' +
-          '<span class="esb-timer" id="lw-clock">' + fmtLwTime(lwTimerSec) + '</span>' +
-          '<button type="button" id="lw-tReset">Reset</button>' +
-          '<span class="esb-spacer"></span>' +
-          '<button type="button" id="lw-fsDown" title="Smaller text">A&minus;</button>' +
-          '<button type="button" id="lw-fsUp" title="Bigger text">A+</button>' +
-          '<button type="button" id="lw-theme">Dark / Light</button>' +
-        '</div>' +
-        '<section><h2>Rules</h2><ul class="lw-rules">' + rulesHtml + '</ul></section>' +
-        '<section><h2>Linkers with examples</h2>' + examplesHtml + '</section>' +
-        '<section><h2>Common mistake</h2><div class="lw-mist"><div class="bad"><s>' + escEsb(c.mistake.bad) + '</s></div><div class="good">' + escEsb(c.mistake.good) + '</div></div></section>' +
-        '<section><h2>Check yourself</h2>' + quizHtml + '</section>' +
-        '<section style="margin-top:28px;"><h2>Practice bank &mdash; Expand the sentence</h2>' + expandHtml + '<h3 style="margin-top:20px;">Practice problems</h3><ol class="lw-bank-list">' + problemsHtml + '</ol></section>' +
+      '<header style="border-bottom:2px solid #0e332d; padding-bottom:16px; margin-bottom:20px;">' +
+      '<p style="margin:0 0 6px; font-size:0.8rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:#8c1c2b;">Chapter ' + c.num + ' of 10</p>' +
+      '<h1 style="margin:0 0 6px; font-size:2rem; font-weight:800; color:#0e332d;">' + escEsb(c.title) + '</h1>' +
+      '<p style="margin:0; color:#475569;">' + escEsb(c.job) + '</p>' +
+      '</header>' +
+      '<div class="esb-toolbar">' +
+      '<button type="button" id="lw-tStart">Start timer</button>' +
+      '<span class="esb-timer" id="lw-clock">' + fmtLwTime(lwTimerSec) + '</span>' +
+      '<button type="button" id="lw-tReset">Reset</button>' +
+      '<span class="esb-spacer"></span>' +
+      '<button type="button" id="lw-fsDown" title="Smaller text">A&minus;</button>' +
+      '<button type="button" id="lw-fsUp" title="Bigger text">A+</button>' +
+      '<button type="button" id="lw-theme">Dark / Light</button>' +
+      '</div>' +
+      '<section><h2>Rules</h2><ul class="lw-rules">' + rulesHtml + '</ul></section>' +
+      '<section><h2>Linkers with examples</h2>' + examplesHtml + '</section>' +
+      '<section><h2>Common mistake</h2><div class="lw-mist"><div class="bad"><s>' + escEsb(c.mistake.bad) + '</s></div><div class="good">' + escEsb(c.mistake.good) + '</div></div></section>' +
+      '<section><h2>Check yourself</h2>' + quizHtml + '</section>' +
+      '<section style="margin-top:28px;"><h2>Practice bank &mdash; Expand the sentence</h2>' + expandHtml + '<h3 style="margin-top:20px;">Practice problems</h3><ol class="lw-bank-list">' + problemsHtml + '</ol></section>' +
       '</main>';
 
     host.querySelectorAll('.lw-quiz-opt').forEach(function (btn) {
@@ -9063,6 +9127,7 @@
     toggleReadingSkillsGuide,
     openReadingSkillByRef,
     markPassageComplete,
+    toggleCurrentPassageDone,
     filterRoadmap,
     openRoadmapDayModal,
     closeRoadmapModal,

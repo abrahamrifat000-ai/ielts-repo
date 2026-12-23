@@ -5584,5 +5584,3681 @@ const READING_SKILLS_PASSAGES = [
         "synonyms": "decode, interpret, crack"
       }
     ]
+  },
+  {
+    "id": "rs-41",
+    "number": 41,
+    "band": "BAND 8",
+    "level": "hard",
+    "levelLabel": "Level 4 · Batch 1",
+    "levelColor": "red",
+    "title": "The Heat That Cities Make",
+    "topic": "Environment / Cities",
+    "estimatedMinutes": 20,
+    "wordCount": 1020,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "In the early nineteenth century an amateur meteorologist named Luke Howard spent years comparing thermometer readings taken in London with readings from the countryside around it. He noticed something that most residents had probably felt but never measured: the city was warmer, and the difference was greatest at night. Howard suspected that the enormous quantity of coal burned in homes and workshops was responsible. He was partly right, although fuel is only one of several causes. The effect he described is now known as the urban heat island, and it has been recorded in settlements of almost every size, from tropical megacities to modest towns near the Arctic.",
+        "structure": "Comparison",
+        "clues": [
+          "warmer",
+          "the difference was greatest",
+          "comparing"
+        ],
+        "howItWorks": "City and countryside are compared.",
+        "paraSummaryA1": "Cities are warmer, mostly at night."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "The strength of the effect varies considerably. On a windy, overcast day a city may be barely distinguishable from the fields that surround it. On a still, clear evening, however, the centre of a large city can be several degrees warmer than its rural edge. This contrast matters because the extra warmth arrives at precisely the time when people hope to cool down and sleep. A hot afternoon is unpleasant, but a hot night that follows it gives the body no opportunity to recover. Doctors have therefore come to regard night-time temperature as a particularly important measure of risk during a heatwave, especially for elderly people and for those living on the upper floors of poorly ventilated buildings, where trapped heat lingers long after the streets outside have begun to cool.",
+        "structure": "Comparison",
+        "clues": [
+          "varies considerably",
+          "however",
+          "warmer than",
+          "particularly important"
+        ],
+        "howItWorks": "A windy day is set against a still evening.",
+        "paraSummaryA1": "The effect changes with the weather."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "The most significant cause lies in the materials from which cities are built. Asphalt, dark roofing and concrete absorb a large share of the sunlight that strikes them and store it as heat. A field of grass behaves very differently. Much of the energy it receives is used to evaporate water from the soil and from the leaves of plants, a process that cools the surface in the same way that sweating cools the skin. When rain falls on a paved street, by contrast, it runs into drains within minutes, leaving little moisture behind to evaporate.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "The most significant cause",
+          "a process that cools"
+        ],
+        "howItWorks": "'Cause' explains why surfaces hold heat.",
+        "paraSummaryA1": "Dark roads keep heat; grass stays cool."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "The shape of the city adds to the problem. A flat landscape loses heat freely to the open sky after sunset, but a narrow street lined with tall buildings does not. Warmth radiated by one wall is intercepted by the wall opposite, which absorbs it and later releases it again. Buildings also act as barriers to the wind, so that warm air is not easily carried away. Finally, human activity contributes heat of its own. Vehicle engines, factories and, increasingly, air-conditioning units discharge warmth into the streets. Air conditioners are a striking case, since they cool the inside of a building by moving heat outdoors, and the electricity that drives them produces additional heat. In a dense district, the comfort of those indoors is thus purchased partly at the expense of those outside.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "adds to the problem",
+          "since they cool",
+          "thus"
+        ],
+        "howItWorks": "Each factor leads to more heat.",
+        "paraSummaryA1": "Tall buildings and machines add heat."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "The consequences reach well beyond discomfort. Higher temperatures raise the demand for electricity, chiefly for cooling, and this demand tends to peak on the very days when power networks are already under strain. A failure of supply at such a moment can be dangerous. Heat also speeds up the chemical reactions that produce ground-level ozone, a gas that irritates the lungs, so that a warm city is often a more polluted one. Water is affected as well. Rain that lands on a scorching roof or road picks up heat before it flows into rivers, and a sudden rise in water temperature can harm fish and other creatures adapted to cooler conditions.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "The consequences",
+          "so that"
+        ],
+        "howItWorks": "The paragraph follows what heat leads to.",
+        "paraSummaryA1": "Heat harms power, air and water."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "The health effects are the most serious of all. During severe heatwaves, deaths commonly rise among people with heart and breathing conditions. These burdens are not shared equally. In many cities, wealthier neighbourhoods have large gardens and mature trees, while poorer ones consist of closely packed housing with little vegetation. Residents of the second group are exposed to higher temperatures and are also less able to afford cooling equipment or to pay the bills for running it. Researchers mapping surface temperatures from satellites have repeatedly found sharp differences between districts only a short distance apart, which suggests that a single official temperature for a city can conceal a great deal about what its inhabitants actually experience.",
+        "structure": "Comparison",
+        "clues": [
+          "the most serious",
+          "not shared equally",
+          "wealthier",
+          "poorer"
+        ],
+        "howItWorks": "Rich and poor districts are compared.",
+        "paraSummaryA1": "Poor areas suffer more."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "Because the causes are largely of human design, many of them can be altered. One inexpensive measure is to paint roofs white or to use materials that reflect more sunlight, reducing the heat that a building absorbs. Planting trees is another. A mature tree shades the pavement beneath it and releases water vapour through its leaves, providing two forms of cooling at once. Some authorities have encouraged green roofs, which carry a layer of soil and plants, while others have restored streams that had been buried in underground pipes.",
+        "structure": "Example or Examples",
+        "clues": [
+          "One inexpensive measure",
+          "another",
+          "Some authorities"
+        ],
+        "howItWorks": "Several remedies are given as examples.",
+        "paraSummaryA1": "White roofs and trees can help."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "None of these remedies is free of difficulty. Trees require water and years of growth, and species that thrive in one climate may die in another. Reflective surfaces can direct glare towards pedestrians or neighbouring windows. Green roofs are heavy and may be unsuitable for older structures. Planners therefore argue that no single technique is sufficient and that the choice should depend on local conditions, including humidity, rainfall and the direction of prevailing winds. A further point is often overlooked: the benefit of a new park or line of trees is strongest close by and fades with distance. A large park on the edge of town does little for a crowded inner district. If cooling is intended to protect the most vulnerable, it must be placed where they live, which is frequently where space is scarcest and land most expensive. Timing matters as well. A tree planted today may not give useful shade for many years, whereas a reflective roof begins to work as soon as it is finished. Sensible programmes often combine quick measures with slower ones, and then check the results with thermometers placed at street level, because a design that looks promising on paper may perform differently among real buildings. Maintenance also has to be paid for. A roof that was bright when first painted gathers dust and dirt, and it reflects less as the years pass unless somebody cleans or recoats it.",
+        "structure": "Negative Words",
+        "clues": [
+          "None of these remedies",
+          "no single technique",
+          "does little"
+        ],
+        "howItWorks": "Negative words show the limits.",
+        "paraSummaryA1": "No single solution is enough."
+      }
+    ],
+    "overallSummaryA1": "Cities are warmer, mostly at night. The effect changes with the weather. Dark roads keep heat; grass stays cool. Tall buildings and machines add heat. Heat harms power, air and water. Poor areas suffer more. White roofs and trees can help. No single solution is enough.",
+    "keyVocab": [
+      {
+        "word": "distinguishable",
+        "type": "adj.",
+        "meaning": "able to be told apart",
+        "bangla": "পার্থক্য করা যায় এমন",
+        "synonyms": "recognisable"
+      },
+      {
+        "word": "intercept",
+        "type": "v.",
+        "meaning": "to stop something on its way",
+        "bangla": "পথে আটকে দেওয়া",
+        "synonyms": "catch"
+      },
+      {
+        "word": "discharge",
+        "type": "v.",
+        "meaning": "to send out",
+        "bangla": "নির্গত করা, ছেড়ে দেওয়া",
+        "synonyms": "release"
+      },
+      {
+        "word": "strain",
+        "type": "n.",
+        "meaning": "great pressure on a system",
+        "bangla": "প্রচণ্ড চাপ",
+        "synonyms": "pressure"
+      },
+      {
+        "word": "conceal",
+        "type": "v.",
+        "meaning": "to hide",
+        "bangla": "লুকানো, আড়াল করা",
+        "synonyms": "hide"
+      },
+      {
+        "word": "remedy",
+        "type": "n.",
+        "meaning": "a way of fixing a problem",
+        "bangla": "প্রতিকার, সমাধান",
+        "synonyms": "solution"
+      },
+      {
+        "word": "prevailing",
+        "type": "adj.",
+        "meaning": "most common in a place",
+        "bangla": "প্রচলিত, প্রধান",
+        "synonyms": "dominant"
+      },
+      {
+        "word": "vulnerable",
+        "type": "adj.",
+        "meaning": "easily harmed",
+        "bangla": "ঝুঁকিপূর্ণ, দুর্বল",
+        "synonyms": "at risk"
+      }
+    ]
+  },
+  {
+    "id": "rs-42",
+    "number": 42,
+    "band": "BAND 8",
+    "level": "hard",
+    "levelLabel": "Level 4 · Batch 1",
+    "levelColor": "red",
+    "title": "The Problem of Longitude",
+    "topic": "History / Navigation",
+    "estimatedMinutes": 20,
+    "wordCount": 991,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "For sailors of the early eighteenth century, finding latitude was a manageable task. By measuring the height of the sun at noon, or of the Pole Star at night, a competent navigator could work out how far north or south of the equator his ship lay. Longitude, the position east or west, was another matter entirely. No object in the sky offered a simple answer, and navigators relied on a method called dead reckoning, in which they estimated their progress from speed, direction and the time elapsed. Currents and winds could push a vessel far from its supposed course without anyone aboard being aware of it, and small errors accumulated day after day.",
+        "structure": "Comparison",
+        "clues": [
+          "a manageable task",
+          "another matter entirely"
+        ],
+        "howItWorks": "An easy task is set against a hard one.",
+        "paraSummaryA1": "Finding east-west position was hard."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "The results could be catastrophic. In 1707 a British naval fleet returning home struck rocks off the Isles of Scilly, and well over a thousand men lost their lives. The disaster was not caused by uncertainty about longitude alone, but it sharpened public concern about the state of navigation. Merchants had their own reasons for worry. Voyages took longer than necessary because captains often sailed to a known latitude and then followed it east or west, a predictable route that exposed them to pirates and left crews at sea while fresh food ran out. In 1714 the British Parliament responded by offering a large financial reward, up to twenty thousand pounds, to anyone who could provide a practical way of determining longitude at sea.",
+        "structure": "Time Words",
+        "clues": [
+          "In 1707",
+          "Voyages took longer",
+          "In 1714"
+        ],
+        "howItWorks": "Dates follow the disaster and the response.",
+        "paraSummaryA1": "Ships were lost, so a prize was offered."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "The principle behind a solution had long been understood. The Earth turns through fifteen degrees every hour, so a difference in local time between two places corresponds to a difference in longitude. A navigator can find local time from the sun. If he also knows, at that same instant, the time at a fixed reference point such as his home port, the gap between the two reveals how far east or west he has travelled.",
+        "structure": "Paraphrase",
+        "clues": [
+          "a difference in longitude",
+          "the gap between the two reveals"
+        ],
+        "howItWorks": "The same time-difference idea is restated.",
+        "paraSummaryA1": "Two times show your position."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "The difficulty was knowing the time somewhere else. Many leading scholars believed that the answer lay in the heavens. The Moon moves against the background of stars quickly enough to serve as a kind of clock, provided that its motion can be predicted accurately and its position measured from a rolling deck. Known as the method of lunar distances, this approach required excellent tables and lengthy calculations. The alternative seemed obvious: carry a clock set to the time at home. Yet the clocks of the period were hopelessly unsuited to the sea. Pendulums could not swing regularly on a moving ship, while changes in temperature caused metal parts to expand or contract and oil to thicken or thin. A loss or gain of only a few minutes during a long voyage would place a ship dangerously far from its true position, and many experts doubted that any timekeeper could ever be good enough.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "hopelessly unsuited",
+          "changes in temperature caused",
+          "would place"
+        ],
+        "howItWorks": "Causes show why clocks failed.",
+        "paraSummaryA1": "Clocks did not work well at sea."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "The man who proved them wrong was John Harrison, a carpenter by training who had taught himself to make clocks. Over several decades he built a series of marine timekeepers, each designed to resist the motion and temperature changes that defeated ordinary mechanisms. His first three machines were large, intricate and ingenious. His fourth, completed in 1759, was something quite different: it resembled an oversized pocket watch, about thirteen centimetres across. In a trial on a voyage to Jamaica that began in 1761, it lost only a few seconds over many weeks, a performance far better than the prize required.",
+        "structure": "Time Words",
+        "clues": [
+          "Over several decades",
+          "completed in 1759",
+          "began in 1761"
+        ],
+        "howItWorks": "Dates follow Harrison's work.",
+        "paraSummaryA1": "Harrison made a very good sea watch."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Harrison nevertheless did not receive the money promptly. The Board of Longitude, the body responsible for judging proposals, questioned whether a single success might be due to luck and whether such an instrument could be copied by other makers. Further trials and demands followed, and the dispute became bitter. Some members favoured the astronomical method, and historians still debate how far this influenced their judgement, though the Board's insistence that a solution must be reproducible was not unreasonable. In 1773, when Harrison was about eighty, Parliament granted him a substantial payment after the king had taken an interest in his case. He had by then received considerable sums in total, but the official prize as originally described was never formally awarded to him or to anyone else.",
+        "structure": "Shift",
+        "clues": [
+          "nevertheless did not",
+          "In 1773"
+        ],
+        "howItWorks": "Success turns into a long dispute.",
+        "paraSummaryA1": "He waited many years for money."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "Harrison's success did not transform navigation overnight. His watch had taken years to construct, and early copies were so expensive that many captains could not buy one. For several decades, therefore, the two methods existed side by side. The Nautical Almanac, first published for the year 1767, supplied the tables that made lunar distances practical, and navigators often used observations of the Moon to check their timekeepers or to replace them altogether. Gradually, craftsmen found simpler designs that could be manufactured in greater numbers, and prices fell. By the middle of the nineteenth century the chronometer, as the marine timekeeper came to be called, had become standard equipment on many ships, and the laborious lunar calculations slowly disappeared from everyday use.",
+        "structure": "Time Words",
+        "clues": [
+          "For several decades",
+          "Gradually",
+          "By the middle of the nineteenth century"
+        ],
+        "howItWorks": "Time phrases show slow adoption.",
+        "paraSummaryA1": "Sea clocks spread slowly."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "The episode is often told as the triumph of a lone craftsman over a hostile establishment. That version contains some truth but leaves out a good deal. Astronomers solved genuine problems, other watchmakers improved and cheapened Harrison's ideas, and the public reward drew attention to a question that might otherwise have been neglected. A working solution, it turned out, needed to be more than accurate. It had to be affordable, repeatable and simple enough to be trusted by ordinary officers far from any expert who could repair it. It also had to survive contact with everyday life at sea, where instruments were knocked, soaked and handled by tired people. Captains who carried more than one chronometer could compare them and notice when one began to drift, a precaution that well-equipped survey expeditions took very seriously. Even then, a careful officer did not abandon older skills. Dead reckoning and observations of the sky remained part of training, since any machine could stop, and a ship far from land had to have some other means of finding its way home.",
+        "structure": "Shift",
+        "clues": [
+          "often told",
+          "but leaves out",
+          "Even then"
+        ],
+        "howItWorks": "A popular story is stated, then questioned.",
+        "paraSummaryA1": "Many people helped, not only Harrison."
+      }
+    ],
+    "overallSummaryA1": "Finding east-west position was hard. Ships were lost, so a prize was offered. Two times show your position. Clocks did not work well at sea. Harrison made a very good sea watch. He waited many years for money. Sea clocks spread slowly. Many people helped, not only Harrison.",
+    "keyVocab": [
+      {
+        "word": "accumulate",
+        "type": "v.",
+        "meaning": "to build up over time",
+        "bangla": "ধীরে ধীরে জমা হওয়া",
+        "synonyms": "build up"
+      },
+      {
+        "word": "catastrophic",
+        "type": "adj.",
+        "meaning": "causing great damage",
+        "bangla": "ভয়াবহ, বিপর্যয়কর",
+        "synonyms": "disastrous"
+      },
+      {
+        "word": "correspond",
+        "type": "v.",
+        "meaning": "to match",
+        "bangla": "মিলে যাওয়া, অনুরূপ হওয়া",
+        "synonyms": "match"
+      },
+      {
+        "word": "intricate",
+        "type": "adj.",
+        "meaning": "having many small detailed parts",
+        "bangla": "সূক্ষ্ম ও জটিল",
+        "synonyms": "complex"
+      },
+      {
+        "word": "ingenious",
+        "type": "adj.",
+        "meaning": "clever and original",
+        "bangla": "উদ্ভাবনী, চতুর",
+        "synonyms": "clever"
+      },
+      {
+        "word": "reproducible",
+        "type": "adj.",
+        "meaning": "able to be made again",
+        "bangla": "পুনরায় তৈরিযোগ্য",
+        "synonyms": "repeatable"
+      },
+      {
+        "word": "laborious",
+        "type": "adj.",
+        "meaning": "needing much hard work",
+        "bangla": "শ্রমসাধ্য, কষ্টকর",
+        "synonyms": "demanding"
+      },
+      {
+        "word": "establishment",
+        "type": "n.",
+        "meaning": "the people in power",
+        "bangla": "প্রতিষ্ঠিত কর্তৃপক্ষ",
+        "synonyms": "authorities"
+      }
+    ]
+  },
+  {
+    "id": "rs-43",
+    "number": 43,
+    "band": "BAND 8",
+    "level": "hard",
+    "levelLabel": "Level 4 · Batch 1",
+    "levelColor": "red",
+    "title": "Two Kinds of Clever",
+    "topic": "Science / Animals",
+    "estimatedMinutes": 20,
+    "wordCount": 987,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "Few pairs of animals seem less alike than the crow and the octopus. One is a bird that lives in noisy social groups and may survive for well over a decade; the other is a soft-bodied mollusc that usually lives alone and, in many species, dies within a year or two. Their last shared ancestor lived more than half a billion years ago and was probably a small, simple creature with very limited powers of thought. Whatever intelligence crows and octopuses possess must therefore have developed largely independently. This is what makes the comparison so valuable to scientists. If two very different lineages arrive at similar abilities, the similarities may tell us something about what intelligence is for and the conditions that encourage it.",
+        "structure": "Comparison",
+        "clues": [
+          "less alike than",
+          "the other"
+        ],
+        "howItWorks": "Two animals are set side by side.",
+        "paraSummaryA1": "Crows and octopuses are very different."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "Both animals are flexible problem solvers. Both can deal with situations that their ancestors are unlikely to have met, such as a container with a lid or an unfamiliar obstacle placed between them and food. Both appear curious, investigating objects that offer no immediate reward. Yet the resemblance should not be pushed too far. The word \"intelligence\" covers a collection of skills, and an animal may excel at some while performing poorly at others. A test designed around the habits of one species can easily underestimate another, simply because it asks the animal to do something that its body or senses make awkward. Researchers comparing crows with octopuses must therefore ask what each is clever about, and why, before asking which is cleverer.",
+        "structure": "Repetition",
+        "clues": [
+          "Both animals",
+          "Both can",
+          "Both appear"
+        ],
+        "howItWorks": "'Both' is repeated to stress shared traits.",
+        "paraSummaryA1": "Both solve problems."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "The most obvious difference lies in the arrangement of the nervous system. A crow's neurons are concentrated in its head, as ours are. Although its brain is small in absolute terms, the forebrain is packed with nerve cells at a remarkably high density, which helps to explain how a bird can rival some primates on certain tasks. The octopus is organised quite differently. It has several hundred million neurons, and roughly two thirds of them are found in its arms. Each arm can touch, taste and respond to what it finds with a considerable degree of independence, while the central brain appears to set broader goals. An arm that has been separated from the body will still react to stimulation for a while. For a creature with no skeleton, whose limbs can bend at almost any point, such delegation makes sense, since directing every small movement from one place would be extremely demanding.",
+        "structure": "Comparison",
+        "clues": [
+          "The most obvious difference",
+          "quite differently"
+        ],
+        "howItWorks": "Two nervous systems are contrasted.",
+        "paraSummaryA1": "Their brains are arranged differently."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "The senses differ too. Crows rely heavily on sharp vision and hearing. Octopuses see well, although most appear to have only one type of light receptor and are therefore thought to be colour blind, and they gather a great deal of information through the chemical receptors on their suckers. When a crow examines an object, it looks closely and then probes with its beak. An octopus is more likely to wrap itself around the thing and explore it by feel.",
+        "structure": "Comparison",
+        "clues": [
+          "differ too",
+          "more likely"
+        ],
+        "howItWorks": "Senses and behaviour are contrasted.",
+        "paraSummaryA1": "Crows look; octopuses touch."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Their ways of learning reveal a further contrast. Crows belong to a family known for social knowledge. Young birds remain with their parents for an extended period, watching how food is found and which dangers to avoid. In one well-known study, researchers wearing distinctive masks trapped wild crows and later found that birds scolded anyone wearing the same mask, including birds that had never been trapped, evidently having learned from others. New Caledonian crows go further, shaping twigs and leaves into tools for extracting insects, and the designs differ between regions.",
+        "structure": "Example or Examples",
+        "clues": [
+          "In one well-known study",
+          "New Caledonian crows"
+        ],
+        "howItWorks": "A study and a species serve as examples.",
+        "paraSummaryA1": "Crows learn from other crows."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "An octopus has no such schooling. Its mother typically dies around the time the eggs hatch, and the young must discover how to survive by themselves. Nearly everything an individual learns, it learns through its own trial and error. It does this impressively well. Captive octopuses have opened screw-top jars, navigated simple mazes and, according to numerous aquarium keepers, treated particular people differently from others. Some species in the wild collect discarded coconut shells and carry them away to assemble later as shelters, a behaviour often cited as tool use. The knowledge gained, however, appears to vanish when the animal dies. A crow population can accumulate useful habits across generations, whereas each octopus largely begins again from the start.",
+        "structure": "Negative Words",
+        "clues": [
+          "no such schooling",
+          "Nearly",
+          "to vanish"
+        ],
+        "howItWorks": "Negative words show what octopuses lack.",
+        "paraSummaryA1": "Octopuses learn alone."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "These differences challenge a once popular explanation of animal intelligence, which held that large brains evolved chiefly to manage complicated social lives. Crows fit that account reasonably well. They must remember allies and rivals, and they sometimes move hidden food if another bird has watched them bury it. The octopus does not fit. Its mental abilities seem more closely connected to the pressures of finding varied prey and avoiding predators. Having lost the protective shell that many of its relatives retain, it must rely on camouflage, escape and quick decisions in a complex environment of rocks and reefs. It may be, then, that there is no single road to a flexible mind. Social living can reward it, but so can a risky and varied way of obtaining food.",
+        "structure": "Shift",
+        "clues": [
+          "challenge a once popular",
+          "does not fit"
+        ],
+        "howItWorks": "An old theory is stated, then challenged.",
+        "paraSummaryA1": "Social life does not explain everything."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "Caution is still needed. Studies of octopus behaviour often involve small numbers of animals, which can be difficult to keep and which differ markedly in temperament from one another. Impressive stories travel quickly, while failed trials receive far less attention. Even so, the comparison has changed how many researchers think. Intelligence once appeared to be a ladder with humans at the top and other mammals on the rungs below. It now looks more like a branching tree, on which quite distant limbs have produced their own forms of ingenuity. Future work may help by giving different species tasks built around their own strengths, such as touch for one and sight for the other. Larger samples and the publication of unsuccessful trials would also make comparisons fairer. Until then, claims that one animal is smarter than the other are best treated with suspicion. The more useful question is what problems each one faces in its daily life, and how its particular body and brain have equipped it to solve them.",
+        "structure": "Linkers",
+        "clues": [
+          "Caution is still needed",
+          "Even so",
+          "also",
+          "Until then"
+        ],
+        "howItWorks": "Linkers add care and then a conclusion.",
+        "paraSummaryA1": "We should compare animals carefully."
+      }
+    ],
+    "overallSummaryA1": "Crows and octopuses are very different. Both solve problems. Their brains are arranged differently. Crows look; octopuses touch. Crows learn from other crows. Octopuses learn alone. Social life does not explain everything. We should compare animals carefully.",
+    "keyVocab": [
+      {
+        "word": "lineage",
+        "type": "n.",
+        "meaning": "a line of ancestors",
+        "bangla": "বংশধারা, পূর্বপুরুষের ধারা",
+        "synonyms": "ancestry"
+      },
+      {
+        "word": "density",
+        "type": "n.",
+        "meaning": "how closely packed something is",
+        "bangla": "ঘনত্ব",
+        "synonyms": "concentration"
+      },
+      {
+        "word": "delegation",
+        "type": "n.",
+        "meaning": "giving tasks to others",
+        "bangla": "দায়িত্ব অর্পণ",
+        "synonyms": "handing over"
+      },
+      {
+        "word": "stimulation",
+        "type": "n.",
+        "meaning": "something that causes a reaction",
+        "bangla": "উদ্দীপনা",
+        "synonyms": "prompting"
+      },
+      {
+        "word": "distinctive",
+        "type": "adj.",
+        "meaning": "different and easy to recognise",
+        "bangla": "স্বতন্ত্র, সহজে চেনা যায় এমন",
+        "synonyms": "unique"
+      },
+      {
+        "word": "discard",
+        "type": "v.",
+        "meaning": "to throw away",
+        "bangla": "ফেলে দেওয়া",
+        "synonyms": "throw away"
+      },
+      {
+        "word": "temperament",
+        "type": "n.",
+        "meaning": "natural character",
+        "bangla": "স্বভাব, মেজাজ",
+        "synonyms": "disposition"
+      },
+      {
+        "word": "ingenuity",
+        "type": "n.",
+        "meaning": "skill in inventing",
+        "bangla": "উদ্ভাবনী দক্ষতা",
+        "synonyms": "inventiveness"
+      }
+    ]
+  },
+  {
+    "id": "rs-44",
+    "number": 44,
+    "band": "BAND 8",
+    "level": "hard",
+    "levelLabel": "Level 4 · Batch 1",
+    "levelColor": "red",
+    "title": "How Paper Travelled",
+    "topic": "History / Technology",
+    "estimatedMinutes": 20,
+    "wordCount": 966,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "Before paper, people wrote on whatever their surroundings offered. Scribes in Mesopotamia pressed marks into wet clay, Egyptians used sheets made from the stems of the papyrus plant, and Europeans later relied on parchment prepared from animal skins. In China, texts were often brushed onto strips of bamboo or wood, which were heavy, or onto silk, which was costly. Paper offered a third possibility. It is made by breaking plant material into separate fibres, suspending them in water and lifting out a thin layer on a screen, where the fibres bond as they dry.",
+        "structure": "Example or Examples",
+        "clues": [
+          "Scribes in Mesopotamia",
+          "Egyptians",
+          "In China"
+        ],
+        "howItWorks": "Examples of writing materials are listed.",
+        "paraSummaryA1": "People wrote on many things before paper."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "Chinese historical records credit a court official named Cai Lun with presenting the invention to the emperor in the year 105. Archaeologists, however, have found fragments of paper that are older than this date, so it is more accurate to say that Cai Lun improved and promoted an existing craft. His recipe made use of tree bark, old rags, hemp waste and worn fishing nets, materials that were cheap and plentiful. The new product did not replace older surfaces at once. Bamboo and silk continued in use for centuries, partly from habit and partly because early paper was not always suited to fine writing. By about the fourth century, though, paper had become the usual material for books and documents in much of China, and its low cost encouraged the copying and circulation of texts on a scale that had previously been difficult.",
+        "structure": "Time Words",
+        "clues": [
+          "in the year 105",
+          "for centuries",
+          "By about the fourth century"
+        ],
+        "howItWorks": "Dates show paper's early history.",
+        "paraSummaryA1": "Paper became common in China."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "The craft moved outward slowly, carried by traders, monks and officials. It reached Korea and Japan, where Buddhist communities created a strong demand for copies of sacred works, and Japanese makers developed exceptionally tough sheets from the bark of the mulberry and related shrubs.",
+        "structure": "Time Words",
+        "clues": [
+          "outward slowly",
+          "It reached Korea"
+        ],
+        "howItWorks": "The movement is told step by step over time.",
+        "paraSummaryA1": "Paper reached Korea and Japan."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "Westward, paper passed into Central Asia. A frequently repeated story holds that Chinese prisoners taken at the Battle of Talas in 751 taught the secret to their captors in Samarkand. Many historians now doubt this account, since there is evidence that paper was already known in the region before the battle. Whatever its origin there, Samarkand became famous for its paper, and by the end of the eighth century mills were operating in Baghdad. The timing was fortunate. The city was a centre of government and scholarship, where works in Greek, Persian and Indian languages were being translated into Arabic. A plentiful writing surface suited both the bureaucracy and the booksellers. Makers in the Islamic world adapted the process to local resources, relying heavily on linen rags and ropes, and they coated the finished sheets with starch to give a smooth surface for the reed pen. From Baghdad the knowledge travelled to Damascus, Cairo and North Africa, and from there into Spain, where the town of Xàtiva became known for paper production by the eleventh or twelfth century.",
+        "structure": "Shift",
+        "clues": [
+          "A frequently repeated story",
+          "now doubt"
+        ],
+        "howItWorks": "A common story is told, then doubted.",
+        "paraSummaryA1": "Paper reached Baghdad by the 700s."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Christian Europe was at first unenthusiastic. Parchment was durable and familiar, and some rulers distrusted a material that seemed fragile and came from the Muslim world. In 1231 the Emperor Frederick II forbade its use for certain official documents. Economics eventually overcame such hesitation. Italian makers, notably in the town of Fabriano, introduced important improvements in the thirteenth century. They used water-powered hammers to beat rags into pulp, sized their sheets with gelatine made from animal matter and began to identify their products with watermarks, designs formed by fine wire attached to the screen. Paper became stronger and cheaper, and mills spread to France, Germany and beyond.",
+        "structure": "Shift",
+        "clues": [
+          "at first unenthusiastic",
+          "eventually overcame"
+        ],
+        "howItWorks": "Rejection turns into acceptance.",
+        "paraSummaryA1": "Europe slowly accepted paper."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "The decisive change in demand came in the middle of the fifteenth century, when Johannes Gutenberg developed printing with movable metal type. Although some copies of his Bible were printed on parchment, producing books in large numbers on animal skin would have required enormous herds. Printing and paper reinforced each other: the press created an appetite for sheets, and the availability of sheets made the press commercially worthwhile. The resulting shortage of rags became a persistent difficulty. Governments restricted their export, and collectors went from door to door buying old clothing, which was for a long period the essential raw material of European learning.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "change in demand",
+          "created an appetite",
+          "The resulting shortage"
+        ],
+        "howItWorks": "'Demand' and 'resulting' link printing to rags.",
+        "paraSummaryA1": "Printing needed much paper."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "The search for a substitute for rags occupied inventors for generations. In the eighteenth century the French naturalist Réaumur observed that wasps build nests from a paper-like substance made of chewed wood, and suggested that manufacturers might learn from them. Turning the idea into practice took more than a century. Meanwhile, a machine devised in France by Louis-Nicolas Robert around 1799, and developed further in England, produced paper in a continuous roll instead of single sheets. By the 1840s methods of grinding wood into pulp had appeared, and chemical processes followed in the decades after. Paper became so cheap that mass newspapers, inexpensive novels and packaging of every kind became possible.",
+        "structure": "Time Words",
+        "clues": [
+          "In the eighteenth century",
+          "more than a century",
+          "By the 1840s"
+        ],
+        "howItWorks": "Time phrases trace the change to wood.",
+        "paraSummaryA1": "Machines and wood made paper cheap."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "There was a hidden cost. Much wood-based paper retained substances, or had been treated with compounds, that left it acidic, and over time such paper turns yellow and brittle. Libraries today face the task of preserving books from this period, while many manuscripts written on rag paper centuries earlier remain in good condition. Modern manufacturers can produce acid-free paper, and recycling has become an important source of fibre. The arrival of digital screens has reduced demand for some kinds of paper, particularly newsprint, but not for all: cardboard for delivering goods ordered online is used in vast quantities. Paper records also remain valued for a practical reason. A well-made sheet stored in suitable conditions can be read centuries later with nothing more than the human eye, while digital files depend on equipment and software that change quickly. Archives therefore continue to think carefully about which materials they use. The long history of paper suggests that a new medium rarely removes an old one overnight. More often the two share the work for a long time, each serving the purposes to which it is best suited.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "hidden cost",
+          "that left it acidic"
+        ],
+        "howItWorks": "Acid is the cause; damage is the effect.",
+        "paraSummaryA1": "Some old paper turns yellow and breaks."
+      }
+    ],
+    "overallSummaryA1": "People wrote on many things before paper. Paper became common in China. Paper reached Korea and Japan. Paper reached Baghdad by the 700s. Europe slowly accepted paper. Printing needed much paper. Machines and wood made paper cheap. Some old paper turns yellow and breaks.",
+    "keyVocab": [
+      {
+        "word": "suspend",
+        "type": "v.",
+        "meaning": "to hang in liquid",
+        "bangla": "তরলে ভাসিয়ে রাখা",
+        "synonyms": "float"
+      },
+      {
+        "word": "circulation",
+        "type": "n.",
+        "meaning": "passing from person to person",
+        "bangla": "প্রচার, বিতরণ",
+        "synonyms": "distribution"
+      },
+      {
+        "word": "exceptionally",
+        "type": "adv.",
+        "meaning": "to an unusual degree",
+        "bangla": "অসাধারণভাবে",
+        "synonyms": "unusually"
+      },
+      {
+        "word": "bureaucracy",
+        "type": "n.",
+        "meaning": "a system of officials",
+        "bangla": "আমলাতন্ত্র, প্রশাসন",
+        "synonyms": "administration"
+      },
+      {
+        "word": "forbid",
+        "type": "v.",
+        "meaning": "to not allow",
+        "bangla": "নিষেধ করা",
+        "synonyms": "ban"
+      },
+      {
+        "word": "persistent",
+        "type": "adj.",
+        "meaning": "continuing for a long time",
+        "bangla": "দীর্ঘস্থায়ী, চলমান",
+        "synonyms": "continuing"
+      },
+      {
+        "word": "devise",
+        "type": "v.",
+        "meaning": "to invent",
+        "bangla": "উদ্ভাবন করা",
+        "synonyms": "invent"
+      },
+      {
+        "word": "brittle",
+        "type": "adj.",
+        "meaning": "hard but easily broken",
+        "bangla": "ভঙ্গুর",
+        "synonyms": "fragile"
+      }
+    ]
+  },
+  {
+    "id": "rs-45",
+    "number": 45,
+    "band": "BAND 8",
+    "level": "hard",
+    "levelLabel": "Level 4 · Batch 1",
+    "levelColor": "red",
+    "title": "The Second Life of a Bottle",
+    "topic": "Environment / Industry",
+    "estimatedMinutes": 20,
+    "wordCount": 986,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "A glass bottle dropped into a recycling bin begins a journey that, in principle, can be repeated indefinitely. Unlike paper, whose fibres shorten each time they are processed, glass can be melted and reshaped without any significant loss of quality. The material is made mainly from silica sand, combined with soda ash, which lowers the temperature needed to melt it, and limestone, which makes the finished product more durable. Recycled glass, known in the industry as cullet, can take the place of a large share of these raw ingredients.",
+        "structure": "Comparison",
+        "clues": [
+          "Unlike paper",
+          "significant loss"
+        ],
+        "howItWorks": "Glass is compared with paper.",
+        "paraSummaryA1": "Glass can be recycled again and again."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "The first stage is collection. Arrangements vary widely: some households place all recyclable items in one container, others separate glass from the rest, and some countries charge a deposit on bottles that is returned when the empty container is brought back to a shop or machine. The method chosen has a strong influence on what happens later. Glass gathered on its own, or through deposit schemes, tends to arrive relatively clean. Glass mixed with other waste is often broken into small pieces and contaminated with food, paper and plastic, which makes it harder and more expensive to use. A portion of such material may be unsuitable for new containers and is instead used in road construction or insulation, or in the worst cases sent to landfill. Sorting therefore starts, in a sense, in the kitchen, with a decision about what goes into which bin and whether a jar is emptied before it is thrown away.",
+        "structure": "Process",
+        "clues": [
+          "The first stage",
+          "what happens later",
+          "Sorting therefore starts"
+        ],
+        "howItWorks": "The first step of a sequence is described.",
+        "paraSummaryA1": "Bottles are collected first."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "On arrival at a treatment plant, the glass passes through a series of operations designed to remove anything that does not belong. Large items are picked out first, sometimes by hand. Magnets then lift away steel caps and lids, while a device known as an eddy current separator pushes aside aluminium and other metals that magnets cannot attract. Light material such as paper labels and plastic film can be drawn off by streams of air. The glass is crushed and screened so that the pieces fall within a manageable range of sizes.",
+        "structure": "Process",
+        "clues": [
+          "On arrival",
+          "picked out first",
+          "then"
+        ],
+        "howItWorks": "Words of order show the cleaning steps.",
+        "paraSummaryA1": "Machines remove other materials."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "The most sophisticated step is optical sorting. As fragments tumble past sensors, a computer judges the colour and transparency of each one and triggers a short blast of air to knock unwanted pieces into a separate channel. This allows clear, green and brown glass to be divided, and it also removes ceramics, stones and porcelain. These last materials are a particular nuisance because they do not melt at the temperatures used in a glass furnace. A small piece of a broken coffee mug can survive the whole process and remain embedded in a new bottle as a weak point. Certain kinds of glass cause similar difficulties. Ovenware, window panes and drinking glasses have different chemical compositions from bottles and jars, so they melt differently, and recycling schemes commonly ask the public to leave them out.",
+        "structure": "Negative Words",
+        "clues": [
+          "do not melt",
+          "difficulties",
+          "leave them out"
+        ],
+        "howItWorks": "Negative words show what causes trouble.",
+        "paraSummaryA1": "Some things cannot go in."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "The cleaned cullet is then transported to a glass factory, where it is mixed with sand, soda ash and limestone in carefully measured proportions. The share of cullet varies according to the colour being made and the supply available. Green glass can often absorb a very high proportion, whereas clear glass demands greater purity, since a little coloured material is enough to produce a noticeable tint. The mixture is fed into a furnace and heated to around 1,500 degrees Celsius.",
+        "structure": "Process",
+        "clues": [
+          "then transported",
+          "is fed into"
+        ],
+        "howItWorks": "The steps from truck to furnace are in order.",
+        "paraSummaryA1": "Clean glass is heated."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Cullet melts more readily than the raw ingredients, so every increase in its share allows the furnace to use less energy. It also reduces emissions in a second way: when limestone and soda ash are heated, they release carbon dioxide as a result of chemical change, and glass that has already been made does not do so again. Furnaces usually run without interruption for years, because allowing them to cool would damage their linings. Molten glass flows out of one end and is cut into portions called gobs, each containing exactly enough material for one container. A gob drops into a mould, where it is first given a rough shape and then blown or pressed into its final form. The whole sequence takes only seconds, and a single production line can turn out several hundred bottles every minute.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "so every increase",
+          "because allowing"
+        ],
+        "howItWorks": "Causes and results explain energy savings.",
+        "paraSummaryA1": "Old glass saves energy."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "A newly formed bottle cannot simply be left to cool on a bench. The outer surface loses heat faster than the interior, and the unequal shrinkage creates stresses that could cause the glass to crack, sometimes long afterwards. To prevent this, containers travel slowly through a long oven called a lehr, in which they are reheated and then cooled gradually, a process known as annealing. Thin coatings may be applied to protect the surface against scratches. Before leaving the factory, every bottle is inspected. Automated equipment uses light and cameras to look for bubbles, cracks, inclusions of unmelted material and walls that are too thin. Rejected items are not wasted; they are crushed and returned to the furnace. Those that pass are packed and sent to breweries, food producers and other customers to be filled, sold and, with luck, collected once more.",
+        "structure": "Process",
+        "clues": [
+          "To prevent this",
+          "Before leaving",
+          "Those that pass"
+        ],
+        "howItWorks": "The final stages follow in order.",
+        "paraSummaryA1": "Bottles cool slowly and are checked."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "Recycling is not the only way to extend a bottle's life. Where bottles are collected intact, they can be washed and refilled many times, which avoids the energy required for melting. Refilling works best when the distances involved are short, because heavy glass is costly to move. Which option has the smaller environmental impact depends on transport, the number of times a bottle is actually returned and the source of the factory's power. Consumers influence the outcome at several points. Rinsing a jar, keeping broken crockery out of the glass bin and returning deposit bottles all raise the quality of what reaches the plant. Manufacturers can help too, by choosing labels and closures that are easy to remove. A system that works well depends on each of these links. Where one of them is weak, glass that could have circulated for many years may end up buried under a road or in a landfill site.",
+        "structure": "Linkers",
+        "clues": [
+          "not the only way",
+          "because",
+          "too"
+        ],
+        "howItWorks": "Linkers add other options and points.",
+        "paraSummaryA1": "Reusing bottles is also possible."
+      }
+    ],
+    "overallSummaryA1": "Glass can be recycled again and again. Bottles are collected first. Machines remove other materials. Some things cannot go in. Clean glass is heated. Old glass saves energy. Bottles cool slowly and are checked. Reusing bottles is also possible.",
+    "keyVocab": [
+      {
+        "word": "indefinitely",
+        "type": "adv.",
+        "meaning": "without any end",
+        "bangla": "অনির্দিষ্টকাল ধরে",
+        "synonyms": "endlessly"
+      },
+      {
+        "word": "contaminate",
+        "type": "v.",
+        "meaning": "to make dirty or impure",
+        "bangla": "দূষিত করা",
+        "synonyms": "pollute"
+      },
+      {
+        "word": "sophisticated",
+        "type": "adj.",
+        "meaning": "advanced and complex",
+        "bangla": "উন্নত ও জটিল",
+        "synonyms": "advanced"
+      },
+      {
+        "word": "nuisance",
+        "type": "n.",
+        "meaning": "an annoying problem",
+        "bangla": "বিরক্তিকর সমস্যা, ঝামেলা",
+        "synonyms": "problem"
+      },
+      {
+        "word": "composition",
+        "type": "n.",
+        "meaning": "what something is made of",
+        "bangla": "গঠন, উপাদান",
+        "synonyms": "make-up"
+      },
+      {
+        "word": "interruption",
+        "type": "n.",
+        "meaning": "a pause or stop",
+        "bangla": "বিরতি, বাধা",
+        "synonyms": "break"
+      },
+      {
+        "word": "shrinkage",
+        "type": "n.",
+        "meaning": "becoming smaller",
+        "bangla": "সংকোচন",
+        "synonyms": "contraction"
+      },
+      {
+        "word": "intact",
+        "type": "adj.",
+        "meaning": "not damaged",
+        "bangla": "অক্ষত",
+        "synonyms": "undamaged"
+      }
+    ]
+  },
+  {
+    "id": "rs-46",
+    "number": 46,
+    "band": "BAND 8",
+    "level": "hard",
+    "levelLabel": "Level 4 · C1",
+    "levelColor": "red",
+    "title": "The Dance of the Honeybee",
+    "topic": "Science / Animals",
+    "estimatedMinutes": 20,
+    "wordCount": 1054,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "A honeybee that discovers a rich patch of flowers does not keep the news to herself. Within minutes of returning to the hive, she may begin an extraordinary performance on the vertical surface of the comb. Other workers crowd around her in the darkness, following her movements with their antennae. Soon some of them fly out and arrive at the same flowers, which may be several kilometres away. People who kept bees had noticed this lively behaviour for centuries, but its meaning remained a puzzle. It was the Austrian scientist Karl von Frisch who, through patient experiments carried out over several decades of the twentieth century, showed that the movements contain information about where to go. His conclusions were so surprising that some colleagues found them difficult to accept, since few had imagined that an insect could describe a distant place to others.",
+        "structure": "Shift",
+        "clues": [
+          "had noticed",
+          "remained a puzzle",
+          "so surprising"
+        ],
+        "howItWorks": "An old puzzle turns into a surprising answer.",
+        "paraSummaryA1": "A scientist showed that bee dances give directions."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "Von Frisch's method was simple in principle. He set out dishes of sugar water at chosen locations and marked the bees that visited them with small dots of paint, so that individuals could be recognised. Back at a specially built hive with glass walls, he and his assistants watched what the marked insects did. When a dish was close by, the returning bee usually ran in small circles, changing direction from time to time. This became known as the round dance. When the food was further away, the pattern altered. The bee moved in a straight line while shaking her body from side to side, then looped back to the starting point and repeated the run, alternating left and right. Because the whole path resembles a figure of eight, the central section attracted particular attention. It is called the waggle run.",
+        "structure": "Process",
+        "clues": [
+          "was simple in principle",
+          "Back",
+          "then looped back"
+        ],
+        "howItWorks": "The steps of the experiment follow in order.",
+        "paraSummaryA1": "He marked bees and watched their dances."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "The waggle run carries two main pieces of information. The first is direction. Inside the dark hive the bee cannot point at the flowers, so she uses gravity as a substitute for the sun. A run straight up the comb means that the food lies in the direction of the sun. A run straight down means that it lies directly away from the sun. A run at sixty degrees to the right of vertical indicates a course sixty degrees to the right of the sun. The second piece of information is distance. In general, the longer the waggle run lasts, the further the bees must travel. The relationship is not identical everywhere. Different populations of bees appear to use slightly different scales, rather like people who measure the same road in miles or in kilometres.",
+        "structure": "Comparison",
+        "clues": [
+          "The first",
+          "The second",
+          "longer",
+          "further",
+          "rather like"
+        ],
+        "howItWorks": "Two kinds of information are set side by side.",
+        "paraSummaryA1": "The dance shows direction and distance."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "The system would fail if bees could not allow for the movement of the sun, which travels across the sky during the day. A direction that was correct in the morning would mislead a forager by the afternoon. Bees solve this problem with an internal clock that lets them adjust the angle as time passes. Nor do they need to see the sun itself. When it is hidden by cloud or a hill, they can use patterns of polarised light in patches of blue sky, patterns that are invisible to human eyes without special equipment. Their judgement of distance is equally unusual. Experiments in which bees flew through narrow tunnels with patterned walls suggest that they estimate how far they have gone from the amount of visual detail streaming past them, rather than from the energy they have used.",
+        "structure": "Negative Words",
+        "clues": [
+          "Nor do",
+          "invisible",
+          "rather than"
+        ],
+        "howItWorks": "Negative words show what bees do not need.",
+        "paraSummaryA1": "Bees can work without seeing the sun."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Not every scientist was persuaded. In the 1960s a group of researchers argued that recruited bees might be finding food simply by following odours carried on the body of the dancer, or by smelling the flowers from the air. Their objection was a serious one, because scent undoubtedly plays a part in foraging. The disagreement continued for years. Evidence in favour of the dance accumulated through increasingly careful tests, including one in which a small robotic bee was able to send some recruits in a chosen direction. Later, scientists attached tiny radar transponders to bees and tracked their flights. Insects that had followed a dance flew towards the indicated area even when no food or odour was placed there to guide them, although they often searched for some time before succeeding.",
+        "structure": "Shift",
+        "clues": [
+          "Not every scientist was persuaded",
+          "Later"
+        ],
+        "howItWorks": "Doubt is raised, then answered by new evidence.",
+        "paraSummaryA1": "Some doubted, but tests supported the dance."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Dancing is also a form of judgement. A bee does not advertise every source she finds. The more valuable the food, the more vigorously and the more often she is likely to repeat her circuits, so that rich patches attract more followers than poor ones. No individual compares all the options or issues orders. Instead, the colony's attention shifts gradually towards the best sites as strong signals multiply and weak ones fade. A similar process takes place when a swarm searches for a new home. Scouts inspect cavities and dance to report them, and support builds for one candidate until enough bees have gathered there to trigger the move. The biologist Thomas Seeley has described this as a kind of democratic decision, reached without any leader.",
+        "structure": "Comparison",
+        "clues": [
+          "The more valuable",
+          "the more vigorously",
+          "more followers than"
+        ],
+        "howItWorks": "'The more ... the more' compares food sources.",
+        "paraSummaryA1": "Better food gets more dancing."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "The dance has limits. Many followers leave after watching only a few runs, and the information they receive is not perfectly precise. Some experienced foragers ignore dances altogether and return to places they already know. In seasons when flowers are plentiful and close at hand, colonies may gain little from the signals, whereas in conditions where good patches are scattered and short-lived the advantage can be considerable. Researchers have also found that young bees which have had no chance to follow older dancers perform less accurately at first. This indicates that a behaviour once regarded as purely inherited is partly refined through social learning. What appears to be a fixed code therefore has some room for practice and correction.",
+        "structure": "Negative Words",
+        "clues": [
+          "has limits",
+          "ignore",
+          "little",
+          "no chance"
+        ],
+        "howItWorks": "Limiting and negative words lower the claim.",
+        "paraSummaryA1": "The dance is not perfect."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "For people, the dance has become a useful window onto the landscape. By decoding thousands of runs, scientists can map where a colony is feeding in different months and identify which kinds of land provide most food. Such studies have suggested that the answer is not always the obvious one. Gardens, hedges and unmanaged ground can be surprisingly important, especially at times when farm crops are not in flower. This information can guide decisions about where to sow wild flowers or when to delay mowing. The bees, in effect, conduct a survey that no team of human observers could easily carry out. Each dancer reports only one small journey, yet together their messages describe the resources of an entire neighbourhood.",
+        "structure": "Example or Examples",
+        "clues": [
+          "Such studies",
+          "Gardens, hedges"
+        ],
+        "howItWorks": "Examples show what the dance can reveal.",
+        "paraSummaryA1": "Dances help people protect flowers."
+      }
+    ],
+    "overallSummaryA1": "A scientist showed that bee dances give directions. He marked bees and watched their dances. The dance shows direction and distance. Bees can work without seeing the sun. Some doubted, but tests supported the dance. Better food gets more dancing. The dance is not perfect. Dances help people protect flowers.",
+    "keyVocab": [
+      {
+        "word": "vigorously",
+        "type": "adv.",
+        "meaning": "in a strong, energetic way",
+        "bangla": "জোরালোভাবে, উদ্যমের সাথে",
+        "synonyms": "energetically"
+      },
+      {
+        "word": "substitute",
+        "type": "n.",
+        "meaning": "something used instead",
+        "bangla": "বিকল্প",
+        "synonyms": "replacement"
+      },
+      {
+        "word": "indicate",
+        "type": "v.",
+        "meaning": "to show",
+        "bangla": "নির্দেশ করা, দেখানো",
+        "synonyms": "signal"
+      },
+      {
+        "word": "persuade",
+        "type": "v.",
+        "meaning": "to make someone believe",
+        "bangla": "বোঝানো, রাজি করানো",
+        "synonyms": "convince"
+      },
+      {
+        "word": "odour",
+        "type": "n.",
+        "meaning": "a smell",
+        "bangla": "গন্ধ",
+        "synonyms": "scent"
+      },
+      {
+        "word": "scattered",
+        "type": "adj.",
+        "meaning": "spread widely",
+        "bangla": "ছড়িয়ে-ছিটিয়ে থাকা",
+        "synonyms": "dispersed"
+      },
+      {
+        "word": "inherited",
+        "type": "adj.",
+        "meaning": "passed on by birth",
+        "bangla": "জন্মগত, উত্তরাধিকারসূত্রে প্রাপ্ত",
+        "synonyms": "innate"
+      },
+      {
+        "word": "resources",
+        "type": "n.",
+        "meaning": "useful supplies",
+        "bangla": "সম্পদ, উপকরণ",
+        "synonyms": "supplies"
+      }
+    ]
+  },
+  {
+    "id": "rs-47",
+    "number": 47,
+    "band": "BAND 8",
+    "level": "hard",
+    "levelLabel": "Level 4 · C1",
+    "levelColor": "red",
+    "title": "The Machine from the Sea",
+    "topic": "History / Archaeology",
+    "estimatedMinutes": 20,
+    "wordCount": 966,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "In 1900 a group of Greek sponge divers sheltering from bad weather near the small island of Antikythera came upon the remains of an ancient ship. The wreck held marble and bronze statues, glassware and other luxuries, and the recovery of these treasures occupied the following months. Among the finds was an unremarkable lump of corroded bronze and wood. Nobody paid it much attention at first. Some time later the lump broke apart, revealing the teeth of gear wheels. Their presence was astonishing, because the ship had sunk in the first century BC, and nothing so mechanically elaborate was thought to have existed at that date. The object is now known as the Antikythera mechanism, and its fragments are held in the National Archaeological Museum in Athens.",
+        "structure": "Time Words",
+        "clues": [
+          "In 1900",
+          "the following months",
+          "Some time later",
+          "first century BC"
+        ],
+        "howItWorks": "Time phrases tell the story of the find.",
+        "paraSummaryA1": "Divers found an old machine in a wreck."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "Early investigators disagreed about what it was. Some proposed a navigational instrument similar to an astrolabe, while others thought that it was some form of calendar. A few doubted that it could be as old as the wreck and suggested that it had fallen onto the site much later. Progress was slow, since the fragments were fragile and the internal parts were hidden beneath layers of corrosion. In the middle of the twentieth century the historian of science Derek de Solla Price took up the problem. Working with images made using X-rays and gamma rays, he counted gear teeth and attempted to reconstruct how the wheels connected. His account, published in 1974, argued that the device was a calculating machine for astronomy. Several of his details were later revised, but his central claim has been upheld.",
+        "structure": "Shift",
+        "clues": [
+          "disagreed",
+          "Progress was slow",
+          "later revised"
+        ],
+        "howItWorks": "Early confusion moves towards an answer.",
+        "paraSummaryA1": "Experts slowly learned it was for astronomy."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "A major advance came in the early twenty-first century. A research team brought powerful X-ray scanning equipment to the museum and produced three-dimensional images of the interior. At the same time, a photographic technique that varies the direction of lighting made faint surface markings easier to see. The scans exposed not only gears but also thousands of tiny characters of Greek text that had been unreadable for two millennia. Some of these inscriptions appear to function as a kind of user's guide, describing what the various displays showed. Thirty bronze gears survive, and researchers believe that the complete instrument contained more. The whole assembly was originally housed in a wooden case about the size of a large book.",
+        "structure": "Time Words",
+        "clues": [
+          "early twenty-first century",
+          "At the same time",
+          "for two millennia"
+        ],
+        "howItWorks": "Time words place a new advance.",
+        "paraSummaryA1": "New scans showed gears and writing."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "The mechanism was operated by turning a knob or crank. As the input wheel rotated, trains of gears drove pointers across dials on the front and back. One front dial represented the zodiac and the days of the year, so that a user could select a date and read the positions of the Sun and Moon. A small ball, half dark and half light, rotated to display the phase of the Moon. On the back, spiral scales tracked long calendar cycles and indicated months in which eclipses might occur. Another small dial followed the four-year sequence of athletic festivals, including the games held at Olympia. Thus a single movement of the hand set a whole series of astronomical and civic calendars in motion together.",
+        "structure": "Process",
+        "clues": [
+          "was operated by",
+          "As the input wheel rotated",
+          "Thus"
+        ],
+        "howItWorks": "The paragraph follows how turning the handle works.",
+        "paraSummaryA1": "Turning it moved pointers for the sun and moon."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Perhaps the most ingenious feature concerns the Moon. Seen from the Earth, the Moon does not appear to travel at a constant speed; it moves faster in some parts of its monthly path and slower in others. The maker reproduced this irregularity by using a pair of gear wheels mounted on slightly different centres, one driving the other through a pin that slides in a slot. The result is a pointer that alternately speeds up and slows down. Modern explanations of the Moon's behaviour rely on elliptical orbits and gravity, ideas unknown to the builder. What the maker had instead was a geometrical model and the skill to turn it into metal, cutting small teeth by hand.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "The result is"
+        ],
+        "howItWorks": "A gear design produces a changing speed.",
+        "paraSummaryA1": "Special gears copied the moon's movement."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Who built it remains uncertain. The astronomical ideas reflect Greek theory and also draw on much older Babylonian records of repeating cycles. Month names on one dial point to a community connected with Corinth, which has led some scholars to think of its colonies, while others have linked the design with the island of Rhodes, a known centre of astronomy. The Roman writer Cicero mentions devices that imitated the motions of the heavens, one of which he associates with Archimedes. These passages show that such instruments were not unheard of. They do not, however, prove that Archimedes had anything to do with this particular example, which was probably made after his death.",
+        "structure": "Inference",
+        "clues": [
+          "remains uncertain",
+          "point to",
+          "probably"
+        ],
+        "howItWorks": "Clues suggest an answer without proving it.",
+        "paraSummaryA1": "Nobody knows who made it."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "The mystery of why nothing comparable survives has a fairly plain explanation. Bronze was valuable, and broken or outdated objects were commonly melted down to make something else. A shipwreck, which removed the mechanism from human reach, may be precisely what saved it. It is therefore unlikely that this was the only machine of its type. So refined a design suggests a tradition of earlier attempts, although almost no physical trace of that tradition has been found. Gearing of similar complexity does not reappear in the surviving record until the great astronomical clocks of medieval Europe, more than a thousand years later. Whether knowledge passed continuously between them is still debated.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "a fairly plain explanation",
+          "saved it",
+          "therefore"
+        ],
+        "howItWorks": "Causes explain why nothing similar survives.",
+        "paraSummaryA1": "Old bronze was melted, but the sea saved this."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "The mechanism has changed how historians view ancient technology. It was once common to assume that Greek thinkers preferred pure theory and took little interest in practical machinery. The fragments are hard to reconcile with that view. They show that mathematical astronomy and fine metalwork could be combined with remarkable precision. Caution is still required, because one object cannot tell us how widespread such skill was. Parts of the front display remain lost, and reconstructions of the planetary system differ from one research group to another. New proposals continue to appear. Each must satisfy the same demanding test: it has to explain the surviving metal and inscriptions, and it has to be something that an ancient craftsman could actually have made.",
+        "structure": "Shift",
+        "clues": [
+          "once common to assume",
+          "hard to reconcile",
+          "Caution is still required"
+        ],
+        "howItWorks": "An old view is turned around.",
+        "paraSummaryA1": "The Greeks could build fine machines."
+      }
+    ],
+    "overallSummaryA1": "Divers found an old machine in a wreck. Experts slowly learned it was for astronomy. New scans showed gears and writing. Turning it moved pointers for the sun and moon. Special gears copied the moon's movement. Nobody knows who made it. Old bronze was melted, but the sea saved this. The Greeks could build fine machines.",
+    "keyVocab": [
+      {
+        "word": "corroded",
+        "type": "adj.",
+        "meaning": "damaged by chemical action",
+        "bangla": "মরিচা পড়া, ক্ষয়প্রাপ্ত",
+        "synonyms": "rusted"
+      },
+      {
+        "word": "elaborate",
+        "type": "adj.",
+        "meaning": "very detailed",
+        "bangla": "বিস্তারিত ও জটিল",
+        "synonyms": "complex"
+      },
+      {
+        "word": "fragile",
+        "type": "adj.",
+        "meaning": "easily broken",
+        "bangla": "ভঙ্গুর, নাজুক",
+        "synonyms": "delicate"
+      },
+      {
+        "word": "inscription",
+        "type": "n.",
+        "meaning": "words cut into a surface",
+        "bangla": "খোদাই করা লেখা",
+        "synonyms": "engraving"
+      },
+      {
+        "word": "rotate",
+        "type": "v.",
+        "meaning": "to turn around",
+        "bangla": "ঘোরা",
+        "synonyms": "spin"
+      },
+      {
+        "word": "irregularity",
+        "type": "n.",
+        "meaning": "lack of evenness",
+        "bangla": "অসমতা, অনিয়ম",
+        "synonyms": "unevenness"
+      },
+      {
+        "word": "reconcile",
+        "type": "v.",
+        "meaning": "to make two ideas agree",
+        "bangla": "সামঞ্জস্য আনা",
+        "synonyms": "square"
+      },
+      {
+        "word": "precision",
+        "type": "n.",
+        "meaning": "exactness",
+        "bangla": "নিখুঁততা, সূক্ষ্মতা",
+        "synonyms": "accuracy"
+      }
+    ]
+  },
+  {
+    "id": "rs-48",
+    "number": 48,
+    "band": "BAND 8",
+    "level": "hard",
+    "levelLabel": "Level 4 · C1",
+    "levelColor": "red",
+    "title": "What Happens While We Sleep",
+    "topic": "Science / Health",
+    "estimatedMinutes": 20,
+    "wordCount": 897,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "To an observer, a sleeping person appears to be doing nothing at all. For a long time many scientists shared this impression and regarded sleep as a passive state in which the brain simply switched off to rest. Recordings of electrical activity changed that picture. They showed that the sleeping brain passes through a regular series of stages, and that in some of them it is extremely busy. This raises an obvious question. An animal that is asleep cannot gather food, care for its young or watch for danger, so the habit carries a considerable cost. If sleep has survived in such a wide range of creatures, it presumably offers something of great value. Several functions have been proposed, and one of the most closely studied concerns memory.",
+        "structure": "Shift",
+        "clues": [
+          "For a long time",
+          "changed that picture"
+        ],
+        "howItWorks": "An old belief is replaced.",
+        "paraSummaryA1": "The sleeping brain is busy."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "A typical night is divided into cycles of roughly ninety minutes. Each includes non-rapid eye movement sleep, which ranges from a light doze to a deep stage marked by large, slow brain waves, and rapid eye movement sleep, usually shortened to REM, during which the eyes dart about and vivid dreams are common. The balance between them is not constant. Deep sleep is concentrated in the early part of the night, whereas REM periods grow longer towards morning. Someone who goes to bed very late but must rise at the usual hour therefore does not lose all stages equally. The final hours that are cut off are especially rich in REM sleep.",
+        "structure": "Comparison",
+        "clues": [
+          "ranges from",
+          "whereas",
+          "longer"
+        ],
+        "howItWorks": "Sleep stages are compared.",
+        "paraSummaryA1": "There are different kinds of sleep."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "The link between sleep and memory was noticed in the 1920s, when two psychologists reported that students forgot less of a list of meaningless syllables after sleeping than after spending the same time awake. At first this could be explained in a simple way: a sleeping person meets no new information that might interfere with the old. Later work indicated that sleep does more than provide protection. In many experiments, participants learn some material and are tested after an interval that either contains sleep or does not. Those who sleep often remember more. They may also improve at physical skills, such as tapping a sequence of keys, without any further practice.",
+        "structure": "Time Words",
+        "clues": [
+          "in the 1920s",
+          "At first",
+          "Later work"
+        ],
+        "howItWorks": "The research is told in time order.",
+        "paraSummaryA1": "People remember more after sleep."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "One explanation involves replay. When rats explore a maze, particular nerve cells in a region called the hippocampus fire as the animal passes particular places. Researchers discovered that during later sleep the same cells tend to fire again in a similar order, only much faster. It is as though the brain were running through the journey once more. The hippocampus is thought to hold new experiences temporarily, while the outer layers of the brain, known as the cortex, store knowledge over longer periods. According to an influential theory, replay during deep sleep helps to transfer or connect information between the two, so that it becomes less easily disturbed.",
+        "structure": "Paraphrase",
+        "clues": [
+          "replay",
+          "as though the brain were running through the journey once more"
+        ],
+        "howItWorks": "The idea of replay is restated in plain words.",
+        "paraSummaryA1": "The sleeping brain repeats the day."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Sleep may also prepare the brain for the following day. Learning strengthens many of the connections between nerve cells, and strong connections consume energy and space. If this continued without limit, the system would eventually struggle to take in anything further. Some researchers have therefore proposed that during sleep connections are generally scaled down, with the most important ones surviving in relatively better condition. The idea is not necessarily in conflict with replay, since both processes might occur, perhaps affecting different memories or operating at different moments. Supporting this view, people deprived of sleep before a learning task frequently perform worse, as though there were less room available.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "Sleep may also prepare",
+          "therefore",
+          "since both"
+        ],
+        "howItWorks": "Causes show why the brain may need resetting.",
+        "paraSummaryA1": "Sleep makes room for new learning."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Sleep does not treat every memory alike. Information that people expect to need later, or that carries a strong emotional charge, appears in some studies to benefit more than material that seems unimportant. There are also suggestions that sleep helps people to notice hidden patterns. In one experiment, volunteers solved number problems that secretly contained a shortcut. Those who had slept between practice sessions were considerably more likely to discover it. Results of this kind are intriguing, but they should be read with care. Some well-known effects have proved smaller or less reliable when other laboratories have tried to repeat them, and laboratory tasks differ greatly from everyday learning.",
+        "structure": "Example or Examples",
+        "clues": [
+          "In one experiment",
+          "Results of this kind"
+        ],
+        "howItWorks": "A study is given as an example.",
+        "paraSummaryA1": "Sleep can help people see patterns."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "The practical implications are nevertheless fairly clear. A student who stays up all night before an examination may gain a few hours of reading at the expense of the processes that would help to keep that material available. Spreading study over several days, with ordinary nights of sleep between sessions, is generally more effective. Short daytime naps have also been found to help on certain tasks. This does not mean that sleep can teach people things that they have never studied. Claims that one can master a language by playing recordings overnight are not supported by good evidence, although some experiments suggest that sounds presented during sleep can strengthen something already learned.",
+        "structure": "Extreme Words",
+        "clues": [
+          "all night",
+          "does not mean",
+          "never"
+        ],
+        "howItWorks": "Strong words limit what sleep can do.",
+        "paraSummaryA1": "Sleep well; you cannot learn from nothing."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "Many questions remain open. Researchers do not agree about how much each sleep stage contributes, or whether the findings from rats apply in the same way to humans. It is also difficult to separate the effects of losing sleep from the effects of stress and tiredness, which can reduce attention during testing. What can be said is that the old image of an idle brain has been abandoned. Sleep is a period in which the day's experiences are sorted, some strengthened and others allowed to weaken. Memory, in other words, is not finished at the moment of learning. It continues to be shaped during the quiet hours that follow.",
+        "structure": "Repetition",
+        "clues": [
+          "remain open",
+          "sleep stage",
+          "Sleep is a period",
+          "Memory"
+        ],
+        "howItWorks": "Key words from earlier are echoed to close.",
+        "paraSummaryA1": "Sleep shapes memory, but questions remain."
+      }
+    ],
+    "overallSummaryA1": "The sleeping brain is busy. There are different kinds of sleep. People remember more after sleep. The sleeping brain repeats the day. Sleep makes room for new learning. Sleep can help people see patterns. Sleep well; you cannot learn from nothing. Sleep shapes memory, but questions remain.",
+    "keyVocab": [
+      {
+        "word": "passive",
+        "type": "adj.",
+        "meaning": "not active",
+        "bangla": "নিষ্ক্রিয়",
+        "synonyms": "inactive"
+      },
+      {
+        "word": "vivid",
+        "type": "adj.",
+        "meaning": "clear and strong",
+        "bangla": "স্পষ্ট ও জীবন্ত",
+        "synonyms": "lively"
+      },
+      {
+        "word": "interfere",
+        "type": "v.",
+        "meaning": "to get in the way",
+        "bangla": "হস্তক্ষেপ করা, বাধা দেওয়া",
+        "synonyms": "disrupt"
+      },
+      {
+        "word": "temporarily",
+        "type": "adv.",
+        "meaning": "for a short time",
+        "bangla": "সাময়িকভাবে",
+        "synonyms": "briefly"
+      },
+      {
+        "word": "deprived",
+        "type": "adj.",
+        "meaning": "not allowed to have",
+        "bangla": "বঞ্চিত",
+        "synonyms": "denied"
+      },
+      {
+        "word": "intriguing",
+        "type": "adj.",
+        "meaning": "very interesting",
+        "bangla": "কৌতূহলোদ্দীপক",
+        "synonyms": "fascinating"
+      },
+      {
+        "word": "implication",
+        "type": "n.",
+        "meaning": "likely effect",
+        "bangla": "প্রভাব, তাৎপর্য",
+        "synonyms": "consequence"
+      },
+      {
+        "word": "abandon",
+        "type": "v.",
+        "meaning": "to give up",
+        "bangla": "পরিত্যাগ করা",
+        "synonyms": "drop"
+      }
+    ]
+  },
+  {
+    "id": "rs-49",
+    "number": 49,
+    "band": "BAND 8",
+    "level": "hard",
+    "levelLabel": "Level 4 · C1",
+    "levelColor": "red",
+    "title": "Forests Between Land and Sea",
+    "topic": "Environment / Coasts",
+    "estimatedMinutes": 20,
+    "wordCount": 926,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "Along many tropical coasts there is a strip of forest that belongs fully neither to the land nor to the ocean. Twice a day the tide floods it and then drains away, leaving a maze of roots rising from soft grey mud. These are mangroves. The word refers to a variety of trees and shrubs, not all of them closely related, which have independently acquired the ability to live in salty, waterlogged ground. Few plants can manage it. Salt draws water out of living tissue, and saturated mud contains very little oxygen, which roots need in order to function. For most garden or woodland species, a single week in such conditions would be fatal.",
+        "structure": "Negative Words",
+        "clues": [
+          "neither",
+          "not all",
+          "Few plants",
+          "very little oxygen"
+        ],
+        "howItWorks": "Negative words show how hard the habitat is.",
+        "paraSummaryA1": "Few plants can live in salty mud."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "Mangroves have several ways of coping with salt. Some species filter out much of it at the roots, so that the water travelling up the trunk is far fresher than the sea around them. Others allow more salt to enter and then expel it through glands on their leaves, where white crystals can sometimes be seen or tasted. Some also gather surplus salt in older leaves, which are later shed. To obtain oxygen, many species develop specialised structures. The red mangroves send down arching prop roots that hold the trunk above the water, while certain other kinds push up hundreds of thin, pencil-like projections from roots buried in the mud. Small openings on these surfaces admit air when the tide is low.",
+        "structure": "Example or Examples",
+        "clues": [
+          "Some species",
+          "Others",
+          "The red mangroves"
+        ],
+        "howItWorks": "Species are examples of different solutions.",
+        "paraSummaryA1": "Mangroves deal with salt in different ways."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "Reproduction presents a further difficulty, since a seed dropped into moving water and shifting mud has little chance of taking hold. Several mangroves respond in an unusual manner. Their seeds begin to germinate while still attached to the parent tree, growing into long, spear-shaped seedlings. When a seedling finally drops, it may plant itself in the mud below, but more often it floats. Some can survive for weeks or even months at sea before reaching a suitable shore. As it takes up water, the seedling's balance changes so that it tends to float more upright, which helps the lower end to catch in sediment. Roots then develop quickly, anchoring the young plant before the next strong tide can carry it off.",
+        "structure": "Process",
+        "clues": [
+          "begin to germinate",
+          "finally drops",
+          "Roots then"
+        ],
+        "howItWorks": "Stages of reproduction come in order.",
+        "paraSummaryA1": "Seedlings grow, fall, float and take root."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "These forests support a remarkable amount of life. Fallen leaves are broken down by crabs, fungi and bacteria, providing the base of a food chain that extends well beyond the trees. The tangle of submerged roots offers young fish and shrimps a refuge from larger predators, and many species that are later caught offshore spend their early life there. Birds nest in the branches, and oysters and sponges cling to the roots. Human communities benefit directly. People gather shellfish, catch fish, collect fuel and, in some regions, harvest honey. A decline in the forest can therefore be felt in fishing villages that lie some distance away from it.",
+        "structure": "Example or Examples",
+        "clues": [
+          "crabs, fungi and bacteria",
+          "Birds nest",
+          "People gather"
+        ],
+        "howItWorks": "A list of examples shows the range of life.",
+        "paraSummaryA1": "Many animals and people depend on them."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Mangroves also protect the coast. Their dense roots and trunks slow moving water, which reduces the energy of waves and encourages fine sediment to settle. In places this allows the shoreline to build up, something that may help it to keep pace with a rising sea. After major storms and tsunamis, some researchers reported that villages behind healthy forests suffered less damage than exposed ones. The protection should not be exaggerated. A narrow line of young trees cannot stop a very large wave, and other factors, such as the height of the ground and the shape of the seabed, strongly influence the outcome. A wide, mature forest is nonetheless a valuable barrier that repairs itself at no charge.",
+        "structure": "Linkers",
+        "clues": [
+          "also",
+          "should not be exaggerated",
+          "such as",
+          "nonetheless"
+        ],
+        "howItWorks": "Linkers add, limit and balance the claim.",
+        "paraSummaryA1": "Mangroves reduce waves but not all of them."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "A less visible service concerns carbon. Like other plants, mangroves absorb carbon dioxide as they grow. What makes them exceptional is what happens underground. Because waterlogged mud is so poor in oxygen, dead roots and leaves decompose very slowly, and layer upon layer of organic material can remain locked away for centuries. Measured by area, mangrove soils often hold considerably more carbon than the soils of many forests on dry land. The reverse is also true. When a mangrove is cleared and the mud is drained or dug, air reaches the buried material, microbes begin to consume it and carbon that took ages to accumulate returns to the atmosphere within a comparatively short period.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "Because waterlogged mud",
+          "When a mangrove is cleared"
+        ],
+        "howItWorks": "Causes show why carbon is stored or released.",
+        "paraSummaryA1": "The mud keeps carbon inside."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "Large areas of mangrove were lost during the second half of the twentieth century. Coasts were converted into ponds for farming shrimp, cleared for rice and other crops, or built over as ports and cities expanded. Dams upstream reduced the supply of fresh water and sediment. The rate of loss has slowed considerably in recent years, as governments and local people have become more aware of what was at stake, and protected areas have been established in a number of countries. In Bangladesh and India, the Sundarbans, the largest continuous mangrove forest in the world, is recognised internationally for its importance, although it still faces pressure from rising salinity, pollution and development.",
+        "structure": "Time Words",
+        "clues": [
+          "second half of the twentieth century",
+          "in recent years"
+        ],
+        "howItWorks": "Past loss is compared across time.",
+        "paraSummaryA1": "Many forests were lost; now loss is slower."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "Restoration has had mixed results. Many projects have planted large numbers of seedlings on open mudflats, only to see most of them die. Such sites are often too deep under water, which explains why no forest grew there in the first place. More successful efforts begin by asking what destroyed the original trees and repairing that, frequently by restoring the natural flow of tides into abandoned ponds. Seeds carried by the water may then arrive without any planting. Lasting success also depends on the people who live nearby having a reason to look after the forest. Counting seedlings on the day they are planted says very little; what matters is how many trees are standing years later.",
+        "structure": "Shift",
+        "clues": [
+          "only to see",
+          "More successful efforts"
+        ],
+        "howItWorks": "It turns from failure to what works.",
+        "paraSummaryA1": "Fix the water first, then trees return."
+      }
+    ],
+    "overallSummaryA1": "Few plants can live in salty mud. Mangroves deal with salt in different ways. Seedlings grow, fall, float and take root. Many animals and people depend on them. Mangroves reduce waves but not all of them. The mud keeps carbon inside. Many forests were lost; now loss is slower. Fix the water first, then trees return.",
+    "keyVocab": [
+      {
+        "word": "saturated",
+        "type": "adj.",
+        "meaning": "completely full of water",
+        "bangla": "পানিতে সম্পূর্ণ ভেজা",
+        "synonyms": "soaked"
+      },
+      {
+        "word": "expel",
+        "type": "v.",
+        "meaning": "to push out",
+        "bangla": "বের করে দেওয়া",
+        "synonyms": "eject"
+      },
+      {
+        "word": "germinate",
+        "type": "v.",
+        "meaning": "to start growing from a seed",
+        "bangla": "অঙ্কুরিত হওয়া",
+        "synonyms": "sprout"
+      },
+      {
+        "word": "refuge",
+        "type": "n.",
+        "meaning": "a safe place",
+        "bangla": "আশ্রয়স্থল",
+        "synonyms": "shelter"
+      },
+      {
+        "word": "exaggerate",
+        "type": "v.",
+        "meaning": "to make seem bigger",
+        "bangla": "অতিরঞ্জিত করা",
+        "synonyms": "overstate"
+      },
+      {
+        "word": "decompose",
+        "type": "v.",
+        "meaning": "to break down",
+        "bangla": "পচে যাওয়া",
+        "synonyms": "decay"
+      },
+      {
+        "word": "salinity",
+        "type": "n.",
+        "meaning": "amount of salt",
+        "bangla": "লবণাক্ততা",
+        "synonyms": "saltiness"
+      },
+      {
+        "word": "restoration",
+        "type": "n.",
+        "meaning": "bringing something back",
+        "bangla": "পুনরুদ্ধার",
+        "synonyms": "recovery"
+      }
+    ]
+  },
+  {
+    "id": "rs-50",
+    "number": 50,
+    "band": "BAND 8",
+    "level": "hard",
+    "levelLabel": "Level 4 · C1",
+    "levelColor": "red",
+    "title": "A Measure for Everyone",
+    "topic": "History / Measurement",
+    "estimatedMinutes": 20,
+    "wordCount": 908,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "Anyone who travelled through France in the eighteenth century would have found measurement a bewildering business. Units with the same name often had different values from one town to the next. A pound of bread in one market did not weigh the same as a pound in another, and the measures used for grain could vary between the buyer's district and the seller's. Such confusion was not merely inconvenient. It created opportunities for cheating, especially by those powerful enough to control the official containers in which rents were collected. When people were invited to record their complaints in 1789, on the eve of the Revolution, many asked for a single set of weights and measures.",
+        "structure": "Extreme Words",
+        "clues": [
+          "Anyone",
+          "same",
+          "single set"
+        ],
+        "howItWorks": "Strong words stress the need for one standard.",
+        "paraSummaryA1": "Old French measures were very confusing."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "The reformers who took up this demand wanted more than a national standard. They hoped to create one that any country might adopt, because it would be based on nature instead of on the body of a king or the habits of a particular city. The unit of length, named the metre, was defined as one ten-millionth of the distance from the North Pole to the equator. Larger and smaller units were formed by multiplying or dividing by ten. The unit of mass was then linked to length through water, so that a kilogram corresponded to the mass of a cube of water with sides of ten centimetres. The parts of the system were thus connected to one another.",
+        "structure": "Paraphrase",
+        "clues": [
+          "any country might adopt",
+          "based on nature",
+          "connected to one another"
+        ],
+        "howItWorks": "The aim of a universal system is restated.",
+        "paraSummaryA1": "The new units used nature and tens."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "Defining the metre was easier than measuring it. Two astronomers, Jean-Baptiste Delambre and Pierre Méchain, were given the task of surveying the line between Dunkirk and Barcelona, from which the full distance could be calculated. They expected to finish quickly, but the work occupied them from 1792 until 1798. France was in turmoil and at war. Their instruments and signals aroused suspicion, and both men faced arrest or delay at various times. Méchain was also troubled by a small inconsistency in his observations that he could not explain and did not at first reveal. In the end the metre derived from the survey was slightly short, partly because the Earth is not as regular in shape as the method required.",
+        "structure": "Time Words",
+        "clues": [
+          "from 1792 until 1798",
+          "In the end"
+        ],
+        "howItWorks": "Time phrases follow the survey.",
+        "paraSummaryA1": "Measuring the metre took six years."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "A platinum bar representing the metre was deposited in the national archives in 1799. Official approval did not mean popular acceptance. Citizens who had grown up with traditional units found the new names strange and the decimal divisions awkward for daily trade, where halving and quartering came naturally. In 1812 Napoleon permitted a compromise that brought back familiar names with adjusted values. This added another layer of complication. Only from 1840 did a law require the metric system to be used throughout the country. The episode shows that a logical design is not sufficient to change behaviour, and that habits formed in markets and workshops may persist for generations.",
+        "structure": "Shift",
+        "clues": [
+          "did not mean popular acceptance",
+          "Only from 1840"
+        ],
+        "howItWorks": "Approval is followed by resistance.",
+        "paraSummaryA1": "People did not accept it quickly."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "The system's advantages became clearer as trade, railways and science expanded across borders. Engineers ordering parts from abroad and researchers comparing results needed a common language of quantity. In 1875 seventeen states signed the Metre Convention in Paris, establishing an international bureau to maintain standards. New reference objects were made from an alloy of platinum and iridium, chosen for its hardness and resistance to corrosion, and copies were distributed to member countries. National laboratories could periodically compare their copies with the international originals. Measurement had become a matter of cooperation between governments, with procedures for checking that a metre in one capital matched a metre in another.",
+        "structure": "Time Words",
+        "clues": [
+          "In 1875",
+          "periodically"
+        ],
+        "howItWorks": "A date introduces international agreement.",
+        "paraSummaryA1": "Countries agreed to share standards."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "A physical object, however, is an imperfect foundation. It can be scratched, contaminated or destroyed, and comparisons showed that the masses of the official copies of the kilogram drifted slightly relative to one another over the decades. Since the international prototype was the definition, it was impossible to say that it had changed; strictly speaking, everything else had. Scientists therefore sought definitions that any sufficiently equipped laboratory could reproduce. The metre was redefined in 1960 using the wavelength of light emitted by krypton atoms, and again in 1983 in terms of the distance that light travels in a vacuum in a tiny fraction of a second.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "however",
+          "Since the international prototype",
+          "therefore"
+        ],
+        "howItWorks": "A weakness leads to a change.",
+        "paraSummaryA1": "Objects change, so light was used."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "The kilogram was the last of the basic units to depend on a manufactured object. In 2019 it was redefined by fixing the numerical value of a quantity from quantum physics known as the Planck constant. A laboratory can now realise the kilogram using an extremely sensitive balance that weighs a mass against an electromagnetic force, among other methods. People buying vegetables noticed no difference at all, which was precisely the intention. The new definition was chosen to agree with the old value while removing its dependence on a single cylinder kept under glass jars near Paris. The eighteenth-century ambition of a standard founded on nature had finally been achieved, though by a route its authors could not have foreseen.",
+        "structure": "Time Words",
+        "clues": [
+          "the last",
+          "In 2019",
+          "finally"
+        ],
+        "howItWorks": "Time words mark the final change.",
+        "paraSummaryA1": "The kilogram now comes from physics."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "Today nearly every country uses the metric system officially. The United States is the most prominent exception in everyday life, although its scientists work largely in metric units and its customary measures are themselves defined in relation to them. Elsewhere, older units survive alongside the official ones: British road signs still show miles, and many traditional measures remain common in Asian markets. Mixing systems can be costly. In 1999 a spacecraft sent to Mars was lost after one piece of software supplied figures in English units to another that expected metric ones. A shared standard is valuable only when everyone involved actually applies it, a lesson that the French reformers learned early.",
+        "structure": "Example or Examples",
+        "clues": [
+          "most prominent exception",
+          "British road signs",
+          "In 1999"
+        ],
+        "howItWorks": "Examples show where systems still mix.",
+        "paraSummaryA1": "Mixing units can cause big mistakes."
+      }
+    ],
+    "overallSummaryA1": "Old French measures were very confusing. The new units used nature and tens. Measuring the metre took six years. People did not accept it quickly. Countries agreed to share standards. Objects change, so light was used. The kilogram now comes from physics. Mixing units can cause big mistakes.",
+    "keyVocab": [
+      {
+        "word": "bewildering",
+        "type": "adj.",
+        "meaning": "very confusing",
+        "bangla": "বিভ্রান্তিকর",
+        "synonyms": "puzzling"
+      },
+      {
+        "word": "adopt",
+        "type": "v.",
+        "meaning": "to start using",
+        "bangla": "গ্রহণ করা",
+        "synonyms": "accept"
+      },
+      {
+        "word": "turmoil",
+        "type": "n.",
+        "meaning": "great disorder",
+        "bangla": "অস্থিরতা, বিশৃঙ্খলা",
+        "synonyms": "chaos"
+      },
+      {
+        "word": "compromise",
+        "type": "n.",
+        "meaning": "a middle agreement",
+        "bangla": "আপস, সমঝোতা",
+        "synonyms": "settlement"
+      },
+      {
+        "word": "alloy",
+        "type": "n.",
+        "meaning": "a mixture of metals",
+        "bangla": "সংকর ধাতু",
+        "synonyms": "blend"
+      },
+      {
+        "word": "foundation",
+        "type": "n.",
+        "meaning": "a base",
+        "bangla": "ভিত্তি",
+        "synonyms": "basis"
+      },
+      {
+        "word": "ambition",
+        "type": "n.",
+        "meaning": "a strong aim",
+        "bangla": "উচ্চাকাঙ্ক্ষা",
+        "synonyms": "goal"
+      },
+      {
+        "word": "prominent",
+        "type": "adj.",
+        "meaning": "easily noticed",
+        "bangla": "উল্লেখযোগ্য, বিশিষ্ট",
+        "synonyms": "notable"
+      }
+    ]
+  },
+  {
+    "id": "rs-51",
+    "number": 51,
+    "band": "BAND 8",
+    "level": "hard",
+    "levelLabel": "Level 4 · C1",
+    "levelColor": "red",
+    "title": "The Day Noon Stopped Being Local",
+    "topic": "History / Time",
+    "estimatedMinutes": 20,
+    "wordCount": 973,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "For most of history, noon was simply the moment when the sun stood highest in the local sky. Each town set its clocks accordingly, and because the Earth rotates steadily from west to east, a place slightly to the east reached noon a few minutes before its western neighbour. Nobody had much reason to care. A journey between the two might occupy a whole day on foot or horseback, so the small difference vanished into the general uncertainty of travel. Church bells, sundials and public clocks governed the rhythm of a community, and that rhythm was complete in itself. The idea that a distant city should dictate when lunch began would have struck most people as peculiar. Local time was not regarded as one version of the time among many. It was, quite simply, the time.",
+        "structure": "Time Words",
+        "clues": [
+          "For most of history",
+          "before"
+        ],
+        "howItWorks": "Time words describe the old system.",
+        "paraSummaryA1": "Each town once had its own time."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "The railway disturbed this arrangement. A train could cross several degrees of longitude within hours, carrying its passengers through a succession of slightly different local times. Companies needed timetables that staff and travellers could actually follow, and many adopted the clock of a principal city for their entire network. This solved one problem while creating another. A large station might display more than one time, and lines run by rival companies could keep different standards even where they met. A traveller who misread which clock applied might miss a connection altogether. More seriously, confusion about time on a single track raised the risk of collisions, since safety often depended on one train waiting until a set moment before entering a section used by another.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "solved one problem while creating another",
+          "raised the risk",
+          "since"
+        ],
+        "howItWorks": "Railways cause confusion and danger.",
+        "paraSummaryA1": "Trains made many local times a problem."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "British railways largely moved to the time of the Royal Observatory at Greenwich during the late 1840s. The electric telegraph made this practical, because a signal could be sent along the wires to set distant clocks with considerable accuracy. Many towns followed, although not all did so willingly, and some public clocks were fitted with two minute hands, one for local time and one for railway time. The law lagged behind practice. It was not until 1880 that Greenwich time became the legal standard throughout Great Britain. The delay reveals something that recurs in the history of measurement: a convention often becomes ordinary through use long before any parliament declares it official. Legislation in such cases confirms a change more than it causes one.",
+        "structure": "Time Words",
+        "clues": [
+          "during the late 1840s",
+          "not until 1880",
+          "long before"
+        ],
+        "howItWorks": "Dates show practice moving ahead of law.",
+        "paraSummaryA1": "Britain slowly adopted Greenwich time."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "North America faced a far larger difficulty, for the continent spans many hours of solar time and its railways had accumulated dozens of separate standards. In November 1883 the companies of the United States and Canada introduced a system of zones, within each of which clocks showed the same time and differed from the neighbouring zone by exactly one hour. They acted without waiting for the American government, which did not give the zones legal force until 1918. On the day of the change, many places experienced noon twice, as clocks were put back a few minutes. Some newspapers treated the event with amusement, and a number of citizens objected that an arrangement devised by private corporations had no business overruling the sun.",
+        "structure": "Shift",
+        "clues": [
+          "acted without waiting",
+          "did not give",
+          "objected"
+        ],
+        "howItWorks": "The companies' action is followed by resistance.",
+        "paraSummaryA1": "US and Canadian railways made time zones."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "The following year, delegates from twenty-five countries met in Washington to choose a common starting line for longitude. They recommended the meridian passing through Greenwich, largely because a majority of the world's shipping already used charts based on it. France abstained and continued to reckon from Paris for years afterwards. It is sometimes said that this conference created the world's time zones, but that overstates what it did. The delegates endorsed a universal day for certain scientific and practical purposes and left nations free to regulate civil time as they wished. Zones spread gradually, country by country, over the following decades, shaped as much by politics and commerce as by geography. No single authority ever drew the map.",
+        "structure": "Negative Words",
+        "clues": [
+          "abstained",
+          "overstates",
+          "No single authority"
+        ],
+        "howItWorks": "Negative words correct a common belief.",
+        "paraSummaryA1": "The conference did not make all time zones."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "A glance at a modern map shows how far the zones have departed from neat strips of fifteen degrees. Their boundaries bend around national borders and economic ties. China, which stretches across a width that would suggest several zones, officially uses only one. India keeps a time five and a half hours ahead of Greenwich, and Nepal is a further quarter of an hour ahead of India. In 2011 Samoa moved to the other side of the international date line, omitting a whole day, partly to bring its working week into step with important trading partners. Such decisions make clear that civil time is a human agreement laid over an astronomical fact, and agreements can be renegotiated.",
+        "structure": "Example or Examples",
+        "clues": [
+          "China",
+          "India",
+          "Samoa"
+        ],
+        "howItWorks": "Countries are examples of political time.",
+        "paraSummaryA1": "Countries choose their own time."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "The arrangement carries costs that are easy to overlook. Where official time runs well ahead of solar time, people may rise in darkness and find that the clock and their bodies disagree. Researchers who study daily biological rhythms have argued that sunlight, especially in the morning, is the principal signal that keeps those rhythms aligned. Daylight saving practices, which shift clocks forward in summer, have attracted similar criticism. Supporters point to longer usable evenings, while opponents emphasise disrupted sleep and doubt that the promised savings in energy are significant. The evidence does not settle every point, but it suggests that a number printed on a clock face can have effects that reach well beyond administration.",
+        "structure": "Comparison",
+        "clues": [
+          "well ahead of",
+          "Supporters",
+          "while opponents"
+        ],
+        "howItWorks": "Two sides are compared.",
+        "paraSummaryA1": "Clock time can upset sleep."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "Modern timekeeping has, in a sense, separated itself from the sun altogether. The international standard is maintained by comparing hundreds of atomic clocks, which are far more regular than the rotation of the Earth. Because the planet's spin varies slightly, leap seconds have occasionally been added to keep the two in step, although they cause trouble for computer systems and the international bodies responsible have decided to move away from the practice. We therefore live with a curious inheritance. Noon was once observed by looking upwards. It is now distributed by networks, adjusted by committees and displayed on devices that correct themselves without being asked, so smoothly that few users ever notice the machinery behind it.",
+        "structure": "Shift",
+        "clues": [
+          "separated itself",
+          "once observed",
+          "It is now"
+        ],
+        "howItWorks": "Old and new are contrasted through a turn.",
+        "paraSummaryA1": "Atomic clocks now give us the time."
+      }
+    ],
+    "overallSummaryA1": "Each town once had its own time. Trains made many local times a problem. Britain slowly adopted Greenwich time. US and Canadian railways made time zones. The conference did not make all time zones. Countries choose their own time. Clock time can upset sleep. Atomic clocks now give us the time.",
+    "keyVocab": [
+      {
+        "word": "dictate",
+        "type": "v.",
+        "meaning": "to decide or control",
+        "bangla": "নির্ধারণ বা নিয়ন্ত্রণ করা",
+        "synonyms": "govern"
+      },
+      {
+        "word": "succession",
+        "type": "n.",
+        "meaning": "things following one another",
+        "bangla": "ধারাবাহিকতা, পরম্পরা",
+        "synonyms": "series"
+      },
+      {
+        "word": "convention",
+        "type": "n.",
+        "meaning": "an agreed custom",
+        "bangla": "প্রচলিত রীতি",
+        "synonyms": "custom"
+      },
+      {
+        "word": "abstain",
+        "type": "v.",
+        "meaning": "to choose not to vote",
+        "bangla": "বিরত থাকা",
+        "synonyms": "refrain"
+      },
+      {
+        "word": "endorse",
+        "type": "v.",
+        "meaning": "to support officially",
+        "bangla": "অনুমোদন বা সমর্থন করা",
+        "synonyms": "approve"
+      },
+      {
+        "word": "renegotiate",
+        "type": "v.",
+        "meaning": "to agree again on new terms",
+        "bangla": "নতুন করে আলোচনা করা",
+        "synonyms": "revise"
+      },
+      {
+        "word": "disrupt",
+        "type": "v.",
+        "meaning": "to disturb",
+        "bangla": "বিঘ্নিত করা",
+        "synonyms": "upset"
+      },
+      {
+        "word": "inheritance",
+        "type": "n.",
+        "meaning": "something passed down",
+        "bangla": "উত্তরাধিকার",
+        "synonyms": "legacy"
+      }
+    ]
+  },
+  {
+    "id": "rs-52",
+    "number": 52,
+    "band": "BAND 8",
+    "level": "hard",
+    "levelLabel": "Level 4 · C1",
+    "levelColor": "red",
+    "title": "The World Beneath Our Feet",
+    "topic": "Environment / Soil",
+    "estimatedMinutes": 20,
+    "wordCount": 988,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "Soil is so familiar that it is easily mistaken for dirt, an inert material that merely holds plants upright. In reality it is among the most complex environments on the planet. A single handful of healthy earth may contain billions of microorganisms, together with fungal threads, mites, tiny worms and countless other creatures, most of which have never been named. Between the mineral grains lies a network of pores filled with air and water, providing habitats that differ sharply over distances of a few millimetres. One pocket may be rich in oxygen while its neighbour has almost none. This variety helps to explain how so many organisms with incompatible needs can live side by side. The ground is less a uniform substance than a crowded city with innumerable neighbourhoods.",
+        "structure": "Comparison",
+        "clues": [
+          "differ sharply",
+          "while",
+          "less a uniform substance than"
+        ],
+        "howItWorks": "Comparison shows how varied soil is.",
+        "paraSummaryA1": "Soil is full of life and very varied."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "The formation of soil is extraordinarily slow. It begins when rock is broken into fragments by frost, heat, running water and the chemical action of rain. Pioneering organisms such as lichens then gain a foothold, releasing acids that further dissolve the surface. When they die, their remains add organic matter, which allows larger plants to establish themselves. Roots penetrate cracks and widen them, and animals mix the material as they burrow. Over a very long period, distinct layers develop, with darker, organically rich material usually found near the top. The rate depends on climate and the parent rock, but building a few centimetres can require many centuries. A field that can be ruined within a decade may therefore be impossible to restore within a human lifetime.",
+        "structure": "Process",
+        "clues": [
+          "It begins",
+          "then",
+          "Over a very long period"
+        ],
+        "howItWorks": "The stages of formation follow in order.",
+        "paraSummaryA1": "Soil forms very slowly."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "Among the most important residents are fungi that form partnerships with plant roots. Their fine filaments extend far into the surrounding soil, reaching water and nutrients, particularly phosphorus, that the roots alone could not obtain. In return the plant supplies sugars produced by photosynthesis. Most land plants take part in associations of this kind. Certain bacteria provide another service: living in swellings on the roots of peas, beans and clover, they convert nitrogen from the air into forms that plants can use. Farmers exploited this long before anyone understood it, rotating such crops with cereals to keep fields productive. What looks like a single plant standing in a field is thus supported by an elaborate system of exchange that remains almost entirely out of sight.",
+        "structure": "Example or Examples",
+        "clues": [
+          "Among the most important",
+          "another service",
+          "such crops"
+        ],
+        "howItWorks": "Fungi and bacteria are examples of helpers.",
+        "paraSummaryA1": "Fungi and bacteria feed plants."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "Earthworms have long enjoyed a reputation as cultivators. Charles Darwin studied them for many years and published a book on the subject shortly before his death, calculating that worms bring a remarkable quantity of soil to the surface. Their tunnels allow rain to drain and roots to descend, while the material passing through their bodies emerges in a form that holds together well. Yet their influence is not beneficial everywhere. In some northern forests of North America, where native earthworms were absent after the last ice age, introduced species have consumed the deep layer of fallen leaves on which certain plants depend. An organism celebrated in a garden can therefore be disruptive in an ecosystem that developed without it. Context determines the verdict.",
+        "structure": "Shift",
+        "clues": [
+          "Yet their influence is not beneficial everywhere",
+          "Context determines"
+        ],
+        "howItWorks": "Praise of worms turns into a warning.",
+        "paraSummaryA1": "Worms help in gardens but can harm forests."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Healthy soil also regulates the movement of water. Organic matter and the sticky substances released by microbes bind particles into crumbs, leaving spaces through which rainfall can enter. Water is then held like moisture in a sponge and released gradually to plants and streams. When the structure collapses, through repeated ploughing, heavy machinery or the loss of vegetation, the surface may form a hard crust. Rain runs off instead of soaking in, carrying fertile particles with it. Downstream, the consequences include flooding, silted rivers and water polluted with fertiliser. The same field may then suffer from drought a few weeks later, because so little of the earlier rain was retained. Flood and drought, apparently opposite problems, can share one cause beneath the surface.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "consequences",
+          "because",
+          "can share one cause"
+        ],
+        "howItWorks": "Damaged structure leads to flood and drought.",
+        "paraSummaryA1": "Bad soil causes floods and dry fields."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "The ground is also a major store of carbon, holding considerably more than the atmosphere does. Plants draw carbon dioxide from the air, and part of it passes into the soil through roots and decaying material. Some is soon returned by microbial respiration, but some can persist for centuries, especially when it is bound to mineral surfaces or sealed inside tiny aggregates. This has encouraged hopes that better management could help to limit climate change. The hopes are reasonable but require qualification. Gains tend to slow as a soil approaches a new balance, they can be reversed if practices change, and measuring small increases across a variable field is difficult. Storing carbon underground is a useful contribution, not a substitute for reducing emissions.",
+        "structure": "Linkers",
+        "clues": [
+          "also",
+          "but",
+          "especially"
+        ],
+        "howItWorks": "Linkers add limits to the hope.",
+        "paraSummaryA1": "Soil stores carbon, but not enough alone."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "Erosion is the most visible threat. During the 1930s, years of drought struck the southern plains of the United States, where large areas of natural grassland had been ploughed. Without the dense roots that once anchored it, dry earth was lifted by the wind in enormous storms, and many families abandoned their farms. The episode led to new conservation programmes, including the planting of shelter belts and ploughing along the contours of slopes. Such lessons are not always remembered. Where bare soil is left exposed to intense rain or strong wind, losses can still greatly exceed the rate of natural replacement. The damage accumulates quietly, a thin layer at a time, and often attracts attention only once harvests begin to fall.",
+        "structure": "Time Words",
+        "clues": [
+          "During the 1930s",
+          "once",
+          "still"
+        ],
+        "howItWorks": "Past and present erosion are linked in time.",
+        "paraSummaryA1": "Wind blew away soil in the 1930s."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "Farmers now have a range of methods for protecting what they have. Leaving crop residues on the surface, sowing cover plants between harvests, reducing ploughing and adding compost or manure can each improve structure and feed underground life. None works identically in every region. Reduced tillage, for instance, may encourage weeds or keep cold ground wet in spring, and cover crops consume water that is scarce in dry areas. Adoption also depends on money, since benefits may take years to appear while costs are immediate. This is why some governments offer support during the transition. Caring for soil is ultimately a question of time horizons: the person who pays today may not be the one who profits most.",
+        "structure": "Example or Examples",
+        "clues": [
+          "cover plants",
+          "adding compost",
+          "for instance"
+        ],
+        "howItWorks": "Methods and an example of their limits.",
+        "paraSummaryA1": "Farmers can protect soil in several ways."
+      }
+    ],
+    "overallSummaryA1": "Soil is full of life and very varied. Soil forms very slowly. Fungi and bacteria feed plants. Worms help in gardens but can harm forests. Bad soil causes floods and dry fields. Soil stores carbon, but not enough alone. Wind blew away soil in the 1930s. Farmers can protect soil in several ways.",
+    "keyVocab": [
+      {
+        "word": "inert",
+        "type": "adj.",
+        "meaning": "not active",
+        "bangla": "নিষ্ক্রিয়, জড়",
+        "synonyms": "lifeless"
+      },
+      {
+        "word": "incompatible",
+        "type": "adj.",
+        "meaning": "unable to exist together",
+        "bangla": "অসঙ্গতিপূর্ণ",
+        "synonyms": "conflicting"
+      },
+      {
+        "word": "foothold",
+        "type": "n.",
+        "meaning": "a secure starting position",
+        "bangla": "দৃঢ় অবস্থান",
+        "synonyms": "base"
+      },
+      {
+        "word": "filament",
+        "type": "n.",
+        "meaning": "a very thin thread",
+        "bangla": "সরু সুতার মতো তন্তু",
+        "synonyms": "strand"
+      },
+      {
+        "word": "verdict",
+        "type": "n.",
+        "meaning": "a judgement",
+        "bangla": "রায়, সিদ্ধান্ত",
+        "synonyms": "judgement"
+      },
+      {
+        "word": "aggregate",
+        "type": "n.",
+        "meaning": "a cluster of particles",
+        "bangla": "কণার সমষ্টি",
+        "synonyms": "clump"
+      },
+      {
+        "word": "qualification",
+        "type": "n.",
+        "meaning": "a limit on a statement",
+        "bangla": "শর্ত বা সীমাবদ্ধতা",
+        "synonyms": "reservation"
+      },
+      {
+        "word": "residue",
+        "type": "n.",
+        "meaning": "what is left over",
+        "bangla": "অবশিষ্টাংশ",
+        "synonyms": "remains"
+      }
+    ]
+  },
+  {
+    "id": "rs-53",
+    "number": 53,
+    "band": "BAND 8",
+    "level": "hard",
+    "levelLabel": "Level 4 · C1",
+    "levelColor": "red",
+    "title": "Drinking from the Sea",
+    "topic": "Technology / Water",
+    "estimatedMinutes": 20,
+    "wordCount": 974,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "The oceans hold almost all the water on Earth, yet a person stranded on a raft cannot drink it. Seawater contains so much dissolved salt that the body must use more water to remove the excess than it gains by swallowing it. Turning this abundant but useless resource into fresh water has therefore attracted inventors for centuries. Sailors sometimes boiled seawater and collected the steam, a method that works but consumes a great deal of fuel. For a ship in an emergency that might be acceptable. For a city it was not. The history of desalination is largely the history of attempts to obtain the same result with less energy and at a lower price, so that a last resort could become a routine source of supply.",
+        "structure": "Shift",
+        "clues": [
+          "yet",
+          "For a city it was not"
+        ],
+        "howItWorks": "The paragraph turns from plenty to the problem.",
+        "paraSummaryA1": "We cannot drink sea water."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "Early large plants followed the sailor's principle. Seawater was heated until part of it evaporated, and the vapour was condensed on cooler surfaces, leaving the salt behind. Engineers reduced waste by arranging a series of chambers, each at a lower pressure than the one before. Because water boils at a lower temperature when pressure falls, heat released in one stage could be used again in the next. Such thermal systems became especially important in the oil-producing states of the Gulf, where fuel was plentiful and rivers were almost absent. They were often built beside power stations so that surplus heat could be put to work. The arrangement was sensible in its setting, but it could not easily be copied in places where energy was expensive.",
+        "structure": "Process",
+        "clues": [
+          "was heated",
+          "condensed",
+          "in the next"
+        ],
+        "howItWorks": "The steps of thermal desalination are in order.",
+        "paraSummaryA1": "Old plants boiled water in stages."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "A rival approach avoids boiling altogether. In osmosis, water passes naturally through a thin barrier from a dilute solution towards a more concentrated one. If sufficient pressure is applied to the salty side, the flow can be forced in the opposite direction, so that water moves through the membrane while most of the salt stays behind. This is known as reverse osmosis. The principle was understood well before it was practical, since early membranes allowed water through far too slowly. A decisive improvement came around 1960, when researchers in California produced a membrane with an extremely thin active surface. Later materials performed better still, and reverse osmosis gradually became the dominant choice for new plants in many parts of the world.",
+        "structure": "Comparison",
+        "clues": [
+          "A rival approach",
+          "opposite direction",
+          "better still"
+        ],
+        "howItWorks": "A new method is compared with boiling.",
+        "paraSummaryA1": "Membranes can remove salt."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "A modern plant involves much more than a membrane. Water drawn from the sea carries sand, algae, shells and organic matter that would quickly clog the delicate surfaces, so it must first pass through screens and filters. High-pressure pumps then drive it into long cylinders in which sheets of membrane are wound tightly to provide a large area in a small space. Only part of the water passes through. The remainder leaves as a concentrated brine, still under considerable pressure, and devices that transfer this pressure to the incoming flow have sharply reduced the electricity required. Finally, minerals are added to the product, because very pure water can corrode pipes and lacks substances that are normally expected in drinking water.",
+        "structure": "Process",
+        "clues": [
+          "must first",
+          "then",
+          "Finally"
+        ],
+        "howItWorks": "Treatment stages are described in order.",
+        "paraSummaryA1": "Water is filtered, pushed and then treated."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Energy nevertheless remains the central constraint. Physics sets a minimum amount of work needed to separate salt from water, and no improvement in machinery can remove it. The best plants have moved much closer to that limit than their predecessors, which means that future gains are likely to be smaller. Where the electricity comes from fossil fuels, each cubic metre carries a cost in emissions. Coupling plants to solar or wind power is increasingly attractive, although membranes generally prefer steady operation and sunlight is not steady. Storing water is one answer, since a tank is often cheaper than a battery. A plant can then work hardest when power is plentiful and allow its reservoirs to cover the remaining hours.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "which means",
+          "carries a cost",
+          "since"
+        ],
+        "howItWorks": "Energy causes cost and design choices.",
+        "paraSummaryA1": "Desalination needs much energy."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "The leftover brine presents a second difficulty. It is considerably saltier than the sea and may contain traces of chemicals used in treatment. Being denser than ordinary seawater, it can sink and spread along the bottom, where it may harm organisms that cannot move away. Intake pipes can also trap small creatures. The seriousness of these effects depends heavily on location: an exposed coast with strong currents disperses the discharge far more effectively than a shallow, enclosed bay. Careful design, including outlets that mix brine rapidly with surrounding water, can reduce the damage. Inland plants face a harder problem, since they have no ocean to receive the waste and may need ponds or costly processes to deal with it.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "may harm",
+          "depends heavily on",
+          "since"
+        ],
+        "howItWorks": "Causes of harm from brine are explained.",
+        "paraSummaryA1": "Salty waste can hurt sea life."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "Desalination has changed what is possible in some dry countries. Israel, for example, now obtains a large share of its domestic water from plants on its Mediterranean coast, while also reusing much of its wastewater in agriculture. Singapore treats desalinated water as one of several sources, alongside rainfall, imports and recycled supplies. These cases show the value of a mixed portfolio. A plant does not depend on rain, which makes it a kind of insurance against drought. Insurance, however, must be paid for even in wet years. Some facilities built during severe shortages have stood largely idle once the rains returned, provoking public argument about whether they were needed, although their owners might reply that protection is not wasted merely because it was not used.",
+        "structure": "Example or Examples",
+        "clues": [
+          "for example",
+          "Singapore",
+          "These cases"
+        ],
+        "howItWorks": "Countries are given as examples.",
+        "paraSummaryA1": "Some countries use it with other sources."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "It would be a mistake to treat the technology as a complete answer to water scarcity. Much of the world's need arises far inland or in places that cannot afford large capital investments. Agriculture, which uses most of the fresh water taken by humans, can seldom pay the price of desalinated supplies except for high-value crops. Repairing leaking pipes, pricing water sensibly and growing crops suited to the climate are frequently cheaper ways to close a gap. The sensible question is not whether seawater can be made drinkable, which was settled long ago, but whether doing so is the best use of money in a particular place. That judgement depends on local circumstances more than on engineering alone.",
+        "structure": "Negative Words",
+        "clues": [
+          "would be a mistake",
+          "cannot",
+          "seldom",
+          "not whether"
+        ],
+        "howItWorks": "Negative words limit the claim.",
+        "paraSummaryA1": "It cannot solve every water problem."
+      }
+    ],
+    "overallSummaryA1": "We cannot drink sea water. Old plants boiled water in stages. Membranes can remove salt. Water is filtered, pushed and then treated. Desalination needs much energy. Salty waste can hurt sea life. Some countries use it with other sources. It cannot solve every water problem.",
+    "keyVocab": [
+      {
+        "word": "abundant",
+        "type": "adj.",
+        "meaning": "existing in large amounts",
+        "bangla": "প্রচুর",
+        "synonyms": "plentiful"
+      },
+      {
+        "word": "condense",
+        "type": "v.",
+        "meaning": "to turn from gas to liquid",
+        "bangla": "ঘনীভূত হওয়া",
+        "synonyms": "liquefy"
+      },
+      {
+        "word": "dilute",
+        "type": "adj.",
+        "meaning": "weak in concentration",
+        "bangla": "পাতলা, লঘু",
+        "synonyms": "watery"
+      },
+      {
+        "word": "clog",
+        "type": "v.",
+        "meaning": "to block",
+        "bangla": "আটকে যাওয়া, বন্ধ হওয়া",
+        "synonyms": "choke"
+      },
+      {
+        "word": "constraint",
+        "type": "n.",
+        "meaning": "a limit",
+        "bangla": "সীমাবদ্ধতা, বাধা",
+        "synonyms": "restriction"
+      },
+      {
+        "word": "disperse",
+        "type": "v.",
+        "meaning": "to spread out",
+        "bangla": "ছড়িয়ে পড়া",
+        "synonyms": "scatter"
+      },
+      {
+        "word": "portfolio",
+        "type": "n.",
+        "meaning": "a range of options",
+        "bangla": "বিকল্পের সমষ্টি",
+        "synonyms": "mix"
+      },
+      {
+        "word": "scarcity",
+        "type": "n.",
+        "meaning": "shortage",
+        "bangla": "ঘাটতি, সংকট",
+        "synonyms": "lack"
+      }
+    ]
+  },
+  {
+    "id": "rs-54",
+    "number": 54,
+    "band": "BAND 9",
+    "level": "hard",
+    "levelLabel": "Level 4 · C2",
+    "levelColor": "red",
+    "title": "Does Grammar Govern Thought?",
+    "topic": "Language / Cognition",
+    "estimatedMinutes": 20,
+    "wordCount": 992,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "Few questions about language are as seductive as whether the one we speak determines what we are able to think. The strong version of this proposal, often associated with the American linguists Edward Sapir and Benjamin Lee Whorf, though neither framed it as a tidy hypothesis, holds that grammar erects the walls within which reasoning must take place. A people whose verbs carried no tense, on this account, could scarcely conceive of the past as distinct from the present. The idea flatters our sense that other cultures are profoundly exotic, and it offers a simple explanation for misunderstandings that are in truth anything but simple. It is also, in its unqualified form, almost certainly false. What survives its collapse, however, is considerably more interesting than the original claim.",
+        "structure": "Shift",
+        "clues": [
+          "it is tempting",
+          "It is also",
+          "What survives its collapse, however"
+        ],
+        "howItWorks": "An attractive idea is stated, then overturned.",
+        "paraSummaryA1": "The strong theory is probably wrong."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "The difficulties are not hard to identify. If thought were confined to the resources of one's mother tongue, translation would be impossible, scientific concepts that lack existing names could never be invented, and a speaker could not struggle to find words for an idea already firmly in mind. All of these things happen routinely. Infants, moreover, distinguish quantities and track objects before they can talk, and some adults who lose much of their language after a stroke continue to solve arithmetical or spatial problems. Vocabulary can be borrowed or coined whenever a community finds it needs a new distinction. The absence of a single word for something therefore tells us very little. It certainly does not show that speakers are blind to the thing itself.",
+        "structure": "Negative Words",
+        "clues": [
+          "not hard",
+          "impossible",
+          "never",
+          "does not show"
+        ],
+        "howItWorks": "Negative words reject the strong claim.",
+        "paraSummaryA1": "People can think without the right word."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "Modern researchers have consequently pursued a humbler question: might habitual ways of speaking tilt attention, memory or speed of judgement, even where they prevent nothing? Colour has provided a testing ground. Russian obliges its speakers to distinguish lighter blue from darker blue with separate basic terms, where English is content with one. In a study published in 2007, Russian speakers were somewhat quicker to tell apart two shades that straddled this boundary than two that fell on the same side of it, and the advantage was disrupted when they simultaneously performed a verbal task. English speakers showed no comparable pattern. The effect amounted to fractions of a second. It did not suggest that English speakers cannot see the difference, merely that language can intrude, briefly, upon perception.",
+        "structure": "Example or Examples",
+        "clues": [
+          "Colour has provided",
+          "In a study",
+          "Russian speakers"
+        ],
+        "howItWorks": "A colour study is the example.",
+        "paraSummaryA1": "Language can slightly change speed."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "Space offers a more striking illustration. Speakers of certain languages, among them Guugu Yimithirr in northern Australia, habitually describe location by compass directions instead of by left and right, so that one might be warned of an ant on one's southern leg. To talk in this manner, a person must remain oriented at all times, and fluent speakers commonly display an impressive sense of direction. When asked to reproduce an arrangement of objects after turning round, they tend to preserve its compass alignment, whereas speakers of English or Dutch tend to preserve its relation to their own bodies. Sceptics reply that landscape and way of life, rather than grammar, may be responsible. Disentangling these influences is difficult precisely because they so often travel together.",
+        "structure": "Comparison",
+        "clues": [
+          "more striking",
+          "whereas",
+          "rather than"
+        ],
+        "howItWorks": "Two kinds of speakers are compared.",
+        "paraSummaryA1": "Some languages use compass directions."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "That objection points to a methodological predicament which pervades the field. People who speak different languages also differ in schooling, occupation, environment and custom, and an experiment cannot randomly assign a mother tongue. Ingenious designs have attempted to compensate. Researchers teach volunteers new verbal categories in the laboratory, or examine bilinguals as they switch between languages, or block internal speech to see whether an effect disappears. Each strategy illuminates something, yet none is decisive. Briefly learned labels may not behave like categories absorbed in childhood, and bilinguals are not two monolinguals sharing a skull. A cautious reader should therefore be wary of any single finding, particularly one that has been widely celebrated but seldom repeated by independent teams using larger samples.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "predicament",
+          "therefore"
+        ],
+        "howItWorks": "The problem leads to caution.",
+        "paraSummaryA1": "Testing this is very hard."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Claims about time illustrate the need for caution. English typically speaks of the future as lying ahead, while Aymara, a language of the Andes, has been described as placing the past in front, presumably because what has happened is known and can be seen, and gestures of older speakers appear to agree. Mandarin can use vertical as well as horizontal metaphors. Such contrasts are genuine facts about expression. It is a further step, and a much longer one, to conclude that speakers experience time itself in fundamentally different ways. Metaphors may be conventional without being actively pictured, much as an English speaker who mentions a deadline does not ordinarily imagine anyone dying. The inference from idiom to inner life requires independent evidence.",
+        "structure": "Inference",
+        "clues": [
+          "further step",
+          "may be",
+          "requires independent evidence"
+        ],
+        "howItWorks": "The writer suggests doubt without saying 'false'.",
+        "paraSummaryA1": "Different words may not mean different experience."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "Where does this leave the original question? A reasonable position is that language is one instrument among several by which minds organise experience. Its influence is greatest where a task is ambiguous, where memory is strained or where words are recruited in the course of solving a problem, and it is slight where the world supplies all the information directly. Number is instructive. Communities whose languages lack exact number words can match small sets accurately and judge larger quantities approximately, but have difficulty recalling a precise large number once the items are out of sight. Here a linguistic tool appears to extend a capacity rather than create perception from nothing. It works somewhat as writing does, preserving what would otherwise slip away.",
+        "structure": "Paraphrase",
+        "clues": [
+          "one instrument among several",
+          "a linguistic tool",
+          "as writing does"
+        ],
+        "howItWorks": "The idea that language is a tool is restated.",
+        "paraSummaryA1": "Language is a helpful tool for thought."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "The enduring lesson may concern the manner in which the debate has been conducted. For decades the subject oscillated between enthusiasm and dismissal, each side attacking the most extreme version of the other. Progress came when researchers replaced a grand question with many small, testable ones and accepted answers that differed from case to case. This is less thrilling than the announcement that a remote people inhabit a different reality. It is nonetheless a more respectful account, for it treats speakers of every language as capable of grasping unfamiliar ideas while acknowledging that their habits of attention are not identical. Difference and shared humanity are not rivals here. A theory that can accommodate only one of them has not yet understood the evidence.",
+        "structure": "Repetition",
+        "clues": [
+          "question",
+          "Difference",
+          "shared humanity"
+        ],
+        "howItWorks": "Key ideas return to close the argument.",
+        "paraSummaryA1": "People differ but share the same abilities."
+      }
+    ],
+    "overallSummaryA1": "The strong theory is probably wrong. People can think without the right word. Language can slightly change speed. Some languages use compass directions. Testing this is very hard. Different words may not mean different experience. Language is a helpful tool for thought. People differ but share the same abilities.",
+    "keyVocab": [
+      {
+        "word": "seductive",
+        "type": "adj.",
+        "meaning": "very tempting",
+        "bangla": "প্রলোভনসঙ্কুল, আকর্ষণীয়",
+        "synonyms": "alluring"
+      },
+      {
+        "word": "routinely",
+        "type": "adv.",
+        "meaning": "as a normal thing",
+        "bangla": "নিয়মিতভাবে",
+        "synonyms": "regularly"
+      },
+      {
+        "word": "straddle",
+        "type": "v.",
+        "meaning": "to lie on both sides of",
+        "bangla": "দুই পাশে বিস্তৃত থাকা",
+        "synonyms": "span"
+      },
+      {
+        "word": "disentangle",
+        "type": "v.",
+        "meaning": "to separate mixed things",
+        "bangla": "আলাদা করা, জট খোলা",
+        "synonyms": "unravel"
+      },
+      {
+        "word": "predicament",
+        "type": "n.",
+        "meaning": "a difficult situation",
+        "bangla": "কঠিন পরিস্থিতি",
+        "synonyms": "quandary"
+      },
+      {
+        "word": "idiom",
+        "type": "n.",
+        "meaning": "a fixed expression",
+        "bangla": "বাগধারা",
+        "synonyms": "expression"
+      },
+      {
+        "word": "ambiguous",
+        "type": "adj.",
+        "meaning": "open to more than one meaning",
+        "bangla": "অস্পষ্ট, দ্ব্যর্থবোধক",
+        "synonyms": "unclear"
+      },
+      {
+        "word": "oscillate",
+        "type": "v.",
+        "meaning": "to swing between",
+        "bangla": "দোলায়মান থাকা",
+        "synonyms": "fluctuate"
+      }
+    ]
+  },
+  {
+    "id": "rs-55",
+    "number": 55,
+    "band": "BAND 9",
+    "level": "hard",
+    "levelLabel": "Level 4 · C2",
+    "levelColor": "red",
+    "title": "When Results Refuse to Return",
+    "topic": "Science / Research",
+    "estimatedMinutes": 20,
+    "wordCount": 981,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "Science is often described as self-correcting, a phrase that conveys reassurance but conceals a good deal of labour. A published finding does not correct itself. Someone has to repeat the work, obtain a different answer and persuade a journal that the discrepancy is worth printing, and for much of the past century few had any professional incentive to do so. Novel results attracted grants, appointments and public attention, whereas confirming or contradicting an earlier study was regarded as derivative. The consequences became difficult to ignore in the early 2010s, when a series of prominent claims, particularly in psychology and biomedicine, failed to reappear under scrutiny. In one large collaboration reported in 2015, researchers repeated one hundred psychological studies and recovered a clear positive result in well under half.",
+        "structure": "Shift",
+        "clues": [
+          "does not correct itself",
+          "whereas",
+          "became difficult to ignore"
+        ],
+        "howItWorks": "A comforting idea turns into a crisis.",
+        "paraSummaryA1": "Many studies could not be repeated."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "It would be tempting to attribute such failures to fraud, and fraud certainly exists. It is, however, far too rare to account for a problem on this scale. The more pervasive causes are ordinary practices that feel innocent to those who engage in them. A researcher may measure several outcomes and report the one that moved, collect further data only when the first batch narrowly misses significance, or exclude awkward observations for reasons devised after seeing them. None of these choices need involve a conscious intention to deceive. Each, however, increases the probability that random variation will be mistaken for a genuine effect, and their combined influence can be startling. A procedure designed to produce false alarms one time in twenty may then produce them far more often.",
+        "structure": "Negative Words",
+        "clues": [
+          "far too rare",
+          "None of these",
+          "mistaken"
+        ],
+        "howItWorks": "Negative words reject fraud as the main cause.",
+        "paraSummaryA1": "Ordinary habits cause most errors."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "Small samples aggravate matters. A study with few participants is unlikely to detect a modest effect, which seems merely unfortunate. Less obvious is what happens on the occasions when it does report one. Because only an unusually large difference will cross the threshold in a small study, the published estimate tends to exaggerate the truth. Journals that favour positive findings then assemble a literature composed disproportionately of lucky overestimates, while the disappointing attempts remain in filing cabinets. A scholar who surveys that literature in good faith may conclude that the evidence is overwhelming. What has actually been observed is the output of a filter. The studies are real, yet the collection is misleading, much as a gallery of lottery winners would mislead anyone estimating the odds.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "aggravate",
+          "Because",
+          "tends to exaggerate"
+        ],
+        "howItWorks": "Small samples lead to inflated results.",
+        "paraSummaryA1": "Small studies can exaggerate."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "Reformers have responded with measures that are unglamorous and, in my view, largely sensible. In preregistration, investigators record their hypotheses and planned analyses before collecting data, which makes it harder to pass off an afterthought as a prediction. Some journals go further with registered reports, reviewing a proposal and agreeing to publish it before anyone knows the outcome. Sharing data and computer code allows others to check calculations, and collaborations spanning many laboratories can gather samples that no single team could afford. None of these devices guarantees truth. A carefully registered study may still ask a foolish question or use a poor measure. What they do is restrict the freedom to tell a flattering story after the fact, which is a considerable achievement in itself.",
+        "structure": "Example or Examples",
+        "clues": [
+          "preregistration",
+          "registered reports",
+          "Sharing data"
+        ],
+        "howItWorks": "Several reforms are listed as examples.",
+        "paraSummaryA1": "New rules make research more honest."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "A failed replication, moreover, does not automatically convict the original. The second study may have differed in some consequential way: its participants came from another culture, its materials had dated or its staff lacked a delicate skill. Such explanations are sometimes correct, and dismissing them out of hand would be as dogmatic as ignoring the failure. They carry an obligation, however. A defender who invokes a hidden condition ought to specify it clearly enough to be tested. If an effect appears only in circumstances that can be identified once it has failed to appear, the claim has become immune to evidence. It may still be true, but it is no longer doing the work we ask of a scientific finding.",
+        "structure": "Linkers",
+        "clues": [
+          "moreover",
+          "however",
+          "but"
+        ],
+        "howItWorks": "Linkers balance both sides.",
+        "paraSummaryA1": "A failed repeat does not prove the first was wrong."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "The phrase 'replication crisis' has drawn objections of its own. Some argue that it invites the public to distrust research wholesale, lending comfort to those who reject well-established conclusions about vaccines or climate. The worry is not frivolous. Yet the findings most secure in science are secure because they have been tested repeatedly, by rivals, using varied methods, which is precisely what many fragile claims had never undergone. Confidence should be graded accordingly. A single surprising experiment deserves interest and little more; a result that has withstood years of hostile examination deserves far greater trust. Teaching people this distinction seems wiser than encouraging them to believe that whatever appears in a learned journal has already been verified.",
+        "structure": "Shift",
+        "clues": [
+          "The worry is not frivolous",
+          "Yet"
+        ],
+        "howItWorks": "An objection is accepted, then answered.",
+        "paraSummaryA1": "We should trust well-tested results more."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "Incentives remain the stubborn part. It is straightforward to praise rigour and much harder to reward it when hiring committees continue to count publications. A young researcher who spends two years on one large, careful study may find herself competing against someone who has produced a dozen small and exciting ones. Exhortation will not alter that arithmetic. Funders and universities must be prepared to value work that is slow, to support replication as a respectable activity and to judge a study by the soundness of its design instead of the appeal of its conclusion. There are encouraging signs in some institutions, although I suspect that change will be uneven, proceeding faster in fields where errors are costly and quickly exposed.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "Incentives",
+          "when hiring committees",
+          "Exhortation will not alter"
+        ],
+        "howItWorks": "Rewards cause the behaviour.",
+        "paraSummaryA1": "Careful work needs better rewards."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "There is something faintly paradoxical in the whole episode. Methods of science were turned upon science itself, and what they revealed was unflattering. One could read this as a humiliation. I am inclined to read it as evidence of health, provided that the discovery is acted upon. Institutions that cannot examine their own weaknesses do not thereby lack them; they merely remain ignorant of where the weaknesses lie. Self-correction, then, is real, but it is neither automatic nor free. It consists of people who check, journals that print what they find and colleagues who are willing to change their minds. Remove any of these and the reassuring phrase becomes a description of something that no longer happens.",
+        "structure": "Repetition",
+        "clues": [
+          "science",
+          "weaknesses",
+          "Self-correction"
+        ],
+        "howItWorks": "The opening idea returns at the end.",
+        "paraSummaryA1": "Science corrects itself only if people check."
+      }
+    ],
+    "overallSummaryA1": "Many studies could not be repeated. Ordinary habits cause most errors. Small studies can exaggerate. New rules make research more honest. A failed repeat does not prove the first was wrong. We should trust well-tested results more. Careful work needs better rewards. Science corrects itself only if people check.",
+    "keyVocab": [
+      {
+        "word": "discrepancy",
+        "type": "n.",
+        "meaning": "a difference that should not exist",
+        "bangla": "অসঙ্গতি, গরমিল",
+        "synonyms": "inconsistency"
+      },
+      {
+        "word": "scrutiny",
+        "type": "n.",
+        "meaning": "close examination",
+        "bangla": "সূক্ষ্ম পরীক্ষা",
+        "synonyms": "inspection"
+      },
+      {
+        "word": "pervasive",
+        "type": "adj.",
+        "meaning": "present everywhere",
+        "bangla": "ব্যাপক, সর্বত্র বিরাজমান",
+        "synonyms": "widespread"
+      },
+      {
+        "word": "aggravate",
+        "type": "v.",
+        "meaning": "to make worse",
+        "bangla": "আরও খারাপ করা",
+        "synonyms": "worsen"
+      },
+      {
+        "word": "dogmatic",
+        "type": "adj.",
+        "meaning": "refusing to consider other views",
+        "bangla": "একগুঁয়ে",
+        "synonyms": "rigid"
+      },
+      {
+        "word": "frivolous",
+        "type": "adj.",
+        "meaning": "not serious",
+        "bangla": "তুচ্ছ, হালকা",
+        "synonyms": "trivial"
+      },
+      {
+        "word": "rigour",
+        "type": "n.",
+        "meaning": "great care and accuracy",
+        "bangla": "কঠোর নিষ্ঠা ও সূক্ষ্মতা",
+        "synonyms": "thoroughness"
+      },
+      {
+        "word": "exhortation",
+        "type": "n.",
+        "meaning": "strong urging",
+        "bangla": "জোরালো আহ্বান",
+        "synonyms": "urging"
+      }
+    ]
+  },
+  {
+    "id": "rs-56",
+    "number": 56,
+    "band": "BAND 9",
+    "level": "hard",
+    "levelLabel": "Level 4 · C2",
+    "levelColor": "red",
+    "title": "The Efficiency Paradox",
+    "topic": "Economics / Energy",
+    "estimatedMinutes": 20,
+    "wordCount": 982,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "Common sense suggests that if a machine can be made to do the same job with half the fuel, society will consume half as much. The British economist William Stanley Jevons argued in 1865 that, for coal, the opposite was occurring. Improvements to the steam engine had made each engine far more economical, and yet national consumption had risen steeply. Jevons saw no contradiction. Cheaper power made it profitable to use engines for purposes that had previously been uneconomic, to build more of them and to expand the industries they served. Efficiency, in short, had lowered the effective price of the service that coal provided, and people responded as they usually respond to lower prices. His observation, long regarded as a historical curiosity, has since returned to the centre of environmental argument.",
+        "structure": "Shift",
+        "clues": [
+          "Common sense suggests",
+          "the opposite",
+          "and yet"
+        ],
+        "howItWorks": "The expected result is reversed.",
+        "paraSummaryA1": "Better engines led to more coal use."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "The modern name for this family of effects is rebound. A household that insulates its walls may choose to keep its rooms warmer, taking part of the benefit as comfort instead of as reduced fuel use. The owner of an economical car may drive further. There are also indirect routes: money saved on heating might be spent on a flight, whose emissions offset part of the original gain. At the scale of a whole economy, cheaper energy services can stimulate growth and new technologies in ways that are difficult to trace. Economists usually reserve the term backfire for the extreme case that Jevons described, in which total consumption ends higher than it would have been without the improvement. Most rebound falls short of that.",
+        "structure": "Example or Examples",
+        "clues": [
+          "A household",
+          "The owner",
+          "indirect routes"
+        ],
+        "howItWorks": "Examples of rebound are given.",
+        "paraSummaryA1": "Savings are often used in new ways."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "It is this distinction that popular accounts frequently lose. Because the paradox is memorable, it is sometimes presented as a law, from which it would follow that efficiency is futile or even harmful. No such law exists. Where demand for a service is nearly satisfied, there is limited scope for it to swell: few people will run a refrigerator for more hours because it has become cheaper to run, since it already runs continuously. Direct rebound for many household uses appears, on the evidence available, to be real but partial. The picture is less clear for industrial processes and developing economies, where unmet demand is large. Sweeping statements in either direction outrun what has been demonstrated, and the disagreement among specialists is genuine rather than contrived.",
+        "structure": "Negative Words",
+        "clues": [
+          "No such law",
+          "few people",
+          "less clear"
+        ],
+        "howItWorks": "Negative words limit the paradox.",
+        "paraSummaryA1": "Efficiency is not useless."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "Lighting provides an instructive history. Over two centuries, the movement from candles to oil and gas lamps, and then to successive kinds of electric bulb, reduced the energy needed to produce a given quantity of light by an astonishing margin. People did not respond by enjoying the same dim evenings at a fraction of the cost. They illuminated streets, shopfronts, stadiums and empty offices, until consumption of light had multiplied enormously. Whether present light-emitting diodes will follow the same path is uncertain. In wealthy households the appetite for brightness may be approaching saturation, although decorative and outdoor uses continue to find new territory. The past warns against complacency without dictating the future, a subtlety that enthusiasts on both sides are inclined to overlook.",
+        "structure": "Time Words",
+        "clues": [
+          "Over two centuries",
+          "then",
+          "until"
+        ],
+        "howItWorks": "The story of lighting over time.",
+        "paraSummaryA1": "Cheaper light meant much more light."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Measurement is the source of much of the quarrel. To establish how large a rebound is, one must compare what happened with what would have happened had the improvement never occurred, and that second world cannot be observed. Incomes, prices and tastes change at the same time as technology. A rise in consumption following an efficiency gain may therefore reflect rebound, ordinary growth or both. Different assumptions yield different estimates, and it is unsurprising that studies disagree. None of this licenses the conclusion that the effect can safely be ignored. Official forecasts that assume every technical saving will be realised in full are likely to disappoint, and policy built upon them may miss its targets for reasons that were foreseeable.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "source",
+          "therefore",
+          "for reasons"
+        ],
+        "howItWorks": "Why estimates differ is explained.",
+        "paraSummaryA1": "Rebound is hard to measure."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "In my judgement the sensible response is to stop asking efficiency to do a job for which it was never equipped. It is a means of obtaining more useful service from each unit of fuel, which is a plain benefit, especially for households too poor to heat their homes adequately. When such a family uses its savings to become warm, calling the result a failure seems perverse. If the aim is to reduce emissions, however, efficiency needs companions: a price on carbon, limits on total pollution or the replacement of fossil sources with clean ones. These prevent the cheaper service from translating into greater damage. The two kinds of policy are complements, and setting them against each other serves neither.",
+        "structure": "Linkers",
+        "clues": [
+          "especially",
+          "however",
+          "complements"
+        ],
+        "howItWorks": "Linkers join efficiency with other policies.",
+        "paraSummaryA1": "Efficiency needs other policies too."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "The argument applies well beyond fuel, though analogies should be handled with care. Widening a congested road often attracts additional traffic until delays return, because drivers who had avoided the route now find it worthwhile. Faster processors have encouraged heavier software, and cheaper storage has persuaded us to keep thousands of photographs that we shall never examine. Water-saving irrigation has in some places allowed farmers to cultivate a larger area, so that less water returns to rivers than before. The mechanisms differ in detail, and each case requires its own evidence. What they share is a warning that a saving per unit is not the same thing as a saving in total, a confusion that is remarkably easy to fall into.",
+        "structure": "Example or Examples",
+        "clues": [
+          "Widening a congested road",
+          "Faster processors",
+          "Water-saving irrigation"
+        ],
+        "howItWorks": "Cases outside energy are examples.",
+        "paraSummaryA1": "The same pattern happens elsewhere."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "Jevons himself drew a gloomy lesson, fearing that Britain's prosperity would falter as its accessible coal ran out, and in the particulars he was wrong: oil and other sources arrived, and the national story took a different course. His error about the forecast does not cancel his insight about behaviour. Technologies do not operate in isolation from the people who use them, and people notice when something becomes cheaper. A plan that imagines them continuing exactly as before is not really a plan about technology at all. It is an assumption about human wishes, usually unstated, and it deserves to be examined as closely as any piece of engineering before large hopes are rested upon it.",
+        "structure": "Shift",
+        "clues": [
+          "in the particulars he was wrong",
+          "does not cancel"
+        ],
+        "howItWorks": "His mistake is admitted, then his insight kept.",
+        "paraSummaryA1": "Jevons was partly right."
+      }
+    ],
+    "overallSummaryA1": "Better engines led to more coal use. Savings are often used in new ways. Efficiency is not useless. Cheaper light meant much more light. Rebound is hard to measure. Efficiency needs other policies too. The same pattern happens elsewhere. Jevons was partly right.",
+    "keyVocab": [
+      {
+        "word": "economical",
+        "type": "adj.",
+        "meaning": "using little fuel or money",
+        "bangla": "সাশ্রয়ী, মিতব্যয়ী",
+        "synonyms": "thrifty"
+      },
+      {
+        "word": "offset",
+        "type": "v.",
+        "meaning": "to cancel out",
+        "bangla": "পুষিয়ে দেওয়া, কাটাকাটি করা",
+        "synonyms": "counteract"
+      },
+      {
+        "word": "futile",
+        "type": "adj.",
+        "meaning": "having no useful result",
+        "bangla": "বৃথা, নিষ্ফল",
+        "synonyms": "pointless"
+      },
+      {
+        "word": "saturation",
+        "type": "n.",
+        "meaning": "the point where no more is wanted",
+        "bangla": "পরিতৃপ্তি, পূর্ণতা",
+        "synonyms": "fullness"
+      },
+      {
+        "word": "complacency",
+        "type": "n.",
+        "meaning": "too much satisfaction",
+        "bangla": "আত্মতুষ্টি",
+        "synonyms": "smugness"
+      },
+      {
+        "word": "perverse",
+        "type": "adj.",
+        "meaning": "unreasonable",
+        "bangla": "অযৌক্তিক, বিপরীতমুখী",
+        "synonyms": "illogical"
+      },
+      {
+        "word": "congested",
+        "type": "adj.",
+        "meaning": "overcrowded",
+        "bangla": "যানজটপূর্ণ, গাদাগাদি",
+        "synonyms": "jammed"
+      },
+      {
+        "word": "falter",
+        "type": "v.",
+        "meaning": "to lose strength",
+        "bangla": "দুর্বল হয়ে পড়া",
+        "synonyms": "weaken"
+      }
+    ]
+  },
+  {
+    "id": "rs-57",
+    "number": 57,
+    "band": "BAND 9",
+    "level": "hard",
+    "levelLabel": "Level 4 · C2",
+    "levelColor": "red",
+    "title": "The Limits of a Trained Instinct",
+    "topic": "Psychology / Judgement",
+    "estimatedMinutes": 20,
+    "wordCount": 989,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "A firefighter orders her crew out of a building moments before the floor gives way, and cannot immediately say why. Stories of this kind exert a powerful hold, since they suggest that experience confers a faculty beyond deliberate reasoning. The psychologist Gary Klein, who studied commanders in such settings, proposed that experts seldom compare a list of options. They recognise a situation as belonging to a familiar type, which brings with it a plausible course of action that can be mentally rehearsed and, if it fails the rehearsal, amended. Another research tradition, associated with Daniel Kahneman, had meanwhile catalogued the systematic errors into which confident intuition leads people, including professionals. The two men might have been expected to remain adversaries. Instead they spent several years trying to establish where they agreed.",
+        "structure": "Shift",
+        "clues": [
+          "had meanwhile",
+          "might have been expected",
+          "Instead"
+        ],
+        "howItWorks": "Two opposing views turn towards agreement.",
+        "paraSummaryA1": "Experts' instincts can be right or wrong."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "Their joint paper, published in 2009, offered an answer that is deceptively modest. An intuition deserves trust only when two conditions are met. The environment must be sufficiently regular that there are valid cues to be learned, and the person must have had ample opportunity to learn them, ideally with prompt and unambiguous feedback. Chess satisfies both. So, to a considerable degree, do many tasks in nursing or firefighting. Long-range forecasting of political events satisfies neither very well, for the causes are tangled and the verdict arrives years later, if at all. What matters, on this account, is not how brilliant the individual is or how long he has worked, but whether the world in which he worked was capable of teaching him.",
+        "structure": "Paraphrase",
+        "clues": [
+          "two conditions",
+          "not how brilliant",
+          "capable of teaching"
+        ],
+        "howItWorks": "The same rule is restated in other words.",
+        "paraSummaryA1": "Trust instinct only if the world can teach it."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "The importance of feedback is easily underestimated. An anaesthetist usually discovers within minutes whether an adjustment has had the intended effect, and can accumulate thousands of such lessons. A professional who decides which applicants to hire is in a very different position. Rejected candidates disappear from view, so their possible success is never recorded, while those appointed may thrive or struggle for reasons unconnected with the interview. The interviewer nonetheless receives a vivid impression of insight from each conversation. Years pass, confidence grows and accuracy need not grow with it. This is perhaps the most uncomfortable implication of the research: the sensation of knowing is generated by the mind with little regard to whether anything has in fact been learned.",
+        "structure": "Comparison",
+        "clues": [
+          "very different position",
+          "most uncomfortable"
+        ],
+        "howItWorks": "Two professions are compared.",
+        "paraSummaryA1": "Some jobs give feedback; others do not."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "Where conditions are poor, simple rules frequently rival or outperform expert judgement. As long ago as the 1950s Paul Meehl reviewed comparisons between clinical predictions and statistical formulas and found the formulas holding their own or doing better, a pattern that much subsequent work has supported. The reason is not that a formula understands more. It understands almost nothing. Its advantage is consistency: given identical information, it returns an identical answer, whether it is morning or late afternoon and whether the previous case was harrowing or dull. Human judges are swayed by such irrelevancies and weigh the same facts differently on different occasions. A crude rule applied steadily can therefore beat a subtle mind applied erratically, though it remains only as good as the information and aims built into it.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "The reason",
+          "advantage is consistency",
+          "therefore"
+        ],
+        "howItWorks": "Why formulas do better is explained.",
+        "paraSummaryA1": "Simple rules are steady, so they often win."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "I do not draw from this the conclusion that expertise is an illusion or that professionals should be replaced wholesale by checklists. That reading ignores half the evidence. Skilled practitioners notice things that no one thought to include in a formula, such as a patient who looks wrong although every measurement is acceptable, and they are indispensable when circumstances depart from anything previously encountered. The defensible claim is narrower. Confidence, whether our own or another person's, is a poor guide to reliability. Before deferring to it we should ask what kind of environment produced it. An expert who can say where her judgement tends to fail is usually more deserving of trust than one who acknowledges no such territory at all.",
+        "structure": "Negative Words",
+        "clues": [
+          "I do not",
+          "no one",
+          "poor guide",
+          "no such territory"
+        ],
+        "howItWorks": "Negative words refuse an extreme conclusion.",
+        "paraSummaryA1": "Experts still matter."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Institutions can act on this without waiting for every theoretical dispute to be settled. Where feedback is absent, it can sometimes be manufactured, for example by following up decisions months later and recording predictions so that they cannot be quietly revised. Interviews can be structured, with the same questions asked of each candidate and each quality scored before an overall view is formed. A team about to commit itself may be asked to imagine that the project has already failed and to explain why, an exercise Klein called a premortem. None of these eliminates error. They do make it somewhat more visible, and an error that can be seen is one from which something may eventually be learned.",
+        "structure": "Example or Examples",
+        "clues": [
+          "for example",
+          "Interviews can be structured",
+          "premortem"
+        ],
+        "howItWorks": "Practical methods are given as examples.",
+        "paraSummaryA1": "Organisations can improve feedback."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "Automated systems complicate the picture in an interesting way. A program trained on past decisions is, in effect, an apprentice whose environment consists of whatever we recorded. If the records reflect poor feedback or prejudice, it may reproduce both with impeccable consistency. Moreover, people who rely on a capable system may lose the practice through which their own judgement was formed, leaving them ill prepared for the rare occasion on which the system is wrong and they are expected to notice. Pilots and others who supervise automation have long faced this difficulty. It cannot be resolved merely by stating that a human remains in charge. Responsibility without opportunity to maintain the relevant skill is something closer to a fiction than a safeguard.",
+        "structure": "Linkers",
+        "clues": [
+          "If",
+          "Moreover",
+          "merely"
+        ],
+        "howItWorks": "Linkers add a new risk.",
+        "paraSummaryA1": "Computers can copy our mistakes."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "The older image of the gifted expert, whose instinct penetrates where analysis cannot, contains a truth that should be preserved. It is simply incomplete. Instinct of this sort is not a mysterious gift but a residue of many encounters with a world that answered back. Where the world did answer, we have good grounds for listening. Where it was silent, or replied so late and so ambiguously that no lesson could be extracted, a fluent and confident judgement may be nothing more than habit. The difficulty is that the two feel identical from the inside. No amount of introspection will separate them, which is why the question has to be asked from outside, about the circumstances and not about the strength of the feeling.",
+        "structure": "Paraphrase",
+        "clues": [
+          "not a mysterious gift but",
+          "world that answered back",
+          "from outside"
+        ],
+        "howItWorks": "The central rule is said again in new words.",
+        "paraSummaryA1": "Good instinct comes from experience with feedback."
+      }
+    ],
+    "overallSummaryA1": "Experts' instincts can be right or wrong. Trust instinct only if the world can teach it. Some jobs give feedback; others do not. Simple rules are steady, so they often win. Experts still matter. Organisations can improve feedback. Computers can copy our mistakes. Good instinct comes from experience with feedback.",
+    "keyVocab": [
+      {
+        "word": "confer",
+        "type": "v.",
+        "meaning": "to give",
+        "bangla": "প্রদান করা",
+        "synonyms": "bestow"
+      },
+      {
+        "word": "adversary",
+        "type": "n.",
+        "meaning": "an opponent",
+        "bangla": "প্রতিপক্ষ",
+        "synonyms": "rival"
+      },
+      {
+        "word": "ample",
+        "type": "adj.",
+        "meaning": "more than enough",
+        "bangla": "প্রচুর, পর্যাপ্ত",
+        "synonyms": "plentiful"
+      },
+      {
+        "word": "harrowing",
+        "type": "adj.",
+        "meaning": "very upsetting",
+        "bangla": "মর্মান্তিক, কষ্টদায়ক",
+        "synonyms": "distressing"
+      },
+      {
+        "word": "erratically",
+        "type": "adv.",
+        "meaning": "without regularity",
+        "bangla": "অনিয়মিতভাবে",
+        "synonyms": "unpredictably"
+      },
+      {
+        "word": "indispensable",
+        "type": "adj.",
+        "meaning": "absolutely necessary",
+        "bangla": "অপরিহার্য",
+        "synonyms": "essential"
+      },
+      {
+        "word": "impeccable",
+        "type": "adj.",
+        "meaning": "without fault",
+        "bangla": "নিখুঁত, ত্রুটিহীন",
+        "synonyms": "flawless"
+      },
+      {
+        "word": "introspection",
+        "type": "n.",
+        "meaning": "looking into one's own mind",
+        "bangla": "আত্মসমীক্ষা",
+        "synonyms": "self-examination"
+      }
+    ]
+  },
+  {
+    "id": "rs-58",
+    "number": 58,
+    "band": "BAND 9",
+    "level": "hard",
+    "levelLabel": "Level 4 · C2",
+    "levelColor": "red",
+    "title": "Found or Made?",
+    "topic": "Philosophy / Mathematics",
+    "estimatedMinutes": 20,
+    "wordCount": 990,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "When a mathematician proves that there is no largest prime number, it is tempting to say that she has found something which was true all along. The primes did not wait for Euclid to begin being inexhaustible. Yet the same mathematician works with definitions that people chose, symbols that people designed and questions that a particular community happened to find interesting. Whether mathematics is discovered or invented is therefore a dispute that refuses to die, and its persistence is not a sign that philosophers have been idle. Each answer accounts gracefully for certain features of mathematical practice and stumbles over others. My suspicion is that the familiar choice between the two is too coarse, although showing why requires first taking both positions seriously, at their strongest rather than their most convenient.",
+        "structure": "Shift",
+        "clues": [
+          "it is tempting",
+          "Yet",
+          "My suspicion"
+        ],
+        "howItWorks": "A simple view turns into a doubt.",
+        "paraSummaryA1": "Is maths found or made?"
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "The case for discovery, often called Platonism after the Greek philosopher, begins with resistance. A mathematician cannot make a theorem true by wishing it. She may spend years expecting one result and be compelled by a proof to accept its opposite. Independent workers in different countries have arrived at the same conclusions, sometimes with startling closeness in time. Moreover, structures developed for no practical purpose have later turned out to describe the physical world, as when the geometry of curved spaces, explored in the nineteenth century, became essential to Einstein's account of gravity. It is difficult to believe, the Platonist argues, that a mere human fabrication should push back so firmly or prove so prophetic. Something, apparently, is there to be met.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "compelled",
+          "as when"
+        ],
+        "howItWorks": "Reasons support discovery.",
+        "paraSummaryA1": "Maths seems to resist our wishes."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "The difficulty lies in saying where this something is. Numbers, on the traditional Platonist view, occupy no place, persist through no time and exert no causal influence. But our ordinary ways of knowing about objects depend on some contact with them, however indirect. How, then, does a brain made of matter become acquainted with entities that can never affect it? The philosopher Paul Benacerraf posed a version of this challenge in 1973, and it has not been comfortably answered. Appeals to a special mathematical intuition merely name the faculty that needs explaining. A theory that secures the objectivity of mathematics by placing it beyond all possible contact purchases one virtue at a remarkably high price, and many philosophers have declined to pay it.",
+        "structure": "Negative Words",
+        "clues": [
+          "occupy no place",
+          "never",
+          "has not been",
+          "declined"
+        ],
+        "howItWorks": "Negative words attack Platonism.",
+        "paraSummaryA1": "We cannot explain how we know such objects."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "Those who favour invention have no such mystery to solve. On their account mathematics is a human activity, governed by rules of our own making, rather as chess is. The history of number lends this some support. Zero, negative quantities and the square roots of negative numbers were each greeted with hesitation or scorn before being admitted as useful. Different foundations can be chosen, and in geometry one may consistently deny Euclid's assumption about parallel lines and obtain a different, perfectly respectable system. Where there are alternatives, it is natural to speak of choice. The inventionist can also explain why mathematics fits the world: we built much of it by abstracting from counting and measuring, and we retain the tools that work.",
+        "structure": "Example or Examples",
+        "clues": [
+          "as chess is",
+          "Zero, negative quantities",
+          "in geometry"
+        ],
+        "howItWorks": "Examples support invention.",
+        "paraSummaryA1": "History shows people made new number ideas."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Yet chess is a revealing comparison for what it leaves out. The rules of chess could be altered tomorrow without anyone having been mistaken. Once rules are fixed in mathematics, however, their consequences are not ours to decide, and some may remain unknown for centuries or for ever. Kurt Gödel showed in 1931 that any consistent system of a certain strength, whose axioms can be listed mechanically, leaves some statements about numbers that it can neither prove nor refute. This does not establish Platonism, as is sometimes claimed, but it does embarrass the picture of mathematics as nothing beyond the moves we have explicitly licensed. A game that contains more than its inventors can ever extract from its rules is an unusual sort of game.",
+        "structure": "Shift",
+        "clues": [
+          "Yet",
+          "however",
+          "does not establish"
+        ],
+        "howItWorks": "The chess idea is challenged.",
+        "paraSummaryA1": "Rules have results we cannot choose."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "A third possibility is that the question runs together two things that should be kept apart. Concepts are devised; relations among them, once devised, are found. We may decide to speak of prime numbers, and nothing compelled us to do so, but having decided we do not get to choose how they are distributed. An architect's staircase is an imperfect parallel: she designs it, yet may later be surprised by the number of different routes through the building that it creates. This middle position is attractive and, I think, largely right as a description of practice. It does not remove the philosophical puzzle, however, for one may still ask what makes the discovered relations hold. It relocates the mystery more than it dissolves it.",
+        "structure": "Paraphrase",
+        "clues": [
+          "Concepts are devised",
+          "are found",
+          "relocates the mystery"
+        ],
+        "howItWorks": "The two ideas are restated together.",
+        "paraSummaryA1": "We invent concepts and discover results."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "The usefulness of mathematics, which the physicist Eugene Wigner in 1960 famously found almost unreasonable, should also be weighed with care. Successes are memorable, while the much larger body of mathematics that has found no application attracts no surprise. Scientists, moreover, choose problems that their existing tools can handle. These considerations reduce the wonder without abolishing it. That equations devised for one phenomenon should predict another, not yet observed, remains remarkable on any account. Neither camp owns this fact. The Platonist must explain why abstract objects should be mirrored in matter, and the inventionist why creations shaped by limited experience should reach so far beyond it. Each has sketched replies, and in my view neither reply is yet complete.",
+        "structure": "Comparison",
+        "clues": [
+          "while",
+          "much larger",
+          "Neither camp"
+        ],
+        "howItWorks": "The two camps are compared.",
+        "paraSummaryA1": "Both sides must explain why maths works."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "One may reasonably ask whether anything hangs on the outcome, given that mathematicians proceed with their work untroubled. In a narrow sense very little does: a proof accepted by a Platonist is accepted by her sceptical colleague. The interest lies elsewhere. Mathematics is our clearest example of knowledge that seems both certain and independent of observation, so whatever we say about it constrains what we can say about reason generally. To call it pure invention invites the question of why its conclusions bind us. To call it pure discovery invites the question of how we reach what we are said to find. Living with both questions open is uncomfortable, but it is preferable to closing either one by simply declining to look at it.",
+        "structure": "Repetition",
+        "clues": [
+          "To call it pure",
+          "invites the question",
+          "questions"
+        ],
+        "howItWorks": "Parallel wording repeats the two challenges.",
+        "paraSummaryA1": "Both answers leave a question."
+      }
+    ],
+    "overallSummaryA1": "Is maths found or made? Maths seems to resist our wishes. We cannot explain how we know such objects. History shows people made new number ideas. Rules have results we cannot choose. We invent concepts and discover results. Both sides must explain why maths works. Both answers leave a question.",
+    "keyVocab": [
+      {
+        "word": "inexhaustible",
+        "type": "adj.",
+        "meaning": "never ending",
+        "bangla": "অশেষ, অফুরন্ত",
+        "synonyms": "endless"
+      },
+      {
+        "word": "coarse",
+        "type": "adj.",
+        "meaning": "too rough or simple",
+        "bangla": "মোটা, স্থূল",
+        "synonyms": "crude"
+      },
+      {
+        "word": "fabrication",
+        "type": "n.",
+        "meaning": "something made up",
+        "bangla": "মনগড়া সৃষ্টি",
+        "synonyms": "invention"
+      },
+      {
+        "word": "acquainted",
+        "type": "adj.",
+        "meaning": "familiar with",
+        "bangla": "পরিচিত",
+        "synonyms": "familiar"
+      },
+      {
+        "word": "scorn",
+        "type": "n.",
+        "meaning": "strong disrespect",
+        "bangla": "অবজ্ঞা, তাচ্ছিল্য",
+        "synonyms": "contempt"
+      },
+      {
+        "word": "refute",
+        "type": "v.",
+        "meaning": "to prove wrong",
+        "bangla": "খণ্ডন করা",
+        "synonyms": "disprove"
+      },
+      {
+        "word": "dissolve",
+        "type": "v.",
+        "meaning": "to make a problem disappear",
+        "bangla": "দূর করা, মিটিয়ে দেওয়া",
+        "synonyms": "remove"
+      },
+      {
+        "word": "constrain",
+        "type": "v.",
+        "meaning": "to limit",
+        "bangla": "সীমাবদ্ধ করা",
+        "synonyms": "restrict"
+      }
+    ]
+  },
+  {
+    "id": "rs-59",
+    "number": 59,
+    "band": "BAND 9",
+    "level": "hard",
+    "levelLabel": "Level 4 · C2",
+    "levelColor": "red",
+    "title": "Can a Rule Be Fair to Everyone?",
+    "topic": "Technology / Ethics",
+    "estimatedMinutes": 20,
+    "wordCount": 967,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "When a computer program recommends who should receive a loan or an interview, its defenders often promise impartiality. A machine, they observe, has no friends to favour and no bad mornings. The promise is not empty, since human decisions are notoriously inconsistent, but it mistakes consistency for fairness. A rule applied identically to every applicant may still burden some groups far more than others, particularly if it has been derived from records of an unequal past. To complain that an algorithm is biased is therefore easy; to state precisely what an unbiased one would do is surprisingly hard. The attempt to do so has revealed that several ideals which sound equally reasonable cannot, in general, be satisfied at once, and that someone must decide between them.",
+        "structure": "Shift",
+        "clues": [
+          "The promise is not empty",
+          "but it mistakes",
+          "surprisingly hard"
+        ],
+        "howItWorks": "A promise is accepted, then questioned.",
+        "paraSummaryA1": "Computers are consistent but not always fair."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "Consider how bias can enter without anyone intending it. A firm that trains a system on its previous hiring decisions teaches it to imitate whatever preferences shaped them. Removing sensitive characteristics from the data does less than one might hope, because other details can act as substitutes: a postcode may correlate with ethnicity, and a gap in employment with the care of children. The target itself may also mislead. A program meant to predict good employees can only learn from a measurable stand-in, such as promotion, and if promotion was awarded unevenly, accuracy in predicting it is hardly a virtue. The machine has answered the question it was given with considerable skill. The fault lies partly in supposing that this was the question we wished to ask.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "teaches it",
+          "because",
+          "The fault lies"
+        ],
+        "howItWorks": "Causes of hidden bias are explained.",
+        "paraSummaryA1": "Old data can teach unfair habits."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "Fairness can be defined in several ways. One proposal is that each group should be selected at the same rate. Another is that people who would in fact succeed should have an equal chance of being chosen, whichever group they belong to. A third requires that a given score should mean the same thing for everyone, so that applicants rated at seventy per cent succeed about seventy per cent of the time in every group. Each captures a recognisable moral intuition. The first attends to outcomes, the second to the treatment of the deserving and the third to the honesty of the prediction. It is natural to want all of them, and many public statements about responsible technology appear to assume that they can be had together.",
+        "structure": "Example or Examples",
+        "clues": [
+          "One proposal",
+          "Another",
+          "A third"
+        ],
+        "howItWorks": "Three definitions are given as examples.",
+        "paraSummaryA1": "There are different ideas of fairness."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "They generally cannot. Researchers showed in the middle of the 2010s that when two groups differ in the underlying rate of the outcome being predicted, and prediction is imperfect, a score that means the same thing for both will usually produce unequal rates of certain errors. The result emerged prominently from a dispute over a tool used in American courts to estimate the risk of reoffending, in which critics and the developer appealed to different standards, and each could point to figures in its favour. This is not a defect that cleverer programming will remove. It is a matter of arithmetic. One may choose which disparity to reduce, but no choice reduces all of them to nothing under these conditions.",
+        "structure": "Negative Words",
+        "clues": [
+          "cannot",
+          "not a defect",
+          "no choice"
+        ],
+        "howItWorks": "Negative words show the impossibility.",
+        "paraSummaryA1": "We cannot have every kind of fairness."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Some conclude that the concept of fairness is hopelessly confused. I think this is mistaken. The conflict shows that the word gathers several distinct concerns, which is true of many important words, among them health and liberty. Which concern should prevail depends on what a decision does to people. Where a positive result grants an opportunity, unequal access among the qualified may be the gravest wrong. Where it triggers a penalty, the chance of an innocent person being wrongly flagged deserves particular weight. These are judgements about harm and responsibility, and a technical team has no special authority to make them. The people affected, and the institutions answerable to them, ought to have a voice.",
+        "structure": "Linkers",
+        "clues": [
+          "among them",
+          "Where it triggers",
+          "These are"
+        ],
+        "howItWorks": "Linkers develop the writer's answer.",
+        "paraSummaryA1": "The right choice depends on the harm."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Transparency is frequently offered as the remedy, though the word promises more than it usually delivers. Publishing thousands of lines of code would tell an unsuccessful applicant almost nothing. What a person typically needs is an explanation of which factors counted, a means of correcting false information and a route to appeal before someone with power to change the result. Some complex models are difficult to interpret even for their designers, and in serious matters this is a reason to prefer a simpler one, unless the gain in accuracy is substantial and demonstrated. Independent audits can help as well, provided that auditors may examine actual outcomes and are not confined to reading the developer's own description of its good intentions.",
+        "structure": "Comparison",
+        "clues": [
+          "more than it usually delivers",
+          "a simpler one"
+        ],
+        "howItWorks": "Promise and reality are compared.",
+        "paraSummaryA1": "People need clear reasons and a way to appeal."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "It would be a serious error to compare an imperfect system with an imaginary perfect judge. The relevant alternative is ordinary human discretion, which can be prejudiced, erratic and exceptionally difficult to examine. A written rule at least exposes its choices to criticism: one can test it on thousands of cases and measure whom it disadvantages, something that cannot be done with the private hunch of a manager. This advantage is real but conditional. It is realised only if somebody actually performs the tests, publishes what they reveal and possesses the authority to halt the system. Without these, automation may give old habits a new appearance of objectivity, which is arguably worse than leaving them visible as habits.",
+        "structure": "Linkers",
+        "clues": [
+          "but conditional",
+          "only if",
+          "Without these"
+        ],
+        "howItWorks": "Linkers add the conditions.",
+        "paraSummaryA1": "Computers can help if someone checks them."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "The question in the title may thus be badly posed. No rule will satisfy every reasonable description of fairness in an unequal world, and pretending otherwise invites cynicism when the pretence collapses. A more modest ambition is available: to say openly which errors we are most anxious to avoid, to measure whether we avoid them and to revise the rule when we do not. Fairness on this view is less a property that a program possesses than a practice that its users maintain. That is a demanding standard, and it cannot be bought once along with the software. It has to be exercised repeatedly by people prepared to be told that they were wrong.",
+        "structure": "Repetition",
+        "clues": [
+          "The question",
+          "No rule",
+          "fairness"
+        ],
+        "howItWorks": "The title question returns at the end.",
+        "paraSummaryA1": "Fairness needs continuous checking."
+      }
+    ],
+    "overallSummaryA1": "Computers are consistent but not always fair. Old data can teach unfair habits. There are different ideas of fairness. We cannot have every kind of fairness. The right choice depends on the harm. People need clear reasons and a way to appeal. Computers can help if someone checks them. Fairness needs continuous checking.",
+    "keyVocab": [
+      {
+        "word": "impartiality",
+        "type": "n.",
+        "meaning": "treating all equally",
+        "bangla": "নিরপেক্ষতা",
+        "synonyms": "neutrality"
+      },
+      {
+        "word": "correlate",
+        "type": "v.",
+        "meaning": "to be connected with",
+        "bangla": "সম্পর্কযুক্ত হওয়া",
+        "synonyms": "relate"
+      },
+      {
+        "word": "intuition",
+        "type": "n.",
+        "meaning": "a feeling of what is right",
+        "bangla": "অন্তর্দৃষ্টি, সহজাত অনুভূতি",
+        "synonyms": "instinct"
+      },
+      {
+        "word": "disparity",
+        "type": "n.",
+        "meaning": "a difference",
+        "bangla": "বৈষম্য, পার্থক্য",
+        "synonyms": "gap"
+      },
+      {
+        "word": "prevail",
+        "type": "v.",
+        "meaning": "to be stronger",
+        "bangla": "প্রধান হওয়া, টিকে থাকা",
+        "synonyms": "dominate"
+      },
+      {
+        "word": "substantial",
+        "type": "adj.",
+        "meaning": "large",
+        "bangla": "যথেষ্ট, উল্লেখযোগ্য",
+        "synonyms": "considerable"
+      },
+      {
+        "word": "discretion",
+        "type": "n.",
+        "meaning": "freedom to decide",
+        "bangla": "বিবেচনার স্বাধীনতা",
+        "synonyms": "judgement"
+      },
+      {
+        "word": "cynicism",
+        "type": "n.",
+        "meaning": "distrust of motives",
+        "bangla": "অবিশ্বাস, সন্দেহপ্রবণতা",
+        "synonyms": "distrust"
+      }
+    ]
+  },
+  {
+    "id": "rs-60",
+    "number": 60,
+    "band": "BAND 9",
+    "level": "hard",
+    "levelLabel": "Level 4 · C2",
+    "levelColor": "red",
+    "title": "In Praise of Forgetting",
+    "topic": "Psychology / Memory",
+    "estimatedMinutes": 20,
+    "wordCount": 955,
+    "paragraphs": [
+      {
+        "id": "p1",
+        "letter": "A",
+        "label": "Paragraph A",
+        "text": "We tend to treat forgetting as the failure of memory, a leak in a vessel that ought to be watertight. Students curse it, the elderly fear it and advertisements offer to prevent it. The complaint is understandable, for some losses are devastating. Yet a memory that retained everything with equal force would be of doubtful use. To find where you left your bicycle today, it is no help to recall with perfect clarity every other place in which you have ever left it. What serves us is not the sheer quantity of the past preserved but the ease with which the relevant part can be reached. Some forgetting, on this view, is not a flaw in the system but one of the things that allows it to work.",
+        "structure": "Shift",
+        "clues": [
+          "We tend to treat",
+          "Yet",
+          "not a flaw"
+        ],
+        "howItWorks": "A common view is reversed.",
+        "paraSummaryA1": "Forgetting can be useful."
+      },
+      {
+        "id": "p2",
+        "letter": "B",
+        "label": "Paragraph B",
+        "text": "The systematic study of forgetting began with Hermann Ebbinghaus, who in the 1880s memorised lists of meaningless syllables and measured how much effort it took to relearn them after various delays. His results showed a steep early decline followed by a much slower one. They also showed something that the popular picture omits: material which appeared to be lost could be acquired again more quickly than material never learned. The absence of recall is therefore not proof that nothing remains. A name that escapes you this morning may return in the afternoon, or be recognised instantly when another person says it. Much of what we call forgetting is a difficulty of access, which is quite different from erasure.",
+        "structure": "Time Words",
+        "clues": [
+          "began with",
+          "in the 1880s",
+          "delays"
+        ],
+        "howItWorks": "Time words trace the early research.",
+        "paraSummaryA1": "Ebbinghaus studied how fast we forget."
+      },
+      {
+        "id": "p3",
+        "letter": "C",
+        "label": "Paragraph C",
+        "text": "Why should access weaken at all? One answer is interference. Similar memories compete, so that a new telephone number makes the old one harder to summon, and the old one may for a while intrude upon the new. Another is that the act of retrieval itself is selective. In experiments, repeatedly practising some items from a category can make the unpractised members of that category harder to recall afterwards than items from categories left alone. Remembering, in other words, can be a cause of forgetting. This seems perverse until one considers its function. By suppressing close rivals, the mind makes the wanted item easier to find next time, rather as a path becomes clearer when the branches beside it are cut back.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "so that",
+          "a cause of forgetting",
+          "By suppressing"
+        ],
+        "howItWorks": "Causes of forgetting are explained.",
+        "paraSummaryA1": "Similar memories compete."
+      },
+      {
+        "id": "p4",
+        "letter": "D",
+        "label": "Paragraph D",
+        "text": "There may be a further benefit in losing detail. A child who has seen many dogs does not need to retain the exact position of every spot on each of them in order to know what a dog is. Indeed, too faithful a record of individual cases can hinder the formation of general categories, a problem familiar to engineers, whose learning programs sometimes fit their examples so closely that they fail on new ones. Allowing minor particulars to fade may help the durable pattern to stand out. The parallel should not be pressed too hard, since brains are not computer programs, but it suggests why an organism facing a changing world might be better served by a sketch than by a photograph.",
+        "structure": "Comparison",
+        "clues": [
+          "too faithful",
+          "parallel",
+          "sketch than by a photograph"
+        ],
+        "howItWorks": "Brains and programs are compared.",
+        "paraSummaryA1": "Losing small details helps us see patterns."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Rare individuals offer a glimpse of the alternative. The Russian neuropsychologist Alexander Luria described a man who could reproduce long strings of items years after hearing them, yet was troubled by the persistence of images and struggled to grasp figurative language. In more recent decades, researchers have studied people who can recall in unusual detail what they did on particular dates of their own lives. Some describe the ability as burdensome, though others live with it contentedly, and their performance on unrelated memory tests is often unremarkable. These cases are too few, and too varied, to prove that forgetting is essential. They do caution us against assuming that more retention must mean more wisdom or a happier mind.",
+        "structure": "Example or Examples",
+        "clues": [
+          "Rare individuals",
+          "described",
+          "These cases"
+        ],
+        "howItWorks": "People are given as examples.",
+        "paraSummaryA1": "Remembering too much can be hard."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "None of this justifies complacency about disease. The memory loss of dementia is not the useful pruning described above, and it would be cruel to suggest otherwise to anyone caring for a relative who no longer recognises them. Nor is all ordinary forgetting beneficial. We forget appointments, promises and lessons that we had every reason to keep, and the mechanism that usually serves us has no knowledge of our intentions. A tendency can be valuable on average and costly in the instance, as pain is. The claim worth defending is limited: a capacity to lose or suppress information is a normal part of a healthy memory, and its complete removal would not obviously be an improvement.",
+        "structure": "Negative Words",
+        "clues": [
+          "None of this",
+          "not the useful pruning",
+          "Nor is all",
+          "would not"
+        ],
+        "howItWorks": "Negative words limit the praise.",
+        "paraSummaryA1": "Not all forgetting is good."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "The question has acquired a new edge now that our devices forget so little. Messages composed in anger, photographs of abandoned friendships and records of youthful errors can be retrieved in seconds, long after the people concerned have changed. Human forgetting once assisted forgiveness without anyone having to decide upon it. Where the archive is permanent, restraint must instead be deliberate. Some legal systems, notably in the European Union, give individuals a qualified right to have personal data erased, though it must be balanced against free expression and the public interest. I find the balance difficult, and I distrust anyone who finds it easy, since what one person wishes to bury another may have good reason to remember.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "now that",
+          "Where the archive is permanent",
+          "since"
+        ],
+        "howItWorks": "Technology causes a new problem.",
+        "paraSummaryA1": "Computers do not forget, so we need rules."
+      },
+      {
+        "id": "p8",
+        "letter": "H",
+        "label": "Paragraph H",
+        "text": "To praise forgetting is not to prefer ignorance. A good memory has never been a mere warehouse, and the quality we admire in a wise person is seldom the number of facts she has stored. It is rather her sense of which of them matter now. That sense depends on things being allowed to recede so that others can come forward. We should certainly study, rehearse and keep records of what deserves to be kept. We might also feel a little less alarmed when the trivial slips away. The vessel was perhaps never meant to be watertight, and a mind that holds everything may find it harder to pour out what is needed.",
+        "structure": "Repetition",
+        "clues": [
+          "forgetting",
+          "memory",
+          "vessel was perhaps never meant"
+        ],
+        "howItWorks": "The opening image of a vessel returns.",
+        "paraSummaryA1": "A good memory chooses what matters."
+      }
+    ],
+    "overallSummaryA1": "Forgetting can be useful. Ebbinghaus studied how fast we forget. Similar memories compete. Losing small details helps us see patterns. Remembering too much can be hard. Not all forgetting is good. Computers do not forget, so we need rules. A good memory chooses what matters.",
+    "keyVocab": [
+      {
+        "word": "devastating",
+        "type": "adj.",
+        "meaning": "extremely harmful",
+        "bangla": "বিধ্বংসী, অত্যন্ত ক্ষতিকর",
+        "synonyms": "crushing"
+      },
+      {
+        "word": "erasure",
+        "type": "n.",
+        "meaning": "complete removal",
+        "bangla": "সম্পূর্ণ মুছে ফেলা",
+        "synonyms": "deletion"
+      },
+      {
+        "word": "intrude",
+        "type": "v.",
+        "meaning": "to enter when not wanted",
+        "bangla": "অনধিকার প্রবেশ করা",
+        "synonyms": "interrupt"
+      },
+      {
+        "word": "hinder",
+        "type": "v.",
+        "meaning": "to make difficult",
+        "bangla": "বাধা সৃষ্টি করা",
+        "synonyms": "obstruct"
+      },
+      {
+        "word": "burdensome",
+        "type": "adj.",
+        "meaning": "hard to carry",
+        "bangla": "বোঝাস্বরূপ, কষ্টসাধ্য",
+        "synonyms": "oppressive"
+      },
+      {
+        "word": "pruning",
+        "type": "n.",
+        "meaning": "cutting away extra parts",
+        "bangla": "ছাঁটাই করা",
+        "synonyms": "trimming"
+      },
+      {
+        "word": "restraint",
+        "type": "n.",
+        "meaning": "self-control",
+        "bangla": "সংযম, আত্মনিয়ন্ত্রণ",
+        "synonyms": "self-control"
+      },
+      {
+        "word": "recede",
+        "type": "v.",
+        "meaning": "to move into the background",
+        "bangla": "পিছিয়ে যাওয়া, মিলিয়ে যাওয়া",
+        "synonyms": "fade"
+      }
+    ]
   }
 ];
