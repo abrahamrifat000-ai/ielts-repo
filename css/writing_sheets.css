@@ -394,20 +394,173 @@
   background: #9f1239 !important;
 }
 
-#writing-practice-view .wp-editor-box {
-  background: #FFFFFF !important;
-  border: 1px solid #e2e8f0 !important;
-  border-radius: 6px !important;
-  padding: 32px 40px !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .08) !important;
+/* Exact Simulator Card Layout inside Writing Practice (single writing box) */
+#writing-practice-view .wp-practice-container {
+  max-width: 1180px !important;
+  margin: 24px auto 40px !important;
+  padding: 0 20px !important;
+}
+
+#writing-practice-view .wp-sim-card {
+  background: #ffffff !important;
+  border: 1px solid #d5e5df !important;
+  border-radius: 14px !important;
+  padding: 28px 32px !important;
+  box-shadow: 0 12px 30px rgba(14, 51, 45, 0.14) !important;
+}
+
+#writing-practice-view .wp-sim-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 22px !important;
+  padding-bottom: 16px !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  flex-wrap: wrap !important;
+  gap: 14px !important;
+}
+
+#writing-practice-view .wp-sim-title {
+  margin: 6px 0 0 !important;
+  font-size: 1.35rem !important;
+  font-weight: 800 !important;
+  color: #0e332d !important;
+}
+
+#writing-practice-view .wp-sim-controls {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+#writing-practice-view #wp-timer-display.timer-box,
+#writing-practice-view .wp-sim-controls button {
+  height: 40px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  padding: 0 16px !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+}
+
+#writing-practice-view #wp-timer-display.timer-box {
+  background: #f8fafc !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #0e332d !important;
+  font-variant-numeric: tabular-nums !important;
+  min-width: 82px !important;
+  font-size: 0.96rem !important;
+  font-weight: 800 !important;
+}
+
+#writing-practice-view .wp-sim-controls .btn.main {
+  background: #0e332d !important;
+  color: #ffffff !important;
+  border: 1.5px solid #0e332d !important;
+  cursor: pointer !important;
+}
+
+#writing-practice-view .wp-sim-controls .btn.main:hover {
+  background: #14423a !important;
+}
+
+#writing-practice-view .wp-sim-controls #wp-timer-pause-btn,
+#writing-practice-view .wp-sim-controls #wp-timer-reset-btn,
+#writing-practice-view .wp-sim-controls #wp-gen-question-btn {
+  background: #ffffff !important;
+  color: #0e332d !important;
+  border: 1.5px solid #0e332d !important;
+  cursor: pointer !important;
+}
+
+#writing-practice-view .wp-sim-controls #wp-timer-pause-btn:hover,
+#writing-practice-view .wp-sim-controls #wp-timer-reset-btn:hover,
+#writing-practice-view .wp-sim-controls #wp-gen-question-btn:hover {
+  background: #eef5f2 !important;
+  color: #0e332d !important;
+}
+
+#writing-practice-view .wp-sim-controls #wp-clear-draft-btn {
+  background: #ffffff !important;
+  color: #be123c !important;
+  border: 1.5px solid #be123c !important;
+  cursor: pointer !important;
+}
+
+#writing-practice-view .wp-sim-controls #wp-clear-draft-btn:hover {
+  background: #fff1f2 !important;
+}
+
+#writing-practice-view .wp-sim-submit-btn {
+  min-width: 138px !important;
+}
+
+#writing-practice-view #wp-notepad-card .wp-section-header {
+  display: none !important;
+}
+
+#writing-practice-view .wp-sim-single-body {
+  display: block !important;
+  width: 100% !important;
+}
+
+#writing-practice-view .wp-sim-editor-label {
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+
+#writing-practice-view .wp-q-section {
+  background: #E8F5E9 !important;
+  border: 1px solid #C8E6C9 !important;
+  border-left: 3px solid #2E7D32 !important;
+  border-radius: 4px !important;
+  padding: 16px 20px !important;
+  margin-bottom: 20px !important;
+}
+
+#writing-practice-view .wp-q-card-label {
+  margin: 0 0 6px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: #2E7D32 !important;
+  line-height: 1.2 !important;
+}
+
+#writing-practice-view .wp-a-textarea {
+  width: 100% !important;
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+  color: #0f172a !important;
+  min-height: 400px !important;
+  padding: 16px 18px !important;
+  box-sizing: border-box !important;
+}
+
+#writing-practice-view .wp-a-footer-bar {
+  margin-top: 10px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid #f1f5f9 !important;
 }
 
 #writing-practice-view .wp-section-label {
-  font-size: 11.5px !important;
-  font-weight: 700 !important;
-  letter-spacing: .04em !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .06em !important;
   text-transform: uppercase !important;
-  color: #2E7D32 !important;
+  color: #0e332d !important;
 }
 
 #writing-practice-view #wp-submit-tooltip.wp-q-submit-hint {
@@ -424,7 +577,7 @@
   border: 1px solid #fecdd3 !important;
   border-radius: 999px !important;
   padding: 3px 10px !important;
-  font-size: 0.78rem !important;
+  font-size: 0.76rem !important;
   font-weight: 700 !important;
   white-space: nowrap !important;
   box-shadow: none !important;
@@ -437,47 +590,145 @@
 }
 
 #writing-practice-view .wp-q-textarea {
-  background: #E8F5E9 !important;
-  border: 1px solid #C8E6C9 !important;
-  border-radius: 4px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   color: #1A1A1A !important;
   font-style: italic !important;
   font-size: 16px !important;
+  font-weight: 400 !important;
   line-height: 1.55 !important;
+  min-height: 56px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  resize: vertical !important;
+}
+
+#writing-practice-view .wp-q-textarea:focus {
+  outline: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#writing-practice-view .wp-q-figure {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+  margin-top: 14px !important;
+}
+
+#writing-practice-view .wp-q-actions-row {
+  margin-top: 12px !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
 }
 
 #writing-practice-view .wp-gen-btn {
   background: #ffffff !important;
-  color: #be123c !important;
-  border: 1.5px solid #be123c !important;
-  border-radius: 6px !important;
+  color: #0e332d !important;
+  border: 1.5px solid #0e332d !important;
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+  font-size: 0.85rem !important;
   font-weight: 700 !important;
+  transition: all 0.15s ease !important;
 }
 
 #writing-practice-view .wp-gen-btn:hover {
-  background: #be123c !important;
+  background: #0e332d !important;
   color: #ffffff !important;
 }
 
 #writing-practice-view .wp-box-divider {
   border: 0 !important;
-  border-top: 2px solid #be123c !important;
-  margin: 24px 0 !important;
+  border-top: 1px solid #e2e8f0 !important;
+  margin: 22px 0 !important;
 }
 
 #writing-practice-view .wp-a-textarea {
-  background: #FFFFFF !important;
+  background: #ffffff !important;
   border: 1.5px solid #cbd5e1 !important;
-  border-radius: 4px !important;
-  font-size: 17px !important;
-  line-height: 1.65 !important;
-  color: #1A1A1A !important;
+  border-radius: 10px !important;
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+  color: #0f172a !important;
+  min-height: 360px !important;
+  padding: 16px 18px !important;
 }
 
 #writing-practice-view .wp-a-textarea:focus {
   outline: none !important;
-  border-color: #2E7D32 !important;
-  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12) !important;
+  border-color: #0e332d !important;
+  box-shadow: 0 0 0 3px rgba(14, 51, 45, 0.1) !important;
+}
+
+#writing-practice-view .wp-clear-btn {
+  background: #ffffff !important;
+  color: #be123c !important;
+  border: 1.5px solid #be123c !important;
+  border-radius: 8px !important;
+  padding: 7px 14px !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+}
+
+#writing-practice-view .wp-clear-btn:hover {
+  background: #fff1f2 !important;
+}
+
+/* Uniform Buttons & Colors inside My Progress (#wp-progress-section) */
+#writing-practice-view #wp-progress-section .hub-btn,
+#writing-practice-view #wp-progress-section .hub-btn-primary {
+  background: #0e332d !important;
+  color: #ffffff !important;
+  border: 1.5px solid #0e332d !important;
+  border-radius: 8px !important;
+  height: 40px !important;
+  padding: 0 18px !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+
+#writing-practice-view #wp-progress-section .hub-btn:hover,
+#writing-practice-view #wp-progress-section .hub-btn-primary:hover {
+  background: #14423a !important;
+  border-color: #14423a !important;
+  color: #ffffff !important;
+}
+
+#writing-practice-view #wp-progress-section .wp-history-table .wp-tbtn {
+  background: #ffffff !important;
+  color: #0e332d !important;
+  border: 1.5px solid #0e332d !important;
+  border-radius: 8px !important;
+  height: 34px !important;
+  padding: 0 12px !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease !important;
+}
+
+#writing-practice-view #wp-progress-section .wp-history-table .wp-tbtn:hover {
+  background: #e8f5f1 !important;
+  color: #0e332d !important;
 }
 
 @media (max-width: 640px) {
@@ -3059,6 +3310,7 @@ canvas {
   object-fit: contain;
   transform: rotate(-8deg);
   opacity: 0.92;
+  mix-blend-mode: multiply;
 }
 
 .att-toast {

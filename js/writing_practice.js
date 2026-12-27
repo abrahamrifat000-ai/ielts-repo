@@ -289,6 +289,11 @@
     if (!confirm('Are you sure you want to clear your current question and answer draft?')) return;
     if (dom.questionTextarea) dom.questionTextarea.value = '';
     if (dom.answerTextarea) dom.answerTextarea.value = '';
+    const figBox = document.getElementById('wp-q-figure');
+    if (figBox) {
+      figBox.innerHTML = '';
+      figBox.style.display = 'none';
+    }
     localStorage.removeItem(STORAGE_KEY_DRAFT);
     resetTimer(false);
     updateQuestionStats();
@@ -331,7 +336,7 @@
     } finally {
       if (dom.genQuestionBtn) {
         dom.genQuestionBtn.disabled = false;
-        dom.genQuestionBtn.textContent = 'Generate a random Task 2 question';
+        dom.genQuestionBtn.textContent = 'Random';
       }
     }
   }

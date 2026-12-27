@@ -8,25 +8,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Anek+Bangla:wdth,wght@75..125,400..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap"
     rel="stylesheet">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261227gb">
-
+  <link rel="stylesheet" href="css/style.css?v=20261227dj9">
   <link rel="stylesheet" href="css/listening_trainer.css?v=2026112201">
   <link rel="stylesheet" href="css/reading_exam_trainer.css?v=1795412000000">
   <link rel="stylesheet" href="css/reading_trainer.css?v=20261212e">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Hind+Siliguri:wght@400;600;700&display=swap"
-    rel="stylesheet">
   <link rel="stylesheet" href="css/pre_ielts.css?v=2026111809">
   <link rel="stylesheet" href="css/study_abroad.css?v=20261206c">
   <link rel="stylesheet" href="css/writing_practice.css?v=2026120305">
-  <link rel="stylesheet" href="css/writing_sheets.css?v=20261222t">
+  <link rel="stylesheet" href="css/writing_sheets.css?v=20261227sim11">
   <link rel="icon" type="image/png" href="assets/images/ielts-warrior-favicon.png?v=10">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png?v=10">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192.png?v=10">
@@ -282,7 +273,8 @@
         <div class="sa-showcase-card">
           <div class="sa-showcase-bg">
             <img src="assets/images/study-abroad-banner.jpg?v=2026111602"
-              alt="Study Abroad — Flight to Your Dream Destination" class="sa-showcase-img">
+              alt="Study Abroad — Flight to Your Dream Destination" class="sa-showcase-img" loading="lazy"
+              decoding="async">
           </div>
           <div class="sa-showcase-content">
             <div class="sa-showcase-inner">
@@ -311,6 +303,39 @@
                 </svg>
               </button>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         DREAM JOURNEY TEASER CARD (Opens Dedicated Full Story Page)
+         ======================================================================== -->
+    <section class="dj-home-section" id="dream-journey-showcase" aria-labelledby="dj-teaser-title">
+      <div class="wrap">
+        <div class="dj-teaser-card">
+          <div class="dj-teaser-copy">
+            <span class="dj-eyebrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
+                <path
+                  d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+              </svg>
+              An IELTS Journey
+            </span>
+            <h2 id="dj-teaser-title" class="dj-teaser-title">When Dreams Come True</h2>
+            <p class="dj-teaser-desc">
+              Late-night study sessions, that life-changing band score, an offer letter, visa approval, and your
+              parents’ tears of joy — read the full journey from your desk to your dream destination.
+            </p>
+            <button type="button" class="dj-teaser-btn" onclick="window.ieltsApp.showDreamJourneyView();">
+              <span>Go for Motivation</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+          <div class="dj-teaser-media" onclick="window.ieltsApp.showDreamJourneyView();" role="button" tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){window.ieltsApp.showDreamJourneyView();}">
+            <img src="assets/images/dream-journey/home_dreams_banner.jpg" alt="When Dreams Come True"
+              loading="lazy">
           </div>
         </div>
       </div>
@@ -1503,26 +1528,49 @@
               <h2 id="sim-prompt-title" style="margin-top:6px; font-size:1.35rem;">Select a Prompt to Begin Practice
               </h2>
             </div>
-            <div style="display:flex; align-items:center; gap:12px;">
+            <div class="sim-header-controls" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
               <div class="timer-box" id="sim-timer">40:00</div>
               <button class="btn main" id="sim-timer-toggle" onclick="window.ieltsApp.toggleSimTimer()">Start
                 Timer</button>
+              <button type="button" class="sim-act-btn sim-clear-btn" id="sim-clear-btn"
+                onclick="window.ieltsApp.clearWritingSimulator()"
+                title="Clear all text, prompt and reset timer">Clear</button>
             </div>
           </div>
-          <div class="sim-body">
+          <!-- Full-width Question & Task 1 Graph Panel -->
+          <div id="sim-prompt-panel" class="sim-prompt-panel" style="display:none;">
+            <div class="sim-prompt-panel-label">Question / Task Prompt</div>
+            <div id="sim-prompt-text" class="sim-prompt-panel-text"></div>
+            <div id="sim-prompt-figure" class="sim-prompt-panel-figure" style="display:none;"></div>
+          </div>
+          <div class="sim-body sim-body-copy-layout">
             <div class="sim-editor-col">
               <label class="form-label" style="display:flex; justify-content:space-between;">
-                <span>Your Essay Response:</span>
+                <span>Your Essay Response (Left):</span>
                 <span id="sim-word-count" style="font-weight:700; color:#0e332d;">Words: 0 / 250</span>
               </label>
               <textarea id="sim-textarea" class="sim-textarea"
-                placeholder="Type your full essay response here under authentic exam timing..."
+                placeholder="Type your full essay response here while reading the right panel..."
                 oninput="window.ieltsApp.updateSimWordCount()"></textarea>
             </div>
             <div class="sim-model-col">
-              <label class="form-label">Band 9 Model Answer for Comparison:</label>
+              <div class="sim-model-head">
+                <label class="form-label" style="margin:0;">Reference / Band 9 Answer (Right):</label>
+                <div class="sim-model-actions">
+                  <span id="sim-save-status" class="sim-save-status" aria-live="polite"></span>
+                  <button type="button" class="sim-act-btn sim-update-btn" id="sim-update-btn"
+                    onclick="window.ieltsApp.enableSimModelEdit()">Update</button>
+                  <button type="button" class="sim-act-btn sim-save-btn" id="sim-save-btn"
+                    onclick="window.ieltsApp.saveSimModelText()" disabled>Save</button>
+                </div>
+              </div>
               <div id="sim-model-preview" class="sim-model-box">Select an essay prompt from the Task 2 or Task 1 list
-                and click "Practice in Simulator" to compare your writing with the Band 9 benchmark.</div>
+                and click "Practice in Simulator", or click <b>Update</b> above to paste your own writing and press
+                <b>Save</b> to read it here while writing on the left.
+              </div>
+              <textarea id="sim-model-input" class="sim-model-input" style="display:none;"
+                placeholder="Paste or type any essay, prompt, or sample writing here, then click Save..."
+                spellcheck="false"></textarea>
             </div>
           </div>
         </div>
@@ -1567,42 +1615,37 @@
       </div>
     </nav>
 
-    <!-- Main Practice Container (1180px Max-Width) -->
+    <!-- Main Practice Container (Exact Simulator Card Layout, Single Writing Box) -->
     <div id="wp-practice-container" class="wp-practice-container">
-      <!-- Sticky Top Bar -->
-      <header class="wp-sticky-topbar" id="wp-topbar">
-        <div class="wp-topbar-left">
-          <h1 class="wp-topbar-title">
-            Writing Practice &middot; Task 2
-            <span
-              style="font-size:0.75rem; font-weight:700; color:#0e332d; background:#e8f5f1; border:1px solid #d5e5df; border-radius:4px; padding:2px 6px; margin-left:6px; letter-spacing:0.5px;">IELTS
-              ACADEMIC &amp; GT</span>
-          </h1>
-        </div>
-        <div class="wp-topbar-center">
-          <div class="wp-timer-display timer-normal" id="wp-timer-display">40:00</div>
-          <div class="wp-timer-btns">
-            <button type="button" class="wp-tbtn wp-tbtn-start" id="wp-timer-start-btn">Start</button>
-            <button type="button" class="wp-tbtn" id="wp-timer-pause-btn" style="display:none;">Pause</button>
-            <button type="button" class="wp-tbtn" id="wp-timer-reset-btn">Reset</button>
+      <div class="simulator-card wp-sim-card" id="wp-notepad-card">
+        <!-- Header (Exact Match to Simulator Header) -->
+        <header class="sim-header wp-sim-header" id="wp-topbar">
+          <div>
+            <span class="meta-pill" style="background:#e8f5f1; color:#0e332d; font-weight:700;">Timed Writing
+              Practice &middot; AI Examiner</span>
+            <h2 class="wp-sim-title" style="margin-top:6px; font-size:1.35rem; color:#0e332d;">Writing Practice</h2>
           </div>
-        </div>
-        <div class="wp-topbar-right">
-          <div class="wp-submit-btn-wrap">
-            <button type="button" class="wp-submit-btn" id="wp-submit-btn" disabled>
+          <div class="sim-header-controls wp-sim-controls">
+            <div class="timer-box wp-timer-display timer-normal" id="wp-timer-display">40:00</div>
+            <button type="button" class="btn main wp-tbtn wp-tbtn-start" id="wp-timer-start-btn">Start Timer</button>
+            <button type="button" class="sim-act-btn sim-update-btn wp-tbtn" id="wp-timer-pause-btn"
+              style="display:none;">Pause</button>
+            <button type="button" class="sim-act-btn sim-update-btn wp-tbtn" id="wp-timer-reset-btn">Reset</button>
+            <button type="button" class="sim-act-btn sim-update-btn wp-gen-btn" id="wp-gen-question-btn"
+              title="Generate a random Task 2 question">Random</button>
+            <button type="button" class="sim-act-btn sim-clear-btn wp-clear-btn" id="wp-clear-draft-btn">Clear</button>
+            <button type="button" class="wp-submit-btn wp-sim-submit-btn" id="wp-submit-btn" disabled>
               <span>Submit Essay &rarr;</span>
             </button>
           </div>
-        </div>
-      </header>
+        </header>
 
-      <!-- Notepad Card (Question + Answer) -->
-      <div class="wp-editor-box" id="wp-notepad-card">
-        <!-- Part 1: Question -->
-        <div class="wp-q-section">
-          <div class="wp-section-header">
-            <label class="wp-section-label" for="wp-q-textarea">
-              Write or paste your Task 2 question here:
+        <!-- Part 1: Full-width Question & Task 1 Graph Panel (Exact Modal QUESTION Card Style) -->
+        <div class="sim-prompt-panel wp-q-section">
+          <p class="wp-q-card-label">QUESTION</p>
+          <div class="wp-section-header" style="margin-bottom:8px;">
+            <label class="sim-prompt-panel-label wp-section-label" for="wp-q-textarea" style="margin:0;">
+              Question / Task Prompt
             </label>
             <div class="wp-q-meta-right" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
               <span class="wp-submit-tooltip wp-q-submit-hint" id="wp-submit-tooltip">Write at least 50 words to submit
@@ -1611,44 +1654,37 @@
             </div>
           </div>
           <textarea id="wp-q-textarea" class="wp-q-textarea"
-            placeholder="Type or paste your IELTS Task 2 prompt here, or click generate below to pick an authentic past question..."
+            placeholder="Type or paste your IELTS Task 2 or Task 1 question here, or click Random above..."
             spellcheck="false"></textarea>
-          <div class="wp-q-actions-row">
-            <button type="button" class="wp-gen-btn" id="wp-gen-question-btn">
-              Generate a random Task 2 question
-            </button>
-            <span style="font-size:0.8rem; color:#6b7280;">Authentic Cambridge Prompts</span>
-          </div>
+          <div id="wp-q-figure" class="wp-q-figure" style="display:none;"></div>
         </div>
 
-        <hr class="wp-box-divider">
-
-        <!-- Part 2: Answer -->
-        <div class="wp-a-section">
-          <div class="wp-section-header">
-            <label class="wp-section-label" for="wp-a-textarea">
-              Your Answer (IELTS Task 2 Essay)
-            </label>
-            <div id="wp-autosave-status" style="font-size:0.82rem; color:#15803d; font-weight:600;">
-              <span class="wp-dot-pulse"></span> Draft autosaved
+        <!-- Part 2: Single Full-Width Writing Box (Exact Match to Simulator Editor Column) -->
+        <div class="wp-sim-single-body">
+          <div class="sim-editor-col wp-a-section">
+            <div class="wp-section-header" style="margin-bottom:8px;">
+              <label class="form-label wp-sim-editor-label" for="wp-a-textarea" style="margin:0;">
+                Your Essay Response:
+              </label>
+              <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+                <div id="wp-autosave-status" style="font-size:0.82rem; color:#0e332d; font-weight:700;">
+                  <span class="wp-dot-pulse"></span> Draft autosaved
+                </div>
+                <span class="wp-word-badge wp-badge-red" id="wp-word-count-pill">0 / 350 words (Minimum 250 words
+                  required)</span>
+              </div>
             </div>
-          </div>
-          <textarea id="wp-a-textarea" class="wp-a-textarea"
-            placeholder="Start typing your essay here... The 40:00 timer will begin automatically on your first keystroke. Aim for 250 - 350 words."
-            spellcheck="false"></textarea>
-
-          <div class="wp-a-footer-bar">
-            <div class="wp-counters-group">
-              <span class="wp-word-badge wp-badge-red" id="wp-word-count-pill">0 / 350 words (Minimum 250 words
-                required)</span>
-              <span class="wp-stat-sub" id="wp-char-count">Chars: 0</span>
-              <span class="wp-stat-sub" id="wp-para-count">Paragraphs: 0</span>
-              <span class="wp-words-note" id="wp-word-count-note"
-                style="display:none; font-size:0.82rem; color:#d97706;">(Note: Over 400 words may risk running out of
-                time in the real exam)</span>
-            </div>
-            <div>
-              <button type="button" class="wp-clear-btn" id="wp-clear-draft-btn">Clear draft</button>
+            <textarea id="wp-a-textarea" class="sim-textarea wp-a-textarea"
+              placeholder="Start typing your full essay response here... The 40:00 timer begins automatically on your first keystroke. Aim for 250 - 350 words."
+              spellcheck="false"></textarea>
+            <div class="wp-a-footer-bar">
+              <div class="wp-counters-group">
+                <span class="wp-stat-sub" id="wp-char-count">Chars: 0</span>
+                <span class="wp-stat-sub" id="wp-para-count">Paragraphs: 0</span>
+                <span class="wp-words-note" id="wp-word-count-note"
+                  style="display:none; font-size:0.82rem; color:#d97706;">(Note: Over 400 words may risk running out of
+                  time in the real exam)</span>
+              </div>
             </div>
           </div>
         </div>
@@ -2889,8 +2925,7 @@
           <button type="button" class="lp-filter-pill" data-range="21-30"
             onclick="window.ListeningParaphrases.filterRange('21-30')">Day 21&ndash;30</button>
         </div>
-        <button type="button" class="lp-clean-cta"
-          onclick="window.ListeningParaphrases.openNextDay(); return false;">
+        <button type="button" class="lp-clean-cta" onclick="window.ListeningParaphrases.openNextDay(); return false;">
           Next Day &rarr;
         </button>
       </div>
@@ -2909,7 +2944,9 @@
               <div class="bar"><i id="lp-progress-bar"></i></div>
               <p id="lp-progress-text">0 of 30 days done</p>
             </div>
-            <p class="esb-meter-desc">269 Cambridge IELTS Question &rarr; Audio paraphrase pairs divided across 30 daily practice sheets. Each day has 9 pairs (Day 30 has 8). Click any number to open its sheet and use Hide Answers mode to test yourself.</p>
+            <p class="esb-meter-desc">269 Cambridge IELTS Question &rarr; Audio paraphrase pairs divided across 30 daily
+              practice sheets. Each day has 9 pairs (Day 30 has 8). Click any number to open its sheet and use Hide
+              Answers mode to test yourself.</p>
           </div>
         </div>
       </div>
@@ -2933,13 +2970,14 @@
   <div id="lp-day-view" class="view-screen">
     <header class="lp-clean-nav" aria-label="Day Sheet Navigation">
       <div class="lp-clean-nav-inner">
-        <button type="button" class="lp-clean-back"
-          onclick="window.ListeningParaphrases.openHub(); return false;">
+        <button type="button" class="lp-clean-back" onclick="window.ListeningParaphrases.openHub(); return false;">
           &larr; Back to 30 Days
         </button>
         <div class="lp-clean-center">
-          <button type="button" class="lp-clean-tool" onclick="window.ListeningParaphrases.adjustFont(-1)" aria-label="Decrease text size">A&minus;</button>
-          <button type="button" class="lp-clean-tool" onclick="window.ListeningParaphrases.adjustFont(1)" aria-label="Increase text size">A+</button>
+          <button type="button" class="lp-clean-tool" onclick="window.ListeningParaphrases.adjustFont(-1)"
+            aria-label="Decrease text size">A&minus;</button>
+          <button type="button" class="lp-clean-tool" onclick="window.ListeningParaphrases.adjustFont(1)"
+            aria-label="Increase text size">A+</button>
         </div>
         <button type="button" id="lp-mark-done-btn" class="lp-clean-done"
           onclick="window.ListeningParaphrases.toggleDone(); return false;">Mark as Done</button>
@@ -2957,7 +2995,8 @@
 
         <div class="lp-controls">
           <label class="lp-hide-toggle">
-            <input type="checkbox" id="lp-hide-cb" onchange="window.ListeningParaphrases.toggleHideAnswers(this.checked)">
+            <input type="checkbox" id="lp-hide-cb"
+              onchange="window.ListeningParaphrases.toggleHideAnswers(this.checked)">
             <span>Hide answers (tap to reveal)</span>
           </label>
         </div>
@@ -2977,9 +3016,11 @@
 
         <div class="lp-day-pager">
           <button type="button" id="lp-prev-day-btn" class="lp-pager-btn"
-            onclick="window.ListeningParaphrases.openDay(Math.max(1, (parseInt((document.getElementById('lp-day-title').textContent.match(/\d+/)||[1])[0],10))-1))">&larr; Previous Day</button>
+            onclick="window.ListeningParaphrases.openDay(Math.max(1, (parseInt((document.getElementById('lp-day-title').textContent.match(/\d+/)||[1])[0],10))-1))">&larr;
+            Previous Day</button>
           <button type="button" id="lp-next-day-btn" class="lp-pager-btn primary"
-            onclick="window.ListeningParaphrases.openDay(Math.min(30, (parseInt((document.getElementById('lp-day-title').textContent.match(/\d+/)||[1])[0],10))+1))">Next Day &rarr;</button>
+            onclick="window.ListeningParaphrases.openDay(Math.min(30, (parseInt((document.getElementById('lp-day-title').textContent.match(/\d+/)||[1])[0],10))+1))">Next
+            Day &rarr;</button>
         </div>
       </article>
     </main>
@@ -3449,8 +3490,7 @@
   <div id="grammar-short-course-view" class="view-screen">
     <header class="lp-clean-nav" aria-label="Grammar Short Course Navigation">
       <div class="lp-clean-nav-inner">
-        <button type="button" class="lp-clean-back"
-          onclick="window.GrammarShortCourse.backToGrammar(); return false;">
+        <button type="button" class="lp-clean-back" onclick="window.GrammarShortCourse.backToGrammar(); return false;">
           &larr; Back to Grammar
         </button>
         <div class="lp-clean-center">
@@ -3469,7 +3509,8 @@
           <div class="gsc-hero-left">
             <span class="gsc-pill"><i></i>Magoosh IELTS &middot; 18 Video Lessons</span>
             <h1>Grammar <em>Short Course</em></h1>
-            <p class="gsc-lead">Step-by-step grammar lessons covering parts of speech, tenses, clauses, passive voice, and complex sentence structures for Band 7.5+.</p>
+            <p class="gsc-lead">Step-by-step grammar lessons covering parts of speech, tenses, clauses, passive voice,
+              and complex sentence structures for Band 7.5+.</p>
             <a class="gsc-start-btn" href="https://drive.google.com/drive/folders/1MWSP6D3_2RQm1bV_aCMQg9UE684mrQss"
               target="_blank" rel="noopener noreferrer">Start Class 01 &rarr;</a>
           </div>
@@ -4387,6 +4428,8 @@
               title="Clear all text highlights in this essay">&#8634; Clear Highlights</button>
             <button type="button" class="roadmap-nav-back-btn writing-done-btn" id="writing-modal-done-btn"
               title="Mark as done">&#10003; Mark Done</button>
+            <button type="button" class="roadmap-nav-start-btn writing-wp-btn" id="writing-modal-wp-btn"
+              title="Send this question to Writing Practice notepad">Writing Practice</button>
             <button type="button" class="roadmap-nav-start-btn" id="writing-modal-practice-btn">Practice in
               Simulator</button>
           </div>
@@ -4517,9 +4560,6 @@
   <script src="js/reading_skills_data.js?v=20261222rs60"></script>
   <script src="js/roadmap_data.js?v=1793785505936"></script>
   <script src="js/writing_data.js?v=1793785505936"></script>
-  <script src="js/task1_figures.js?v=1793785505936"></script>
-  <script src="js/listening_data.js?v=1793785505936"></script>
-  <script src="js/media_data.js?v=1793785505936"></script>
   <script src="js/vocabulary_data.js?v=1793785505936"></script>
   <script src="js/grammar_data.js?v=1794367692615"></script>
   <script src="js/reading_trainer_data.js?v=1794468800000"></script>
@@ -4538,8 +4578,120 @@
   <script src="js/notes_pack_data.js?v=20261221a"></script>
   <script src="js/spelling_practice.js?v=20261222s"></script>
   <script src="js/listening_paraphrases.js?v=20261226lp3"></script>
-  <script src="js/app.js?v=20261226dr"></script>
-  <script src="js/writing_practice.js?v=2026111809"></script>
+  <!-- ========================================================================
+       DEDICATED DREAM JOURNEY STORY PAGE (#dream-journey-view)
+       Full-size uncropped motivational story experience
+       ======================================================================== -->
+  <div id="dream-journey-view" class="view-screen">
+    <header class="roadmap-global-nav">
+      <div class="wrap roadmap-nav-wrap">
+        <div class="roadmap-nav-left">
+          <button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.showHomeView(); return false;">
+            <span>&larr; Back to Home</span>
+          </button>
+        </div>
+        <div class="roadmap-nav-center" style="border:none; background:transparent; padding:0;">
+          <span style="font-weight:800; color:#0f172a; font-size:0.95rem;">একজন IELTS পরীক্ষার্থীর গল্প</span>
+        </div>
+        <div class="roadmap-nav-right">
+          <button type="button" class="roadmap-nav-start-btn"
+            onclick="window.ieltsApp.showHomeView(); setTimeout(function(){ var el = document.getElementById('skills'); if(el) el.scrollIntoView({behavior:'smooth'}); }, 80);">
+            <span>প্রস্তুতি শুরু করো &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dj-page-main dj-tl-main">
+      <div class="dj-tl-header">
+        <h1 class="dj-tl-title">When Dreams Come True</h1>
+      </div>
+
+      <ol class="dj-timeline" aria-label="Dream journey timeline">
+        <li>
+          <img src="assets/images/dream-journey/step1_study.png" alt="রাতের পর রাত জেগে IELTS প্রস্তুতি" loading="lazy">
+          <div>
+            <p>ধরো, তুমি একজন IELTS পরীক্ষার্থী। রাতের পর রাত জেগেছ। পুরো বাড়ি যখন ঘুমিয়ে, তুমি তখনও হেডফোন কানে Listening শুনছ, একই essay বারবার কাটছ আর লিখছ।</p>
+          </div>
+        </li>
+
+        <li>
+          <img class="tall" src="assets/images/dream-journey/step2_score.jpg" alt="IELTS স্কোর শিট" loading="lazy">
+          <div>
+            <p>তারপর একদিন হাতে এল সেই score। তুমি ভাবলে, যাক, শেষ হলো। আসলে তখনই শুরু।</p>
+          </div>
+        </li>
+
+        <li>
+          <img class="tall" src="assets/images/dream-journey/step3_campus.jpg" alt="স্বপ্নের বিশ্ববিদ্যালয়ের ক্যাম্পাস" loading="lazy">
+          <div>
+            <p>শুরু হলো স্বপ্নের দেশ খোঁজা। দেশ পেলে, তারপর university। অনেক ঘাঁটাঘাঁটির পর সেই ক্যাম্পাস, সেই প্রিয় subject। কাঁপা আঙুলে Apply বাটনে চাপ দিলে। তারপর শুধু অপেক্ষা। এক সকালে ঘুম চোখে ফোনটা হাতে নিলে। <strong>Offer Letter!</strong> একবার পড়লে, আবার পড়লে। দেরি না করে enrol করলে, কাগজপত্র গুছিয়ে জমা দিলে visa-র জন্য।</p>
+          </div>
+        </li>
+
+        <li>
+          <img class="tall" src="assets/images/dream-journey/step4_family.png" alt="আব্বু আম্মুর আনন্দের কান্না" loading="lazy">
+          <div>
+            <p>তারপর হঠাৎ একদিন mail-এর শব্দে ঘুম ভাঙল। Embassy থেকে। হাত কাঁপছে, বুক ধড়ফড় করছে। খুললে, আর চোখ ভিজে গেল। <strong>Visa হয়ে গেছে।</strong> “আব্বু! আম্মু!” তোমার চিৎকারে ওরা দৌড়ে এল। তোমার কান্নাভেজা চোখ দেখে প্রথমে ভয় পেয়ে গেল। তারপর যখন খবরটা শুনল, ওরাও তোমাকে জড়িয়ে কেঁদে ফেলল। এই কান্নাটার জন্যই তো এত রাত জাগা।</p>
+          </div>
+        </li>
+
+        <li>
+          <img class="tall" src="assets/images/dream-journey/step5_airport.jpg" alt="airport-এ বিদায়ের মুহূর্ত" loading="lazy">
+          <div>
+            <p>এরপর air ticket, পরিবারের সাথে shopping, আর একটা suitcase-এ পুরো জীবনটা গুছিয়ে নেওয়ার চেষ্টা। তারপর সেই দিন। হাতে passport আর boarding pass, airport-এ বসে আছ। Announcement হলো তোমার flight-এর। পা বাড়ালে, কিন্তু বুকের ভেতরটা একবার পিছনে তাকাল।</p>
+          </div>
+        </li>
+
+        <li>
+          <img src="assets/images/dream-journey/step6_takeoff.jpg" alt="বিমানের উড্ডয়ন" loading="lazy">
+          <div>
+            <p>সিটে বসে seatbelt বাঁধলে। হঠাৎ speaker-এ ভেসে এল pilot-এর সেই কণ্ঠ, যা এতদিন শুধু TV-তে শুনেছ:</p>
+            <p class="dj-tl-italic">“Ladies and gentlemen, এই flight এখন বাংলাদেশ ছেড়ে আপনাদের স্বপ্নের গন্তব্যের উদ্দেশে যাত্রা শুরু করছে...”</p>
+            <p><strong>“স্বপ্নের গন্তব্য”</strong>। কথাটা শুনেই বুকটা কেমন করে উঠল।</p>
+            <p>Plane ধীরে ধীরে runway ধরে ছুটল, গতি বাড়ল, আরও বাড়ল। তারপর এক ঝটকায় মাটি ছেড়ে উঠে গেল আকাশের বুকে। আর সেই সাথে উড়লে তুমিও।</p>
+          </div>
+        </li>
+
+        <li>
+          <img class="tall" src="assets/images/dream-journey/step6_flight.jpg" alt="রাতের ফ্লাইটের জানালা" loading="lazy">
+          <div>
+            <p>নিচে শহরের আলোগুলো ছোট হতে হতে মিলিয়ে গেল। জানালার বাইরে অন্ধকার, সবাই ঘুমাচ্ছে। শুধু তোমার চোখে ঘুম নেই। যে স্বপ্ন এতদিন দেখেছ, সেটা এখন সত্যি হতে চলেছে।</p>
+          </div>
+        </li>
+      </ol>
+
+      <section class="dj-tl-end">
+        <img src="assets/images/dream-journey/step7_arrival.png" alt="নতুন দেশে সফল সূচনা" loading="lazy">
+        <div class="dj-tl-end-copy">
+          <p>অবশেষে plane মাটি ছুঁল। বাইরে পা রাখতেই ঠান্ডা বাতাস এসে মনটা জুড়িয়ে দিল। যে নোংরা রাজনীতি, যে ছোট মানসিকতা তোমাকে ক্লান্ত করে দিয়েছিল, সেসব অনেক পিছনে। সামনে সুন্দর একটা career, নিরাপদ জীবন, চোখ জুড়ানো চারপাশ।</p>
+          <p class="dj-tl-end-lead">তুমি লম্বা একটা শ্বাস নিলে আর মনে মনে বললে,</p>
+        </div>
+        <blockquote class="dj-tl-end-quote">“আমি পেরেছি।<br>আমার স্বপ্ন আজ সত্যি।”</blockquote>
+
+        <div style="margin-top:38px;">
+          <button type="button" class="dj-finale-btn"
+            onclick="window.ieltsApp.showHomeView(); setTimeout(function(){ var el = document.getElementById('skills'); if(el) el.scrollIntoView({behavior:'smooth'}); }, 80);">
+            আজই প্রস্তুতি শুরু করো &rarr;
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-global-footer">
+      <div class="wrap">
+        <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
+          &nbsp;Authentic Cambridge Practice</span>
+        <span><a href="mailto:ieltswarriors71@gmail.com">ieltswarriors71@gmail.com</a> &nbsp; <a
+            href="tel:+8801805997295">+880 1805997295</a></span>
+        <span>&copy; 2026 Abraham Rifat &nbsp;<a class="top" href="#top"
+            onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">&uarr; Top</a></span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/app.js?v=20261227dj5"></script>
+  <script src="js/writing_practice.js?v=20261227sim8"></script>
 
   <!-- ========================================================================
        YOUTUBE & WEB RESOURCES MODAL (7 TOP CURATED CHANNELS)

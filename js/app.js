@@ -146,6 +146,7 @@
     setupMobileNavThreeDot();
     initFeedbackSection();
     initAuth();
+    restoreSimCustomModel();
 
     if (window.location.pathname === '/writing-practice' || window.location.hash === '#writing-practice') {
       showWritingPracticeView();
@@ -464,7 +465,7 @@
       'home-view', 'exam-view', 'reader-view', 'writing-view',
       'listening-view', 'shadowing-view', 'podcast-view', 'roadmap-view', 'grammar-view',
       'reading-selection-view', 'reading-skills-selection-view', 'listening-exam-view', 'vocabulary-view', 'reading-test-frame-view', 'ielts-practice-view', 'reading-exam-view', 'ielts-real-listening-list-view', 'ielts-real-reading-list-view', 'ielts-real-test-hub-view',
-      'study-abroad-view', 'writing-practice-view', 'essay-skill-builder-view', 'essay-builder-detail-view', 'vocab-day-view', 'speaking-routine-view', 'speaking-day-view', 'admin-attendance-view', 'linking-words-view', 'linking-words-detail-view', 'vocab-notes-view', 'writing-notes-view', 'spelling-practice-view', 'lw-traps-view', 'lw-sheet-view'
+      'study-abroad-view', 'dream-journey-view', 'writing-practice-view', 'essay-skill-builder-view', 'essay-builder-detail-view', 'vocab-day-view', 'speaking-routine-view', 'speaking-day-view', 'admin-attendance-view', 'linking-words-view', 'linking-words-detail-view', 'vocab-notes-view', 'writing-notes-view', 'spelling-practice-view', 'lw-traps-view', 'lw-sheet-view'
     ];
     viewIds.forEach(id => {
       const el = document.getElementById(id);
@@ -3424,6 +3425,7 @@
     const rationaleHeading = rationaleEl ? rationaleEl.previousElementSibling : null;
     const vocabContainer = document.getElementById('writing-modal-vocab-container');
     const practiceBtn = document.getElementById('writing-modal-practice-btn');
+    const wpBtn = document.getElementById('writing-modal-wp-btn');
     const essayWrap = essayEl ? essayEl.parentElement : null;
 
     if (t1Match) {
@@ -3513,6 +3515,14 @@
           loadWritingPromptIntoSim(item.id);
         };
       }
+      if (wpBtn) {
+        wpBtn.onclick = function () {
+          const figHtml = item.image
+            ? '<img class="t1-sheet-img" src="' + item.image + '" alt="' + escapeHtml(item.title || 'Task 1 Graph') + '">'
+            : '';
+          sendPromptToWritingPractice(item.question || item.title || '', figHtml);
+        };
+      }
 
       modal.style.display = 'block';
       modal.classList.add('active');
@@ -3559,9 +3569,6 @@
     }
     if (chartEl) {
       let figureHtml = '';
-      if (!isTask2 && typeof window.TASK1_FIGURES !== 'undefined' && window.TASK1_FIGURES[found.id]) {
-        figureHtml = window.TASK1_FIGURES[found.id];
-      }
       if (figureHtml || found.chartDescription) {
         let descHtml = '';
         if (found.chartDescription) {
@@ -3638,6 +3645,11 @@
       practiceBtn.onclick = function () {
         closeWritingModal();
         loadWritingPromptIntoSim(found.id);
+      };
+    }
+    if (wpBtn) {
+      wpBtn.onclick = function () {
+        sendPromptToWritingPractice(found.prompt || found.question || found.topic || found.title || '', '');
       };
     }
     const doneBtnT2 = document.getElementById('writing-modal-done-btn');
@@ -3717,28 +3729,206 @@
           modelText = found.modelEssay || found.modelAnswer || '';
         }
       }
-      if (typeof window.TASK1_FIGURES !== 'undefined' && window.TASK1_FIGURES[itemId]) {
-        figureHtml = '<div style="margin-top:14px; margin-bottom:14px; overflow-x:auto;">' + window.TASK1_FIGURES[itemId] + '</div>';
-      }
     }
 
     const titleEl = document.getElementById('sim-prompt-title');
+    const promptPanel = document.getElementById('sim-prompt-panel');
+    const promptTextEl = document.getElementById('sim-prompt-text');
+    const promptFigureEl = document.getElementById('sim-prompt-figure');
     const modelBox = document.getElementById('sim-model-preview');
+    const modelInput = document.getElementById('sim-model-input');
+    const saveBtn = document.getElementById('sim-save-btn');
+    const updateBtn = document.getElementById('sim-update-btn');
     const textArea = document.getElementById('sim-textarea');
 
     if (titleEl) {
-      titleEl.innerHTML = escapeHtml(promptTitle) +
-        (promptText ? '<div style="font-size:0.95rem; font-weight:normal; color:#475569; margin-top:8px; line-height:1.45; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;"><strong>Prompt:</strong> ' + escapeHtml(promptText) + '</div>' : '') +
-        figureHtml;
+      titleEl.textContent = promptTitle;
     }
-    if (modelBox && modelText) {
-      modelBox.textContent = modelText;
+    if (promptPanel) {
+      const hasPrompt = Boolean(promptText && promptText.trim());
+      const hasFig = Boolean(figureHtml && figureHtml.trim());
+      if (promptTextEl) {
+        promptTextEl.textContent = hasPrompt ? promptText : '';
+        promptTextEl.style.display = hasPrompt ? 'block' : 'none';
+      }
+      if (promptFigureEl) {
+        promptFigureEl.innerHTML = hasFig ? figureHtml : '';
+        promptFigureEl.style.display = hasFig ? 'block' : 'none';
+      }
+      promptPanel.style.display = (hasPrompt || hasFig) ? 'block' : 'none';
     }
+    if (modelInput) modelInput.style.display = 'none';
+    if (modelBox) {
+      modelBox.style.display = 'block';
+      if (modelText) modelBox.textContent = modelText;
+    }
+    if (saveBtn) saveBtn.disabled = true;
+    if (updateBtn) updateBtn.disabled = false;
     if (textArea) {
       textArea.value = '';
       textArea.focus();
     }
     updateSimWordCount();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  const SIM_CUSTOM_MODEL_KEY = 'ielts_sim_custom_model_v1';
+
+  function enableSimModelEdit() {
+    const preview = document.getElementById('sim-model-preview');
+    const input = document.getElementById('sim-model-input');
+    const saveBtn = document.getElementById('sim-save-btn');
+    const updateBtn = document.getElementById('sim-update-btn');
+    const status = document.getElementById('sim-save-status');
+    if (!preview || !input) return;
+
+    const currentText = input.value.trim() || (localStorage.getItem(SIM_CUSTOM_MODEL_KEY) || '');
+    if (currentText) {
+      input.value = currentText;
+    } else {
+      const existing = (preview.innerText || '').trim();
+      const isDefaultHint = existing.includes('click "Practice in Simulator"') || existing.includes('paste your own writing');
+      input.value = isDefaultHint ? '' : existing;
+    }
+    preview.style.display = 'none';
+    input.style.display = 'block';
+    input.focus();
+    if (saveBtn) saveBtn.disabled = false;
+    if (updateBtn) updateBtn.disabled = true;
+    if (status) status.textContent = 'Editing...';
+  }
+
+  function saveSimModelText() {
+    const preview = document.getElementById('sim-model-preview');
+    const input = document.getElementById('sim-model-input');
+    const saveBtn = document.getElementById('sim-save-btn');
+    const updateBtn = document.getElementById('sim-update-btn');
+    const status = document.getElementById('sim-save-status');
+    if (!preview || !input) return;
+
+    const txt = (input.value || '').trim();
+    try {
+      if (txt) localStorage.setItem(SIM_CUSTOM_MODEL_KEY, txt);
+      else localStorage.removeItem(SIM_CUSTOM_MODEL_KEY);
+    } catch (_) {}
+
+    if (txt) {
+      preview.textContent = txt;
+    } else {
+      preview.innerHTML = 'Select an essay prompt from the Task 2 or Task 1 list and click "Practice in Simulator", or click <b>Update</b> above to paste your own writing and press <b>Save</b> to read it here while writing on the left.';
+    }
+    input.style.display = 'none';
+    preview.style.display = 'block';
+    if (saveBtn) saveBtn.disabled = true;
+    if (updateBtn) updateBtn.disabled = false;
+    if (status) {
+      status.textContent = txt ? '✓ Saved' : 'Cleared';
+      setTimeout(() => { if (status.textContent === '✓ Saved' || status.textContent === 'Cleared') status.textContent = ''; }, 2500);
+    }
+  }
+
+  function sendPromptToWritingPractice(promptText, figureHtml) {
+    closeWritingModal();
+    showWritingPracticeView();
+    const qArea = document.getElementById('wp-q-textarea');
+    if (qArea) {
+      qArea.value = (promptText || '').trim();
+      qArea.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    const figBox = document.getElementById('wp-q-figure');
+    if (figBox) {
+      if (figureHtml && figureHtml.trim()) {
+        figBox.innerHTML =
+          '<div class="wp-q-figure-head">' +
+          '<span>Task 1 Chart / Diagram</span>' +
+          '<button type="button" class="wp-q-figure-remove" onclick="const el=document.getElementById(\'wp-q-figure\'); if(el){el.innerHTML=\'\'; el.style.display=\'none\';}">Remove graph</button>' +
+          '</div>' +
+          '<div class="wp-q-figure-body">' + figureHtml + '</div>';
+        figBox.style.display = 'block';
+      } else {
+        figBox.innerHTML = '';
+        figBox.style.display = 'none';
+      }
+    }
+    const essayArea = document.getElementById('wp-a-textarea') || document.getElementById('wp-textarea') || document.getElementById('wp-essay-textarea');
+    if (essayArea) {
+      setTimeout(function () { essayArea.focus(); }, 60);
+    } else if (qArea) {
+      setTimeout(function () { qArea.focus(); }, 60);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function restoreSimCustomModel() {
+    try {
+      const saved = localStorage.getItem(SIM_CUSTOM_MODEL_KEY);
+      const preview = document.getElementById('sim-model-preview');
+      const input = document.getElementById('sim-model-input');
+      if (saved && preview) {
+        preview.textContent = saved;
+        if (input) input.value = saved;
+      }
+    } catch (_) {}
+  }
+
+  function clearWritingSimulator() {
+    if (state.writingSimRunning && state.writingSimTimer) {
+      clearInterval(state.writingSimTimer);
+    }
+    state.writingSimRunning = false;
+    state.writingSimTimeRemaining = (state.currentWritingTab === 'task1') ? 1200 : 2400;
+    updateSimTimerDisplay();
+
+    const toggleBtn = document.getElementById('sim-timer-toggle') || document.getElementById('sim-timer-toggle-btn');
+    if (toggleBtn) toggleBtn.textContent = 'Start Timer';
+
+    const titleEl = document.getElementById('sim-prompt-title');
+    if (titleEl) titleEl.textContent = 'Select a Prompt to Begin Practice';
+
+    const promptPanel = document.getElementById('sim-prompt-panel');
+    const promptTextEl = document.getElementById('sim-prompt-text');
+    const promptFigureEl = document.getElementById('sim-prompt-figure');
+    if (promptTextEl) {
+      promptTextEl.textContent = '';
+      promptTextEl.style.display = 'none';
+    }
+    if (promptFigureEl) {
+      promptFigureEl.innerHTML = '';
+      promptFigureEl.style.display = 'none';
+    }
+    if (promptPanel) promptPanel.style.display = 'none';
+
+    const textArea = document.getElementById('sim-textarea');
+    if (textArea) {
+      textArea.value = '';
+      textArea.focus();
+    }
+    updateSimWordCount();
+
+    const preview = document.getElementById('sim-model-preview');
+    const input = document.getElementById('sim-model-input');
+    const saveBtn = document.getElementById('sim-save-btn');
+    const updateBtn = document.getElementById('sim-update-btn');
+    const status = document.getElementById('sim-save-status');
+
+    try { localStorage.removeItem(SIM_CUSTOM_MODEL_KEY); } catch (_) {}
+
+    if (input) {
+      input.value = '';
+      input.style.display = 'none';
+    }
+    if (preview) {
+      preview.innerHTML = 'Select an essay prompt from the Task 2 or Task 1 list and click "Practice in Simulator", or click <b>Update</b> above to paste your own writing and press <b>Save</b> to read it here while writing on the left.';
+      preview.style.display = 'block';
+    }
+    if (saveBtn) saveBtn.disabled = true;
+    if (updateBtn) updateBtn.disabled = false;
+    if (status) {
+      status.textContent = '✓ Cleared';
+      setTimeout(function () {
+        if (status.textContent === '✓ Cleared') status.textContent = '';
+      }, 2200);
+    }
   }
 
   function updateSimWordCount() {
@@ -4446,7 +4636,7 @@
       '<div class="att-sig-line">Authorized Signature</div>' +
       '</div>' +
       '<div class="att-seal-wrap">' +
-      '<img src="assets/images/ielts-warriors-seal.png?v=1" alt="IELTS Warriors Official Seal" class="att-seal-img">' +
+      '<img src="assets/images/ielts-warriors-seal.jpg?v=1" alt="IELTS Warriors Official Seal" class="att-seal-img">' +
       '</div>' +
       '</div>' +
       '</div>' +
@@ -4567,7 +4757,6 @@
     } else {
       if (trainerRoot) trainerRoot.style.display = 'none';
       if (scannedRoot) scannedRoot.style.display = 'block';
-      renderReadingSelectionGrid('all', '');
       if (backBtn) {
         const span = backBtn.querySelector('span') || backBtn;
         span.innerHTML = '&larr; Back to Trainer';
@@ -4768,183 +4957,6 @@
     if (v) v.classList.add('active-view');
     switchReadingMainMode('trainer');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  let currentReadingFilter = 'all';
-  let currentReadingSearch = '';
-
-  const OFFICIAL_26_TESTS = [
-    { num: "01", title: "A Survivor's Story (Morepork owl)", part: 1, range: "Questions 1–13", dur: "20 min", summary: "One native bird in New Zealand that has managed to survive the introduction of non-native species." },
-    { num: "02", title: "James Hargreaves and the Spinning Jenny", part: 1, range: "Questions 1–13", dur: "20 min", summary: "The invention that revolutionized cotton yarn production during the British Industrial Revolution." },
-    { num: "03", title: "John Ray and the Study of Plants", part: 2, range: "Questions 14–26", dur: "20 min", summary: "The pioneering 17th-century naturalist whose meticulous classification shaped modern botanical science." },
-    { num: "04", title: "Australia's Cane Toad Problem", part: 1, range: "Questions 1–13", dur: "20 min", summary: "The ecological catastrophe following the 1935 biological control attempt against sugar cane beetles." },
-    { num: "05", title: "The Myth of the Eight-hour Sleep", part: 2, range: "Questions 14–26", dur: "20 min", summary: "Historical evidence revealing segmented bimodal sleep patterns before the advent of artificial lighting." },
-    { num: "06", title: "The Weeping Wood (Rubber)", part: 1, range: "Questions 1–13", dur: "20 min", summary: "The discovery, vulcanization, and global commercial history of natural latex harvested from Hevea trees." },
-    { num: "07", title: "Scott and Bowne's Cod Liver Oil", part: 1, range: "Questions 1–13", dur: "20 min", summary: "The early marketing, taste innovations, and medical rise of Scott's Emulsion in 19th-century America." },
-    { num: "08", title: "How to Be Happy", part: 2, range: "Questions 14–26", dur: "20 min", summary: "Scientific exploration into subjective well-being, genetic set points, and intentional happiness activities." },
-    { num: "09", title: "Starting School Later (Teen Sleep)", part: 1, range: "Questions 1–13", dur: "20 min", summary: "Neuroscience and biological circadian shifts advocating later school starting bells for adolescent health." },
-    { num: "10", title: "Think Small (Nanoscience)", part: 1, range: "Questions 1–13", dur: "20 min", summary: "The emergence of nanotechnology, Izon Science qNano pore detection, and molecular level physics." },
-    { num: "11", title: "Redesigning the Cleveland Museum of Art", part: 3, range: "Questions 27–40", dur: "20 min", summary: "Architectural transformation blending Breuer's modernism with Rafael Viñoly's expansive skylit atrium." },
-    { num: "12", title: "NZ Home Textile Crafts 1930s-1950s", part: 3, range: "Questions 27–40", dur: "20 min", summary: "Depression and wartime domestic frugality reflected in thrifty thrifting, flour bag clothes, and quilting." },
-    { num: "13", title: "Gordon Moore - Titan of Technology", part: 1, range: "Questions 1–13", dur: "20 min", summary: "The co-founder of Intel and the famous exponential prediction that governed microchip advancement." },
-    { num: "14", title: "The History of Ice Cream", part: 1, range: "Questions 1–13", dur: "20 min", summary: "From ancient chilled delicacies and Renaissance iced custards to industrial pasteurized cream churns." },
-    { num: "15", title: "Bristlecone Pines", part: 2, range: "Questions 14–26", dur: "20 min", summary: "The ancient gnarled trees of the White Mountains surviving millennia in arid subalpine dolomite soils." },
-    { num: "16", title: "Learning from the Romans", part: 2, range: "Questions 14–26", dur: "20 min", summary: "Modern geotechnical engineers rediscovering the self-healing pozzolanic longevity of Roman maritime concrete." },
-    { num: "17", title: "Corporate Social Responsibility", part: 2, range: "Questions 14–26", dur: "20 min", summary: "Balancing Milton Friedman's shareholder wealth theory against modern stakeholder accountability." },
-    { num: "18", title: "Memory in Plants", part: 2, range: "Questions 17–27", dur: "20 min", summary: "Monica Gagliano's habituation drop tests on Mimosa pudica demonstrating learned memory retention." },
-    { num: "19", title: "A Great Leap Forward (Maud Island Frogs)", part: 2, range: "Questions 14–24", dur: "20 min", summary: "Conservation translocation of New Zealand's primitive, voiceless Leiopelma pakeka frogs." },
-    { num: "20", title: "How the Mind Ages", part: 2, range: "Questions 14–26", dur: "20 min", summary: "Cognitive aging research differentiating fluid intelligence decline from crystalized wisdom resilience." },
-    { num: "21", title: "The Art of Deception", part: 3, range: "Questions 27–40", dur: "20 min", summary: "Paul Ekman's Facial Action Coding System, micro-expressions, and psychological markers of deceit." },
-    { num: "22", title: "The Development of Plastics", part: 1, range: "Questions 1–13", dur: "20 min", summary: "From natural shellac and Parkesine to Baekeland's fully synthetic Bakelite thermosetting polymers." },
-    { num: "23", title: "Tunnelling under the Thames", part: 1, range: "Questions 1–13", dur: "20 min", summary: "Marc Brunel's shipworm-inspired cast-iron shield conquering the treacherous London riverbed in 1843." },
-    { num: "24", title: "Some Views on the Use of Headphones", part: 3, range: "Questions 27–40", dur: "20 min", summary: "Acoustic ecology, urban solitude, and sociability dynamics in the auditory cocoon of personal stereos." },
-    { num: "25", title: "Lights Along a Dangerous Coast", part: 1, range: "Questions 1–13", dur: "20 min", summary: "The Stevenson engineering dynasty and hazardous wave-swept granite lighthouse construction in Scotland." },
-    { num: "26", title: "Coral Reefs", part: 2, range: "Questions 14–25", dur: "20 min", summary: "The vital symbiosis between coral polyps and zooxanthellae algae, biodiversity, and bleaching risks." }
-  ];
-
-  function filterReadingPassages(filter) {
-    currentReadingFilter = filter || 'all';
-    ['all', 'p1', 'p2', 'p3'].forEach(function (f) {
-      const btn = document.getElementById('btn-mock-filter-' + f);
-      if (btn) btn.classList.toggle('active', f === currentReadingFilter);
-    });
-    renderReadingSelectionGrid(currentReadingFilter, currentReadingSearch);
-  }
-
-  function searchReadingPassages(query) {
-    currentReadingSearch = (query || '').toLowerCase().trim();
-    renderReadingSelectionGrid(currentReadingFilter, currentReadingSearch);
-  }
-
-  function renderReadingSelectionGrid(filter, search) {
-    const grid = document.getElementById('reading-selection-grid');
-    if (!grid) return;
-
-    filter = filter || currentReadingFilter || 'all';
-    search = (search !== undefined ? search : currentReadingSearch) || '';
-
-    const filtered = OFFICIAL_26_TESTS.filter(function (t) {
-      let matchesPart = true;
-      if (filter === 'p1') matchesPart = (t.part === 1);
-      else if (filter === 'p2') matchesPart = (t.part === 2);
-      else if (filter === 'p3') matchesPart = (t.part === 3);
-
-      let matchesSearch = true;
-      if (search) {
-        matchesSearch = t.title.toLowerCase().includes(search) ||
-          t.num.includes(search) ||
-          t.summary.toLowerCase().includes(search);
-      }
-      return matchesPart && matchesSearch;
-    });
-
-    // Theme matching Image 2: Step/Ticket card layout with perforated notch & top-right icon badge
-    const stepColors = [
-      { name: 'crimson', bg: '#8B1E2D', light: '#FDF2F4', text: '#6C151E', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' },
-      { name: 'teal', bg: '#134B45', light: '#F0F9F8', text: '#0F3D3A', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-7 7c0 2.5 1.5 4.5 3 6h8c1.5-1.5 3-3.5 3-6a7 7 0 0 0-7-7z"/></svg>' },
-      { name: 'amber', bg: '#C05621', light: '#FDF6EC', text: '#9C4221', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>' },
-      { name: 'navy', bg: '#1E3A8A', light: '#EFF6FF', text: '#1E3A8A', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' },
-      { name: 'forest', bg: '#2D6A4F', light: '#F0FDF4', text: '#1E4633', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' }
-    ];
-
-    let html = '';
-    filtered.forEach(function (card, idx) {
-      const c = stepColors[idx % stepColors.length];
-      const testUrl = 'ielts reading/ielts-mock-tests/Test' + card.num + '.html';
-
-      html += '<div class="reading-step-card">' +
-        // Left Colored Step Block with Ticket Notch
-        '<div class="reading-step-left" style="background:' + c.bg + ';">' +
-        '<span class="reading-step-lbl">step</span>' +
-        '<span class="reading-step-num">' + card.num + '</span>' +
-        '<div class="reading-step-perforation"></div>' +
-        '</div>' +
-        // Right White Card Body
-        '<div class="reading-step-right">' +
-        // Top-right colored icon badge
-        '<div class="reading-step-icon-badge" style="background:' + c.bg + ';" title="Passage ' + card.part + '">' +
-        '<span>' + c.icon + '</span>' +
-        '</div>' +
-        '<div class="reading-step-header-tag" style="color:' + c.text + ';">' +
-        '<span>CAMBRIDGE TEST ' + card.num + ' &bull; PASSAGE ' + card.part + '</span>' +
-        '</div>' +
-        '<h3 class="reading-step-title">' + escapeHtml(card.title) + '</h3>' +
-        '<p class="reading-step-desc">' + escapeHtml(card.summary) + '</p>' +
-        '<div class="reading-step-meta-chips">' +
-        '<span class="reading-chip">20 Mins</span>' +
-        '<span class="reading-chip">Q ' + card.range + '</span>' +
-        '<span class="reading-chip" style="background:' + c.light + '; color:' + c.text + ';">Live Timer &amp; Answers</span>' +
-        '</div>' +
-        '<div class="reading-step-actions">' +
-        '<button class="reading-step-btn-start" style="background:' + c.bg + '; width:100%; justify-content:center;" onclick="window.ieltsApp.openReadingMockTest(\'' + card.num + '\')">' +
-        '<span>Start Full Mock Paper</span>' +
-        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
-        '</button>' +
-        '</div>' +
-        '</div>' +
-        '</div>';
-    });
-
-    grid.innerHTML = html || '<div style="grid-column:1/-1; padding:48px 20px; text-align:center; color:#64748b; font-weight:600; font-size:1.1rem; background:rgba(255,255,255,0.6); border-radius:12px; border:1px dashed #cbd5e1;">No mock tests found matching "' + escapeHtml(search) + '".</div>';
-  }
-
-  function openReadingMockTest(num) {
-    stopTimer();
-    hideAllViews();
-    const frameView = document.getElementById('reading-test-frame-view');
-    const iframe = document.getElementById('reading-test-iframe');
-    const titleEl = document.getElementById('reading-frame-active-title');
-    const newTabBtn = document.getElementById('reading-frame-newtab-btn');
-
-    // Normalize num to 2-digit format e.g. "01"
-    const normalizedNum = String(parseInt(num, 10) || 1).padStart(2, '0');
-    const test = OFFICIAL_26_TESTS.find(t => t.num === normalizedNum) || OFFICIAL_26_TESTS[0];
-    const testUrl = 'ielts reading/ielts-mock-tests/Test' + test.num + '.html';
-
-    if (titleEl) titleEl.textContent = 'Test ' + test.num + ': ' + test.title + ' (' + test.range + ')';
-    if (newTabBtn) newTabBtn.href = testUrl;
-    if (iframe) iframe.src = testUrl;
-
-    if (frameView) {
-      const hdr = frameView.querySelector('.reading-frame-header');
-      if (hdr) hdr.style.removeProperty('display');
-      frameView.classList.remove('no-outer-nav');
-      frameView.classList.add('active-view');
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function startReadingPassage(testId, partIndex) {
-    // Graceful routing from legacy or direct passage requests
-    if (typeof testId === 'number' || (typeof testId === 'string' && /^\d+$/.test(testId))) {
-      openReadingMockTest(testId);
-      return;
-    }
-    const legacyMap = {
-      'drill-morepork': '01',
-      'drill-spinning-jenny': '02',
-      'drill-john-ray': '03',
-      'drill-cane-toad': '04',
-      'drill-eight-hour-sleep': '05',
-      'drill-rubber': '06',
-      'test-3': '07',
-      'test-4': '09',
-      'drill-izon': '10',
-      'test-5': '14',
-      'test-2': '25',
-      'test-1': '23',
-      'drill-maud-frog': '19',
-      'test-6': '22'
-    };
-    if (legacyMap[testId]) {
-      openReadingMockTest(legacyMap[testId]);
-      return;
-    }
-    openReadingMockTest('01');
-  }
-
-  function startReadingTest(testId) {
-    startReadingPassage(testId, 0);
   }
 
   function showReadingSkills(passageId) {
@@ -6161,6 +6173,14 @@
     const v = document.getElementById('grammar-view');
     if (v) v.classList.add('active-view');
     returnToGrammarTopics();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showDreamJourneyView() {
+    stopTimer();
+    hideAllViews();
+    const v = document.getElementById('dream-journey-view');
+    if (v) v.classList.add('active-view');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -9175,6 +9195,7 @@
     showVocabularyView,
     showGrammarView,
     showStudyAbroadView,
+    showDreamJourneyView,
     showReadingSelection,
     switchReadingMainMode,
     goBackOneStep,
@@ -9186,17 +9207,11 @@
     handleWritingPracticeBack,
     handleWritingNavBack,
     toggleReadingFrameFullscreen,
-    openReadingMockTest,
-    searchReadingPassages,
     showReadingSkillsSelection,
     showReadingSkills,
-    startReadingTest,
-    startReadingPassage,
 
     // Home Mode & Filters
     switchHomeMode,
-    filterReadingPassages,
-    renderReadingSelectionGrid,
     filterReadingSkills,
     filterReadingSkillsCards,
     renderReadingSkillsCards,
@@ -9254,7 +9269,12 @@
     closeLightbox,
     closeWritingModal,
     loadWritingPromptIntoSim,
+    sendPromptToWritingPractice,
+    clearWritingSimulator,
     updateSimWordCount,
+    enableSimModelEdit,
+    saveSimModelText,
+    restoreSimCustomModel,
     toggleSimTimer,
 
     // Shadowing & Podcasts
