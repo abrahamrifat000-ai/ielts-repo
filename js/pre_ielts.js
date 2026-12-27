@@ -227,7 +227,7 @@
       '<header class="top" id="top"><div class="wrap top-in">' +
       '<button class="top-back-btn" type="button" onclick="window.PreIelts.handleBack()" aria-label="Back"><span>&larr; Back to Home</span></button>' +
       '<button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>' +
-      '<nav class="nav" aria-label="Main"><a href="#programme" class="nav-link">Programme (60 Days)</a><a href="#progress" class="nav-link">My progress</a><a href="#videos" class="nav-link">Video channels</a><a href="javascript:void(0)" onclick="if(window.ieltsApp&&window.ieltsApp.showGrammarVideoResources){window.ieltsApp.showGrammarVideoResources();}" class="nav-link">Video Vault &amp; PDFs</a></nav>' +
+      '<nav class="nav" aria-label="Main"><a href="#programme" class="nav-link">Programme (60 Days)</a><a href="javascript:void(0)" onclick="if(window.GrammarShortCourse){window.GrammarShortCourse.open();}" class="nav-link">Grammar Short Course</a><a href="#videos" class="nav-link">Video channels</a><a href="javascript:void(0)" onclick="if(window.ieltsApp&&window.ieltsApp.showGrammarVideoResources){window.ieltsApp.showGrammarVideoResources();}" class="nav-link">Video Vault &amp; PDFs</a></nav>' +
       '<a class="btn" id="top-cta" href="#day-1">Start with Day 1</a>' +
       '</div></header>' +
       '<main id="view"></main>' +
