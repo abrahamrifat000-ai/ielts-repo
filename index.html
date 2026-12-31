@@ -10,12 +10,15 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Anek+Bangla:wdth,wght@75..125,400..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261227dj9">
+  <link rel="stylesheet" href="css/style.css?v=20261231clean1">
+  <link rel="stylesheet" href="css/grammar_short_course.css?v=20261231gsc1">
+  <link rel="stylesheet" href="css/grammar_hub.css?v=20261231grs1">
+  <link rel="stylesheet" href="css/hub_enhancements.css?v=20261231he7">
   <link rel="stylesheet" href="css/listening_trainer.css?v=2026112201">
   <link rel="stylesheet" href="css/reading_exam_trainer.css?v=1795412000000">
   <link rel="stylesheet" href="css/reading_trainer.css?v=20261212e">
-  <link rel="stylesheet" href="css/pre_ielts.css?v=2026111809">
-  <link rel="stylesheet" href="css/study_abroad.css?v=20261206c">
+  <link rel="stylesheet" href="css/pre_ielts.css?v=20261231pi2">
+  <link rel="stylesheet" href="css/study_abroad.css?v=20261231sa3">
   <link rel="stylesheet" href="css/writing_practice.css?v=2026120305">
   <link rel="stylesheet" href="css/writing_sheets.css?v=20261227sim11">
   <link rel="icon" type="image/png" href="assets/images/ielts-warrior-favicon.png?v=10">
@@ -234,9 +237,9 @@
                     <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" />
                     <path d="M4 21V5" />
                   </svg></div>
-                <h3>Vocabulary &amp; idioms</h3>
-                <p>600 Band 7.5 to 9.0 words, 100 phrasal verbs, idioms and flashcards.</p>
-                <span class="meta">600 words</span>
+                <h3>Vocabulary Hub</h3>
+                <p>60-day Band 7.5&ndash;9.0 words, paraphrases, spelling drills, phrasal verbs and idioms.</p>
+                <span class="meta">60 Days &middot; 3 Modules</span>
               </article>
               <article class="card c-t" id="card-youtube-home" onclick="window.ieltsApp.openYouTubeResourcesModal();"
                 tabindex="0" role="button">
@@ -1067,18 +1070,34 @@
 
   <!-- ========================================================================
        1C-2. READING SKILLS GUIDE VIEW (#reading-skills-guide-view)
+       Exact match to #lw-sheet-view (Writing Notes · Linking Words)
        ======================================================================== -->
-  <div id="reading-skills-guide-view" class="view-screen">
-    <header class="reader-header">
-      <div class="reader-header-left">
-        <button class="home-nav-btn" onclick="window.ieltsApp.backFromReadingSkillsGuide(); return false;"><span>&larr;
-            Back to 40 Passages</span></button>
+  <div id="reading-skills-guide-view" class="view-screen wn-shared-view">
+    <header class="roadmap-global-nav" id="rsg-nav">
+      <div class="wrap roadmap-nav-wrap">
+        <div class="roadmap-nav-left">
+          <button type="button" class="roadmap-nav-back-btn"
+            onclick="window.ieltsApp.backFromReadingSkillsGuide(); return false;">
+            <span>&larr; Back to Passages</span>
+          </button>
+        </div>
+        <div class="roadmap-nav-center" style="border:none; background:transparent; padding:0;">
+          <span style="font-weight:800; color:#0f172a; font-size:0.95rem;">12 Structures &amp; Index</span>
+        </div>
+        <div class="roadmap-nav-right" style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="roadmap-nav-back-btn writing-fs-btn"
+            onclick="window.ReadingSkillsGuideUI.adjustFont(-1)" title="Smaller text"
+            aria-label="Smaller text">A&minus;</button>
+          <button type="button" class="roadmap-nav-back-btn writing-fs-btn"
+            onclick="window.ReadingSkillsGuideUI.adjustFont(1)" title="Larger text"
+            aria-label="Larger text">A+</button>
+        </div>
       </div>
     </header>
 
-    <main class="wrap" style="padding-top:104px; padding-bottom:60px;">
-      <div id="rs-guide-panel" class="rs-guide-panel"></div>
-    </main>
+    <div class="wn-sheet-stage">
+      <article class="wn-sheet" id="rs-guide-panel"></article>
+    </div>
 
     <footer class="app-global-footer">
       <div class="wrap">
@@ -3113,19 +3132,19 @@
        9. VOCABULARY SECTION (#vocabulary-view) - 60-DAY ROUTINE FRAMEWORK
        Same visual layout, calendar grid & matrix as the 60-Day Routine & Roadmap
        ======================================================================== -->
-  <div id="vocabulary-view" class="view-screen">
+  <div id="vocabulary-view" class="view-screen" data-vocab-mode="hub">
     <!-- Routine Global Navbar (Exact Replica of Routine Navbar) -->
     <header class="roadmap-global-nav" id="vocab-nav">
       <div class="wrap roadmap-nav-wrap">
         <div class="roadmap-nav-left">
-          <button type="button" class="roadmap-nav-back-btn"
-            onclick="window.ieltsApp.showHomeView('card-vocab-home'); return false;">
-            <span>&larr; Back to Home</span>
+          <button type="button" class="roadmap-nav-back-btn" id="vocab-nav-back-btn"
+            onclick="window.ieltsApp.handleVocabBack(); return false;">
+            <span id="vocab-nav-back-label">&larr; Back to Home</span>
           </button>
         </div>
         <nav class="roadmap-nav-center" aria-label="Vocabulary Navigation">
-          <a href="#vocab-top" class="roadmap-nav-link active" id="vocab-nav-routine"
-            onclick="window.ieltsApp.showVocabularyView(); return false;">Programme
+          <a href="#vocab-top" class="roadmap-nav-link" id="vocab-nav-routine"
+            onclick="window.ieltsApp.showVocabularyView('programme'); return false;">Programme
             (60 Days)</a>
           <a href="#vocab-notes" class="roadmap-nav-link" id="vocab-nav-notes"
             onclick="window.ieltsApp.showVocabNotesView(); return false;">Reading Paraphrase</a>
@@ -3147,7 +3166,110 @@
       </div>
     </header>
 
+    <!-- Vocabulary 3D Hero Section & 3 Core Module Cards (Matches Reading/Listening/Speaking 3D Hero) -->
+    <div class="vph-wrap">
+      <section class="vph-hero" id="vocab-hero" aria-label="Vocabulary & Idioms Hub">
+        <div class="vph-in">
+          <div class="vph-top">
+            <div>
+              <span class="vph-pill"><i></i>Band 7.5 to 9.0 &middot; Daily Lexicon Lab</span>
+              <h1>Vocabulary <em>Hub</em></h1>
+              <p class="vph-lead">60-day Band 7.5 to 9.0 words, reading paraphrases, spelling drills, phrasal verbs
+                and idioms — all organized in one place.</p>
+              <button type="button" class="vph-start"
+                onclick="window.ieltsApp.resumeNextVocabDay(); return false;">Start 60-Day Routine &rarr;</button>
+            </div>
 
+            <div class="vph-scene" aria-hidden="true">
+              <div class="vph-glow"></div>
+              <i class="vph-ring r1"></i>
+              <i class="vph-ring r2"></i>
+              <i class="vph-ring r3"></i>
+              <i class="vph-orb o1"></i>
+              <i class="vph-orb o2"></i>
+
+              <div class="vph-deck">
+                <div class="vph-card-back">
+                  <span class="vph-cb-tag">IDIOM</span>
+                  <strong>Break the ice</strong>
+                  <small>Start a friendly conversation</small>
+                </div>
+                <div class="vph-card-front">
+                  <div class="vph-cf-head">
+                    <span>BAND 8.5 &middot; VERB</span>
+                    <b>#042</b>
+                  </div>
+                  <strong>Mitigate</strong>
+                  <p>To make something less severe, serious or painful.</p>
+                  <div class="vph-cf-syn">
+                    <span>alleviate</span><span>reduce</span><span>ease</span>
+                  </div>
+                </div>
+              </div>
+
+              <span class="vph-chip c1">600+ Words</span>
+              <span class="vph-chip c2">100 Phrasals</span>
+              <span class="vph-chip c3">100 Idioms</span>
+              <div class="vph-band"><b>9.0</b></div>
+
+              <div class="vph-meter">
+                <small><span>60-Day Lexicon Plan</span><span>10 words / day</span></small>
+                <div class="vph-prog"><u></u></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="vhub-grid">
+        <a href="#vocab-top" class="vhub-card"
+          onclick="window.ieltsApp.showVocabularyView('programme'); return false;">
+          <span class="vhub-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </span>
+          <span class="vhub-tag">60-Day Plan</span>
+          <h3>Vocabulary &amp; Idioms (60 Days)</h3>
+          <p>Follow the day-by-day calendar with academic words, phrasal verbs, idioms and a quick quiz every day.</p>
+          <span class="vhub-action">Open Programme &rarr;</span>
+        </a>
+
+        <a href="#vocab-notes" class="vhub-card vhub-card-crimson"
+          onclick="window.ieltsApp.showVocabNotesView(); return false;">
+          <span class="vhub-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+          </span>
+          <span class="vhub-tag">Cambridge Notes</span>
+          <h3>Reading Paraphrase</h3>
+          <p>Study high-frequency synonym pairs and paraphrase clues from real IELTS Reading passages.</p>
+          <span class="vhub-action">Open Paraphrases &rarr;</span>
+        </a>
+
+        <a href="#spelling-practice" class="vhub-card"
+          onclick="window.ieltsApp.showSpellingPracticeView(); return false;">
+          <span class="vhub-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+          </span>
+          <span class="vhub-tag">Interactive Drill</span>
+          <h3>Spelling Practice</h3>
+          <p>Test commonly misspelled IELTS words interactively to protect easy marks in Listening and Writing.</p>
+          <span class="vhub-action">Start Spelling &rarr;</span>
+        </a>
+      </div>
+    </div>
 
     <section class="plan" id="vocab-top">
       <div class="wrap">
@@ -3569,7 +3691,134 @@
     </footer>
   </div>
 
-  <div id="grammar-view" class="view-screen">
+  <div id="grammar-view" class="view-screen" data-grammar-mode="hub">
+    <!-- Grammar Hub (3D Hero + 3 Boarding Pass Cards matching Vocabulary Hub) -->
+    <div id="grammar-hub-panel">
+      <header class="roadmap-global-nav" id="grammar-hub-nav">
+        <div class="wrap roadmap-nav-wrap">
+          <div class="roadmap-nav-left">
+            <button type="button" class="roadmap-nav-back-btn"
+              onclick="window.ieltsApp.showHomeView('card-grammar-home'); return false;">
+              <span>&larr; Back to Home</span>
+            </button>
+          </div>
+          <div class="roadmap-nav-center" style="border:none; background:transparent; padding:0;">
+            <span style="font-weight:800; color:#0e332d; font-size:0.95rem;">Grammar Hub</span>
+          </div>
+          <div class="roadmap-nav-right">
+            <button type="button" class="roadmap-nav-start-btn"
+              onclick="window.ieltsApp.openGrammarProgramme(); return false;">
+              <span>Start Programme &rarr;</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="vph-wrap">
+        <section class="grs-hero" id="grammar-hero" aria-label="Grammar Hub">
+          <div class="grs-in">
+            <div class="grs-top">
+              <div>
+                <span class="grs-pill"><i></i>Foundation to Band 9.0 &middot; Grammar Lab</span>
+                <h1>Grammar <em>Hub</em></h1>
+                <p class="grs-lead">Clear lessons, daily practice and real exam accuracy across a 60-day foundation plan, 18 short-course classes and 17 video lectures.</p>
+                <button type="button" class="grs-start"
+                  onclick="window.ieltsApp.openGrammarProgramme(); return false;">Start 60-Day Programme &rarr;</button>
+              </div>
+
+              <div class="grs-scene" aria-hidden="true">
+                <div class="grs-glow"></div>
+                <div class="grs-ring"></div>
+                <div class="grs-ring"></div>
+                <div class="grs-ring"></div>
+                <div class="grs-orb grs-o1"></div>
+                <div class="grs-orb grs-o2"></div>
+
+                <div class="grs-screen">
+                  <div class="grs-bar">
+                    <span><i></i><i></i><i></i></span>
+                    <b>GRAMMAR LAB</b>
+                  </div>
+                  <div class="grs-split">
+                    <div class="grs-pane">
+                      <small>Rule Blueprint</small>
+                      <div class="grs-ln" style="width:94%"></div>
+                      <div class="grs-ln hl" style="width:76%"></div>
+                      <div class="grs-ln" style="width:88%"></div>
+                      <div class="grs-ln" style="width:62%"></div>
+                    </div>
+                    <div class="grs-pane">
+                      <small>Checkpoints</small>
+                      <div class="grs-qitem on"><span>1</span><i>Tenses</i></div>
+                      <div class="grs-qitem"><span>2</span><i>Clauses</i></div>
+                      <div class="grs-qitem"><span>3</span><i>Passive</i></div>
+                    </div>
+                  </div>
+                </div>
+
+                <span class="grs-chip c1">60 Daily Lessons</span>
+                <span class="grs-chip c2">18 Classes</span>
+                <div class="grs-timer"><b>9.0</b></div>
+                <div class="grs-score">
+                  <small>Accuracy</small>
+                  <b>Band 8.0+ Ready</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="vhub-grid">
+          <a href="#programme" class="vhub-card"
+            onclick="window.ieltsApp.openGrammarProgramme(); return false;">
+            <span class="vhub-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </span>
+            <span class="vhub-tag">60-Day Plan</span>
+            <h3>Programme (60 Days)</h3>
+            <p>Step-by-step Pre-IELTS foundation covering grammar, vocabulary, reading, listening and writing quizzes.</p>
+            <span class="vhub-action">Open Programme &rarr;</span>
+          </a>
+
+          <a href="#grammar-short-course" class="vhub-card vhub-card-crimson"
+            onclick="if(window.GrammarShortCourse){window.GrammarShortCourse.open();} return false;">
+            <span class="vhub-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </span>
+            <span class="vhub-tag">18 Classes</span>
+            <h3>Grammar Short Course</h3>
+            <p>Watch all 18 structured Drive classes from parts of speech and tenses to clauses and passive voice.</p>
+            <span class="vhub-action">Open Short Course &rarr;</span>
+          </a>
+
+          <a href="#grammar-videos" class="vhub-card"
+            onclick="if(window.ieltsApp&&window.ieltsApp.showGrammarVideoResources){window.ieltsApp.showGrammarVideoResources();} return false;">
+            <span class="vhub-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7" />
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+              </svg>
+            </span>
+            <span class="vhub-tag">Video Vault</span>
+            <h3>Video Vault &amp; PDFs</h3>
+            <p>Stream 17 complete video lectures and download lecture handouts, rules sheets and practice PDFs.</p>
+            <span class="vhub-action">Open Video Vault &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
     <!-- Complete 60-Day Pre-IELTS Foundation Programme Container -->
     <div id="preielts-app"></div>
 
@@ -3579,7 +3828,7 @@
         <div class="wrap roadmap-nav-wrap">
           <div class="roadmap-nav-left">
             <button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.returnToGrammarTopics()">
-              <span>&larr; Back to 60-Day Programme</span>
+              <span>&larr; Back to Grammar Hub</span>
             </button>
           </div>
           <div class="roadmap-nav-center" style="border:none; background:transparent; padding:0;">
@@ -4014,7 +4263,7 @@
       <div class="wrap roadmap-nav-wrap">
         <div class="roadmap-nav-left">
           <button type="button" class="roadmap-nav-back-btn"
-            onclick="window.ieltsApp.goBackOneStep('card-writing-home'); return false;">
+            onclick="window.ieltsApp.requestEsbExit(); return false;">
             <span>&larr; Back to 60 Essays</span>
           </button>
         </div>
@@ -4031,6 +4280,23 @@
     </header>
 
     <div id="esb-sheet-host" class="esb-sheet-host band-55"></div>
+
+    <div id="esb-exit-modal" class="sp-exit-overlay" hidden
+      onclick="if(event.target===this) window.ieltsApp.cancelEsbExit()">
+      <div class="sp-exit-card" role="dialog" aria-modal="true" aria-labelledby="esb-exit-title">
+        <p class="sp-exit-eyebrow">ESSAY SKILL BUILDER</p>
+        <h3 id="esb-exit-title">Leave this essay?</h3>
+        <p class="sp-exit-desc">Your essay progress is saved automatically. Do you want to continue reading or exit?
+        </p>
+        <div class="sp-exit-actions">
+          <button type="button" class="sp-btn sp-btn-primary"
+            onclick="window.ieltsApp.cancelEsbExit()">Continue</button>
+          <button type="button" class="sp-btn sp-btn-crimson"
+            onclick="window.ieltsApp.confirmEsbExit()">Exit</button>
+        </div>
+      </div>
+    </div>
+
     <footer class="app-global-footer" id="esb-detail-footer">
       <div class="wrap">
         <span><img src="assets/images/ielts-warrior-logo.png?v=8" alt="IELTS Warrior" class="footer-inline-logo">
@@ -4404,12 +4670,12 @@
 
   <!-- Writing Essay Detail Modal (Essay Skill Builder Sheet Style) -->
   <div id="writing-modal" class="modal-overlay fullscreen-reader" style="display:none;"
-    onclick="if(event.target===this) window.ieltsApp.closeWritingModal()">
+    onclick="if(event.target===this) window.ieltsApp.requestWritingExit()">
     <div class="modal-content">
       <header class="writing-fullscreen-header roadmap-global-nav">
         <div class="wrap roadmap-nav-wrap">
           <div class="roadmap-nav-left">
-            <button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.closeWritingModal()">
+            <button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.requestWritingExit()">
               <span>&larr; Back to Writing Gallery</span>
             </button>
           </div>
@@ -4460,10 +4726,25 @@
           <div id="writing-modal-vocab-container" style="margin-top:24px;"></div>
 
           <div style="display:flex; justify-content:center; margin-top:36px;">
-            <button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.closeWritingModal()"
+            <button type="button" class="roadmap-nav-back-btn" onclick="window.ieltsApp.requestWritingExit()"
               style="padding:10px 26px;">Return to Library</button>
           </div>
         </article>
+      </div>
+
+      <div id="writing-exit-modal" class="sp-exit-overlay" hidden style="z-index:10050;"
+        onclick="if(event.target===this) window.ieltsApp.cancelWritingExit()">
+        <div class="sp-exit-card" role="dialog" aria-modal="true" aria-labelledby="writing-exit-title">
+          <p class="sp-exit-eyebrow">WRITING LIBRARY</p>
+          <h3 id="writing-exit-title">Leave this writing task?</h3>
+          <p class="sp-exit-desc">Your highlights and progress are saved automatically. Do you want to continue reading or exit?</p>
+          <div class="sp-exit-actions">
+            <button type="button" class="sp-btn sp-btn-primary"
+              onclick="window.ieltsApp.cancelWritingExit()">Continue</button>
+            <button type="button" class="sp-btn sp-btn-crimson"
+              onclick="window.ieltsApp.confirmWritingExit()">Exit</button>
+          </div>
+        </div>
       </div>
 
       <footer class="app-global-footer">
@@ -4557,7 +4838,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/data.js?v=1793785505936"></script>
   <script src="js/crack_ielts_tests.js?v=1793785505936"></script>
-  <script src="js/reading_skills_data.js?v=20261222rs60"></script>
+  <script src="js/reading_skills_data.js?v=20261229rs21_40"></script>
+  <script src="js/reading_skills_guide_ui.js?v=20261230rsd2"></script>
   <script src="js/roadmap_data.js?v=1793785505936"></script>
   <script src="js/writing_data.js?v=1793785505936"></script>
   <script src="js/vocabulary_data.js?v=1793785505936"></script>
@@ -4566,7 +4848,7 @@
   <script src="js/reading_trainer.js?v=20261212e"></script>
   <script src="js/pre_ielts_lessons.js?v=2026111605"></script>
   <script src="js/grammar_short_course.js?v=20261227gb"></script>
-  <script src="js/pre_ielts.js?v=20261227gsc"></script>
+  <script src="js/pre_ielts.js?v=20261231ghub2"></script>
   <script src="js/study_abroad.js?v=20261212a"></script>
   <script src="js/reading_exam_trainer.js?v=20261212a"></script>
   <script src="js/listening_trainer.js?v=2026112201"></script>
@@ -4690,7 +4972,7 @@
     </footer>
   </div>
 
-  <script src="js/app.js?v=20261227dj5"></script>
+  <script src="js/app.js?v=20261231ghub3"></script>
   <script src="js/writing_practice.js?v=20261227sim8"></script>
 
   <!-- ========================================================================
@@ -5069,6 +5351,22 @@
         <div id="adm-list" class="adm-list">
           <p class="adm-empty">Loading accounts&hellip;</p>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Continue / Exit Confirmation Modal for Writing Practice & Simulator -->
+  <div id="writing-session-exit-modal" class="sp-exit-overlay" hidden style="z-index:10050;"
+    onclick="if(event.target===this) window.ieltsApp.cancelWritingSessionExit()">
+    <div class="sp-exit-card" role="dialog" aria-modal="true" aria-labelledby="ws-exit-title">
+      <p class="sp-exit-eyebrow" id="ws-exit-eyebrow">WRITING PRACTICE</p>
+      <h3 id="ws-exit-title">Leave Writing Practice?</h3>
+      <p class="sp-exit-desc" id="ws-exit-desc">Your draft and progress are saved automatically. Do you want to continue writing or exit?</p>
+      <div class="sp-exit-actions">
+        <button type="button" class="sp-btn sp-btn-primary"
+          onclick="window.ieltsApp.cancelWritingSessionExit()">Continue</button>
+        <button type="button" class="sp-btn sp-btn-crimson"
+          onclick="window.ieltsApp.confirmWritingSessionExit()">Exit</button>
       </div>
     </div>
   </div>

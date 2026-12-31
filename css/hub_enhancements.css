@@ -1,0 +1,399 @@
+/* Kept Enhancements Only:
+   1. Reading Skills Build-Up (#reader-view th white text fix)
+   2. 12 Structures DOCX Sheet (#reading-skills-guide-view .rsd-*)
+   3. Vocabulary Hub 3D Hero & Boarding Pass Cards (#vocabulary-view .vph-* / .vhub-*)
+   4. Grammar Hub mode toggles & card borders (#grammar-view) */
+
+/* 1. Reading Skills Build-Up table headers: crisp white text on dark forest green */
+#reader-view th,
+#reader-view thead th,
+#rs-map th,
+#reader-view .vt th,
+#rs-structTable th {
+  background: linear-gradient(180deg, #13463e 0%, #0e332d 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+/* 2. 12 Structures & Index — DOCX Paper Sheet matching #lw-sheet-view */
+#reading-skills-guide-view,
+#reading-skills-guide-view.active-view,
+#reading-skills-guide-view .wn-sheet-stage {
+  background: #0e332d !important;
+  background-color: #0e332d !important;
+}
+#reading-skills-guide-view { min-height: 100vh; }
+#reading-skills-guide-view .roadmap-global-nav {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  width: 100% !important;
+  height: 72px !important;
+  min-height: 72px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+#reading-skills-guide-view .roadmap-nav-wrap {
+  width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+#reading-skills-guide-view .roadmap-nav-back-btn {
+  display: inline-flex !important; align-items: center !important; gap: 6px !important;
+  background: #ffffff !important; color: #1e293b !important; border: 1px solid #d1d5db !important;
+  border-radius: 8px !important; padding: 8px 16px !important; font-size: 0.88rem !important;
+  font-weight: 600 !important; cursor: pointer !important;
+}
+.rsd-switch { display: flex; flex-wrap: wrap; gap: 10px; margin: -6px 0 24px; padding: 0; border: 0; }
+.rsd-sw-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px;
+  padding: 9px 18px; font: 700 0.9rem/1.2 Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  color: #0e332d; cursor: pointer; box-shadow: 0 1px 2px rgba(14, 51, 45, 0.05); transition: all 0.18s ease;
+}
+.rsd-sw-btn:hover:not(.is-active) { background: #f2f7f5; border-color: #0e332d; transform: translateY(-1px); }
+.rsd-sw-btn.is-active { background: #0e332d !important; border-color: #0e332d !important; color: #ffffff !important; box-shadow: 0 3px 10px rgba(14, 51, 45, 0.22); }
+.rsd-intro { margin: 0 0 20px; color: #334155; font-size: 0.97em; line-height: 1.65; }
+.rsd-section { margin: 28px 0 0; }
+.rsd-section h2 { margin: 0 0 10px; font-size: 1.26em; font-weight: 800; color: #0e332d; line-height: 1.3; }
+.rsd-section h3 { margin: 16px 0 8px; font-size: 1.02em; font-weight: 700; color: #0e332d; }
+.rsd-table-wrap { overflow-x: auto; margin: 0 0 14px; }
+.rsd-table { width: 100%; border-collapse: collapse; font-size: 0.95em; line-height: 1.55; background: #ffffff; }
+.rsd-table thead th { background: #0e332d !important; color: #ffffff !important; font-weight: 700; text-align: left; padding: 9px 12px; border: 1px solid #0e332d; font-size: 0.9em; }
+.rsd-table thead th * { color: #ffffff !important; }
+.rsd-table td { padding: 8px 12px; border: 1px solid #e2d4d0; color: #1c2624; vertical-align: top; }
+.rsd-table td.rsd-lbl { background: #fdf2f4; color: #be123c; font-weight: 700; white-space: nowrap; }
+.rsd-kv td.rsd-lbl { width: 140px; }
+.rsd-bn { display: block; margin-top: 3px; color: #475569; font-size: 0.9em; font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif; }
+.rsd-note { margin: 0 0 10px; color: #334155; font-size: 0.95em; line-height: 1.65; }
+.rsd-rules { margin: 6px 0 14px; padding-left: 20px; color: #1c2624; font-size: 0.95em; line-height: 1.7; }
+.rsd-para { margin: 0 0 8px; color: #0f172a; font-size: 0.98em; line-height: 1.7; }
+.rsd-drill { margin: 12px 0 6px; color: #1c2624; font-size: 0.95em; }
+.rsd-ans-line { margin: 8px 0 0; font-size: 0.92em; color: #0e332d; }
+.rsd-ans-line strong { color: #be123c; }
+.rsd-quiz-ol { margin: 6px 0 14px; padding-left: 20px; color: #1c2624; font-size: 0.95em; line-height: 1.8; }
+.rsd-blank { color: #64748b; font-size: 0.92em; }
+.rsd-idx-cells { display: flex; flex-wrap: wrap; gap: 5px; }
+.rsd-ref-link { padding: 2px 7px; border: 1px solid #d7e2de; border-radius: 3px; background: #f8fbfa; color: #0e332d; font-size: 0.8em; font-weight: 700; cursor: pointer; }
+.rsd-ref-link:hover { background: #0e332d !important; color: #ffffff !important; border-color: #0e332d !important; }
+
+/* 3. Grammar & Vocabulary Hub Mode Separation + Clean Navbars */
+#grammar-view[data-grammar-mode="hub"],
+#grammar-view[data-grammar-mode="hub"].active-view,
+#grammar-view[data-grammar-mode="hub"] #grammar-hub-panel {
+  background: #0e332d !important;
+  background-color: #0e332d !important;
+  min-height: 100vh;
+}
+#grammar-view[data-grammar-mode="hub"] #preielts-app,
+#grammar-view[data-grammar-mode="programme"] #grammar-hub-panel,
+#grammar-view[data-grammar-mode="videos"] #grammar-hub-panel,
+#grammar-view[data-grammar-mode="videos"] #preielts-app,
+#vocabulary-view[data-vocab-mode="hub"] #vocab-top,
+#vocabulary-view[data-vocab-mode="programme"] .vph-wrap,
+#vocabulary-view[data-vocab-mode="programme"] #vocab-nav .roadmap-nav-center,
+#vocabulary-view[data-vocab-mode="hub"] #vocab-nav-routine,
+#vocabulary-view[data-vocab-mode="hub"] #vocab-nav-notes,
+#vocabulary-view[data-vocab-mode="hub"] #vocab-nav-spelling {
+  display: none !important;
+}
+#grammar-view #grammar-hub-nav {
+  position: sticky !important; top: 0 !important; z-index: 1000 !important;
+  background: #ffffff !important; border-bottom: 1px solid #e5e7eb !important;
+  width: 100% !important; height: 72px !important; min-height: 72px !important;
+  display: flex !important; align-items: center !important;
+}
+#grammar-view #grammar-hub-nav .roadmap-nav-wrap {
+  width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+#grammar-view #grammar-hub-nav .roadmap-nav-back-btn {
+  display: inline-flex !important; align-items: center !important; gap: 6px !important;
+  background: #ffffff !important; color: #1e293b !important; border: 1px solid #d1d5db !important;
+  border-radius: 8px !important; padding: 8px 18px !important; font-size: 0.88rem !important;
+  font-weight: 600 !important; cursor: pointer !important;
+}
+#grammar-view #grammar-hub-nav .roadmap-nav-start-btn {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  background: #0e332d !important; color: #ffffff !important; border: none !important;
+  border-radius: 8px !important; padding: 10px 22px !important; font-size: 0.88rem !important;
+  font-weight: 700 !important; cursor: pointer !important;
+}
+#grammar-view[data-grammar-mode="hub"] .roadmap-nav-center span,
+#grammar-view[data-grammar-mode="hub"] .vhub-card h3,
+#grammar-short-course-view .gsc-nav-title {
+  color: #0e332d !important;
+}
+#grammar-view #grammar-hub-panel .vph-wrap { padding-bottom: 36px; }
+
+/* 4. Vocabulary 3D Hero (.vph-*) & Boarding Pass Cards (.vhub-*) */
+.vph-wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.vph-hero {
+  --vph-bg: #0b2b26; --vph-bg2: #082320; --vph-panel: rgba(255,255,255,0.07);
+  --vph-line: rgba(255,255,255,0.17); --vph-red: #be123c; --vph-red2: #9f1239;
+  --vph-ink: #ffffff; --vph-soft: #DCEBE4;
+  position: relative; overflow: clip;
+  background: radial-gradient(900px 520px at 78% 12%, #15493f 0%, transparent 62%),
+    radial-gradient(500px 360px at 5% 100%, rgba(190,18,60,0.14), transparent 70%),
+    linear-gradient(180deg, var(--vph-bg), var(--vph-bg2));
+  border: 1px solid var(--vph-line); border-radius: 16px; margin: 22px 0 26px;
+  color: var(--vph-ink); font-family: "Fira Sans", "Segoe UI", Roboto, Arial, sans-serif;
+}
+.vph-in { max-width: 1120px; margin: 0 auto; padding: 56px 28px 60px; position: relative; z-index: 2; }
+.vph-top { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 30px; align-items: center; }
+.vph-pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--vph-line); background: var(--vph-panel); border-radius: 999px; padding: 7px 16px; font-size: 0.82rem; font-weight: 600; margin-bottom: 18px; color: #fff; }
+.vph-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--vph-red); animation: lphPing 1.8s infinite; }
+.vph-hero h1 { font-size: clamp(2.3rem, 5vw, 3.5rem); line-height: 1.05; margin: 0 0 20px; font-weight: 800; letter-spacing: -0.5px; color: #fff; }
+.vph-hero h1 em { font-style: normal; color: #fff; border-bottom: 3px solid var(--vph-red); padding-bottom: 2px; }
+.vph-lead { font-size: 1.06rem; color: var(--vph-soft); max-width: 480px; margin: 0 0 28px; line-height: 1.55; }
+.vph-start { display: inline-block; background: var(--vph-red); color: #fff !important; font-weight: 800; font-size: 1.02rem; padding: 15px 28px; border: 0; border-radius: 6px; box-shadow: 0 12px 28px rgba(0,0,0,0.35); cursor: pointer; }
+.vph-start:hover { background: var(--vph-red2); transform: translateY(-2px); }
+.vph-scene { position: relative; height: 360px; perspective: 1100px; display: flex; align-items: center; justify-content: center; }
+.vph-glow { position: absolute; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(45,212,191,0.28) 0%, rgba(190,18,60,0.12) 45%, transparent 72%); filter: blur(18px); pointer-events: none; }
+.vph-ring { position: absolute; border-radius: 50%; border: 1.5px solid rgba(94,234,212,0.22); pointer-events: none; }
+.vph-ring.r1 { width: 290px; height: 290px; animation: vphSpin1 14s linear infinite; }
+.vph-ring.r2 { width: 340px; height: 340px; border-style: dashed; border-color: rgba(255,255,255,0.16); animation: vphSpin2 20s linear infinite; }
+.vph-ring.r3 { width: 240px; height: 240px; border-color: rgba(190,18,60,0.35); animation: vphSpin3 16s linear infinite; }
+.vph-orb { position: absolute; border-radius: 50%; pointer-events: none; }
+.vph-orb.o1 { width: 14px; height: 14px; top: 52px; right: 54px; background: #5eead4; box-shadow: 0 0 18px rgba(94,234,212,0.85); animation: vphFloat 3.6s ease-in-out infinite; }
+.vph-orb.o2 { width: 10px; height: 10px; bottom: 84px; left: 38px; background: #fb7185; box-shadow: 0 0 16px rgba(251,113,133,0.85); animation: vphFloat 4.2s ease-in-out infinite reverse; }
+.vph-deck { position: relative; width: 256px; height: 186px; transform-style: preserve-3d; animation: vphDeckFloat 5.2s ease-in-out infinite; z-index: 3; }
+.vph-card-back { position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(145deg,#134b45,#0e332d); border: 1px solid rgba(94,234,212,0.32); padding: 18px 20px; color: #e6f2ed; display: flex; flex-direction: column; justify-content: center; gap: 4px; transform: translate3d(-26px,-22px,-36px) rotateZ(-9deg) rotateY(10deg); box-shadow: 0 22px 44px rgba(0,0,0,0.42); }
+.vph-cb-tag { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; color: #5eead4; }
+.vph-card-back strong { font-size: 1.2rem; color: #fff; }
+.vph-card-back small { font-size: 0.8rem; color: #cbd5e1; }
+.vph-card-front { position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(160deg,#fff 0%,#f1f8f5 100%); border: 1px solid rgba(255,255,255,0.8); padding: 18px 20px; color: #0e332d; display: flex; flex-direction: column; justify-content: space-between; transform: rotateY(-12deg) rotateX(6deg) translateZ(18px); box-shadow: 0 26px 52px rgba(0,0,0,0.46); }
+.vph-cf-head { display: flex; justify-content: space-between; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; color: #be123c; }
+.vph-cf-head b { color: #64748b; }
+.vph-card-front strong { font-size: 1.75rem; line-height: 1.1; color: #0e332d; font-weight: 800; }
+.vph-card-front p { margin: 0; font-size: 0.84rem; line-height: 1.45; color: #334155; }
+.vph-cf-syn { display: flex; flex-wrap: wrap; gap: 6px; }
+.vph-cf-syn span { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #e6f2ed; color: #0e332d; }
+.vph-chip { position: absolute; z-index: 4; padding: 6px 13px; border-radius: 999px; background: rgba(11,43,38,0.88); border: 1px solid rgba(255,255,255,0.22); color: #fff; font-size: 0.76rem; font-weight: 700; box-shadow: 0 10px 24px rgba(0,0,0,0.3); }
+.vph-chip.c1 { top: 26px; left: 16px; animation: vphFloat 4s ease-in-out infinite; }
+.vph-chip.c2 { top: 98px; right: 8px; animation: vphFloat 4.6s ease-in-out infinite 0.5s; }
+.vph-chip.c3 { bottom: 92px; left: 6px; animation: vphFloat 4.3s ease-in-out infinite 0.9s; }
+.vph-band { position: absolute; top: 18px; right: 18px; z-index: 4; width: 52px; height: 52px; border-radius: 50%; background: #be123c; border: 2px solid rgba(255,255,255,0.35); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 26px rgba(190,18,60,0.45); animation: vphFloat 3.8s ease-in-out infinite 0.3s; }
+.vph-band b { color: #fff; font-size: 1rem; font-weight: 800; }
+.vph-meter { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: min(310px,92%); z-index: 4; background: rgba(8,35,32,0.88); border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; padding: 10px 14px; }
+.vph-meter small { display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 600; color: #d5e5df; margin-bottom: 7px; }
+.vph-prog { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+.vph-prog u { display: block; height: 100%; width: 68%; border-radius: 999px; background: linear-gradient(90deg,#5eead4,#be123c); text-decoration: none; }
+@keyframes vphDeckFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes vphFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+@keyframes vphSpin1 { from{transform:rotateX(68deg) rotateZ(0)} to{transform:rotateX(68deg) rotateZ(360deg)} }
+@keyframes vphSpin2 { from{transform:rotateX(72deg) rotateZ(360deg)} to{transform:rotateX(72deg) rotateZ(0)} }
+@keyframes vphSpin3 { from{transform:rotateY(58deg) rotateX(18deg) rotateZ(0)} to{transform:rotateY(58deg) rotateX(18deg) rotateZ(360deg)} }
+
+.vhub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0 0 28px; }
+.vhub-card {
+  position: relative; display: flex; flex-direction: column; text-decoration: none;
+  background: #ffffff; color: #0f172a; border: 1.5px solid #d7e2de;
+  border-top: 64px solid #0e332d; border-radius: 14px; padding: 20px 22px 22px;
+  overflow: visible; box-shadow: 0 12px 28px rgba(14, 51, 45, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#grammar-view[data-grammar-mode="hub"] .vhub-card {
+  border: 1.5px solid rgba(255, 255, 255, 0.26) !important;
+  border-top: 64px solid #134b45 !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38) !important;
+}
+#grammar-view[data-grammar-mode="hub"] .vhub-card.vhub-card-crimson,
+.vhub-card-crimson { border-top-color: #be123c !important; }
+.vhub-card::after { content: ""; position: absolute; left: 0; right: 0; top: -29px; border-top: 2.5px dashed rgba(157, 181, 172, 0.85); pointer-events: none; }
+.vhub-card-crimson::after { border-top-color: rgba(254, 205, 211, 0.72); }
+.vhub-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(14, 51, 45, 0.22); }
+.vhub-icon { position: absolute; top: -54px; right: 18px; width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.26); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.vhub-tag { position: absolute; top: -49px; left: 20px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: #d5e5df; }
+.vhub-card-crimson .vhub-tag { color: #ffe4e6; }
+.vhub-card h3 { margin: 2px 0 8px; font-size: 1.18rem; font-weight: 800; color: #0e332d; }
+.vhub-card p { margin: 0 0 18px; font-size: 0.9rem; line-height: 1.55; color: #475569; flex: 1; }
+.vhub-action { display: inline-flex; align-items: center; gap: 4px; font-size: 0.88rem; font-weight: 800; color: #0e332d; padding-top: 12px; border-top: 1px dashed #cbd5e1; }
+.vhub-card-crimson .vhub-action { color: #be123c; }
+
+@media (max-width: 900px) {
+  .vph-top { grid-template-columns: 1fr; text-align: center; }
+  .vph-lead { margin-left: auto; margin-right: auto; }
+  .vph-scene { height: 330px; }
+  .vhub-grid { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (max-width: 640px) {
+  #reading-skills-guide-view .roadmap-nav-center { display: none; }
+  .rsd-kv td.rsd-lbl { width: 105px; }
+}
+
+/* Clickable Vocabulary synonym pronunciation tags */
+.vp-tag.vp-tag-say {
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+.vp-tag.vp-tag-say:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.95);
+  box-shadow: 0 3px 8px rgba(14, 51, 45, 0.14);
+}
+.vp-tag.vp-tag-say:active {
+  transform: scale(0.97);
+}
+.vp-tag.vp-tag-say:focus-visible {
+  outline: 2px solid #0e332d;
+  outline-offset: 2px;
+}
+
+/* 60-Day IELTS Routine clickable Open buttons & target highlight */
+.iw-dr-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+.iw-dr-check-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.iw-dr-open-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #0e332d;
+  background: #ffffff;
+  color: #0e332d;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.iw-dr-open-btn:hover {
+  background: #0e332d;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.iw-dr-open-btn:focus-visible {
+  outline: 2px solid #be123c;
+  outline-offset: 2px;
+}
+@keyframes iwTargetFlash {
+  0% { box-shadow: 0 0 0 0 rgba(190, 18, 60, 0.75); }
+  50% { box-shadow: 0 0 0 10px rgba(190, 18, 60, 0.18); }
+  100% { box-shadow: 0 0 0 0 rgba(190, 18, 60, 0); }
+}
+.iw-dr-target-flash {
+  animation: iwTargetFlash 1.4s ease-out;
+  border-radius: 14px;
+}
+
+/* 60-Day Listening Paraphrases: subtle Bangla & tense formatting for Days 31-40 */
+.lp-bn-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.86em;
+  font-weight: 500;
+  color: #475569;
+  font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+}
+.lp-bn-inline {
+  font-size: 0.88em;
+  color: #475569;
+  font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+}
+.lp-verb-ex {
+  line-height: 1.6;
+}
+.lp-verb-ex b {
+  color: #be123c;
+}
+
+/* Mobile fix: Vocabulary Day view navbar (#vocab-day-view) — keep Back button visible & buttons inside white bar */
+@media (max-width: 768px) {
+  body #vocab-day-view .roadmap-global-nav,
+  #vocab-day-view .roadmap-global-nav {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 10px 0 12px !important;
+    display: block !important;
+  }
+  #vocab-day-view .roadmap-nav-wrap {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 0 12px !important;
+  }
+  #vocab-day-view .roadmap-nav-left {
+    display: flex !important;
+    order: 1 !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+  #vocab-day-view .roadmap-nav-center {
+    display: block !important;
+    order: 2 !important;
+    width: 100% !important;
+    text-align: left !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #vocab-day-view .roadmap-nav-center span {
+    font-size: 0.86rem !important;
+    line-height: 1.3 !important;
+    display: block !important;
+  }
+  #vocab-day-view .roadmap-nav-right {
+    display: flex !important;
+    order: 3 !important;
+    width: 100% !important;
+    gap: 6px !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+  }
+  #vocab-day-view .roadmap-nav-right button {
+    flex: 1 1 0 !important;
+    justify-content: center !important;
+    padding: 8px 8px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap !important;
+    min-height: 36px !important;
+  }
+  #vocab-day-view #vp-back {
+    padding: 7px 14px !important;
+    font-size: 0.82rem !important;
+    min-height: 36px !important;
+  }
+}
+
+/* Mobile fix: Ensure Grammar "How each day works" & "Try one question now" never overflow */
+@media (max-width: 900px) {
+  #grammar-view .how-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  #grammar-view .try {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+@media (max-width: 620px) {
+  #grammar-view .opts {
+    grid-template-columns: 1fr !important;
+  }
+  #grammar-view .steps {
+    grid-template-columns: 1fr !important;
+  }
+  #grammar-view .steps li:nth-child(2n) {
+    padding-left: 0 !important;
+    border-left: 0 !important;
+  }
+}

@@ -24,15 +24,15 @@ const GRAMMAR_VIDEO_RESOURCES = [
     "pdfs": [
       {
         "title": "Pronoun A2Z Lecture Sheet.pdf",
-        "url": "https://drive.google.com/open?id=1DlSaLhZI3HgWSELOwyPW3hZQK4idfBRo"
+        "url": "https://drive.google.com/file/d/1DlSaLhZI3HgWSELOwyPW3hZQK4idfBRo/view?usp=sharing"
       },
       {
         "title": "Pronoun Practice Sheet.pdf",
-        "url": "https://drive.google.com/open?id=1AIZfNvsh-ruWBZuTVe1FfjpM5UI8HRJj"
+        "url": "https://drive.google.com/file/d/1AIZfNvsh-ruWBZuTVe1FfjpM5UI8HRJj/view?usp=sharing"
       },
       {
         "title": "Relative Pronoun Rules.pdf",
-        "url": "https://drive.google.com/open?id=1dUZnjPwAlAOwopAaSBIuGlbV4H2Kua1T"
+        "url": "https://drive.google.com/file/d/1dUZnjPwAlAOwopAaSBIuGlbV4H2Kua1T/view?usp=sharing"
       }
     ]
   },
@@ -53,11 +53,11 @@ const GRAMMAR_VIDEO_RESOURCES = [
     "pdfs": [
       {
         "title": "Quantifiers (New Edition).pdf",
-        "url": "https://drive.google.com/open?id=1-OpfI5wABU68jLy9eRwcwrod7w0Eh4JQ"
+        "url": "https://drive.google.com/file/d/1-OpfI5wABU68jLy9eRwcwrod7w0Eh4JQ/view?usp=sharing"
       },
       {
         "title": "Uncountable Nouns for IELTS & BCS.pdf",
-        "url": "https://drive.google.com/open?id=1vnTqE7FZ44ilzZQKYcr3m_6fG_-qy9Lt"
+        "url": "https://drive.google.com/file/d/1vnTqE7FZ44ilzZQKYcr3m_6fG_-qy9Lt/view?usp=sharing"
       }
     ]
   },
@@ -78,15 +78,15 @@ const GRAMMAR_VIDEO_RESOURCES = [
     "pdfs": [
       {
         "title": "Cambridge 10 Reading Test 1 Passage 1 Analysis.pdf",
-        "url": "https://drive.google.com/open?id=1xIxpTkG9HMfiQeblsWe3O497W0HJjaZg"
+        "url": "https://drive.google.com/file/d/1xIxpTkG9HMfiQeblsWe3O497W0HJjaZg/view?usp=sharing"
       },
       {
         "title": "Positions of Noun in Sentences.pdf",
-        "url": "https://drive.google.com/open?id=1tUI69snimA9IZkWkI-e_WjDHfcVPX6az"
+        "url": "https://drive.google.com/file/d/1tUI69snimA9IZkWkI-e_WjDHfcVPX6az/view?usp=sharing"
       },
       {
         "title": "Noun Clause Practice Drills.pdf",
-        "url": "https://drive.google.com/open?id=18fmj0BJwa9AbPud-TMGufZiyyXnk3Qmg"
+        "url": "https://drive.google.com/file/d/18fmj0BJwa9AbPud-TMGufZiyyXnk3Qmg/view?usp=sharing"
       }
     ]
   },
@@ -107,7 +107,7 @@ const GRAMMAR_VIDEO_RESOURCES = [
     "pdfs": [
       {
         "title": "Preposition of Time Reference Sheet.pdf",
-        "url": "https://drive.google.com/open?id=1m9Mt7GU1j3lrCBJOpQzBWjkFwXHziPhQ"
+        "url": "https://drive.google.com/file/d/1m9Mt7GU1j3lrCBJOpQzBWjkFwXHziPhQ/view?usp=sharing"
       }
     ]
   },
@@ -128,15 +128,15 @@ const GRAMMAR_VIDEO_RESOURCES = [
     "pdfs": [
       {
         "title": "Be Verb Rules & Usage.pdf",
-        "url": "https://drive.google.com/open?id=1029x1NQeiLQp8fQZrsrIIUMiWxB9sr25"
+        "url": "https://drive.google.com/file/d/1029x1NQeiLQp8fQZrsrIIUMiWxB9sr25/view?usp=sharing"
       },
       {
         "title": "There and It Structures.pdf",
-        "url": "https://drive.google.com/open?id=1rxHaEyKXMnbuLlDCR5bvfeeb0qh3PvFg"
+        "url": "https://drive.google.com/file/d/1rxHaEyKXMnbuLlDCR5bvfeeb0qh3PvFg/view?usp=sharing"
       },
       {
         "title": "(To + Verb) & (Verb + Ing) Patterns.pdf",
-        "url": "https://drive.google.com/open?id=13p_6PBE6uj7pdm7yerV2_e1ba1Hjr5kS"
+        "url": "https://drive.google.com/file/d/13p_6PBE6uj7pdm7yerV2_e1ba1Hjr5kS/view?usp=sharing"
       }
     ]
   },
@@ -182,11 +182,11 @@ const GRAMMAR_VIDEO_RESOURCES = [
     "pdfs": [
       {
         "title": "Passive Voice Rules & Formulas.pdf",
-        "url": "https://drive.google.com/open?id=1eCPdy45f9yWIpSn5JQvlQmv99mQ4hU58"
+        "url": "https://drive.google.com/file/d/1eCPdy45f9yWIpSn5JQvlQmv99mQ4hU58/view?usp=sharing"
       },
       {
         "title": "Passive Voice Class 38 Lecture Sheet.pdf",
-        "url": "https://drive.google.com/open?id=1QFYHBf72ON30TCwcIn1m5ewu7UXW5p9R"
+        "url": "https://drive.google.com/file/d/1QFYHBf72ON30TCwcIn1m5ewu7UXW5p9R/view?usp=sharing"
       }
     ]
   },
@@ -228,11 +228,11 @@ const GRAMMAR_VIDEO_RESOURCES = [
     "pdfs": [
       {
         "title": "Simple Sentence Foundation.pdf",
-        "url": "https://drive.google.com/open?id=1M3ck5UhwdkzuwjB1wbaGfraiSnBqYUnp"
+        "url": "https://drive.google.com/file/d/1M3ck5UhwdkzuwjB1wbaGfraiSnBqYUnp/view?usp=sharing"
       },
       {
         "title": "Simple Sentence Class 38 Notes.pdf",
-        "url": "https://drive.google.com/open?id=1LGsWw3hZaiizCWdSCh7CutQuAiEuAGbT"
+        "url": "https://drive.google.com/file/d/1LGsWw3hZaiizCWdSCh7CutQuAiEuAGbT/view?usp=sharing"
       }
     ]
   },
@@ -253,7 +253,7 @@ const GRAMMAR_VIDEO_RESOURCES = [
     "pdfs": [
       {
         "title": "Independent Clauses & Connectors.pdf",
-        "url": "https://drive.google.com/open?id=1B5L4lsxe_t8nrAn8pzhQwmdJcmq858zD"
+        "url": "https://drive.google.com/file/d/1B5L4lsxe_t8nrAn8pzhQwmdJcmq858zD/view?usp=sharing"
       }
     ]
   },
@@ -299,7 +299,7 @@ const GRAMMAR_VIDEO_RESOURCES = [
       },
       {
         "title": "Subject-Verb Agreement Rules.pdf",
-        "url": "https://drive.google.com/open?id=1H83GKBZ9TLwcYCvPcGNLIsjD4WwMh-bn"
+        "url": "https://drive.google.com/file/d/1H83GKBZ9TLwcYCvPcGNLIsjD4WwMh-bn/view?usp=sharing"
       }
     ]
   },
@@ -320,7 +320,7 @@ const GRAMMAR_VIDEO_RESOURCES = [
     "pdfs": [
       {
         "title": "Conditional Sentences Reference Sheet.pdf",
-        "url": "https://drive.google.com/open?id=1KhcpRHFxT0Hz9krUn8ErZ6WvXo3cjKiK"
+        "url": "https://drive.google.com/file/d/1KhcpRHFxT0Hz9krUn8ErZ6WvXo3cjKiK/view?usp=sharing"
       }
     ]
   },
@@ -341,7 +341,7 @@ const GRAMMAR_VIDEO_RESOURCES = [
     "pdfs": [
       {
         "title": "Degrees of Comparison Reference.pdf",
-        "url": "https://drive.google.com/open?id=1O1G4hTmcSbwGt5KXdyUn-cJyCDA7QccK"
+        "url": "https://drive.google.com/file/d/1O1G4hTmcSbwGt5KXdyUn-cJyCDA7QccK/view?usp=sharing"
       }
     ]
   },
@@ -362,7 +362,7 @@ const GRAMMAR_VIDEO_RESOURCES = [
     "pdfs": [
       {
         "title": "Narration Lecture Notes.pdf",
-        "url": "https://drive.google.com/open?id=1ckPJiWSzGT9U5AsXa11x8qCurAtUet16"
+        "url": "https://drive.google.com/file/d/1ckPJiWSzGT9U5AsXa11x8qCurAtUet16/view?usp=sharing"
       }
     ]
   },
@@ -387,23 +387,23 @@ const GRAMMAR_VIDEO_RESOURCES = [
     "pdfs": [
       {
         "title": "IPA Class 02 Phonetics Guide.pdf",
-        "url": "https://drive.google.com/open?id=1FOuoS67BvXTEOB8KEa5Hoa4ID0y6-G_1"
+        "url": "https://drive.google.com/file/d/1FOuoS67BvXTEOB8KEa5Hoa4ID0y6-G_1/view?usp=sharing"
       },
       {
         "title": "Yod Coalescence in English.pdf",
-        "url": "https://drive.google.com/open?id=1oh-odDf0OamHC0QBK3czhSADwRdYguqy"
+        "url": "https://drive.google.com/file/d/1oh-odDf0OamHC0QBK3czhSADwRdYguqy/view?usp=sharing"
       },
       {
         "title": "Pronunciation Practice Drills.pdf",
-        "url": "https://drive.google.com/open?id=1koaX7Dk14eFN6CLU6vdXSMLsYiR52NFQ"
+        "url": "https://drive.google.com/file/d/1koaX7Dk14eFN6CLU6vdXSMLsYiR52NFQ/view?usp=sharing"
       },
       {
         "title": "Pronunciation Tips & Hacks.pdf",
-        "url": "https://drive.google.com/open?id=1zStMwReuEqoZYWFUVEyGCwtfJWKYqQfp"
+        "url": "https://drive.google.com/file/d/1zStMwReuEqoZYWFUVEyGCwtfJWKYqQfp/view?usp=sharing"
       },
       {
         "title": "Pronunciation Class 01 Handout.pdf",
-        "url": "https://drive.google.com/open?id=1E9Pv4fta8Xx-C3VOBb2vQi5c5ysGbzP-"
+        "url": "https://drive.google.com/file/d/1E9Pv4fta8Xx-C3VOBb2vQi5c5ysGbzP-/view?usp=sharing"
       }
     ]
   },
@@ -424,7 +424,7 @@ const GRAMMAR_VIDEO_RESOURCES = [
     "pdfs": [
       {
         "title": "Advanced Sentence Structures Lecture Sheet.pdf",
-        "url": "https://drive.google.com/open?id=11rY-EBMq0ZaMSqZOcK8gzs8_63yYCUgf"
+        "url": "https://drive.google.com/file/d/11rY-EBMq0ZaMSqZOcK8gzs8_63yYCUgf/view?usp=sharing"
       }
     ]
   }

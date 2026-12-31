@@ -1,4 +1,4 @@
-// Reading Skills Builder: 40 Curated Academic Passages across 4 Band Levels (Band 5.5, 6-6.5, 7, 8)
+// Reading Skills Builder: 60 Curated Academic Passages across 4 Band Levels (Band 5.5, 6-6.5, 7, 8)
 // Built on the 12 Reading Paragraph Structures with Structure Maps, A1-A2 Summaries, and Bangla Vocabulary Tables.
 
 const READING_SKILLS_GUIDE = {
@@ -2947,129 +2947,158 @@ const READING_SKILLS_PASSAGES = [
     "level": "medium",
     "levelLabel": "Level 3 · Band 7",
     "levelColor": "amber",
-    "title": "The Shrinking Power of Antibiotics",
-    "topic": "Medicine / Biology",
-    "estimatedMinutes": 4,
-    "wordCount": 382,
+    "title": "Sleep and the human brain",
+    "topic": "Neuroscience / Health",
+    "estimatedMinutes": 6,
+    "wordCount": 559,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "In 1928, Alexander Fleming noticed that a mould contaminating one of his culture plates had killed the bacteria around it. It was not until the early 1940s, however, that penicillin could be produced in quantities large enough to treat patients, and by the end of the Second World War it was being manufactured on an industrial scale. During the following two decades, many new classes of antibiotics were discovered, a period often described as a golden age. Since the 1980s, by contrast, very few genuinely new classes have reached the market, even as resistance has continued to spread.",
-        "structure": "Time Words",
+        "text": "For most of history, sleep was regarded as a kind of switch being turned off. The body lay still, the eyes closed, and nothing of much interest appeared to happen until morning. That view began to change in the twentieth century, when researchers attached electrodes to the scalps of sleeping volunteers and recorded the electrical activity underneath. Instead of silence, they found a brain that moved through a regular series of stages, each with its own pattern of waves. Sleep, it turned out, was not a single state but an organised process that repeats several times during a normal night.",
+        "structure": "Shift",
         "clues": [
-          "In 1928",
-          "until the early 1940s",
-          "by the end of the Second World War",
-          "During the following two decades"
+          "For most of history",
+          "That view began to change",
+          "Instead of silence",
+          "not a single state but"
         ],
-        "howItWorks": "Dates and time phrases like 'In 1928' and 'Since the 1980s' show the history of antibiotics in order.",
-        "paraSummaryA1": "Fleming found penicillin in 1928. Many new antibiotics came later, but few new ones came after the 1980s."
+        "howItWorks": "The paragraph moves from an old belief about sleep to what modern recordings actually discovered.",
+        "paraSummaryA1": "People once thought the brain turned off during sleep. Scientists later found it moves through active, organised stages."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "The way in which resistance emerges can be described as a series of stages. First, a population of bacteria is exposed to an antibiotic, which kills most of the susceptible cells. A small number, however, may carry a random genetic mutation that allows them to survive. Next, these survivors multiply without competition, so that the resistant trait becomes far more common. Finally, the genes responsible may be passed to other bacteria, sometimes even to different species, through horizontal gene transfer, whereby small loops of DNA called plasmids move from one cell to another.",
+        "text": "A typical cycle lasts around ninety minutes. It begins with light sleep, from which a person can easily be woken, and then deepens into what is known as slow-wave sleep. During this stage breathing and heart rate fall, and it becomes much harder to rouse the sleeper. The cycle usually ends with rapid eye movement, or REM, sleep. Here the eyes dart behind closed lids, the brain becomes almost as active as it is during the day, and vivid dreams are common. Slow-wave sleep dominates the first half of the night, while REM periods grow longer towards morning.",
         "structure": "Process",
         "clues": [
-          "First",
-          "Next",
-          "Finally",
-          "a series of stages"
+          "It begins with",
+          "and then deepens",
+          "During this stage",
+          "The cycle usually ends with"
         ],
-        "howItWorks": "The words 'First', 'Next' and 'Finally' show the steps by which bacteria become resistant.",
-        "paraSummaryA1": "Some bacteria survive a drug. They grow and give their resistance to other bacteria."
+        "howItWorks": "Sequential phrases walk through the stages of a ninety-minute sleep cycle from light sleep to REM.",
+        "paraSummaryA1": "Each sleep cycle lasts about 90 minutes. It goes from light sleep to deep slow-wave sleep and ends with REM dreaming sleep."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "Human behaviour has greatly accelerated this natural process. Because antibiotics are frequently prescribed for viral infections such as colds, against which they have no effect, bacteria are exposed to the drugs unnecessarily. Large quantities are also given to farm animals, in some countries to promote growth rather than to treat disease, and as a result resistant strains can develop in livestock and reach humans through food or the environment. Poor sanitation in hospitals leads to further spread. The consequence is that infections which were once easily cured are becoming harder, and more expensive, to treat.",
+        "text": "One of the most important tasks performed during these hours is the sorting of memories. Information gathered during the day is at first fragile and easily lost. Experiments have repeatedly shown that people who learn a list of words or practise a physical skill and then sleep tend to remember it better than those who stay awake for the same length of time. Scientists believe that the sleeping brain replays recent experiences, strengthening some connections and allowing others to fade. A student who studies all night before an examination may therefore be working against the very process that would help the material stay.",
         "structure": "Cause/ Effect",
         "clues": [
-          "Because",
-          "as a result",
-          "leads to",
-          "The consequence is that"
+          "Experiments have repeatedly shown",
+          "tend to remember it better",
+          "may therefore be working against"
         ],
-        "howItWorks": "The words 'Because', 'as a result' and 'leads to' show how human actions cause more resistance.",
-        "paraSummaryA1": "People use too many antibiotics, for people and for animals. So infections are now harder to treat."
+        "howItWorks": "Shows why sleep strengthens memory and how skipping sleep before an exam causes the opposite effect.",
+        "paraSummaryA1": "Sleep helps the brain sort and save memories. Studying all night without sleeping can actually make learning weaker."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "For many years, antibiotic resistance was regarded by the public as a distant threat, something that might trouble future generations rather than their own. Recently, however, this view has begun to change. The World Health Organization now ranks antimicrobial resistance among the top global threats to public health, and a major international study estimated that resistant infections were directly responsible for more than a million deaths in 2019. Yet many experts suggest that the situation is not hopeless: more careful prescribing, better hygiene and new incentives for drug companies could slow, if not reverse, the trend.",
-        "structure": "Shift",
+        "text": "Sleep also affects mood and judgement. After a short night, people are often more irritable, slower to react and less able to concentrate. What makes this particularly risky is that they do not always notice the decline. In laboratory studies, volunteers limited to six hours a night for two weeks performed steadily worse on tests of attention, yet many reported that they had grown used to it. Drivers, doctors on long shifts and machine operators can all be affected, and tiredness has been linked to serious accidents on roads and in industry.",
+        "structure": "Inference",
         "clues": [
-          "For many years",
-          "Recently, however",
-          "this view has begun to change",
-          "Yet"
+          "What makes this particularly risky",
+          "do not always notice",
+          "yet many reported",
+          "has been linked to"
         ],
-        "howItWorks": "The paragraph starts with an old view, then 'Recently, however' and 'Yet' turn it to new ideas.",
-        "paraSummaryA1": "In the past, people did not worry much. Now experts see a big danger, but they still have hope."
+        "howItWorks": "Highlights the hidden danger that sleep-deprived people misjudge their own alertness.",
+        "paraSummaryA1": "Short sleep hurts mood and focus, but people often fail to notice it. This tiredness can lead to serious accidents."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Modern life does not make rest easy. Electric lighting allows work and entertainment to continue long after dark, and bright screens held close to the face may delay the release of melatonin, a hormone that signals to the body that night has arrived. Irregular timetables add to the problem. Someone who goes to bed early on weekdays and very late at weekends is, in effect, asking the body clock to adjust again and again, rather like a traveller crossing time zones.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "does not make rest easy",
+          "may delay the release",
+          "add to the problem",
+          "rather like"
+        ],
+        "howItWorks": "Lists modern habits like screens and irregular schedules that disrupt the body clock.",
+        "paraSummaryA1": "Bright lights, screens and changing sleep times confuse the body clock and make it harder to sleep well."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Fortunately, several simple habits appear to help. Specialists commonly advise getting up at the same time every day, spending time in daylight during the morning, and keeping the bedroom dark, quiet and cool. Caffeine can remain active for many hours, so an afternoon coffee may still be disturbing sleep at midnight. Most adults need at least seven hours, although individual needs differ. Those who continue to struggle for months, despite good habits, are usually encouraged to see a doctor, since persistent insomnia can be treated.",
+        "structure": "Example or Examples",
+        "clues": [
+          "several simple habits",
+          "commonly advise",
+          "so an afternoon coffee",
+          "despite good habits"
+        ],
+        "howItWorks": "Gives practical examples of healthy sleep routines and notes when medical advice is needed.",
+        "paraSummaryA1": "Regular wake times, morning light, a dark cool room and less afternoon caffeine help sleep. Long-term problems need a doctor."
       }
     ],
-    "overallSummaryA1": "Fleming found penicillin in 1928. Many new antibiotics came later, but few new ones came after the 1980s. Some bacteria survive a drug. They grow and give their resistance to other bacteria. People use too many antibiotics, for people and for animals. So infections are now harder to treat. In the past, people did not worry much. Now experts see a big danger, but they still have hope.",
+    "overallSummaryA1": "Scientists discovered that sleep is an active cycle of light, deep and REM stages. It helps store memories, protect mood and keep judgement sharp. Modern screens and irregular schedules disrupt rest, while simple daily habits and regular routines can improve sleep quality.",
     "keyVocab": [
       {
-        "word": "contaminate",
-        "type": "v.",
-        "meaning": "make something dirty or impure",
-        "bangla": "দূষিত করা",
-        "synonyms": "pollute, infect, taint"
+        "word": "electrode",
+        "type": "n.",
+        "meaning": "a small device that detects or sends electrical signals",
+        "bangla": "বিদ্যুৎ পরিবাহী সেন্সর",
+        "synonyms": "sensor, conductor, probe"
       },
       {
-        "word": "susceptible",
+        "word": "rouse",
+        "type": "v.",
+        "meaning": "to wake someone up from sleep",
+        "bangla": "জাগিয়ে তোলা",
+        "synonyms": "wake, awaken, stir"
+      },
+      {
+        "word": "vivid",
         "type": "adj.",
-        "meaning": "easily affected or harmed by something",
-        "bangla": "সংবেদনশীল; সহজে আক্রান্ত",
-        "synonyms": "vulnerable, prone, sensitive"
+        "meaning": "producing very clear and strong images in the mind",
+        "bangla": "স্পষ্ট ও জীবন্ত",
+        "synonyms": "clear, bright, graphic"
       },
       {
-        "word": "mutation",
+        "word": "fragile",
+        "type": "adj.",
+        "meaning": "easily broken, damaged or lost",
+        "bangla": "ভঙ্গুর; সহজে নষ্ট হয় এমন",
+        "synonyms": "delicate, weak, vulnerable"
+      },
+      {
+        "word": "irritable",
+        "type": "adj.",
+        "meaning": "becoming annoyed very easily",
+        "bangla": "খিটখিটে মেজাজের",
+        "synonyms": "edgy, grumpy, short-tempered"
+      },
+      {
+        "word": "judgement",
         "type": "n.",
-        "meaning": "a change in the genes of a living thing",
-        "bangla": "জিনগত পরিবর্তন",
-        "synonyms": "alteration, variation, change"
+        "meaning": "the ability to make sensible decisions",
+        "bangla": "বিচারবুদ্ধি; সিদ্ধান্ত নেওয়ার ক্ষমতা",
+        "synonyms": "reasoning, sense, decision-making"
       },
       {
-        "word": "trait",
+        "word": "melatonin",
         "type": "n.",
-        "meaning": "a particular quality or feature",
-        "bangla": "বৈশিষ্ট্য",
-        "synonyms": "characteristic, feature, attribute"
+        "meaning": "a hormone that helps control the sleep cycle",
+        "bangla": "ঘুম নিয়ন্ত্রণকারী হরমোন",
+        "synonyms": "sleep hormone"
       },
       {
-        "word": "accelerate",
-        "type": "v.",
-        "meaning": "make something happen faster",
-        "bangla": "ত্বরান্বিত করা",
-        "synonyms": "speed up, hasten, quicken"
-      },
-      {
-        "word": "livestock",
-        "type": "n.",
-        "meaning": "farm animals such as cows and sheep",
-        "bangla": "গবাদি পশু",
-        "synonyms": "farm animals, cattle, stock"
-      },
-      {
-        "word": "incentive",
-        "type": "n.",
-        "meaning": "something that encourages a person to act",
-        "bangla": "প্রণোদনা",
-        "synonyms": "motivation, encouragement, reward"
-      },
-      {
-        "word": "sanitation",
-        "type": "n.",
-        "meaning": "systems that keep places clean and healthy",
-        "bangla": "পরিচ্ছন্নতা ব্যবস্থা",
-        "synonyms": "hygiene, cleanliness, sewage system"
+        "word": "persistent",
+        "type": "adj.",
+        "meaning": "continuing for a long time without stopping",
+        "bangla": "দীর্ঘস্থায়ী; লেগে থাকা",
+        "synonyms": "ongoing, constant, lasting"
       }
     ]
   },
@@ -3080,129 +3109,156 @@ const READING_SKILLS_PASSAGES = [
     "level": "medium",
     "levelLabel": "Level 3 · Band 7",
     "levelColor": "amber",
-    "title": "When a Language Falls Silent",
-    "topic": "Linguistics / Culture",
-    "estimatedMinutes": 4,
-    "wordCount": 378,
+    "title": "Water scarcity in growing cities",
+    "topic": "Environment / Urban Planning",
+    "estimatedMinutes": 6,
+    "wordCount": 569,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "Around 7,000 languages are spoken in the world today, and some linguists estimate that as many as half of them could disappear by the end of this century. Not every language is at equal risk. The two dozen or so most widely spoken languages are used by more than half of the world's population, while the vast majority of the rest have only a few thousand speakers each. Almost all endangered languages belong to this second group, and when the last fluent speaker dies, a language is considered entirely extinct, even if a few words survive in recordings.",
+        "text": "From space, the Earth looks like a planet with more water than it could ever need. Almost all of it, however, is salty. Only a small share is fresh, and much of that is locked in ice sheets or stored deep underground. The water that people can reach easily, in rivers, lakes and shallow aquifers, is a very limited resource. It is also unevenly spread. Some regions receive heavy rain for part of the year and almost none afterwards, while others are dry in every season. As cities expand, this mismatch between supply and demand is becoming harder to ignore.",
         "structure": "Extreme Words",
         "clues": [
-          "every",
-          "most widely spoken",
-          "the vast majority",
-          "Almost all"
+          "Almost all of it",
+          "Only a small share",
+          "very limited resource",
+          "in every season"
         ],
-        "howItWorks": "Words like 'every', 'the vast majority', 'Almost all' and 'entirely' show the extreme size of the problem.",
-        "paraSummaryA1": "The world has about 7,000 languages. Many small languages may die soon."
+        "howItWorks": "Contrasts the vast salty ocean with the tiny, unevenly distributed share of accessible fresh water.",
+        "paraSummaryA1": "Most Earth water is salty or hard to reach. Only a small amount is easy to use, and growing cities need more of it."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "Languages rarely vanish because their speakers die out; more often, a community gradually shifts to a more dominant language. A case in point is Manx, the Celtic language of the Isle of Man, whose last native speaker, Ned Maddrell, died in 1974. Many Indigenous languages of Australia and North America, for instance, declined sharply after children were sent to schools where only English was permitted. Closer to home, several minority languages of the Chittagong Hill Tracts, such as those of smaller ethnic communities, are considered vulnerable as younger speakers turn increasingly to Bengali.",
-        "structure": "Example or Examples",
+        "text": "Urban growth puts pressure on water in two ways. The first is obvious: more residents need more water for drinking, cooking and washing, and new factories and offices add to the total. The second is less visible. When fields and wetlands are covered with roads and buildings, rain can no longer soak into the ground. It runs quickly into drains and is carried away, often mixed with rubbish and chemicals. A city may therefore suffer floods during the wet months and shortages a few months later.",
+        "structure": "Cause/ Effect",
         "clues": [
-          "A case in point",
-          "for instance",
-          "such as",
-          "Closer to home"
+          "in two ways",
+          "can no longer soak into",
+          "may therefore suffer"
         ],
-        "howItWorks": "The phrases 'A case in point', 'for instance' and 'such as' introduce real examples of dying languages.",
-        "paraSummaryA1": "Manx lost its last native speaker in 1974. Many other small languages are also in danger."
+        "howItWorks": "Explains how concrete surfaces stop rain from refilling underground water, causing both floods and shortages.",
+        "paraSummaryA1": "Growing cities use more water and cover soil with concrete. Rain washes away instead of soaking in, causing floods and dry spells."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "Once parents decide that their own language offers their children few advantages, transmission often stops within a single generation. In many such communities, grandparents can still tell traditional stories in the old language, but their grandchildren reply in the national language and understand only fragments of what is said to them. Children may be praised at school for their fluency in the official language while the language of their home is seldom heard outside the kitchen. Recordings and word lists made by visiting linguists are sometimes the only written records that exist.",
-        "structure": "Inference",
+        "text": "In many places the gap is filled by pumping groundwater. This seems an attractive solution, because wells can be drilled close to where the water is used. The difficulty is that an aquifer behaves like a bank account. If withdrawals are greater than deposits year after year, the balance falls. Pumps must be placed ever deeper, costs rise, and in coastal areas seawater may move in to replace the fresh water that has been removed. In some cities, including Jakarta and Mexico City, heavy extraction has contributed to the land itself sinking.",
+        "structure": "Comparison",
         "clues": [
-          "grandparents can still tell traditional stories",
-          "their grandchildren reply in the national language",
-          "understand only fragments",
-          "seldom heard outside the kitchen"
+          "behaves like a bank account",
+          "withdrawals are greater than deposits",
+          "including Jakarta and Mexico City"
         ],
-        "howItWorks": "The reader can infer that the language will probably die when the grandparents' generation is gone.",
-        "paraSummaryA1": "Old people speak the language, but children do not. The language may soon disappear."
+        "howItWorks": "Compares underground aquifers to a bank account to show why taking too much water causes serious damage.",
+        "paraSummaryA1": "Pumping too much groundwater lowers water levels, raises costs, brings in salt water and can even make cities sink."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "When a language disappears, a whole body of knowledge can disappear with it. Many Indigenous languages contain detailed knowledge of local plants, animals, weather and medicine, knowledge that has often never been written down. Such knowledge is built into the vocabulary itself, in words for which other languages have no exact equivalent. Revival is possible, however. Hebrew, used for centuries mainly in religious and scholarly contexts, became an everyday spoken language again in the late nineteenth and twentieth centuries, and Welsh has gained speakers through schooling, suggesting that this knowledge need not always be lost.",
-        "structure": "Repetition",
+        "text": "Losses within the supply network are another serious problem. Old or badly maintained pipes leak, and illegal connections take water before it can be measured. In some urban systems a third or more of the treated water never produces any income for the supplier. Repairing pipes is less exciting than building a new dam, and the results are hidden under the street. Yet finding and fixing leaks is often one of the cheapest ways of increasing the amount of water available, since that water has already been collected and cleaned.",
+        "structure": "Negative Words",
         "clues": [
-          "knowledge",
-          "body of knowledge",
-          "detailed knowledge",
-          "Such knowledge"
+          "never produces any income",
+          "less exciting than",
+          "Yet finding and fixing leaks"
         ],
-        "howItWorks": "The word 'knowledge' is repeated many times to show what we lose when a language dies.",
-        "paraSummaryA1": "Languages hold knowledge about nature and life. Some languages, like Hebrew, came back."
+        "howItWorks": "Points out that stopping hidden pipe leaks is less glamorous than dams, yet far more cost-effective.",
+        "paraSummaryA1": "Old leaking pipes and illegal connections waste huge amounts of clean water. Fixing leaks is one of the cheapest solutions."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Technology offers further options. Desalination plants remove salt from seawater and are widely used in parts of the Middle East. They provide a reliable supply that does not depend on rainfall, but they consume a great deal of energy and leave behind very salty water that must be disposed of with care. Wastewater recycling is another possibility. Singapore treats used water to a high standard and returns it to the system, mainly for industry. Public acceptance can be slow, however, as some people dislike the idea regardless of how clean the product is.",
+        "structure": "Comparison",
+        "clues": [
+          "further options",
+          "but they consume",
+          "is another possibility",
+          "Public acceptance can be slow, however"
+        ],
+        "howItWorks": "Weighs the benefits and drawbacks of desalination and wastewater recycling side by side.",
+        "paraSummaryA1": "Desalination gives reliable water but uses lots of energy. Recycling wastewater is clean and useful, though some people dislike the idea."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Most experts agree that no single measure will be enough. Collecting rainwater from roofs, protecting rivers from pollution and restoring wetlands can all add to supply. Demand matters just as much. Efficient taps and toilets reduce waste without requiring people to change their routines, while sensible pricing encourages heavy users to be more careful. The challenge for governments is to set charges that discourage waste but still allow poorer families to obtain the water they need for a healthy life. A city that plans for dry years while it still has plenty is in a far stronger position than one that waits for the taps to run dry.",
+        "structure": "Linkers",
+        "clues": [
+          "no single measure",
+          "Demand matters just as much",
+          "while sensible pricing",
+          "far stronger position than"
+        ],
+        "howItWorks": "Combines supply fixes, demand management and fair pricing to stress early planning.",
+        "paraSummaryA1": "Cities need many tools together: saving rain, protecting rivers, efficient taps and fair pricing. Early planning beats waiting for a crisis."
       }
     ],
-    "overallSummaryA1": "The world has about 7,000 languages. Many small languages may die soon. Manx lost its last native speaker in 1974. Many other small languages are also in danger. Old people speak the language, but children do not. The language may soon disappear. Languages hold knowledge about nature and life. Some languages, like Hebrew, came back.",
+    "overallSummaryA1": "Fresh water is limited and unevenly spread, and fast-growing cities face rising demand and leaking pipes. Over-pumping groundwater damages cities, while desalination and recycling have limits. Experts say cities must combine supply protection, leak repairs, efficiency and fair pricing before shortages hit.",
     "keyVocab": [
       {
-        "word": "endangered",
-        "type": "adj.",
-        "meaning": "in danger of disappearing completely",
-        "bangla": "বিপন্ন",
-        "synonyms": "threatened, at risk, vulnerable"
+        "word": "aquifer",
+        "type": "n.",
+        "meaning": "a layer of underground rock or soil that holds water",
+        "bangla": "ভূগর্ভস্থ জলস্তর",
+        "synonyms": "groundwater store, water table"
       },
       {
-        "word": "fluent",
-        "type": "adj.",
-        "meaning": "able to speak a language easily and well",
-        "bangla": "সাবলীল",
-        "synonyms": "articulate, proficient, smooth"
+        "word": "mismatch",
+        "type": "n.",
+        "meaning": "a situation where two things do not fit or match",
+        "bangla": "অসামঞ্জস্য; অমিল",
+        "synonyms": "imbalance, gap, disparity"
       },
       {
-        "word": "vanish",
+        "word": "withdrawal",
+        "type": "n.",
+        "meaning": "the act of taking something out, such as water or money",
+        "bangla": "উত্তোলন",
+        "synonyms": "removal, extraction, taking"
+      },
+      {
+        "word": "extraction",
+        "type": "n.",
+        "meaning": "the process of removing a resource from the ground",
+        "bangla": "নিষ্কাশন; উত্তোলন",
+        "synonyms": "pumping, removal, mining"
+      },
+      {
+        "word": "desalination",
+        "type": "n.",
+        "meaning": "the process of removing salt from seawater",
+        "bangla": "লবণাক্ততা দূরীকরণ প্রক্রিয়া",
+        "synonyms": "salt removal, purification"
+      },
+      {
+        "word": "dispose of",
         "type": "v.",
-        "meaning": "disappear suddenly or completely",
-        "bangla": "অদৃশ্য হওয়া",
-        "synonyms": "disappear, fade, die out"
+        "meaning": "to get rid of something unwanted safely",
+        "bangla": "নিষ্কাশন করা; ফেলে দেওয়া",
+        "synonyms": "discard, remove, eliminate"
       },
       {
-        "word": "dominant",
+        "word": "sensible",
         "type": "adj.",
-        "meaning": "more powerful or common than others",
-        "bangla": "প্রভাবশালী",
-        "synonyms": "leading, prevailing, main"
+        "meaning": "based on good judgement and practical thinking",
+        "bangla": "বুদ্ধিমান; যুক্তিসঙ্গত",
+        "synonyms": "reasonable, practical, wise"
       },
       {
-        "word": "transmission",
-        "type": "n.",
-        "meaning": "passing something from one person to another",
-        "bangla": "সঞ্চারণ; হস্তান্তর",
-        "synonyms": "transfer, passing on, communication"
-      },
-      {
-        "word": "fragment",
-        "type": "n.",
-        "meaning": "a small broken or incomplete part",
-        "bangla": "খণ্ডাংশ",
-        "synonyms": "piece, bit, scrap"
-      },
-      {
-        "word": "equivalent",
-        "type": "n.",
-        "meaning": "something with the same meaning or value",
-        "bangla": "সমতুল্য",
-        "synonyms": "counterpart, match, parallel"
-      },
-      {
-        "word": "revival",
-        "type": "n.",
-        "meaning": "bringing something back into use",
-        "bangla": "পুনরুজ্জীবন",
-        "synonyms": "renewal, restoration, comeback"
+        "word": "discourage",
+        "type": "v.",
+        "meaning": "to try to stop people from doing something",
+        "bangla": "নিরুৎসাহিত করা",
+        "synonyms": "deter, prevent, reduce"
       }
     ]
   },
@@ -3213,129 +3269,156 @@ const READING_SKILLS_PASSAGES = [
     "level": "medium",
     "levelLabel": "Level 3 · Band 7",
     "levelColor": "amber",
-    "title": "Drinking the Sea",
-    "topic": "Technology / Environment",
-    "estimatedMinutes": 4,
-    "wordCount": 371,
+    "title": "Learning a second language",
+    "topic": "Education / Linguistics",
+    "estimatedMinutes": 6,
+    "wordCount": 576,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "Although about 97 per cent of the water on Earth is found in the oceans, it cannot be drunk or used to irrigate most crops because of its salt content. Moreover, freshwater supplies in many regions are under growing strain from population growth, pollution and climate change. Desalination, the removal of salt from seawater, therefore appears an obvious solution for dry coastal areas. However, it has become widespread only in recent decades, and its use remains concentrated in a limited number of countries, particularly those of the Middle East and North Africa.",
-        "structure": "Linkers",
+        "text": "Millions of people begin studying another language every year, at school, through mobile applications or because work requires it. Some make rapid progress, while others can barely order a meal after several years of lessons. It is tempting to explain the difference by talent, and aptitude does play a part. Research suggests, however, that the amount of time spent with the language, the way that time is used and the learner's reasons for studying are at least as important.",
+        "structure": "Shift",
         "clues": [
-          "Although",
-          "Moreover",
-          "therefore",
-          "However"
+          "It is tempting to explain",
+          "Research suggests, however",
+          "at least as important"
         ],
-        "howItWorks": "The linkers 'Although', 'Moreover', 'therefore' and 'However' connect the ideas about water supply.",
-        "paraSummaryA1": "Most water on Earth is salty. Desalination can help, but only some countries use it a lot."
+        "howItWorks": "Shifts focus from natural talent to time, study method and motivation.",
+        "paraSummaryA1": "Talent plays a small role in learning a language, but time, good methods and strong reasons matter just as much."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "Most modern plants rely on a method called reverse osmosis. First, seawater is drawn in through an intake pipe and filtered to remove sand, algae and other particles. It is then pumped at very high pressure against a semi-permeable membrane, a thin sheet whose pores are small enough to block salt while allowing water molecules to pass through. After this, the fresh water that emerges on the other side has minerals added to make it safe and pleasant to drink. Finally, the concentrated salty water left behind, known as brine, is discharged back into the sea.",
-        "structure": "Process",
+        "text": "Age is often mentioned first. Young children who grow up surrounded by two languages usually speak both with native-like pronunciation, something that adults find difficult to achieve. This has led to the popular belief that it is pointless to start late. The evidence does not support such a gloomy conclusion. Adults and teenagers often learn grammar and vocabulary faster than small children in the early stages, because they can read, take notes and compare the new system with one they already understand. What they may lack is the thousands of hours of exposure that a child receives.",
+        "structure": "Comparison",
         "clues": [
-          "First",
-          "then",
-          "After this",
-          "Finally"
+          "Young children",
+          "Adults and teenagers often learn faster",
+          "does not support such a gloomy conclusion"
         ],
-        "howItWorks": "The words 'First', 'then', 'After this' and 'Finally' show the stages of reverse osmosis.",
-        "paraSummaryA1": "Seawater is cleaned and pushed through a thin sheet. Fresh water comes out, and salty water goes back."
+        "howItWorks": "Compares child and adult language learners to challenge the myth that starting late is hopeless.",
+        "paraSummaryA1": "Children gain native pronunciation easily, but adults often learn grammar and words faster. Adults simply need enough exposure time."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "The older technique, thermal distillation, works on a principle similar to the natural water cycle: seawater is heated until it evaporates, and the vapour is then condensed as fresh water. Whereas distillation demands enormous amounts of heat, reverse osmosis consumes considerably less energy per litre, which largely explains why it has become the preferred choice for new plants. Distillation, by contrast, is still widely used in some Gulf states, where cheap oil and gas have made heating water less costly than it would be elsewhere. Even so, membrane technology is now spreading there as well.",
-        "structure": "Comparison",
+        "text": "Exposure alone is not enough. A person can hear a foreign radio station for months and pick up very little if the speech is far beyond their level. Many teachers argue that material should be mostly understandable, with just enough unfamiliar language to stretch the listener. Graded readers, which use a controlled range of words, are built on this principle. So are conversations in which a patient speaker repeats, rephrases and checks that the other person is following.",
+        "structure": "Example or Examples",
         "clues": [
-          "similar to",
-          "Whereas",
-          "considerably less energy",
-          "by contrast"
+          "Exposure alone is not enough",
+          "mostly understandable",
+          "Graded readers",
+          "So are conversations"
         ],
-        "howItWorks": "The words 'Whereas', 'by contrast' and 'less ... than' compare two ways of removing salt.",
-        "paraSummaryA1": "One old method boils seawater. The newer method uses less energy, so most new plants use it."
+        "howItWorks": "Gives clear examples of comprehensible input such as graded readers and patient conversations.",
+        "paraSummaryA1": "Listening to language that is too hard teaches very little. Learners improve best with material they mostly understand plus a little challenge."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "Desalination is not, however, without drawbacks. Even the most efficient plants are hardly cheap to run, and where electricity comes from fossil fuels, the process is far from carbon-neutral. Nor is the brine harmless: because it is denser than seawater, it can sink and settle on the seabed, where it may damage marine life unless it is carefully diluted. For these reasons, few experts regard desalination as a complete answer to water scarcity; most see it as one option among several, alongside conservation and the reuse of wastewater.",
-        "structure": "Negative Words",
+        "text": "Speaking and writing serve a different purpose. When learners try to express an idea, they discover what they cannot yet say. This gap directs their attention to words and structures that they might otherwise pass over. Mistakes are a natural part of the process, although fear of making them keeps many students silent. Helpful correction tends to concentrate on errors that interfere with meaning or occur repeatedly, instead of interrupting every sentence. Some learners prepare for this by rehearsing situations they expect to meet, such as introducing themselves or asking for directions, and then noting the words they were missing. Even a short exchange with a classmate can show which areas need more attention.",
+        "structure": "Cause/ Effect",
         "clues": [
-          "not",
-          "hardly",
-          "far from",
-          "Nor"
+          "discover what they cannot yet say",
+          "This gap directs their attention",
+          "although fear of making them"
         ],
-        "howItWorks": "Negative words like 'not', 'hardly', 'Nor' and 'few' show the problems of desalination.",
-        "paraSummaryA1": "Desalination costs a lot and can harm the sea. It is not the only answer."
+        "howItWorks": "Explains how trying to speak reveals missing vocabulary and speeds up noticing.",
+        "paraSummaryA1": "Speaking and writing show learners which words they lack. Mistakes are normal, and practising real situations builds confidence."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Memory also needs careful management. New words are forgotten quickly if they are met only once. Reviewing them after gradually longer intervals, for example after one day, then several days and then a few weeks, is much more effective than repeating them many times in a single evening. It is also useful to learn words in phrases. Knowing that English speakers \"make a decision\" and \"take a risk\" is more valuable than memorising each noun by itself.",
+        "structure": "Example or Examples",
+        "clues": [
+          "gradually longer intervals",
+          "for example",
+          "much more effective than",
+          "in phrases"
+        ],
+        "howItWorks": "Illustrates spaced repetition and learning natural collocations instead of isolated words.",
+        "paraSummaryA1": "Reviewing new words over growing gaps works better than cramming. Learning whole phrases like \"take a risk\" is also very helpful."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Finally, there is motivation. A learner who wants to study abroad, talk to relatives or enjoy films without subtitles has a reason to continue when progress seems slow. This slow period is very common. Beginners notice improvement almost every week, but at intermediate level the gains are harder to see, even though they are still happening. Keeping a record, such as a short audio recording made each month, can reveal changes that daily practice hides. Small, regular sessions are generally easier to maintain than occasional long ones, and a habit that survives a busy month is worth more than an ambitious plan that lasts a week. The learner who reads a page and speaks for a few minutes each day is likely, over a year, to travel much further than expected.",
+        "structure": "Repetition",
+        "clues": [
+          "has a reason to continue",
+          "Small, regular sessions",
+          "worth more than",
+          "reads a page and speaks for a few minutes each day"
+        ],
+        "howItWorks": "Reinforces the core theme of steady daily habits and clear personal motivation.",
+        "paraSummaryA1": "Clear goals help learners keep going when progress feels slow. Short daily practice beats a big plan that only lasts a week."
       }
     ],
-    "overallSummaryA1": "Most water on Earth is salty. Desalination can help, but only some countries use it a lot. Seawater is cleaned and pushed through a thin sheet. Fresh water comes out, and salty water goes back. One old method boils seawater. The newer method uses less energy, so most new plants use it. Desalination costs a lot and can harm the sea. It is not the only answer.",
+    "overallSummaryA1": "Second language success depends on smart practice, time and motivation, not just age or talent. Learners grow fastest with understandable input, active speaking, spaced review of phrases and small daily habits over a long period.",
     "keyVocab": [
       {
-        "word": "irrigate",
-        "type": "v.",
-        "meaning": "supply water to land or crops",
-        "bangla": "সেচ দেওয়া",
-        "synonyms": "water, flood, moisten"
-      },
-      {
-        "word": "strain",
+        "word": "aptitude",
         "type": "n.",
-        "meaning": "pressure that makes something hard to cope",
-        "bangla": "চাপ",
-        "synonyms": "pressure, stress, burden"
+        "meaning": "natural ability or skill at doing something",
+        "bangla": "স্বাভাবিক দক্ষতা বা প্রতিভা",
+        "synonyms": "talent, knack, capability"
       },
       {
-        "word": "membrane",
-        "type": "n.",
-        "meaning": "a very thin sheet that lets some things through",
-        "bangla": "ঝিল্লি; পাতলা পর্দা",
-        "synonyms": "film, layer, sheet"
+        "word": "gloomy",
+        "type": "adj.",
+        "meaning": "dark or without hope",
+        "bangla": "হতাশাজনক; অন্ধকারাচ্ছন্ন",
+        "synonyms": "pessimistic, bleak, dismal"
       },
       {
-        "word": "discharge",
+        "word": "rephrase",
         "type": "v.",
-        "meaning": "release liquid or gas into a place",
-        "bangla": "নির্গত করা",
-        "synonyms": "release, emit, empty"
+        "meaning": "to say or write something again using different words",
+        "bangla": "ভিন্ন শব্দে পুনরায় বলা",
+        "synonyms": "paraphrase, reword, restate"
       },
       {
-        "word": "condense",
+        "word": "interfere with",
         "type": "v.",
-        "meaning": "change from gas into liquid",
-        "bangla": "ঘনীভূত করা",
-        "synonyms": "liquefy, compress, concentrate"
+        "meaning": "to disturb or get in the way of something",
+        "bangla": "বাধা সৃষ্টি করা",
+        "synonyms": "hinder, disrupt, impede"
       },
       {
-        "word": "drawback",
-        "type": "n.",
-        "meaning": "a disadvantage or problem",
-        "bangla": "অসুবিধা",
-        "synonyms": "disadvantage, downside, flaw"
-      },
-      {
-        "word": "dilute",
+        "word": "rehearse",
         "type": "v.",
-        "meaning": "make a liquid weaker by adding water",
-        "bangla": "পাতলা করা",
-        "synonyms": "thin, weaken, water down"
+        "meaning": "to practise something before doing it for real",
+        "bangla": "মহড়া দেওয়া; আগে অনুশীলন করা",
+        "synonyms": "practise, drill, prepare"
       },
       {
-        "word": "scarcity",
+        "word": "interval",
         "type": "n.",
-        "meaning": "a situation where something is in short supply",
-        "bangla": "অভাব; স্বল্পতা",
-        "synonyms": "shortage, lack, deficiency"
+        "meaning": "a period of time between two events",
+        "bangla": "বিরতি; সময়ের ব্যবধান",
+        "synonyms": "gap, pause, space"
+      },
+      {
+        "word": "intermediate",
+        "type": "adj.",
+        "meaning": "between beginner and advanced level",
+        "bangla": "মধ্যম স্তরের",
+        "synonyms": "mid-level, moderate, middle"
+      },
+      {
+        "word": "ambitious",
+        "type": "adj.",
+        "meaning": "having a strong desire to achieve something big",
+        "bangla": "উচ্চাকাঙ্ক্ষী",
+        "synonyms": "aspiring, determined, bold"
       }
     ]
   },
@@ -3346,129 +3429,159 @@ const READING_SKILLS_PASSAGES = [
     "level": "medium",
     "levelLabel": "Level 3 · Band 7",
     "levelColor": "amber",
-    "title": "The Power of Belief",
-    "topic": "Medicine / Psychology",
-    "estimatedMinutes": 4,
-    "wordCount": 361,
+    "title": "Why bees matter",
+    "topic": "Ecology / Agriculture",
+    "estimatedMinutes": 6,
+    "wordCount": 574,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "A placebo is a treatment that contains no active ingredient, such as a sugar pill or an injection of salt water. Despite being pharmacologically inert, such a substance can sometimes produce genuine improvements in a patient's condition. This phenomenon, known as the placebo effect, has long puzzled doctors: something with no medical power of its own appears, in certain circumstances, to make people feel better. Put differently, the benefit seems to come not from the pill itself but from the patient's response to receiving it.",
-        "structure": "Paraphrase",
+        "text": "A large share of the world's flowering plants depend on animals to carry pollen from one flower to another. Birds, bats, butterflies, flies and beetles all take part, but bees are among the most effective. Their bodies are covered in fine hairs that hold pollen, and they deliberately collect it as food for their young. As a bee moves from blossom to blossom, some of the grains brush off and make it possible for the plant to produce seeds and fruit.",
+        "structure": "Process",
         "clues": [
-          "contains no active ingredient",
-          "pharmacologically inert",
-          "no medical power of its own",
-          "Put differently"
+          "carry pollen from one flower to another",
+          "fine hairs that hold pollen",
+          "moves from blossom to blossom",
+          "produce seeds and fruit"
         ],
-        "howItWorks": "The idea 'contains no active ingredient' is restated as 'pharmacologically inert' and 'no medical power of its own'.",
-        "paraSummaryA1": "A placebo is a pill with no medicine in it. But sometimes it still helps people."
+        "howItWorks": "Describes how a bee collects pollen and transfers it between flowers so plants can grow seeds and fruit.",
+        "paraSummaryA1": "Many plants need animals to move pollen. Bees are especially good at this because pollen sticks to their hairy bodies."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "For much of the twentieth century, the placebo effect was regarded mainly as a nuisance, something that had to be controlled for in clinical trials so that the true effect of a new drug could be measured. This is why many trials compare a drug with a placebo, often without patients or doctors knowing who receives which. More recently, however, researchers have begun to treat the effect as worthy of study in its own right. Brain-imaging studies suggest that, in the case of pain, believing in a treatment may trigger the release of the body's own natural painkillers, such as endorphins.",
+        "text": "When people think of bees, they usually picture the honeybee, which lives in large colonies inside hives managed by beekeepers. In fact there are around twenty thousand known species of bee, and most of them do not behave like this at all. Many are solitary. A single female digs a tunnel in the soil or uses a hole in dead wood, lays her eggs and provides each one with a supply of pollen. Bumblebees form small colonies and can fly in cool, cloudy weather that keeps other insects at home.",
         "structure": "Shift",
         "clues": [
-          "For much of the twentieth century",
-          "regarded mainly as a nuisance",
-          "More recently, however",
-          "worthy of study in its own right"
+          "usually picture the honeybee",
+          "In fact",
+          "do not behave like this at all",
+          "Many are solitary"
         ],
-        "howItWorks": "The paragraph moves from the old view of placebos as a nuisance to the new view after 'More recently, however'.",
-        "paraSummaryA1": "In the past, doctors saw the placebo effect as a problem. Now they study it seriously."
+        "howItWorks": "Corrects the common image of bees by introducing solitary bees and bumblebees.",
+        "paraSummaryA1": "Most of the 20,000 bee species are not honeybees. Many live alone in soil or wood, while bumblebees fly even in cool weather."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "Curiously, the appearance of a treatment seems to matter. Research has suggested that capsules may be perceived as more powerful than tablets, and injections as more powerful still. In one well-known line of experiments, volunteers given a pill they were told was expensive reported greater pain relief than those told that an identical pill was cheap. Patients who receive warm, attentive care from a doctor also tend to report larger benefits than those who are treated briefly and impersonally, even when the treatment itself is exactly the same.",
-        "structure": "Inference",
+        "text": "This variety is valuable to farmers. Apples, almonds, blueberries, melons and many vegetable seeds benefit from insect pollination, and different crops suit different visitors. Tomato flowers, for instance, release pollen most readily when they are vibrated, a technique that bumblebees use but honeybees do not. Staple cereals such as rice and wheat do not need bees, so the disappearance of pollinators would not remove all food. It would, however, reduce the supply of many foods that provide vitamins and variety in the human diet. Watching a garden on a warm morning gives some idea of the range. Some bees are as large as a thumb joint and loud in flight, while others are so small and dark that most people take them for flies. Each kind has its own preferences about where to nest and which flowers to visit.",
+        "structure": "Example or Examples",
         "clues": [
-          "the appearance of a treatment seems to matter",
-          "told was expensive",
-          "an identical pill was cheap",
-          "even when the treatment itself is exactly the same"
+          "Apples, almonds, blueberries",
+          "for instance",
+          "such as rice and wheat",
+          "would not remove all food"
         ],
-        "howItWorks": "The reader can infer that patients' expectations, not the chemicals, cause much of the placebo effect.",
-        "paraSummaryA1": "The look and price of a pill change how well it works. Kind doctors also help."
+        "howItWorks": "Uses specific crops like tomatoes and wheat to show which foods depend on bees and which do not.",
+        "paraSummaryA1": "Different bees help different crops grow. Rice and wheat do not need bees, but many fruits and vegetables do."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "It would be wrong, however, to conclude that belief can cure anything. Placebos do not shrink tumours or kill bacteria, and their effects are strongest for conditions that depend largely on subjective experience, such as pain, nausea and fatigue. Not every patient responds, and none of the improvements can be guaranteed. Perhaps most surprisingly, some studies have found that placebos can help even when patients are told openly that the pill contains nothing at all, a finding that challenges the long-held assumption that deception is always necessary.",
-        "structure": "Extreme Words",
+        "text": "In recent decades, scientists have reported declines in a number of wild bee species, and beekeepers in several countries have suffered heavy losses of colonies. There does not appear to be a single cause. Flower-rich meadows have been replaced by large fields of one crop, which offer plenty of food for a few weeks and very little for the rest of the year. Certain pesticides can damage a bee's ability to find its way home. A tiny parasite, the varroa mite, spreads viruses among honeybees, and a changing climate may cause flowers to open before the insects that visit them are active.",
+        "structure": "Cause/ Effect",
         "clues": [
-          "anything",
-          "strongest",
-          "every",
-          "none"
+          "does not appear to be a single cause",
+          "have been replaced by",
+          "Certain pesticides can damage",
+          "may cause flowers to open before"
         ],
-        "howItWorks": "Extreme words like 'anything', 'every', 'none' and 'always' show the limits of the placebo effect.",
-        "paraSummaryA1": "Placebos cannot cure every illness. They help most with pain and tiredness."
+        "howItWorks": "Lists multiple interacting causes behind bee population declines.",
+        "paraSummaryA1": "Bees are declining due to several causes: fewer wild flowers, pesticides, parasites and climate change."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Some responses are already being tried. Farmers can leave strips of wild flowers along field edges and avoid spraying when crops are in bloom. City councils can cut grass less often, allowing clover and other plants to flower. Restrictions on some chemicals have been introduced, notably in the European Union, though the debate about their economic effects continues.",
+        "structure": "Example or Examples",
+        "clues": [
+          "Some responses are already being tried",
+          "Farmers can leave",
+          "City councils can",
+          "notably in the European Union"
+        ],
+        "howItWorks": "Provides real examples of actions taken by farms, cities and governments to help bees.",
+        "paraSummaryA1": "Farmers, cities and governments are planting wild flowers, cutting grass less and limiting some harmful chemicals."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Individuals can help as well, even with limited space. A few pots containing plants that flower at different times of year can provide a useful source of food. A patch of bare, undisturbed soil or a pile of old stems may offer somewhere to nest. Keeping more honeybees is sometimes suggested, but this can increase competition for wild species where flowers are scarce. Protecting habitats that support many kinds of pollinator is likely to do more good than concentrating on only one. Healthy bee populations are, in the end, a sign of a landscape that can support a wide range of other living things.",
+        "structure": "Inference",
+        "clues": [
+          "even with limited space",
+          "can increase competition",
+          "likely to do more good than",
+          "in the end, a sign of"
+        ],
+        "howItWorks": "Concludes that protecting diverse habitats matters more than simply keeping more honeybees.",
+        "paraSummaryA1": "Even small gardens can feed and shelter bees. Protecting habitats for many wild species is better than focusing only on honeybees."
       }
     ],
-    "overallSummaryA1": "A placebo is a pill with no medicine in it. But sometimes it still helps people. In the past, doctors saw the placebo effect as a problem. Now they study it seriously. The look and price of a pill change how well it works. Kind doctors also help. Placebos cannot cure every illness. They help most with pain and tiredness.",
+    "overallSummaryA1": "Bees are vital pollinators for many fruits and vegetables, and most bee species live solitary lives rather than in hives. Wild bees are declining due to habitat loss, pesticides, parasites and climate change. Protecting diverse flower habitats helps both farms and wider nature.",
     "keyVocab": [
       {
-        "word": "inert",
+        "word": "pollen",
+        "type": "n.",
+        "meaning": "fine yellow powder produced by flowers for reproduction",
+        "bangla": "পরাগরেণু",
+        "synonyms": "spore, dust, flower powder"
+      },
+      {
+        "word": "solitary",
         "type": "adj.",
-        "meaning": "having no active chemical effect",
-        "bangla": "নিষ্ক্রিয়",
-        "synonyms": "inactive, passive, neutral"
+        "meaning": "living or working alone rather than in a group",
+        "bangla": "একাকী বসবাসকারী",
+        "synonyms": "alone, single, isolated"
       },
       {
-        "word": "phenomenon",
-        "type": "n.",
-        "meaning": "a fact or event that can be observed",
-        "bangla": "ঘটনা; প্রপঞ্চ",
-        "synonyms": "occurrence, event, happening"
-      },
-      {
-        "word": "nuisance",
-        "type": "n.",
-        "meaning": "something annoying that causes problems",
-        "bangla": "উপদ্রব; ঝামেলা",
-        "synonyms": "annoyance, bother, problem"
-      },
-      {
-        "word": "trigger",
-        "type": "v.",
-        "meaning": "cause something to start happening",
-        "bangla": "সূচনা করা; উদ্দীপিত করা",
-        "synonyms": "cause, prompt, set off"
-      },
-      {
-        "word": "perceive",
-        "type": "v.",
-        "meaning": "notice or understand something in a certain way",
-        "bangla": "উপলব্ধি করা",
-        "synonyms": "see, regard, view"
-      },
-      {
-        "word": "impersonally",
-        "type": "adv.",
-        "meaning": "in a cold way, without personal feeling",
-        "bangla": "নৈর্ব্যক্তিকভাবে",
-        "synonyms": "coldly, formally, distantly"
-      },
-      {
-        "word": "subjective",
+        "word": "staple",
         "type": "adj.",
-        "meaning": "based on personal feelings, not facts",
-        "bangla": "ব্যক্তিনিষ্ঠ",
-        "synonyms": "personal, individual, emotional"
+        "meaning": "forming a main and basic part of a diet",
+        "bangla": "প্রধান (খাদ্য)",
+        "synonyms": "basic, main, essential"
       },
       {
-        "word": "deception",
+        "word": "meadow",
         "type": "n.",
-        "meaning": "making someone believe something false",
-        "bangla": "প্রতারণা",
-        "synonyms": "trickery, deceit, dishonesty"
+        "meaning": "a field covered with grass and wild flowers",
+        "bangla": "তৃণভূমি; চারণভূমি",
+        "synonyms": "pasture, grassland, field"
+      },
+      {
+        "word": "pesticide",
+        "type": "n.",
+        "meaning": "a chemical used to kill insects or pests on crops",
+        "bangla": "কীটনাশক",
+        "synonyms": "insecticide, chemical spray"
+      },
+      {
+        "word": "parasite",
+        "type": "n.",
+        "meaning": "a living thing that lives on and harms another organism",
+        "bangla": "পরজীবী",
+        "synonyms": "pest, host-feeder"
+      },
+      {
+        "word": "scarce",
+        "type": "adj.",
+        "meaning": "hard to find because there is very little available",
+        "bangla": "দুর্লভ; অপ্রতুল",
+        "synonyms": "rare, limited, short"
+      },
+      {
+        "word": "pollinator",
+        "type": "n.",
+        "meaning": "an insect or animal that moves pollen between plants",
+        "bangla": "পরাগায়নকারী প্রাণী বা পতঙ্গ",
+        "synonyms": "pollen carrier"
       }
     ]
   },
@@ -3479,129 +3592,158 @@ const READING_SKILLS_PASSAGES = [
     "level": "medium",
     "levelLabel": "Level 3 · Band 7",
     "levelColor": "amber",
-    "title": "Wayfinding Across the Pacific",
-    "topic": "History / Geography",
-    "estimatedMinutes": 4,
-    "wordCount": 350,
+    "title": "The rise of remote work",
+    "topic": "Work / Society",
+    "estimatedMinutes": 6,
+    "wordCount": 564,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "Around 3,000 years ago, seafarers associated with the Lapita culture began to settle the islands of western Polynesia, including Tonga and Samoa. After a long pause, voyagers pushed further east, and by roughly 1000 to 1200 CE they had reached the remote islands of Hawaii and Rapa Nui (Easter Island). New Zealand, the last major landmass to be occupied, was probably settled in the thirteenth century. All of these journeys took place many centuries before European navigators first entered the Pacific in the early sixteenth century.",
+        "text": "Until fairly recently, working from home was an arrangement enjoyed by a small group, including freelancers, writers and a few employees with unusually flexible managers. Most office staff were expected to appear at a desk each morning. The COVID-19 pandemic changed this almost overnight. Organisations that had insisted remote work was impractical were forced to try it, and many discovered that a great deal of their business could continue. When restrictions ended, not everyone returned. A mixture of home and office, usually called hybrid working, has since become common in many professions.",
         "structure": "Time Words",
         "clues": [
-          "Around 3,000 years ago",
-          "After a long pause",
-          "by roughly 1000 to 1200 CE",
-          "in the thirteenth century"
+          "Until fairly recently",
+          "almost overnight",
+          "When restrictions ended",
+          "has since become common"
         ],
-        "howItWorks": "Time phrases like 'Around 3,000 years ago' and 'in the thirteenth century' show when each island group was settled.",
-        "paraSummaryA1": "Polynesians settled Pacific islands over many centuries. They reached New Zealand last."
+        "howItWorks": "Traces the rapid shift from rare home working to widespread hybrid work after the pandemic.",
+        "paraSummaryA1": "Remote work used to be rare. The pandemic forced companies to try it, and hybrid working is now common."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "Remarkably, Polynesian navigators had no compasses, no charts and no instruments for measuring latitude. Nor did they use writing to record their routes. Their knowledge was not stored in books; it was passed down orally, often within particular families, over many generations. It is hardly surprising, then, that some early European visitors found it difficult to believe these voyages had been deliberate. Several later writers even argued that the islands had never been intentionally settled at all, but had been reached by canoes drifting accidentally on the currents.",
-        "structure": "Negative Words",
+        "text": "The attractions for employees are easy to understand. The daily journey disappears, saving both money and time that can be spent with family, on exercise or in bed. People can often arrange their tasks around the hours when they concentrate best. For those with disabilities or caring responsibilities, the option to stay at home may determine whether they can hold a job at all. Some workers have also moved away from expensive city centres to places where housing is cheaper.",
+        "structure": "Cause/ Effect",
         "clues": [
-          "no compasses",
-          "Nor",
-          "not stored in books",
-          "hardly surprising"
+          "The daily journey disappears",
+          "saving both money and time",
+          "may determine whether",
+          "have also moved away"
         ],
-        "howItWorks": "Negative words like 'no', 'Nor', 'not', 'hardly' and 'never' show what the navigators did not have.",
-        "paraSummaryA1": "The navigators had no maps or tools. Some Europeans did not believe they travelled on purpose."
+        "howItWorks": "Explains the personal, financial and accessibility benefits workers gain from remote work.",
+        "paraSummaryA1": "Employees save travel time and money, work more flexibly, support family needs and can live in cheaper areas."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "Instead, navigators read the natural world around them. For example, they memorised the points on the horizon where particular stars rose and set, creating what is sometimes called a star compass. Ocean swells provided another guide, since a skilled navigator could sense changes in their pattern through the movement of the canoe beneath him. Other clues included birds such as terns and noddies, which fly out to sea to feed in the morning and return to land at dusk, and clouds that gather above islands, occasionally tinted green by the shallow lagoons below.",
-        "structure": "Example or Examples",
+        "text": "Employers have gained too. A company that does not require daily attendance can recruit from a much wider area and may need less office space. The effect on productivity is less clear. Studies of routine tasks with measurable output, such as handling customer calls, have found that home workers can perform as well as or better than office colleagues. Work that depends on quickly exchanging ideas may be a different matter. Results vary with the job, the manager and the conditions at home. Fewer journeys can also mean less traffic and pollution at peak times, although some of this saving may be lost if people use more energy to heat or cool their homes during the day, or make longer trips on the days when they do travel to the office.",
+        "structure": "Comparison",
         "clues": [
-          "For example",
-          "another guide",
-          "Other clues included",
-          "such as"
+          "much wider area",
+          "less clear",
+          "as well as or better than",
+          "may be a different matter"
         ],
-        "howItWorks": "The phrases 'For example', 'Other clues included' and 'such as' give examples of natural signs used for navigation.",
-        "paraSummaryA1": "Navigators used stars, waves, birds and clouds to find their way."
+        "howItWorks": "Compares benefits for employers across routine tasks versus creative teamwork and environmental impacts.",
+        "paraSummaryA1": "Companies can hire widely and save office costs. Routine work goes well at home, but teamwork and energy savings vary."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "Doubts about these skills were finally answered by a modern voyage. In 1976 the Hōkūleʻa, a reconstruction of a traditional double-hulled canoe, sailed from Hawaii to Tahiti without instruments, guided by the Micronesian master navigator Mau Piailug. The voyage covered roughly 4,000 kilometres and showed that planned long-distance voyages were entirely possible with traditional methods. Since then, the canoe has made many further voyages, including a journey around the world, and each voyage has helped to train a new generation of Pacific navigators.",
-        "structure": "Repetition",
+        "text": "There are real disadvantages. New employees often learn by watching experienced colleagues and asking small questions that would seem too trivial for a scheduled video call. Friendships and informal networks are harder to build through a screen. Some people feel isolated, and others find that the boundary between work and private life has almost vanished. A laptop on the kitchen table is a constant invitation to answer one more message late in the evening.",
+        "structure": "Negative Words",
         "clues": [
-          "a modern voyage",
-          "The voyage",
-          "long-distance voyages",
-          "further voyages"
+          "real disadvantages",
+          "too trivial for",
+          "harder to build",
+          "has almost vanished"
         ],
-        "howItWorks": "The word 'voyage' is repeated through the paragraph to keep the focus on the modern canoe journeys.",
-        "paraSummaryA1": "In 1976 a traditional canoe sailed to Tahiti without tools. This proved the old skills worked."
+        "howItWorks": "Highlights the hidden downsides of isolation, weaker mentoring and blurred home-work boundaries.",
+        "paraSummaryA1": "Remote work can leave staff lonely, make training harder for new workers and blur the line between home and work."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "It should also be remembered that most jobs cannot be done remotely. Nurses, bus drivers, builders, farmers and shop assistants must be physically present. Those who can work from home are more likely to be well educated and well paid, so the benefit is not shared equally. City businesses that relied on office crowds, such as lunch counters and dry cleaners, have had to adapt to quieter weekdays.",
+        "structure": "Extreme Words",
+        "clues": [
+          "most jobs cannot be done remotely",
+          "must be physically present",
+          "not shared equally"
+        ],
+        "howItWorks": "Reminds readers that remote work benefits mainly higher-paid office workers and affects local businesses.",
+        "paraSummaryA1": "Most essential jobs still need workers on site. Remote work is unequal and reduces customers for city cafés and shops."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Successful arrangements usually require more than handing out computers. Teams benefit from agreeing when everyone should be available, which meetings are best held in person and how quickly messages need a reply. Managers who once judged effort by who stayed latest must instead set clear goals and assess the results. Offices themselves are changing, with fewer rows of individual desks and more spaces for discussion. Few observers expect a complete return to the old pattern, but the best balance is still being worked out, and it may look quite different from one organisation to another. What seems likely is that the question of where to work will remain part of the conversation between employers and staff for many years.",
+        "structure": "Inference",
+        "clues": [
+          "require more than",
+          "must instead set clear goals",
+          "Few observers expect",
+          "still being worked out"
+        ],
+        "howItWorks": "Draws conclusions about how management styles and office layouts must adapt to hybrid work.",
+        "paraSummaryA1": "Good hybrid work needs clear rules, goal-based management and meeting spaces in offices. Each company must find its own balance."
       }
     ],
-    "overallSummaryA1": "Polynesians settled Pacific islands over many centuries. They reached New Zealand last. The navigators had no maps or tools. Some Europeans did not believe they travelled on purpose. Navigators used stars, waves, birds and clouds to find their way. In 1976 a traditional canoe sailed to Tahiti without tools. This proved the old skills worked.",
+    "overallSummaryA1": "Remote and hybrid work grew rapidly after COVID-19. It saves travel time and widens hiring, yet brings isolation, weaker informal learning and unequal benefits across jobs. Companies now need clear team rules and modern office designs to find the right balance.",
     "keyVocab": [
       {
-        "word": "seafarer",
-        "type": "n.",
-        "meaning": "a person who travels by sea",
-        "bangla": "সমুদ্রযাত্রী",
-        "synonyms": "sailor, mariner, voyager"
-      },
-      {
-        "word": "remote",
+        "word": "hybrid",
         "type": "adj.",
-        "meaning": "far away from other places",
-        "bangla": "প্রত্যন্ত; দূরবর্তী",
-        "synonyms": "distant, isolated, faraway"
+        "meaning": "combining two different elements or ways of working",
+        "bangla": "মিশ্র (অফিস ও বাসা মিলিয়ে)",
+        "synonyms": "mixed, blended, combined"
       },
       {
-        "word": "orally",
-        "type": "adv.",
-        "meaning": "by speaking, not by writing",
-        "bangla": "মৌখিকভাবে",
-        "synonyms": "verbally, by word of mouth, spoken"
-      },
-      {
-        "word": "deliberate",
-        "type": "adj.",
-        "meaning": "done on purpose, planned",
-        "bangla": "ইচ্ছাকৃত",
-        "synonyms": "intentional, planned, conscious"
-      },
-      {
-        "word": "drift",
+        "word": "recruit",
         "type": "v.",
-        "meaning": "be carried slowly by water or air",
-        "bangla": "ভেসে যাওয়া",
-        "synonyms": "float, wander, coast"
+        "meaning": "to find and hire new people to work for an organisation",
+        "bangla": "নিয়োগ দেওয়া",
+        "synonyms": "hire, employ, enlist"
       },
       {
-        "word": "swell",
-        "type": "n.",
-        "meaning": "slow, large movement of waves in the sea",
-        "bangla": "সমুদ্রের ঢেউয়ের উত্থান",
-        "synonyms": "wave, surge, roll"
-      },
-      {
-        "word": "tinted",
+        "word": "measurable",
         "type": "adj.",
-        "meaning": "lightly coloured",
-        "bangla": "হালকা রঙে রাঙানো",
-        "synonyms": "coloured, shaded, tinged"
+        "meaning": "able to be checked or measured clearly",
+        "bangla": "পরিমাপযোগ্য",
+        "synonyms": "quantifiable, countable, visible"
       },
       {
-        "word": "reconstruction",
+        "word": "trivial",
+        "type": "adj.",
+        "meaning": "having very little value or importance",
+        "bangla": "তুচ্ছ; সামান্য",
+        "synonyms": "minor, insignificant, small"
+      },
+      {
+        "word": "isolated",
+        "type": "adj.",
+        "meaning": "feeling alone and separated from other people",
+        "bangla": "বিচ্ছিন্ন; একাকী",
+        "synonyms": "lonely, cut off, remote"
+      },
+      {
+        "word": "boundary",
         "type": "n.",
-        "meaning": "a copy built to look like the original",
-        "bangla": "পুনর্নির্মাণ",
-        "synonyms": "replica, rebuilding, model"
+        "meaning": "a line that separates two areas or parts of life",
+        "bangla": "সীমানা",
+        "synonyms": "limit, border, divide"
+      },
+      {
+        "word": "assess",
+        "type": "v.",
+        "meaning": "to carefully judge or evaluate quality or results",
+        "bangla": "মূল্যায়ন করা",
+        "synonyms": "evaluate, judge, measure"
+      },
+      {
+        "word": "adapt",
+        "type": "v.",
+        "meaning": "to change in order to suit new conditions",
+        "bangla": "খাপ খাইয়ে নেওয়া",
+        "synonyms": "adjust, modify, evolve"
       }
     ]
   },
@@ -3612,129 +3754,158 @@ const READING_SKILLS_PASSAGES = [
     "level": "medium",
     "levelLabel": "Level 3 · Band 7",
     "levelColor": "amber",
-    "title": "Invisible Pollution",
-    "topic": "Environment / Science",
-    "estimatedMinutes": 4,
-    "wordCount": 345,
+    "title": "Plastic in the oceans",
+    "topic": "Environment / Pollution",
+    "estimatedMinutes": 6,
+    "wordCount": 568,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "Microplastics are pieces of plastic less than five millimetres in length. Some are manufactured at this tiny size, such as the microbeads once common in face scrubs and toothpaste, but most result from the gradual breakdown of larger items. Bottles, bags and fishing nets exposed to sunlight and waves slowly fragment into ever smaller particles, so that a single discarded object can eventually become thousands of minute fragments. In other words, the plastic does not disappear; it simply becomes harder to see.",
-        "structure": "Paraphrase",
+        "text": "Plastic has many qualities that make it useful. It is light, strong, cheap to produce and resistant to water. It keeps food fresh, makes medical equipment sterile and reduces the weight of vehicles. The same durability becomes a problem once an object is thrown away. A bag or bottle that was used for a few minutes may remain in the environment for a very long time. Production has grown enormously since the 1950s, and only a small proportion of all the plastic ever made has been recycled. It is used in packaging, building, farming, clothing and transport, so that few people go through a single day without handling it. Items designed to be used only once, such as wrappers, straws and small sachets, make up a particularly troublesome part of the waste, because they are light, easily blown away and rarely worth collecting.",
+        "structure": "Shift",
         "clues": [
-          "tiny size",
-          "minute fragments",
-          "gradual breakdown",
-          "slowly fragment"
+          "many qualities that make it useful",
+          "The same durability becomes a problem",
+          "only a small proportion",
+          "particularly troublesome"
         ],
-        "howItWorks": "The idea of small size appears as 'tiny size' and 'minute fragments', and 'gradual breakdown' is restated as 'slowly fragment'.",
-        "paraSummaryA1": "Microplastics are very small pieces of plastic. Most come from big plastic things that break up."
+        "howItWorks": "Turns plastic's greatest strengths—cheapness and durability—into the exact reason it pollutes for centuries.",
+        "paraSummaryA1": "Plastic is useful because it is light and strong, but that also means single-use waste lasts a very long time."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "Because plastic is so durable and so widely used, these particles are now found almost everywhere, from Arctic sea ice to the deepest ocean trenches. Synthetic clothing is one significant source: each wash releases fibres that are too small to be caught by many treatment plants and consequently flow into rivers and the sea. Tyres wearing down on roads produce another stream of particles, which rainwater then carries into drains. As a result, marine animals ranging from plankton to whales swallow microplastics, often mistaking them for food.",
-        "structure": "Cause/ Effect",
+        "text": "Much of the plastic in the sea begins its journey on land. Where rubbish collection is weak, waste is left in open dumps or beside rivers, and rain and wind carry it downstream. Fishing activity is another source. Lost or abandoned nets can drift for years, continuing to trap fish, turtles and seals. Ocean currents gather floating material in certain areas, the best known being in the North Pacific. It is sometimes imagined as a solid island, but it is closer to a thin soup of fragments spread over a vast area.",
+        "structure": "Paraphrase",
         "clues": [
-          "Because",
-          "consequently",
-          "produce",
-          "As a result"
+          "begins its journey on land",
+          "another source",
+          "sometimes imagined as a solid island",
+          "closer to a thin soup"
         ],
-        "howItWorks": "The words 'Because', 'consequently' and 'As a result' show the causes and effects of microplastic pollution.",
-        "paraSummaryA1": "Clothes and tyres release tiny plastic bits. Sea animals eat them by mistake."
+        "howItWorks": "Corrects the popular \"island\" image by rephrasing it as a widespread soup of floating pieces.",
+        "paraSummaryA1": "Sea plastic comes from land waste and lost fishing nets. Currents gather it into wide patches rather than solid islands."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "The risks to human health are less well understood than those to wildlife. Microplastics have been detected in drinking water, seafood, salt and even human blood, yet scientists are far less certain about their effects inside the body than about their presence. Compared with larger debris, which can entangle animals or block their stomachs, microplastics may cause subtler harm, for instance by carrying chemical additives or provoking inflammation. Bottled water, perhaps surprisingly, has been found in some studies to contain more particles than tap water.",
-        "structure": "Comparison",
+        "text": "Those fragments are a particular concern. Sunlight and wave action make large items brittle, so that they break into ever smaller pieces. Particles less than five millimetres across are called microplastics. Others enter the water already small, having been shed by synthetic clothing in the wash or worn from vehicle tyres. Microplastics have been found in deep ocean sediments, in Arctic ice and in the bodies of many marine creatures.",
+        "structure": "Process",
         "clues": [
-          "less well understood than",
-          "far less certain",
-          "Compared with",
-          "subtler"
+          "make large items brittle",
+          "break into ever smaller pieces",
+          "less than five millimetres",
+          "already small"
         ],
-        "howItWorks": "Comparison words like 'less ... than', 'Compared with' and 'more ... than' compare risks and sources.",
-        "paraSummaryA1": "Microplastics are in our food and water. Scientists do not yet know how much they harm us."
+        "howItWorks": "Explains the formation and sources of microplastics, plus where they now end up.",
+        "paraSummaryA1": "Waves and sunlight break plastic into tiny microplastics, which also come from clothes and tyres. They are now found worldwide."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "Several governments have already taken action against the problem. The United States and the United Kingdom, for example, banned microbeads in rinse-off cosmetics in the second half of the 2010s. Nevertheless, such measures address only a small fraction of the problem, since most microplastics come from the breakdown of larger waste. In addition, removing particles already in the environment is practically impossible. Therefore, many researchers argue that the most effective approach is to reduce plastic production and improve waste management, although international agreement on how to achieve this has proved difficult.",
-        "structure": "Linkers",
+        "text": "The harm to large animals is well documented. Seabirds swallow bottle caps and other items, which can fill the stomach without providing any nourishment. Whales and dolphins become entangled in ropes. The effects of the smallest particles are harder to measure. Laboratory experiments indicate that they can affect feeding and growth in some organisms, often at higher concentrations than are usually found in nature. Researchers are still investigating what they might mean for human health.",
+        "structure": "Comparison",
         "clues": [
-          "Nevertheless",
-          "In addition",
-          "Therefore",
-          "although"
+          "well documented",
+          "harder to measure",
+          "often at higher concentrations than",
+          "still investigating"
         ],
-        "howItWorks": "The linkers 'Nevertheless', 'In addition', 'Therefore' and 'although' connect ideas about solutions.",
-        "paraSummaryA1": "Some countries banned microbeads. But we need to make and waste less plastic."
+        "howItWorks": "Compares clear harm to large sea animals with less certain effects of microplastics.",
+        "paraSummaryA1": "Plastic harms birds, whales and dolphins directly. The effects of tiny microplastics on sea life and humans are still being studied."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Cleaning the open ocean is extremely difficult. Devices that collect floating debris can remove some large items, but they cannot easily capture tiny particles or anything that has already sunk. Barriers placed across polluted rivers may be more efficient, as they stop waste before it disperses. Beach cleaning by volunteers also removes material and provides useful data about what is being thrown away. None of these methods can succeed if new rubbish continues to arrive.",
+        "structure": "Negative Words",
+        "clues": [
+          "extremely difficult",
+          "cannot easily capture",
+          "None of these methods can succeed"
+        ],
+        "howItWorks": "Uses strong negatives to stress that cleanup tools cannot work without stopping new waste.",
+        "paraSummaryA1": "Ocean cleanup is very hard, though river barriers and beach cleanups help. Nothing will work if new plastic keeps entering."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "For this reason, many scientists argue that the priority should be to act at the source. Reliable waste collection in fast-growing towns would prevent a great deal of leakage. Products can be designed so that they are reused or recycled more easily, and unnecessary packaging can be avoided. A number of countries, Bangladesh among the earliest, have banned thin plastic bags, although enforcement has often proved difficult. Charges, deposit schemes for bottles and rules that make producers responsible for waste have had encouraging results in various places. Consumers have a role, but their choices depend heavily on what shops offer. Lasting progress will probably require governments, manufacturers and the public to change together.",
+        "structure": "Example or Examples",
+        "clues": [
+          "act at the source",
+          "Bangladesh among the earliest",
+          "Charges, deposit schemes",
+          "governments, manufacturers and the public"
+        ],
+        "howItWorks": "Lists practical source-reduction policies including Bangladesh's bag ban and deposit schemes.",
+        "paraSummaryA1": "Stopping plastic at the source works best: better waste collection, less packaging, bans and bottle deposits. Everyone must act together."
       }
     ],
-    "overallSummaryA1": "Microplastics are very small pieces of plastic. Most come from big plastic things that break up. Clothes and tyres release tiny plastic bits. Sea animals eat them by mistake. Microplastics are in our food and water. Scientists do not yet know how much they harm us. Some countries banned microbeads. But we need to make and waste less plastic.",
+    "overallSummaryA1": "Plastic is durable and cheap, which causes severe ocean pollution when discarded. Land waste and lost nets break down into microplastics that harm sea life. Because ocean cleanup is difficult, experts focus on better waste collection, bans, recycling and joint action at the source.",
     "keyVocab": [
       {
-        "word": "discarded",
+        "word": "sterile",
         "type": "adj.",
-        "meaning": "thrown away because no longer wanted",
-        "bangla": "ফেলে দেওয়া",
-        "synonyms": "thrown away, dumped, abandoned"
+        "meaning": "completely clean and free from bacteria or germs",
+        "bangla": "জীবাণুমুক্ত",
+        "synonyms": "clean, germ-free, sanitary"
       },
       {
-        "word": "minute",
-        "type": "adj.",
-        "meaning": "extremely small",
-        "bangla": "অতি ক্ষুদ্র",
-        "synonyms": "tiny, microscopic, minuscule"
+        "word": "durability",
+        "type": "n.",
+        "meaning": "the ability to last a long time without breaking",
+        "bangla": "স্থায়িত্ব; টেকসই ক্ষমতা",
+        "synonyms": "strength, toughness, longevity"
       },
       {
-        "word": "durable",
+        "word": "brittle",
         "type": "adj.",
-        "meaning": "lasting a long time without breaking",
-        "bangla": "টেকসই",
-        "synonyms": "long-lasting, tough, hard-wearing"
+        "meaning": "hard but easily broken into pieces",
+        "bangla": "ভঙ্গুর; সহজে ভেঙে যায় এমন",
+        "synonyms": "fragile, breakable, weak"
       },
       {
-        "word": "synthetic",
+        "word": "sediment",
+        "type": "n.",
+        "meaning": "solid material that sinks to the bottom of water",
+        "bangla": "তলানি; পলি",
+        "synonyms": "deposit, silt, residue"
+      },
+      {
+        "word": "entangled",
         "type": "adj.",
-        "meaning": "made by humans, not natural",
-        "bangla": "কৃত্রিম",
-        "synonyms": "artificial, man-made, manufactured"
+        "meaning": "caught or twisted tightly in something",
+        "bangla": "জড়িয়ে পড়া; আটকে যাওয়া",
+        "synonyms": "trapped, tangled, caught"
       },
       {
         "word": "debris",
         "type": "n.",
-        "meaning": "broken pieces of waste or rubbish",
-        "bangla": "ধ্বংসাবশেষ; আবর্জনা",
-        "synonyms": "waste, rubbish, remains"
+        "meaning": "scattered broken pieces of rubbish or waste",
+        "bangla": "আবর্জনা; ধ্বংসাবশেষ",
+        "synonyms": "rubbish, wreckage, waste"
       },
       {
-        "word": "entangle",
+        "word": "disperse",
         "type": "v.",
-        "meaning": "catch something so it cannot escape",
-        "bangla": "জড়িয়ে ফেলা",
-        "synonyms": "trap, tangle, ensnare"
+        "meaning": "to spread out widely in different directions",
+        "bangla": "ছড়িয়ে পড়া",
+        "synonyms": "scatter, spread, dissipate"
       },
       {
-        "word": "inflammation",
+        "word": "enforcement",
         "type": "n.",
-        "meaning": "red, painful swelling in part of the body",
-        "bangla": "প্রদাহ",
-        "synonyms": "swelling, irritation, redness"
-      },
-      {
-        "word": "fraction",
-        "type": "n.",
-        "meaning": "a small part of something",
-        "bangla": "ভগ্নাংশ; ক্ষুদ্র অংশ",
-        "synonyms": "portion, part, segment"
+        "meaning": "making sure that rules or laws are obeyed",
+        "bangla": "আইন প্রয়োগ",
+        "synonyms": "implementation, policing, control"
       }
     ]
   },
@@ -3745,127 +3916,159 @@ const READING_SKILLS_PASSAGES = [
     "level": "medium",
     "levelLabel": "Level 3 · Band 7",
     "levelColor": "amber",
-    "title": "Nudging Better Choices",
-    "topic": "Economics / Psychology",
-    "estimatedMinutes": 4,
-    "wordCount": 355,
+    "title": "The benefits of public libraries",
+    "topic": "Education / Community",
+    "estimatedMinutes": 6,
+    "wordCount": 559,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "For much of its history, economics assumed that people are rational decision-makers who weigh costs and benefits carefully and act in their own best interests. Beginning in the 1970s, however, the psychologists Daniel Kahneman and Amos Tversky challenged this view, showing that human judgement is shaped by predictable mental shortcuts and biases. Their work helped to establish the field of behavioural economics, which was later popularised by Richard Thaler. Both Kahneman and Thaler were eventually awarded the Nobel Prize in economics, in 2002 and 2017 respectively.",
+        "text": "It is sometimes claimed that public libraries have had their day. Information that once required a visit to a reference shelf can now be found on a telephone within seconds, and electronic books can be downloaded without leaving a chair. If a library were simply a warehouse for printed facts, the argument would be strong. Those who use libraries regularly, however, point out that lending books has only ever been part of what they do, and that their other functions have become more important as daily life has moved online.",
         "structure": "Shift",
         "clues": [
-          "For much of its history",
-          "however",
-          "challenged this view"
+          "It is sometimes claimed",
+          "If a library were simply",
+          "however, point out that",
+          "have become more important"
         ],
-        "howItWorks": "The paragraph starts with the old idea that people are rational, then 'however' turns to the new view.",
-        "paraSummaryA1": "Economists once thought people always choose wisely. Psychologists showed this is not true."
+        "howItWorks": "Introduces the claim that libraries are outdated, then turns to their wider modern roles.",
+        "paraSummaryA1": "Some say phones make libraries useless. However, lending books is only part of what libraries offer today."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "Building on these ideas, Thaler and the legal scholar Cass Sunstein argued in their 2008 book Nudge that small changes in how choices are presented can steer behaviour without restricting freedom. A well-known example is automatic enrolment in workplace pension schemes: when employees are signed up by default and must actively opt out, participation rises sharply. Other examples include placing fruit at eye level in school canteens and sending tax letters that mention that most local people have already paid. In 2010 the British government even created a Behavioural Insights Team, informally called the 'Nudge Unit'.",
-        "structure": "Example or Examples",
+        "text": "The idea of a library open to everyone and supported by public money spread widely during the nineteenth century. Before then, large collections usually belonged to religious institutions, universities or wealthy individuals, and subscription libraries charged a fee. Free access allowed working people to educate themselves. Reading rooms offered newspapers, warmth and light to those whose homes provided little of any of these. The principle that knowledge should not depend entirely on income remains central today. Industrial towns in particular saw them as a way of helping people to gain new skills, and some employers and reformers gave money for handsome buildings that are still in use.",
+        "structure": "Time Words",
         "clues": [
-          "A well-known example",
-          "Other examples include",
-          "even"
+          "during the nineteenth century",
+          "Before then",
+          "remains central today",
+          "still in use"
         ],
-        "howItWorks": "The phrases 'A well-known example' and 'Other examples include' introduce real nudges.",
-        "paraSummaryA1": "A nudge is a small change that helps people choose better. Pensions and school food are examples."
+        "howItWorks": "Uses historical time markers to explain why free public libraries were founded.",
+        "paraSummaryA1": "Free public libraries spread in the 1800s so ordinary workers could learn without paying. That equal-access idea still matters today."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "Defaults appear to be especially powerful. In some European countries, citizens are automatically registered as organ donors unless they object, while in neighbouring countries with similar cultures people must actively sign up. The proportion of registered donors in the first group has often been dramatically higher than in the second. Yet when people in both groups are surveyed, their stated attitudes towards donation tend to be broadly similar, and very few in either country say they feel strongly enough to change whatever option the form has already selected for them.",
-        "structure": "Inference",
+        "text": "Access to technology is now a major service. Many job applications, government forms and banking tasks must be completed on the internet. A person without a computer or a reliable connection can quickly be left behind. Libraries commonly provide both, together with staff who can help an older visitor create an email account or show a job seeker how to attach a document. Such assistance is rarely available from a search engine.",
+        "structure": "Example or Examples",
         "clues": [
-          "automatically registered",
-          "must actively sign up",
-          "dramatically higher",
-          "broadly similar"
+          "Access to technology",
+          "Many job applications",
+          "create an email account",
+          "rarely available from a search engine"
         ],
-        "howItWorks": "The reader can infer that most people simply accept the default option rather than making an active choice.",
-        "paraSummaryA1": "Some countries make everyone an organ donor unless they say no. Those countries have many more donors."
+        "howItWorks": "Gives concrete examples of digital access and personal help provided by library staff.",
+        "paraSummaryA1": "Libraries give free internet and computers, and staff help people apply for jobs or use online services."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "Critics, however, argue that nudges are not always as effective or as harmless as their supporters claim. Some large reviews suggest that results seen in small experiments shrink considerably when the same nudges are applied to entire populations. Others raise ethical concerns: if governments can quietly steer every choice we make, who decides which outcomes are best? Few, if any, supporters believe that nudges can completely replace taxes or regulation, and most regard them as a cheap supplement rather than the only solution.",
-        "structure": "Extreme Words",
+        "text": "Children benefit in particular. Story sessions introduce very young visitors to books before they can read, and they give parents ideas for activities at home. For school pupils who share crowded accommodation, a library may be the only quiet place to study. Because borrowing is free, a child can try an unfamiliar author or subject and abandon it without any money being wasted. This freedom to explore helps many to discover what they enjoy.",
+        "structure": "Cause/ Effect",
         "clues": [
-          "always",
-          "entire populations",
-          "every choice",
-          "completely"
+          "benefit in particular",
+          "may be the only quiet place",
+          "Because borrowing is free",
+          "helps many to discover"
         ],
-        "howItWorks": "Extreme words like 'always', 'every', 'completely' and 'the only' show the limits and dangers of nudges.",
-        "paraSummaryA1": "Nudges do not always work well. They cannot replace laws and taxes."
+        "howItWorks": "Shows how free quiet spaces and zero-cost borrowing nurture children's learning.",
+        "paraSummaryA1": "Libraries help children through story times, quiet study space and free books they can explore without wasting money."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Libraries also act as meeting places. Unlike a café, they do not expect visitors to buy anything. Language conversation groups, health talks, craft classes and local history projects are held in many branches. For someone who lives alone, a weekly visit and a familiar face at the desk can be a meaningful source of contact. Newcomers to a town often use the library to learn about services and to meet neighbours.",
+        "structure": "Comparison",
+        "clues": [
+          "Unlike a café",
+          "do not expect visitors to buy",
+          "Language conversation groups",
+          "meaningful source of contact"
+        ],
+        "howItWorks": "Contrasts libraries with cafés to highlight free, welcoming community spaces.",
+        "paraSummaryA1": "Unlike cafés, libraries are free spaces for community groups, learning and friendly contact for lonely people or newcomers."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Despite these advantages, many libraries face reduced budgets. Buildings are expensive to maintain, and it is difficult to express the value of a quiet afternoon or a child's first book in figures. Some have responded by sharing premises with health centres or council offices, lengthening their hours through self-service technology, or lending items such as tools and musical instruments. These changes have not always been popular with traditional readers, who fear that silence and book collections will be sacrificed. The most successful libraries seem to be those that ask local people what they need and then make room for both concentration and activity. Their future is likely to depend on whether communities recognise that they are supporting more than shelves. A service that helps people learn at any age, without asking who they are or what they earn, is not easily replaced by a screen.",
+        "structure": "Linkers",
+        "clues": [
+          "Despite these advantages",
+          "Some have responded by",
+          "not always been popular",
+          "not easily replaced by a screen"
+        ],
+        "howItWorks": "Balances budget pressures and modern adaptations to conclude why libraries remain irreplaceable.",
+        "paraSummaryA1": "Many libraries face budget cuts and try sharing buildings or lending tools. Asking locals what they need helps keep libraries valuable."
       }
     ],
-    "overallSummaryA1": "Economists once thought people always choose wisely. Psychologists showed this is not true. A nudge is a small change that helps people choose better. Pensions and school food are examples. Some countries make everyone an organ donor unless they say no. Those countries have many more donors. Nudges do not always work well. They cannot replace laws and taxes.",
+    "overallSummaryA1": "Even in the digital age, public libraries remain essential. Beyond free books, they offer internet access, staff support, quiet study spaces for children and welcoming community rooms. Despite budget cuts, libraries remain vital services that screens cannot easily replace.",
     "keyVocab": [
       {
-        "word": "rational",
+        "word": "warehouse",
+        "type": "n.",
+        "meaning": "a large building used for storing goods",
+        "bangla": "গুদামঘর",
+        "synonyms": "storehouse, depot, repository"
+      },
+      {
+        "word": "subscription",
+        "type": "n.",
+        "meaning": "money paid regularly to use a service or receive items",
+        "bangla": "চাঁদা; সদস্যপদ ফি",
+        "synonyms": "membership, fee, plan"
+      },
+      {
+        "word": "accommodation",
+        "type": "n.",
+        "meaning": "a place to live, work or stay",
+        "bangla": "বাসস্থান; থাকার জায়গা",
+        "synonyms": "housing, lodging, quarters"
+      },
+      {
+        "word": "meaningful",
         "type": "adj.",
-        "meaning": "based on clear thinking and reason",
-        "bangla": "যৌক্তিক",
-        "synonyms": "logical, reasonable, sensible"
+        "meaning": "important, useful or full of purpose",
+        "bangla": "অর্থপূর্ণ; গুরুত্বপূর্ণ",
+        "synonyms": "significant, valuable, worthwhile"
       },
       {
-        "word": "bias",
+        "word": "premises",
         "type": "n.",
-        "meaning": "an unfair tendency to favour one thing",
-        "bangla": "পক্ষপাত",
-        "synonyms": "prejudice, partiality, tendency"
+        "meaning": "a building and the land around it used by a group",
+        "bangla": "ভবন ও প্রাঙ্গণ",
+        "synonyms": "building, site, facility"
       },
       {
-        "word": "popularise",
+        "word": "sacrifice",
         "type": "v.",
-        "meaning": "make something known and liked by many people",
-        "bangla": "জনপ্রিয় করা",
-        "synonyms": "spread, promote, publicise"
+        "meaning": "to give up something valuable for another goal",
+        "bangla": "বিসর্জন দেওয়া; ত্যাগ করা",
+        "synonyms": "give up, surrender, lose"
       },
       {
-        "word": "steer",
-        "type": "v.",
-        "meaning": "guide in a particular direction",
-        "bangla": "পরিচালিত করা",
-        "synonyms": "guide, direct, lead"
-      },
-      {
-        "word": "enrolment",
+        "word": "concentration",
         "type": "n.",
-        "meaning": "officially joining a scheme or course",
-        "bangla": "তালিকাভুক্তি",
-        "synonyms": "registration, admission, sign-up"
+        "meaning": "giving all your attention to one task",
+        "bangla": "মনোযোগ; একাগ্রতা",
+        "synonyms": "focus, attention, absorption"
       },
       {
-        "word": "default",
-        "type": "n.",
-        "meaning": "an option chosen automatically unless changed",
-        "bangla": "পূর্বনির্ধারিত বিকল্প",
-        "synonyms": "standard setting, preset, norm"
-      },
-      {
-        "word": "ethical",
+        "word": "irreplaceable",
         "type": "adj.",
-        "meaning": "connected with what is morally right",
-        "bangla": "নৈতিক",
-        "synonyms": "moral, principled, fair"
-      },
-      {
-        "word": "supplement",
-        "type": "n.",
-        "meaning": "something added to improve or complete",
-        "bangla": "সম্পূরক",
-        "synonyms": "addition, extra, complement"
+        "meaning": "impossible to replace with something else",
+        "bangla": "অপূরণীয়; যার বিকল্প নেই",
+        "synonyms": "unique, priceless, unmatched"
       }
     ]
   },
@@ -3876,129 +4079,159 @@ const READING_SKILLS_PASSAGES = [
     "level": "medium",
     "levelLabel": "Level 3 · Band 7",
     "levelColor": "amber",
-    "title": "Cities That Trap Heat",
-    "topic": "Environment / Urban Studies",
-    "estimatedMinutes": 4,
-    "wordCount": 354,
+    "title": "Electric vehicles",
+    "topic": "Transport / Technology",
+    "estimatedMinutes": 6,
+    "wordCount": 557,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "On a calm summer evening, the centre of a large city can be several degrees warmer than the surrounding countryside. This phenomenon, known as the urban heat island, is generally more pronounced at night than during the day, and large cities tend to experience stronger effects than small towns. Within a single city, too, temperatures vary considerably. The contrast is greatest in districts dominated by concrete and asphalt, whereas neighbourhoods with parks, trees and open water remain noticeably cooler.",
-        "structure": "Comparison",
+        "text": "Electric cars are often described as a recent invention, but they were on the roads well over a century ago. In some cities around 1900 they competed with steam and petrol models, and drivers appreciated their quiet operation and the fact that they did not need to be started with a hand crank. Their limited range, together with cheap oil and improvements to the petrol engine, eventually pushed them aside. Interest returned when concern about air pollution and climate change grew, and when lithium-ion batteries made it possible to store much more energy in a given weight. Today many governments encourage their purchase through tax reductions or grants, and several have announced targets for ending the sale of new petrol and diesel cars. Manufacturers have responded by offering a much wider choice of models than was available even a few years ago, from small city cars to delivery vans and buses.",
+        "structure": "Time Words",
         "clues": [
-          "warmer than",
-          "more pronounced at night than",
-          "stronger effects than",
-          "whereas"
+          "well over a century ago",
+          "around 1900",
+          "Interest returned when",
+          "Today many governments"
         ],
-        "howItWorks": "Comparison words like 'warmer than', 'stronger ... than' and 'whereas' compare cities with the countryside.",
-        "paraSummaryA1": "Cities are hotter than the countryside, especially at night. Areas with trees are cooler."
+        "howItWorks": "Traces electric cars from 1900 through their decline and modern comeback.",
+        "paraSummaryA1": "Electric cars existed over 100 years ago before cheap petrol pushed them aside. Better batteries and climate worries brought them back."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "The way heat accumulates follows a daily cycle. First, during daylight hours, dark surfaces such as roads and roofs absorb large amounts of solar radiation instead of reflecting it. Next, this energy is stored in the dense materials of buildings and pavements, which behave rather like giant storage heaters. Then, after sunset, the stored heat is slowly released into the air, keeping night-time temperatures high. Finally, because tall buildings block the wind and trap warm air in the narrow streets between them, the city has little opportunity to cool before the sun rises again.",
-        "structure": "Process",
+        "text": "The most immediate advantage is found in the street. An electric vehicle has no exhaust pipe, so it does not release fumes where people walk and breathe. Its motor is also much quieter at low speed. It uses energy efficiently, converting a far higher proportion into movement than an engine that burns fuel and loses much of it as heat. Some energy can even be recovered when the car slows down, a process known as regenerative braking.",
+        "structure": "Cause/ Effect",
         "clues": [
-          "First",
-          "Next",
-          "Then",
-          "Finally"
+          "no exhaust pipe, so",
+          "much quieter",
+          "converting a far higher proportion",
+          "regenerative braking"
         ],
-        "howItWorks": "The words 'First', 'Next', 'Then' and 'Finally' show the steps of how a city stores heat.",
-        "paraSummaryA1": "Roads and buildings take in heat in the day. They let it out at night, so the city stays hot."
+        "howItWorks": "Explains the clean-air, quietness and energy-efficiency advantages of electric motors.",
+        "paraSummaryA1": "Electric cars have no exhaust fumes, run quietly, waste less heat and recover energy when slowing down."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "Several features of urban life add to the problem. Because cities have relatively little vegetation, there is less evaporation from plants and soil, a process that would otherwise cool the air. Waste heat from vehicles, factories and air conditioners also raises temperatures, creating a vicious circle: hotter streets lead to greater use of air conditioning, which in turn releases more heat outdoors. The consequences can be serious. During heatwaves, high night-time temperatures prevent the body from recovering, which is why heat-related deaths are often higher in cities, particularly among elderly people.",
-        "structure": "Cause/ Effect",
+        "text": "This does not mean that electric transport has no environmental cost. Manufacturing a large battery requires considerable energy, and mining lithium, nickel and cobalt can damage landscapes, use water and raise concerns about working conditions. A new electric car therefore usually begins life with a larger carbon debt than a comparable petrol model. Over years of driving the difference is generally repaid. How quickly this happens depends on how the electricity is produced. Where coal supplies most of the power, the gain is smaller than where wind, sunlight or water play a large part.",
+        "structure": "Comparison",
         "clues": [
-          "Because",
-          "lead to",
-          "in turn",
-          "The consequences"
+          "does not mean",
+          "larger carbon debt than",
+          "generally repaid",
+          "smaller than where wind, sunlight or water"
         ],
-        "howItWorks": "The words 'Because', 'lead to' and 'which is why' show what causes urban heat and what it causes.",
-        "paraSummaryA1": "Cities have few plants and many machines. This makes them hotter and can be dangerous for old people."
+        "howItWorks": "Compares lifetime emissions of electric and petrol cars under coal versus clean electricity.",
+        "paraSummaryA1": "Making EV batteries uses lots of energy and minerals. Over time EVs save carbon, especially where electricity comes from clean sources."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "Many cities are now experimenting with ways to cool themselves. Planting street trees provides shade as well as cooling through evaporation from leaves. Cool roofs, painted white or covered in reflective materials, send sunlight back into the sky rather than absorbing it, and cool pavements work on the same principle at ground level. Green roofs, planted with grasses and small shrubs, offer a further cooling benefit while also absorbing rainwater. No single measure is likely to be enough, but in combination these cooling strategies could make urban summers more bearable.",
-        "structure": "Repetition",
+        "text": "Practical obstacles remain for buyers. The purchase price is often higher, although running and maintenance costs tend to be lower. Those with a private driveway can charge overnight, but residents of apartment buildings may have nowhere convenient to plug in. Rapid public chargers are becoming more common, yet they are unevenly distributed. Cold weather can reduce the distance a car will travel, and drivers making long journeys must plan their stops.",
+        "structure": "Negative Words",
         "clues": [
-          "cool themselves",
-          "Cool roofs",
-          "cool pavements",
-          "further cooling benefit"
+          "Practical obstacles remain",
+          "although running and maintenance costs",
+          "nowhere convenient",
+          "unevenly distributed"
         ],
-        "howItWorks": "The words 'cool' and 'cooling' are repeated to link all the different solutions.",
-        "paraSummaryA1": "Cities use trees, white roofs and green roofs to stay cool."
+        "howItWorks": "Lists real-world limits buyers face, from upfront price to apartment charging and cold weather.",
+        "paraSummaryA1": "EVs cost more to buy, are harder to charge for flat dwellers and lose range in cold weather, though running costs are lower."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "In many Asian cities, the change is perhaps most visible among smaller vehicles. Electric scooters and three-wheeled rickshaws need modest batteries and travel relatively short distances each day. They can offer drivers considerable savings. Their rapid spread has also raised questions about safety, poorly made batteries and the strain that informal charging places on local electricity supplies. Clear standards can address many of these problems.",
+        "structure": "Example or Examples",
+        "clues": [
+          "In many Asian cities",
+          "Electric scooters and three-wheeled rickshaws",
+          "considerable savings",
+          "Clear standards"
+        ],
+        "howItWorks": "Points to scooters and e-rickshaws in Asia to show both benefits and safety challenges.",
+        "paraSummaryA1": "Small electric scooters and rickshaws are popular in Asian cities and save money, but they need better safety and battery standards."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Replacing every petrol car with an electric one would still leave crowded roads. A city filled with silent vehicles can be just as congested as before, and space used for parking cannot be used for homes or parks. For this reason, planners increasingly argue that electrification should be combined with frequent buses, railways, safe pavements and cycle routes. Electric vehicles are a useful part of a cleaner transport system, especially when powered by clean energy, but they cannot solve every problem by themselves. The greatest improvement comes when people also have good reasons to leave the car at home.",
+        "structure": "Inference",
+        "clues": [
+          "still leave crowded roads",
+          "just as congested",
+          "cannot solve every problem by themselves",
+          "leave the car at home"
+        ],
+        "howItWorks": "Concludes that cleaner cars alone do not fix traffic or parking; public transit and walking matter too.",
+        "paraSummaryA1": "Electric cars alone cannot stop traffic jams. Cities still need good buses, trains, safe footpaths and bike lanes."
       }
     ],
-    "overallSummaryA1": "Cities are hotter than the countryside, especially at night. Areas with trees are cooler. Roads and buildings take in heat in the day. They let it out at night, so the city stays hot. Cities have few plants and many machines. This makes them hotter and can be dangerous for old people. Cities use trees, white roofs and green roofs to stay cool.",
+    "overallSummaryA1": "Electric vehicles returned thanks to better batteries and climate concerns. They reduce street fumes and run efficiently, though battery mining and charging access create challenges. Planners say EVs work best alongside clean electricity, public transport and safe walking routes.",
     "keyVocab": [
       {
-        "word": "pronounced",
-        "type": "adj.",
-        "meaning": "very noticeable or strong",
-        "bangla": "স্পষ্ট; প্রকট",
-        "synonyms": "marked, noticeable, distinct"
-      },
-      {
-        "word": "asphalt",
+        "word": "exhaust",
         "type": "n.",
-        "meaning": "black material used to make road surfaces",
-        "bangla": "পিচ",
-        "synonyms": "tarmac, bitumen, road surface"
+        "meaning": "waste gases released from a vehicle engine",
+        "bangla": "গাড়ির ধোঁয়া",
+        "synonyms": "fumes, emissions, waste gas"
       },
       {
-        "word": "accumulate",
-        "type": "v.",
-        "meaning": "gradually increase in amount",
-        "bangla": "জমা হওয়া",
-        "synonyms": "build up, gather, collect"
+        "word": "regenerative",
+        "type": "adj.",
+        "meaning": "able to recover or renew energy during use",
+        "bangla": "পুনরুৎপাদনশীল",
+        "synonyms": "recovering, renewing"
       },
       {
-        "word": "absorb",
-        "type": "v.",
-        "meaning": "take in heat, liquid or light",
-        "bangla": "শোষণ করা",
-        "synonyms": "soak up, take in, retain"
+        "word": "considerable",
+        "type": "adj.",
+        "meaning": "large in amount or importance",
+        "bangla": "উল্লেখযোগ্য; বিশাল",
+        "synonyms": "substantial, significant, large"
       },
       {
-        "word": "vegetation",
+        "word": "comparable",
+        "type": "adj.",
+        "meaning": "similar enough to be fairly compared",
+        "bangla": "তুলনীয়",
+        "synonyms": "similar, equivalent, matching"
+      },
+      {
+        "word": "maintenance",
         "type": "n.",
-        "meaning": "plants in general in an area",
-        "bangla": "উদ্ভিদ; গাছপালা",
-        "synonyms": "plants, greenery, flora"
+        "meaning": "work needed to keep a machine in good condition",
+        "bangla": "রক্ষণাবেক্ষণ",
+        "synonyms": "upkeep, servicing, repair"
       },
       {
-        "word": "vicious circle",
-        "type": "phr.",
-        "meaning": "a problem that keeps making itself worse",
-        "bangla": "দুষ্টচক্র",
-        "synonyms": "downward spiral, cycle, chain reaction"
+        "word": "unevenly",
+        "type": "adv.",
+        "meaning": "not spread equally or fairly",
+        "bangla": "অসমানভাবে",
+        "synonyms": "unequally, irregularly, patchily"
       },
       {
-        "word": "reflective",
+        "word": "congested",
         "type": "adj.",
-        "meaning": "sending back light or heat",
-        "bangla": "প্রতিফলক",
-        "synonyms": "shiny, mirror-like, bright"
+        "meaning": "too full of traffic or people",
+        "bangla": "যানজটে ভরা; জনাকীর্ণ",
+        "synonyms": "crowded, jammed, packed"
       },
       {
-        "word": "bearable",
+        "word": "modest",
         "type": "adj.",
-        "meaning": "able to be accepted or endured",
-        "bangla": "সহনীয়",
-        "synonyms": "tolerable, endurable, acceptable"
+        "meaning": "relatively small or moderate in size",
+        "bangla": "মাঝারি; ছোট আকারের",
+        "synonyms": "small, moderate, limited"
       }
     ]
   },
@@ -4009,129 +4242,158 @@ const READING_SKILLS_PASSAGES = [
     "level": "medium",
     "levelLabel": "Level 3 · Band 7",
     "levelColor": "amber",
-    "title": "From Wolf to Companion",
-    "topic": "Biology / History",
-    "estimatedMinutes": 4,
-    "wordCount": 343,
+    "title": "The importance of play in childhood",
+    "topic": "Psychology / Education",
+    "estimatedMinutes": 6,
+    "wordCount": 551,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "Dogs were the first animals to be domesticated, and the only large animal to be tamed before the development of agriculture. In other words, people were living alongside dogs while they were still hunter-gatherers, long before they began to keep sheep, goats or cattle. All modern dogs descend from wolves, or, to put it more precisely, from an ancient wolf population that has since died out, rather than from the grey wolves alive today, which are their closest living relatives rather than their direct ancestors.",
-        "structure": "Paraphrase",
+        "text": "To an adult watching from a distance, children at play may appear to be doing nothing in particular. A cardboard box becomes a boat, a stick serves as a spoon or a sword, and the rules of a game change every few minutes. Psychologists have long argued that this apparently aimless activity is one of the ways in which young people learn about the world. Play is usually chosen by the child, enjoyable for its own sake and open to invention, and these features help to explain its value. The same child may repeat an action again and again, then suddenly change it to see what happens. Nobody has set a target or promised a reward. Young animals of many species also play, which has led some researchers to suggest that the behaviour has deep roots and prepares the young for challenges that cannot be predicted.",
+        "structure": "Shift",
         "clues": [
-          "domesticated",
-          "tamed",
-          "before the development of agriculture",
-          "In other words"
+          "may appear to be doing nothing",
+          "apparently aimless activity",
+          "one of the ways in which young people learn",
+          "deep roots"
         ],
-        "howItWorks": "The idea 'before the development of agriculture' is restated as 'while they were still hunter-gatherers', and 'domesticated' as 'tamed'.",
-        "paraSummaryA1": "Dogs were the first tame animals. They came from an old type of wolf."
+        "howItWorks": "Reframes what looks like pointless fun as a deep evolutionary tool for learning.",
+        "paraSummaryA1": "Play may look aimless, but psychologists say it is how children and young animals explore and prepare for life."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "Exactly when this relationship began remains uncertain. Genetic studies have proposed dates ranging from roughly 15,000 to as many as 40,000 years ago, while the oldest widely accepted archaeological evidence is more recent. One of the best-known finds is a dog buried alongside two humans at Bonn-Oberkassel in Germany, roughly 14,000 years ago. By around 10,000 years ago, dogs had accompanied people to most inhabited parts of the world, and in later millennia humans began to breed them selectively for tasks such as herding and guarding.",
-        "structure": "Time Words",
+        "text": "Physical play is the easiest to recognise. Running, climbing, jumping and balancing build strength and coordination. They also teach children what their bodies can do. A child who climbs a little higher each week is learning to judge risk, a skill that cannot easily be taught by instruction. Parents understandably wish to prevent injuries, yet removing every possible challenge may leave children less able to assess danger when no adult is nearby.",
+        "structure": "Cause/ Effect",
         "clues": [
-          "15,000 to as many as 40,000 years ago",
-          "roughly 14,000 years ago",
-          "By around 10,000 years ago",
-          "in later millennia"
+          "build strength and coordination",
+          "learning to judge risk",
+          "yet removing every possible challenge"
         ],
-        "howItWorks": "Time phrases like 'roughly 14,000 years ago' and 'By around 10,000 years ago' show the history of dogs over time.",
-        "paraSummaryA1": "Dogs lived with people thousands of years ago. Later, people bred dogs for different jobs."
+        "howItWorks": "Explains how safe physical risks teach children self-protection better than adult warnings alone.",
+        "paraSummaryA1": "Running and climbing build strength and teach children how to judge risk. Removing all challenges can make them less safe later."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "How domestication happened is equally unclear. It seems unlikely that early humans deliberately captured wolf cubs with the aim of creating a new kind of animal, since no one could have predicted such a distant outcome. One widely discussed theory proposes instead that some wolves were unusually tolerant of people and were not driven away when they scavenged near camps. Neither side, on this view, planned the partnership. Over many generations, the least fearful animals simply did better, and their unaggressive behaviour was passed on.",
-        "structure": "Negative Words",
+        "text": "Pretend play develops different abilities. In order to run an imaginary shop, children must agree who is the seller and who is the customer, remember these roles and behave accordingly. They practise language that they would not use in ordinary family talk. They also have to imagine how another person thinks and feels. Negotiating with playmates, waiting for a turn and coping with disappointment are all part of the experience.",
+        "structure": "Example or Examples",
         "clues": [
-          "unclear",
-          "unlikely",
-          "no one",
-          "not driven away"
+          "Pretend play",
+          "an imaginary shop",
+          "practise language",
+          "Negotiating with playmates"
         ],
-        "howItWorks": "Negative words like 'unclear', 'unlikely', 'no one', 'not' and 'Neither' show what probably did not happen.",
-        "paraSummaryA1": "People did not plan to make dogs. Calm wolves came near camps and slowly became dogs."
+        "howItWorks": "Uses an imaginary shop scenario to show how pretend play builds language and social skills.",
+        "paraSummaryA1": "Pretend games like running a shop teach children language, empathy, turn-taking and handling disappointment."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "Whatever its precise origins, the partnership clearly benefited both species. Wolves near camps gained access to food scraps; moreover, humans gained animals that could warn them of danger and help in hunting. However, domestication also changed dogs mentally. Although dogs tend to give up sooner than wolves on some problem-solving tasks, often looking to a human for help, they are remarkably good at following human gestures such as pointing. Therefore, some researchers believe that dogs and humans may have shaped each other's behaviour over thousands of years.",
-        "structure": "Linkers",
+        "text": "Play can support school subjects as well. Building with blocks introduces ideas about size, shape and balance. Board games with numbered squares give practice in counting. Sand and water allow simple experiments in which children see what floats, what sinks and what happens when a container overflows. A teacher who joins in with a well-timed question can extend this learning without taking control of the activity.",
+        "structure": "Example or Examples",
         "clues": [
-          "moreover",
-          "However",
-          "Although",
-          "Therefore"
+          "Building with blocks",
+          "Board games",
+          "Sand and water",
+          "without taking control"
         ],
-        "howItWorks": "The linkers 'moreover', 'However', 'Although' and 'Therefore' join the ideas about how dogs and people changed.",
-        "paraSummaryA1": "Dogs and people helped each other. Dogs learned to understand human signals."
+        "howItWorks": "Gives three clear examples of play naturally introducing maths and science concepts.",
+        "paraSummaryA1": "Blocks, board games, sand and water help children learn maths and science ideas naturally during play."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Opportunities for free play appear to have decreased for many children. Heavier traffic has made streets less safe, and open land has often been built on. School timetables may shorten breaks in order to make room for more lessons. Outside school, some families fill the week with organised classes, while screens occupy much of the remaining time. Organised activities and digital games can certainly be beneficial, but they do not always give children the chance to decide for themselves what to do and how to do it.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "appear to have decreased",
+          "Heavier traffic",
+          "shorten breaks",
+          "do not always give children the chance"
+        ],
+        "howItWorks": "Traces the reasons free play is shrinking, from traffic to packed schedules and screens.",
+        "paraSummaryA1": "Traffic, less open land, shorter breaks, extra classes and screens leave children with less free play time."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Restoring that chance need not be expensive. Children can make much from ordinary objects such as cloth, boxes, leaves and pots. Schools can protect break times and improve bare playgrounds with loose materials that can be moved about. Town planners can provide small, safe spaces close to homes, which are often used more than a large park far away. Adults also need to tolerate some noise, mess and boredom. A child who complains of having nothing to do may be only a few minutes away from inventing something. The task of grown-ups is mainly to provide time, space and reasonable safety, and then, quite often, to step back and watch.",
+        "structure": "Repetition",
+        "clues": [
+          "need not be expensive",
+          "ordinary objects",
+          "small, safe spaces",
+          "step back and watch"
+        ],
+        "howItWorks": "Emphasises simple, low-cost ways adults can protect space and step back to let children invent.",
+        "paraSummaryA1": "Free play needs only time, safe space and simple objects. Adults should accept some mess and sometimes step back."
       }
     ],
-    "overallSummaryA1": "Dogs were the first tame animals. They came from an old type of wolf. Dogs lived with people thousands of years ago. Later, people bred dogs for different jobs. People did not plan to make dogs. Calm wolves came near camps and slowly became dogs. Dogs and people helped each other. Dogs learned to understand human signals.",
+    "overallSummaryA1": "Play is essential for healthy childhood development. It builds strength, risk awareness, language, empathy and early maths and science skills. Though free play is shrinking today, simple low-cost spaces and time to invent can bring it back.",
     "keyVocab": [
       {
-        "word": "domesticate",
-        "type": "v.",
-        "meaning": "tame an animal to live with people",
-        "bangla": "গৃহপালিত করা",
-        "synonyms": "tame, train, break in"
-      },
-      {
-        "word": "descend from",
-        "type": "phr.",
-        "meaning": "come from an older family or group",
-        "bangla": "বংশধর হওয়া",
-        "synonyms": "derive from, originate from, stem from"
-      },
-      {
-        "word": "ancestor",
-        "type": "n.",
-        "meaning": "a relative who lived long ago",
-        "bangla": "পূর্বপুরুষ",
-        "synonyms": "forebear, predecessor, forefather"
-      },
-      {
-        "word": "archaeological",
+        "word": "aimless",
         "type": "adj.",
-        "meaning": "related to the study of ancient remains",
-        "bangla": "প্রত্নতাত্ত্বিক",
-        "synonyms": "ancient, historical, excavated"
+        "meaning": "having no clear purpose or direction",
+        "bangla": "লক্ষ্যহীন",
+        "synonyms": "purposeless, random, drifting"
       },
       {
-        "word": "selectively",
-        "type": "adv.",
-        "meaning": "choosing carefully which ones to use",
-        "bangla": "বাছাই করে",
-        "synonyms": "carefully, choosily, deliberately"
-      },
-      {
-        "word": "tolerant",
-        "type": "adj.",
-        "meaning": "willing to accept something without reacting badly",
-        "bangla": "সহনশীল",
-        "synonyms": "accepting, patient, easy-going"
-      },
-      {
-        "word": "scavenge",
-        "type": "v.",
-        "meaning": "search for food among waste",
-        "bangla": "উচ্ছিষ্ট খুঁজে খাওয়া",
-        "synonyms": "forage, rummage, search"
-      },
-      {
-        "word": "gesture",
+        "word": "coordination",
         "type": "n.",
-        "meaning": "a movement of the hand or body to communicate",
-        "bangla": "অঙ্গভঙ্গি",
-        "synonyms": "signal, sign, motion"
+        "meaning": "the ability to move different body parts smoothly together",
+        "bangla": "সমন্বয় ক্ষমতা",
+        "synonyms": "agility, control, balance"
+      },
+      {
+        "word": "negotiate",
+        "type": "v.",
+        "meaning": "to discuss and reach an agreement with others",
+        "bangla": "আলোচনা করে সমঝোতা করা",
+        "synonyms": "bargain, agree, discuss"
+      },
+      {
+        "word": "disappointment",
+        "type": "n.",
+        "meaning": "sadness when something does not turn out as hoped",
+        "bangla": "হতাশা",
+        "synonyms": "letdown, regret, dismay"
+      },
+      {
+        "word": "overflow",
+        "type": "v.",
+        "meaning": "to spill over the top edge because it is too full",
+        "bangla": "উপচে পড়া",
+        "synonyms": "spill, flood, brim over"
+      },
+      {
+        "word": "beneficial",
+        "type": "adj.",
+        "meaning": "producing good or helpful results",
+        "bangla": "উপকারী",
+        "synonyms": "helpful, useful, advantageous"
+      },
+      {
+        "word": "tolerate",
+        "type": "v.",
+        "meaning": "to accept something unpleasant without complaining",
+        "bangla": "সহ্য করা; মেনে নেওয়া",
+        "synonyms": "accept, allow, endure"
+      },
+      {
+        "word": "invent",
+        "type": "v.",
+        "meaning": "to create or think of something new",
+        "bangla": "উদ্ভাবন করা; নতুন কিছু তৈরি করা",
+        "synonyms": "create, devise, imagine"
       }
     ]
   },
@@ -4142,128 +4404,159 @@ const READING_SKILLS_PASSAGES = [
     "level": "medium",
     "levelLabel": "Level 3 · Band 7",
     "levelColor": "amber",
-    "title": "Farming Upwards",
-    "topic": "Agriculture / Technology",
-    "estimatedMinutes": 4,
-    "wordCount": 345,
+    "title": "Urban farming",
+    "topic": "Agriculture / Cities",
+    "estimatedMinutes": 6,
+    "wordCount": 556,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "Agriculture has traditionally depended on large areas of open land, fertile soil and reasonably predictable weather. In recent years, however, a different model has attracted considerable attention and investment: vertical farming, in which crops are grown in stacked layers inside buildings, often in or near cities. Supporters argue that this approach could help feed expanding urban populations while using far less land, and that it might even allow fresh vegetables to be grown in deserts or cold northern climates where outdoor farming is difficult.",
-        "structure": "Shift",
+        "text": "Food for city dwellers has traditionally been grown somewhere else and transported in by road, rail or water. Urban farming challenges that pattern, at least in part, by producing crops within or on the edge of built-up areas. The practice takes many forms. Families grow vegetables on rooftops and balconies, neighbours share plots on unused land, schools plant gardens, and commercial companies raise leafy greens indoors under artificial light. It is not an entirely new idea: during both world wars, many households in Britain and elsewhere were encouraged to grow their own food.",
+        "structure": "Time Words",
         "clues": [
-          "traditionally",
-          "In recent years, however",
-          "a different model"
+          "has traditionally been grown",
+          "takes many forms",
+          "not an entirely new idea",
+          "during both world wars"
         ],
-        "howItWorks": "The paragraph starts with traditional farming, then 'In recent years, however' turns to a new idea.",
-        "paraSummaryA1": "Farming usually needs a lot of land. Now some people grow food inside tall buildings."
+        "howItWorks": "Defines urban farming and links modern rooftops and indoor farms to wartime home gardens.",
+        "paraSummaryA1": "Urban farming grows food inside cities on rooftops, balconies or indoors. It is a modern version of older home-garden traditions."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "In a typical vertical farm, every stage of growth is tightly controlled. First, seeds are planted not in soil but in a growing medium such as mineral wool or coconut fibre. Next, the young plants are placed on shelves stacked from floor to ceiling. Then a nutrient solution is circulated around their roots, a method known as hydroponics, while LED lights provide the particular wavelengths needed for photosynthesis. Finally, computers monitor temperature, humidity and carbon dioxide levels, adjusting them continuously until the crop is ready to harvest.",
-        "structure": "Process",
+        "text": "One attraction is freshness. Leaves such as spinach and lettuce lose quality quickly after harvest, and a crop grown a short distance from the kitchen can be eaten the same day. Gardens may also improve access to vegetables in neighbourhoods where good produce is expensive or hard to find. For low-income households, even a modest harvest can add variety to meals and reduce spending, provided that the costs of containers, soil and water are kept under control. Choosing crops that ripen at different times can extend the harvest over much of the year, and herbs, which are costly to buy in small packets, are often an easy and rewarding place for a beginner to start.",
+        "structure": "Cause/ Effect",
         "clues": [
-          "First",
-          "Next",
-          "Then",
-          "Finally"
+          "One attraction is freshness",
+          "eaten the same day",
+          "provided that the costs",
+          "rewarding place for a beginner"
         ],
-        "howItWorks": "The words 'First', 'Next', 'Then' and 'Finally' show the steps of growing food in a vertical farm.",
-        "paraSummaryA1": "Seeds grow without soil on high shelves. Lights, water and computers help them grow."
+        "howItWorks": "Explains how local growing keeps food fresh and can lower grocery bills when managed carefully.",
+        "paraSummaryA1": "City gardens give very fresh vegetables and herbs, and can help poorer families save money if setup costs stay low."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "Compared with conventional fields, vertical farms can produce far higher yields per square metre and use considerably less water, since much of it is recycled. Unlike outdoor crops, they are not exposed to droughts, floods or most pests, so pesticides are rarely needed. Their main weakness, by contrast, is their heavy demand for energy. Whereas sunlight on an open field is free, artificial lighting and climate control are expensive to run, which makes vertical farming more costly than traditional agriculture for the great majority of crops.",
-        "structure": "Comparison",
+        "text": "Green spaces bring further benefits. Plants and soil absorb some rainwater, which can reduce pressure on drains. Vegetation on a roof helps to shade the building beneath it, keeping upper rooms cooler in hot weather. Kitchen waste can be turned into compost instead of being sent to a dump. Flowering crops provide food for insects. These effects are limited for a single balcony, but they may become significant when many buildings take part.",
+        "structure": "Cause/ Effect",
         "clues": [
-          "Compared with",
-          "far higher",
-          "Unlike",
-          "by contrast"
+          "further benefits",
+          "absorb some rainwater",
+          "keeping upper rooms cooler",
+          "when many buildings take part"
         ],
-        "howItWorks": "Comparison words like 'Compared with', 'Unlike', 'Whereas' and 'more costly than' compare vertical and normal farms.",
-        "paraSummaryA1": "Vertical farms use less land and water. But they use a lot of expensive energy."
+        "howItWorks": "Lists environmental side benefits such as cooling roofs, absorbing rain and reducing waste.",
+        "paraSummaryA1": "City plants soak up rainwater, cool buildings, use compost and feed insects—especially when many neighbours join in."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "Cost, therefore, remains the central question. Because of high energy costs, most vertical farms grow leafy greens and herbs, which grow quickly and sell at high prices, rather than staple crops such as wheat or rice, whose low market value could never cover the cost of artificial light. Several well-funded companies have closed or cut back in recent years, partly because of rising electricity costs. Whether vertical farming becomes a significant source of food may depend on whether cheaper renewable energy can bring these costs down far enough.",
-        "structure": "Repetition",
+        "text": "The social value is often mentioned by participants. A shared garden gives people of different ages and backgrounds a reason to work together and exchange advice. Children who have grown a tomato themselves are often more willing to taste it. Many gardeners also report that looking after plants helps them to relax after a day spent indoors.",
+        "structure": "Example or Examples",
         "clues": [
-          "Cost",
-          "energy costs",
-          "the cost of artificial light",
-          "electricity costs"
+          "The social value",
+          "A shared garden",
+          "grown a tomato themselves",
+          "helps them to relax"
         ],
-        "howItWorks": "The word 'cost' is repeated many times to show that money is the main problem.",
-        "paraSummaryA1": "Vertical farms are expensive to run. So they grow only quick, high-price plants like lettuce."
+        "howItWorks": "Uses quick examples to illustrate community ties, healthier eating for kids and stress relief.",
+        "paraSummaryA1": "Shared gardens connect neighbours, help children enjoy vegetables and let busy people relax outdoors."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "There are limits to what can be achieved. Cities do not have enough spare land to grow most of their calories, since staple crops such as rice and wheat require large areas. Indoor farms can produce greens throughout the year with little water, but lighting and temperature control may consume large amounts of electricity. Soil in former industrial areas or beside busy roads can contain lead and other pollutants, so it should be tested, or clean soil should be used in raised beds. Rooftops must be strong enough to carry the weight of wet earth, and water must not be allowed to leak into the structure.",
+        "structure": "Negative Words",
+        "clues": [
+          "There are limits",
+          "do not have enough spare land",
+          "may consume large amounts of electricity",
+          "must not be allowed to leak"
+        ],
+        "howItWorks": "Sets clear practical limits involving land area, electricity use, polluted soil and roof weight.",
+        "paraSummaryA1": "Cities cannot grow most basic grains. Indoor farms use lots of power, old city soil needs testing and roofs must hold heavy wet soil."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Urban farming is therefore best seen as a useful addition to the food system and not a replacement for the countryside. Local authorities can encourage it by allowing temporary use of vacant plots, offering training and providing access to water. Secure agreements matter, because gardeners are unlikely to invest effort in land that may be taken away at any moment. Projects that match their crops to the local climate and are managed by people who will actually eat or sell the produce seem to have the best chance of lasting. Success can then be measured not only in kilograms harvested but also in the skills and friendships that grow alongside the vegetables.",
+        "structure": "Inference",
+        "clues": [
+          "useful addition",
+          "not a replacement",
+          "Secure agreements matter",
+          "not only in kilograms harvested"
+        ],
+        "howItWorks": "Concludes that urban farming complements rural farms and succeeds best with community ownership and clear land rules.",
+        "paraSummaryA1": "Urban farming adds to—not replaces—country farms. Clear land agreements, water access and local teamwork help projects last."
       }
     ],
-    "overallSummaryA1": "Farming usually needs a lot of land. Now some people grow food inside tall buildings. Seeds grow without soil on high shelves. Lights, water and computers help them grow. Vertical farms use less land and water. But they use a lot of expensive energy. Vertical farms are expensive to run. So they grow only quick, high-price plants like lettuce.",
+    "overallSummaryA1": "Urban farming produces fresh vegetables and herbs on rooftops, balconies and indoor farms. It cools buildings, cuts waste and brings neighbours together, though cities cannot grow most staple crops. With fair land agreements and support, it is a strong addition to rural farming.",
     "keyVocab": [
       {
-        "word": "fertile",
-        "type": "adj.",
-        "meaning": "able to produce many good crops",
-        "bangla": "উর্বর",
-        "synonyms": "productive, rich, fruitful"
+        "word": "dweller",
+        "type": "n.",
+        "meaning": "a person who lives in a particular place",
+        "bangla": "বাসিন্দা",
+        "synonyms": "resident, inhabitant, citizen"
       },
       {
-        "word": "stacked",
-        "type": "adj.",
-        "meaning": "arranged one on top of another",
-        "bangla": "স্তূপীকৃত; থাকে থাকে সাজানো",
-        "synonyms": "piled, layered, heaped"
-      },
-      {
-        "word": "circulate",
+        "word": "ripen",
         "type": "v.",
-        "meaning": "move continuously around a system",
-        "bangla": "সঞ্চালিত হওয়া",
-        "synonyms": "flow, move around, cycle"
+        "meaning": "to become ready to eat or harvest",
+        "bangla": "পাকা; পরিপক্ব হওয়া",
+        "synonyms": "mature, develop, grow ready"
       },
       {
-        "word": "humidity",
+        "word": "compost",
         "type": "n.",
-        "meaning": "the amount of water in the air",
-        "bangla": "আর্দ্রতা",
-        "synonyms": "moisture, dampness, wetness"
+        "meaning": "decayed organic waste used to enrich soil",
+        "bangla": "জৈব সার",
+        "synonyms": "fertiliser, mulch, humus"
       },
       {
-        "word": "conventional",
-        "type": "adj.",
-        "meaning": "traditional and usual",
-        "bangla": "প্রচলিত",
-        "synonyms": "traditional, standard, ordinary"
-      },
-      {
-        "word": "yield",
+        "word": "pollutant",
         "type": "n.",
-        "meaning": "the amount of crop produced",
-        "bangla": "ফলন",
-        "synonyms": "harvest, output, crop"
+        "meaning": "a harmful substance that makes air, water or soil dirty",
+        "bangla": "দূষক পদার্থ",
+        "synonyms": "contaminant, toxin, impurity"
       },
       {
-        "word": "staple",
+        "word": "vacant",
         "type": "adj.",
-        "meaning": "main or most important, especially of food",
-        "bangla": "প্রধান (খাদ্য)",
-        "synonyms": "basic, main, essential"
+        "meaning": "empty and not being used",
+        "bangla": "খালি; অব্যবহৃত",
+        "synonyms": "empty, unused, unoccupied"
       },
       {
-        "word": "renewable",
+        "word": "temporary",
         "type": "adj.",
-        "meaning": "able to be replaced naturally, never running out",
-        "bangla": "নবায়নযোগ্য",
-        "synonyms": "sustainable, inexhaustible, green"
+        "meaning": "lasting only for a limited time",
+        "bangla": "অস্থায়ী",
+        "synonyms": "short-term, brief, interim"
+      },
+      {
+        "word": "addition",
+        "type": "n.",
+        "meaning": "something extra that improves or complements a whole",
+        "bangla": "সংযোজন; অতিরিক্ত অংশ",
+        "synonyms": "supplement, extra, complement"
+      },
+      {
+        "word": "harvest",
+        "type": "n.",
+        "meaning": "the crops gathered when they are ready",
+        "bangla": "ফসল সংগ্রহ",
+        "synonyms": "crop, yield, produce"
       }
     ]
   },
@@ -4274,127 +4567,177 @@ const READING_SKILLS_PASSAGES = [
     "level": "hard",
     "levelLabel": "Level 4 · Band 8",
     "levelColor": "red",
-    "title": "The Body's Hidden Clocks",
-    "topic": "Biology / Medicine",
-    "estimatedMinutes": 4,
-    "wordCount": 387,
+    "title": "Artificial intelligence in the workplace",
+    "topic": "Technology / Economics",
+    "estimatedMinutes": 8,
+    "wordCount": 718,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "In 1729 the French astronomer Jean-Jacques d'Ortous de Mairan placed a mimosa plant in a darkened cupboard and observed that its leaves continued to open each morning and fold each evening, as though some internal register of the hours persisted in the absence of sunlight. For almost two centuries afterwards, the observation remained a curiosity rather than the foundation of a discipline. Only in the 1950s did the term 'circadian', from the Latin for 'about a day', enter scientific usage, and it was not until the 1980s that researchers working on fruit flies isolated the first gene implicated in the cycle, work eventually recognised by a Nobel Prize in 2017.",
+        "text": "Predictions about machines taking over human work are far older than the computer. Textile workers in early nineteenth-century England smashed mechanical frames which they believed threatened their livelihoods, and each later wave of automation has revived similar anxieties. Artificial intelligence has made the question urgent once again, partly because it appears capable of activities that were assumed to be safe from mechanisation. Software can now draft letters, summarise lengthy reports, translate between languages, write computer code and identify patterns in medical images. Whether this will destroy more employment than it creates is a matter on which informed observers continue to disagree, often because they are asking rather different questions.",
         "structure": "Time Words",
         "clues": [
-          "In 1729",
-          "For almost two centuries afterwards",
-          "in the 1950s",
-          "until the 1980s"
+          "far older than",
+          "early nineteenth-century England",
+          "once again",
+          "Software can now"
         ],
-        "howItWorks": "Dates and time phrases such as 'In 1729', 'in the 1950s' and 'in 2017' trace the history of the science step by step.",
-        "paraSummaryA1": "A scientist saw a plant move its leaves in the dark in 1729. Much later, scientists found the genes for the body clock."
+        "howItWorks": "Places modern AI job fears in a long historical cycle starting with nineteenth-century textile workers.",
+        "paraSummaryA1": "Fear of machines taking jobs is very old. AI raises it again because it can write, translate, code and read scans."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "The mechanism those researchers uncovered is, in essence, a self-correcting loop. Certain genes produce proteins that accumulate inside the cell over the course of the day; as their concentration rises, they suppress the very genes responsible for making them, and consequently production slows. Because the proteins then gradually degrade, the inhibition lifts and the cycle begins again, a sequence that takes roughly twenty-four hours. Light entering the eye resets this cellular timekeeping through a small cluster of neurons in the hypothalamus, which is why bright screens late at night can delay the release of the sleep hormone melatonin.",
-        "structure": "Cause/ Effect",
+        "text": "A useful starting point is the distinction between jobs and tasks. Most occupations consist of a bundle of activities, only some of which can be handed to a machine. An accountant may spend part of the week entering and checking figures, and another part advising a worried client about a difficult decision. If the first activity is automated, the job does not necessarily vanish; it may shift towards the second. In other cases, however, the automated tasks form such a large share of the role that fewer people are required to perform what remains. The outcome depends not only on what the technology can do but also on how much additional demand arises when a service becomes cheaper.",
+        "structure": "Comparison",
         "clues": [
-          "consequently",
-          "Because",
-          "which is why"
+          "distinction between jobs and tasks",
+          "only some of which",
+          "does not necessarily vanish",
+          "not only on what"
         ],
-        "howItWorks": "The words 'consequently', 'Because' and 'which is why' link each cause in the body clock to its result.",
-        "paraSummaryA1": "Proteins build up and then stop their own genes. This makes a cycle of about 24 hours."
+        "howItWorks": "Contrasts whole jobs with individual tasks to explain why automation changes some roles and shrinks others.",
+        "paraSummaryA1": "Jobs are made of many tasks. Automating some tasks shifts a role, while automating most tasks reduces the workers needed."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "Yet the clock does not run identically in everyone. So-called morning types, or 'larks', reach their peak alertness considerably earlier than 'owls', whose physiological evening may begin long after midnight. Adolescents tend to drift later than either young children or older adults, whereas the elderly frequently wake earlier than they did in middle age. Such differences are partly heritable, and they appear more pronounced than the mild preferences people commonly describe when asked whether they enjoy early mornings.",
-        "structure": "Comparison",
+        "text": "History offers some reassurance, though it should not be accepted uncritically. The introduction of cash machines did not immediately eliminate bank clerks in the United States, because cheaper branches encouraged banks to open more of them and staff moved towards selling and customer service. Over a longer period, many categories of work that exist today would have been unimaginable to people a century ago. Yet the fact that new jobs eventually appeared did little for individuals whose skills became obsolete and who never found comparable employment. Gains for an economy as a whole can coexist with serious losses for particular towns, age groups or trades.",
+        "structure": "Shift",
         "clues": [
-          "earlier than",
-          "later than",
-          "whereas",
-          "more pronounced than"
+          "offers some reassurance",
+          "should not be accepted uncritically",
+          "Yet the fact that",
+          "Gains for an economy"
         ],
-        "howItWorks": "Phrases like 'earlier than', 'later than' and 'whereas' compare the body clocks of different groups of people.",
-        "paraSummaryA1": "Some people are morning people and some are night people. Teenagers sleep later than children and old people."
+        "howItWorks": "Balances optimistic historical examples with the real personal losses suffered by displaced workers.",
+        "paraSummaryA1": "New jobs have appeared in the past, like after ATMs arrived. Still, many individual workers lost out when old skills died."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "Researchers have coined the phrase 'social jetlag' to describe the gap between a person's biological timing and the hours demanded by work and school. For many owls the gap is equivalent to flying across several time zones every Monday morning and back again every Friday evening. It is telling that, in places where secondary schools have pushed back their opening times, attention in class has generally been reported to improve, and that teenagers who sleep through the first lesson are rarely, on closer inspection, simply lazy. The working week, it seems, was arranged by and for those who find dawn congenial.",
+        "text": "What distinguishes the current technology is that it affects many well-educated employees. Earlier machinery chiefly replaced physical effort and repetitive routine, whereas AI systems can produce a passable first version of work that once required years of training. Some studies of writing and customer support have found that less experienced workers benefit most, since the software effectively passes on the habits of stronger colleagues. This could narrow gaps in performance. It could equally remove the simple assignments through which beginners have traditionally developed judgement, leaving employers with a shortage of experts in years to come.",
+        "structure": "Comparison",
+        "clues": [
+          "What distinguishes",
+          "whereas AI systems",
+          "less experienced workers benefit most",
+          "It could equally remove"
+        ],
+        "howItWorks": "Compares earlier physical machines with AI affecting skilled work and highlights a long-term training dilemma.",
+        "paraSummaryA1": "Unlike older machines, AI affects educated jobs. It helps beginners work faster, but may remove the simple practice they need to grow."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "The reliability of these systems is another complication. They can state false information fluently and confidently, and they may reproduce biases contained in the material from which they learned. A tool used to screen job applications, for instance, might disadvantage candidates who differ from those hired in the past. Responsibility for an error cannot sensibly be assigned to a program. Organisations therefore need people who are able to question its output, and who are given enough time and authority to overrule it. Human supervision that amounts to approving hundreds of recommendations an hour offers little genuine protection.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "another complication",
+          "reproduce biases",
+          "for instance",
+          "cannot sensibly be assigned",
+          "therefore need people"
+        ],
+        "howItWorks": "Shows why AI errors and bias require real human authority rather than rubber-stamp approval.",
+        "paraSummaryA1": "AI can confidently give wrong or biased answers. Companies need trained humans with real time and power to check and overrule it."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "The distribution of the benefits is ultimately a political and managerial choice. Higher productivity might be used to raise pay, shorten working hours or improve public services, but it might simply enlarge the profits of a small number of firms. Employees who expect to be discarded are unlikely to cooperate in introducing a new system, while those consulted about its design can often point out where it will fail. Surveillance is a related concern, since software that assists workers can also record and rank their every action.",
+        "structure": "Linkers",
+        "clues": [
+          "might be used to",
+          "but it might simply",
+          "unlikely to cooperate",
+          "while those consulted",
+          "since software"
+        ],
+        "howItWorks": "Frames AI gains as a choice between shared prosperity and concentrated profit, plus worker monitoring risks.",
+        "paraSummaryA1": "Leaders decide who benefits from AI. Involving workers builds trust and catches flaws, while constant software tracking raises worries."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "Advising young people to prepare for one secure profession therefore seems increasingly unwise. Specialist knowledge remains essential, because nobody can evaluate an answer in a field they do not understand. It needs to be accompanied by the ability to communicate, to work with others and to learn repeatedly throughout life. Governments and employers share a duty to make retraining affordable and realistic for adults with families and bills to pay, not merely available in theory. The technology will undoubtedly change how work is organised. How fairly that change is managed remains open, and it will be decided by many ordinary decisions in offices, factories, classrooms and parliaments.",
         "structure": "Inference",
         "clues": [
-          "It is telling that",
-          "rarely, on closer inspection, simply lazy",
-          "arranged by and for those who find dawn congenial"
+          "increasingly unwise",
+          "remains essential",
+          "share a duty",
+          "not merely available in theory",
+          "remains open"
         ],
-        "howItWorks": "The writer never says it directly, but we can infer that work and school hours suit morning people and are unfair to night people.",
-        "paraSummaryA1": "Many night people must wake too early for work and school. This is like jetlag every week."
+        "howItWorks": "Concludes that deep skills plus lifelong learning and fair retraining policies will shape how justly AI transforms work.",
+        "paraSummaryA1": "Young people need deep skills plus teamwork and lifelong learning. Fair retraining and wise decisions will determine AI's impact."
       }
     ],
-    "overallSummaryA1": "A scientist saw a plant move its leaves in the dark in 1729. Much later, scientists found the genes for the body clock. Proteins build up and then stop their own genes. This makes a cycle of about 24 hours. Some people are morning people and some are night people. Teenagers sleep later than children and old people. Many night people must wake too early for work and school. This is like jetlag every week.",
+    "overallSummaryA1": "AI raises fresh fears about work because it can handle tasks once seen as skilled and safe. While it can shift roles and help beginners, it also brings bias, weaker training paths and worker surveillance. The fairness of the outcome depends on lifelong learning, real human oversight and shared decisions.",
     "keyVocab": [
       {
-        "word": "persist",
-        "type": "v.",
-        "meaning": "continue to exist",
-        "bangla": "টিকে থাকা",
-        "synonyms": "endure, remain, last"
-      },
-      {
-        "word": "curiosity",
+        "word": "livelihood",
         "type": "n.",
-        "meaning": "something unusual and interesting",
-        "bangla": "কৌতূহলের বস্তু",
-        "synonyms": "oddity, novelty, rarity"
+        "meaning": "a means of earning money to live on",
+        "bangla": "জীবিকা",
+        "synonyms": "income, living, employment"
       },
       {
-        "word": "implicated",
+        "word": "obsolete",
         "type": "adj.",
-        "meaning": "involved in causing something",
-        "bangla": "জড়িত",
-        "synonyms": "involved, connected, associated"
+        "meaning": "no longer used because something newer replaced it",
+        "bangla": "অচল; সেকেলে",
+        "synonyms": "outdated, archaic, defunct"
       },
       {
-        "word": "accumulate",
-        "type": "v.",
-        "meaning": "gradually increase in amount",
-        "bangla": "জমা হওয়া",
-        "synonyms": "build up, gather, amass"
-      },
-      {
-        "word": "suppress",
-        "type": "v.",
-        "meaning": "stop or reduce an activity",
-        "bangla": "দমন করা",
-        "synonyms": "inhibit, restrain, curb"
-      },
-      {
-        "word": "degrade",
-        "type": "v.",
-        "meaning": "break down slowly",
-        "bangla": "ক্ষয় হওয়া",
-        "synonyms": "decompose, break down, deteriorate"
-      },
-      {
-        "word": "heritable",
+        "word": "passable",
         "type": "adj.",
-        "meaning": "able to pass from parents to children",
-        "bangla": "বংশগত",
-        "synonyms": "inheritable, hereditary, genetic"
+        "meaning": "just good enough to be accepted",
+        "bangla": "মোটামুটি গ্রহণযোগ্য",
+        "synonyms": "adequate, acceptable, decent"
       },
       {
-        "word": "congenial",
-        "type": "adj.",
-        "meaning": "pleasant and suited to someone",
-        "bangla": "মনোরম, অনুকূল",
-        "synonyms": "agreeable, pleasant, suitable"
+        "word": "bias",
+        "type": "n.",
+        "meaning": "an unfair preference for or against a group or idea",
+        "bangla": "পক্ষপাতদুষ্টতা",
+        "synonyms": "prejudice, leaning, unfairness"
+      },
+      {
+        "word": "overrule",
+        "type": "v.",
+        "meaning": "to reject a decision using official authority",
+        "bangla": "বাতিল বা নাকচ করা",
+        "synonyms": "override, overturn, reject"
+      },
+      {
+        "word": "discard",
+        "type": "v.",
+        "meaning": "to throw away or reject someone or something unwanted",
+        "bangla": "বাদ দেওয়া; পরিত্যাগ করা",
+        "synonyms": "abandon, drop, reject"
+      },
+      {
+        "word": "surveillance",
+        "type": "n.",
+        "meaning": "close observation or monitoring of people",
+        "bangla": "নজরদারি",
+        "synonyms": "monitoring, watching, tracking"
+      },
+      {
+        "word": "retraining",
+        "type": "n.",
+        "meaning": "learning new skills for a different kind of job",
+        "bangla": "পুনঃপ্রশিক্ষণ",
+        "synonyms": "reskilling, upskilling"
       }
     ]
   },
@@ -4405,128 +4748,180 @@ const READING_SKILLS_PASSAGES = [
     "level": "hard",
     "levelLabel": "Level 4 · Band 8",
     "levelColor": "red",
-    "title": "Kuhn and the Structure of Revolutions",
-    "topic": "Philosophy of Science",
-    "estimatedMinutes": 4,
-    "wordCount": 381,
+    "title": "Coral reefs under pressure",
+    "topic": "Marine Biology / Climate",
+    "estimatedMinutes": 8,
+    "wordCount": 731,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "For much of the twentieth century, philosophers tended to picture science as a steadily rising edifice, each generation of investigators adding verified facts to a structure whose foundations were never seriously in doubt. Progress, on this account, was cumulative and essentially rational. In 1962, however, the American physicist-turned-historian Thomas Kuhn published The Structure of Scientific Revolutions, and the image began to crumble. Kuhn contended that the historical record told a different story: long periods of stability punctuated by abrupt, disorienting upheavals in which an entire way of practising science was discarded rather than improved.",
+        "text": "Coral reefs occupy a tiny fraction of the ocean floor, yet they are thought to support around a quarter of all known marine species at some stage of their lives. Their value to people is equally striking. Reefs supply fish to coastal communities, attract visitors who sustain local businesses and weaken incoming waves before they reach the shore. Some compounds found in reef organisms have also attracted medical researchers. An ecosystem of such abundance might be expected to require rich surroundings, but reefs typically flourish in clear, warm water that contains remarkably few nutrients, a puzzle that intrigued Charles Darwin and many scientists after him.",
         "structure": "Shift",
         "clues": [
-          "For much of the twentieth century",
-          "however",
-          "a different story"
+          "tiny fraction",
+          "yet they are thought to support",
+          "might be expected to require",
+          "but reefs typically flourish",
+          "a puzzle that intrigued"
         ],
-        "howItWorks": "The paragraph starts with the old view of steady progress, then 'however' turns to Kuhn's very different view.",
-        "paraSummaryA1": "People once thought science grew slowly and steadily. Kuhn said science changes in sudden jumps."
+        "howItWorks": "Contrasts the small size and poor surrounding water of reefs with their extraordinary biodiversity and human value.",
+        "paraSummaryA1": "Coral reefs cover little space yet hold a quarter of sea species and protect coasts. Scientists wondered how they thrive in nutrient-poor water."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "Central to his argument was the notion of a paradigm. By this Kuhn meant a shared framework of assumptions, methods and model problems that tells a scientific community which questions are worth asking and what counts as an acceptable answer. Working within this accepted model of practice, which Kuhn termed 'normal science', researchers do not seek fundamental novelty; they engage in puzzle-solving, refining the fit between the prevailing theory and nature. Such work is, in effect, a kind of tidying up, an extended effort to make the world conform to expectations the framework already supplies.",
-        "structure": "Paraphrase",
+        "text": "The explanation lies largely in a partnership. A coral is an animal, closely related to the sea anemone, which builds a hard skeleton of calcium carbonate. A reef consists of the accumulated skeletons of countless tiny individuals, called polyps, with a thin living layer on top. Within the tissues of many of these polyps live microscopic algae. The algae use sunlight to make food, much of which passes to their host, while the coral offers shelter and returns substances that the algae need. Because nutrients are recycled so efficiently between the two, a productive community can develop where little enters from outside.",
+        "structure": "Process",
         "clues": [
-          "a paradigm",
-          "a shared framework of assumptions",
-          "this accepted model of practice",
-          "puzzle-solving"
+          "lies largely in a partnership",
+          "builds a hard skeleton",
+          "use sunlight to make food",
+          "while the coral offers shelter",
+          "recycled so efficiently"
         ],
-        "howItWorks": "The idea of 'a paradigm' is restated as 'a shared framework' and 'accepted model of practice', and 'puzzle-solving' becomes 'tidying up'.",
-        "paraSummaryA1": "A paradigm is a set of shared ideas in science. Normal science solves small puzzles inside it."
+        "howItWorks": "Explains the mutual recycling cycle between coral polyps and microscopic algae.",
+        "paraSummaryA1": "Corals are tiny animals living in partnership with algae. They share food, shelter and nutrients efficiently in clear water."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "Trouble arises when anomalies accumulate that no amount of adjustment can absorb. In the ensuing crisis a rival paradigm may emerge, and Kuhn's most provocative claim concerned what happens next. He argued that competing paradigms are incommensurable: there is no entirely neutral standpoint from which to compare them, because every observation is already shaped by the theory it is meant to test. Converting from one framework to another, he suggested, resembles a sudden change of perception more than a logical deduction, and some older scientists never make the switch at all.",
-        "structure": "Extreme Words",
+        "text": "This arrangement is surprisingly fragile. When the water remains unusually warm for several weeks, the relationship breaks down and the coral expels its algae. The white skeleton then becomes visible through the transparent tissue, a condition known as bleaching. Bleached coral is not necessarily dead. If temperatures return to normal quickly, algae can recolonise it and the animal may recover, although growth and reproduction are often reduced. Prolonged or repeated heat, however, leaves it starved and vulnerable to disease. Mass bleaching events have been recorded with increasing frequency since the late twentieth century, giving damaged reefs less time to rebuild between them.",
+        "structure": "Cause/ Effect",
         "clues": [
-          "no amount",
-          "no entirely neutral standpoint",
-          "every observation",
-          "never make the switch at all"
+          "surprisingly fragile",
+          "breaks down and the coral expels",
+          "not necessarily dead",
+          "Prolonged or repeated heat, however",
+          "increasing frequency"
         ],
-        "howItWorks": "Absolute words like 'no amount', 'entirely', 'every' and 'never' show how strong Kuhn's claim was.",
-        "paraSummaryA1": "Sometimes problems grow and a new paradigm appears. Kuhn said we cannot fairly compare the old and new ones."
+        "howItWorks": "Traces the chain from warm water to bleaching, potential recovery or starvation and disease.",
+        "paraSummaryA1": "Warm water makes corals expel their algae and turn white. Short heat can end in recovery, but repeated heat starves and kills reefs."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "Critics were quick to object that this account made science sound irrational, even a matter of mob psychology. Kuhn, however, denied that he had abandoned reason; he maintained instead that values such as accuracy, simplicity and fruitfulness guide theory choice, although they cannot dictate it in the manner of an algorithm. Moreover, the very success of his vocabulary complicates any assessment of his ideas. 'Paradigm shift' has migrated into management manuals and advertising, where it frequently denotes nothing more than a change of strategy. Nevertheless, his central insight, that science has a history which shapes its content, remains difficult to dismiss.",
+        "text": "Warming is accompanied by a slower chemical change. The ocean absorbs a considerable portion of the carbon dioxide released by human activity, and as it does so the water becomes more acidic. This reduces the availability of the materials from which corals construct their skeletons. Structures may consequently grow more slowly and break more easily during storms. Local pressures add to these global ones. Sediment washed from cleared land blocks sunlight, fertiliser and sewage encourage seaweed that smothers young coral, and overfishing removes the grazing fish that would normally keep such growth in check. Destructive methods, including the use of explosives, can flatten in seconds what took centuries to form. Because these pressures act together, a reef that could withstand any one of them may give way when several arrive at once, and it is often difficult to say which of them delivered the final blow.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "becomes more acidic",
+          "may consequently grow more slowly",
+          "Local pressures add",
+          "Because these pressures act together",
+          "final blow"
+        ],
+        "howItWorks": "Combines global ocean acidification with local pollution, overfishing and explosives to show cumulative damage.",
+        "paraSummaryA1": "Acidic seas, mud, sewage, overfishing and blast fishing weaken reefs together. Combined stress can destroy reefs rapidly."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Conservationists have responded in several ways. Marine protected areas restrict fishing and other damaging activities, and where rules are properly enforced and supported by local people, fish populations can increase substantially. Improving sewage treatment and planting vegetation beside rivers reduce pollution before it reaches the sea. Restoration projects grow fragments of coral in underwater nurseries and attach them to degraded sites. Researchers are also attempting to identify and breed varieties that tolerate higher temperatures. These techniques are promising, but they are expensive and operate on a scale that is minute compared with the area under threat.",
+        "structure": "Example or Examples",
+        "clues": [
+          "responded in several ways",
+          "Marine protected areas",
+          "underwater nurseries",
+          "breed varieties",
+          "minute compared with"
+        ],
+        "howItWorks": "Lists current conservation tools while honestly noting their cost and small scale.",
+        "paraSummaryA1": "Protected zones, cleaner rivers, coral nurseries and heat-tolerant breeding help, but they are costly and small compared to the threat."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "For this reason, few specialists believe that local action can succeed on its own. A carefully protected reef is still exposed to a marine heatwave, although a healthy one may recover more readily than one already weakened by pollution. Reducing greenhouse gas emissions is therefore fundamental, while local management buys valuable time. Presenting these as competing priorities is misleading, since each limits the usefulness of the other when it is neglected.",
         "structure": "Linkers",
         "clues": [
-          "however",
-          "although",
-          "Moreover",
-          "Nevertheless"
+          "For this reason",
+          "still exposed to",
+          "therefore fundamental",
+          "while local management",
+          "since each limits"
         ],
-        "howItWorks": "Linkers such as 'however', 'although', 'Moreover' and 'Nevertheless' connect the criticisms and Kuhn's replies.",
-        "paraSummaryA1": "Some critics said Kuhn made science look irrational. Still, his main idea is still important today."
+        "howItWorks": "Argues that cutting global emissions and managing local reefs must work together rather than compete.",
+        "paraSummaryA1": "Local care alone cannot stop heatwaves, so cutting emissions is essential. Local protection simply buys time for recovery."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "The fate of reefs is sometimes discussed as though it were chiefly a matter of losing beautiful scenery. For millions of people in tropical regions it is a question of food, income and physical safety. A fisher whose catch declines may have no other trade, and a low island without a living barrier faces a greater risk from storms and erosion. Building artificial defences to replace that barrier would be costly and, in many places, unaffordable. Decisions made far from any coast, about how energy is produced and how land is used, will strongly influence whether these communities retain the natural protection on which they have relied for generations.",
+        "structure": "Inference",
+        "clues": [
+          "as though it were chiefly",
+          "food, income and physical safety",
+          "would be costly",
+          "Decisions made far from any coast"
+        ],
+        "howItWorks": "Shows that saving reefs is a survival and justice issue for millions of coastal people, shaped by inland choices.",
+        "paraSummaryA1": "Reefs are not just pretty—they feed millions and block storms. Energy and land choices far inland decide their future."
       }
     ],
-    "overallSummaryA1": "People once thought science grew slowly and steadily. Kuhn said science changes in sudden jumps. A paradigm is a set of shared ideas in science. Normal science solves small puzzles inside it. Sometimes problems grow and a new paradigm appears. Kuhn said we cannot fairly compare the old and new ones. Some critics said Kuhn made science look irrational. Still, his main idea is still important today.",
+    "overallSummaryA1": "Coral reefs support vast marine life and protect coastal communities through a fragile partnership between polyps and algae. Heatwaves, acidification, pollution and overfishing combine to damage them. Lasting survival requires both cutting global emissions and strong local conservation.",
     "keyVocab": [
       {
-        "word": "edifice",
+        "word": "abundance",
         "type": "n.",
-        "meaning": "a large, complex structure or system",
-        "bangla": "অট্টালিকা, কাঠামো",
-        "synonyms": "structure, construction, framework"
+        "meaning": "a very large quantity of something",
+        "bangla": "প্রাচুর্য; বিপুল পরিমাণ",
+        "synonyms": "plenty, richness, wealth"
       },
       {
-        "word": "cumulative",
+        "word": "transparent",
         "type": "adj.",
-        "meaning": "growing by adding one part after another",
-        "bangla": "ক্রমবর্ধমান",
-        "synonyms": "accumulative, growing, mounting"
+        "meaning": "clear so that light or objects can be seen through it",
+        "bangla": "স্বচ্ছ",
+        "synonyms": "clear, see-through, translucent"
       },
       {
-        "word": "punctuated",
+        "word": "prolonged",
         "type": "adj.",
-        "meaning": "interrupted from time to time",
-        "bangla": "মাঝে মাঝে বাধাপ্রাপ্ত",
-        "synonyms": "interrupted, broken, interspersed"
+        "meaning": "continuing for a much longer time than usual",
+        "bangla": "দীর্ঘায়িত",
+        "synonyms": "extended, lengthy, lasting"
       },
       {
-        "word": "anomaly",
-        "type": "n.",
-        "meaning": "something that does not fit the expected pattern",
-        "bangla": "অসংগতি",
-        "synonyms": "irregularity, deviation, oddity"
-      },
-      {
-        "word": "incommensurable",
-        "type": "adj.",
-        "meaning": "having no common standard for comparison",
-        "bangla": "অতুলনীয়, তুলনার অযোগ্য",
-        "synonyms": "incomparable, incompatible, unrelated"
-      },
-      {
-        "word": "provocative",
-        "type": "adj.",
-        "meaning": "causing strong reaction or debate",
-        "bangla": "উসকানিমূলক",
-        "synonyms": "controversial, challenging, stimulating"
-      },
-      {
-        "word": "prevailing",
-        "type": "adj.",
-        "meaning": "most common or accepted at a time",
-        "bangla": "প্রচলিত",
-        "synonyms": "dominant, current, prevalent"
-      },
-      {
-        "word": "dismiss",
+        "word": "smother",
         "type": "v.",
-        "meaning": "reject as not important",
-        "bangla": "উড়িয়ে দেওয়া",
-        "synonyms": "reject, discount, disregard"
+        "meaning": "to cover completely and stop something from growing",
+        "bangla": "ঢেকে ফেলা বা দম বন্ধ করা",
+        "synonyms": "suffocate, choke, overwhelm"
+      },
+      {
+        "word": "withstand",
+        "type": "v.",
+        "meaning": "to survive or resist pressure or damage",
+        "bangla": "সহ্য করে টিকে থাকা",
+        "synonyms": "resist, endure, survive"
+      },
+      {
+        "word": "degraded",
+        "type": "adj.",
+        "meaning": "damaged or reduced in quality",
+        "bangla": "ক্ষতিগ্রস্ত; অবনমিত",
+        "synonyms": "damaged, deteriorated, ruined"
+      },
+      {
+        "word": "minute",
+        "type": "adj.",
+        "meaning": "extremely small in size or scale",
+        "bangla": "অতি ক্ষুদ্র",
+        "synonyms": "tiny, minuscule, microscopic"
+      },
+      {
+        "word": "erosion",
+        "type": "n.",
+        "meaning": "the gradual wearing away of land by wind or water",
+        "bangla": "ক্ষয়; ভূমিক্ষয়",
+        "synonyms": "wearing away, corrosion, loss"
       }
     ]
   },
@@ -4537,127 +4932,176 @@ const READING_SKILLS_PASSAGES = [
     "level": "hard",
     "levelLabel": "Level 4 · Band 8",
     "levelColor": "red",
-    "title": "The Underground Trade of Fungi",
-    "topic": "Ecology / Botany",
-    "estimatedMinutes": 4,
-    "wordCount": 363,
+    "title": "The psychology of consumer choice",
+    "topic": "Psychology / Economics",
+    "estimatedMinutes": 8,
+    "wordCount": 729,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "Beneath almost every forest floor and farm field lies a partnership far older than agriculture. Mycorrhizal fungi colonise the roots of the great majority of land plants, and the range of species involved is remarkable. Orchids, for example, produce seeds so minute that they cannot germinate at all without a fungal partner to supply them with nutrients. Conifers such as pines and spruces depend on fungi that wrap their root tips in a dense sheath, while many staple crops, for instance wheat and maize, host fungi that grow inside the root cells themselves.",
-        "structure": "Example or Examples",
+        "text": "Standard economic theory once assumed, at least as a convenient simplification, that buyers know what they want, compare the available options and select whichever offers the greatest satisfaction for the money. Anyone who has left a supermarket with three items more than intended may suspect that reality is less orderly. Over the past half century, psychologists and behavioural economists have documented numerous ways in which decisions depart from this ideal. Their findings do not show that people are foolish. They suggest instead that the mind relies on shortcuts which save time and effort, and which work reasonably well in many circumstances while failing predictably in others.",
+        "structure": "Shift",
         "clues": [
-          "for example",
-          "such as",
-          "for instance"
+          "once assumed",
+          "less orderly",
+          "do not show that people are foolish",
+          "suggest instead that"
         ],
-        "howItWorks": "'For example', 'such as' and 'for instance' introduce orchids, pines and crops as examples of plants that use fungi.",
-        "paraSummaryA1": "Most land plants live with fungi in their roots. Orchids, pine trees and wheat are examples."
+        "howItWorks": "Contrasts textbook rational buyers with real-world mental shortcuts that sometimes misfire.",
+        "paraSummaryA1": "People do not always buy rationally. The brain uses time-saving shortcuts that usually work, but fail in predictable ways."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "The association is established through a carefully staged exchange of signals. First, a plant short of phosphorus releases chemical compounds from its roots into the surrounding soil. These signals then stimulate dormant fungal spores to germinate and to branch vigorously towards their source. Next, the fungus attaches to the root surface and, in the commonest type of partnership, penetrates the outer cells to form tiny, tree-shaped structures. Finally, a trade begins across these structures: the fungus delivers phosphorus and nitrogen gathered by its far-reaching threads, and the plant pays in sugars produced by photosynthesis.",
-        "structure": "Process",
+        "text": "One of the best known is anchoring. The first figure encountered tends to influence later judgements, even when it has little relevance. A jacket marked down from a high original price may seem a bargain, although the same jacket at the same final price without that comparison might be ignored. Restaurants sometimes list a very expensive dish near the top of a menu, not necessarily expecting to sell many, because it makes the items beneath appear moderate. The shopper believes that value is being assessed independently, when in fact the seller has supplied the measuring stick.",
+        "structure": "Example or Examples",
         "clues": [
-          "First",
-          "then",
-          "Next",
-          "Finally"
+          "anchoring",
+          "The first figure encountered",
+          "A jacket marked down",
+          "Restaurants sometimes list",
+          "measuring stick"
         ],
-        "howItWorks": "'First', 'then', 'Next' and 'Finally' show the stages by which a plant and a fungus become partners.",
-        "paraSummaryA1": "The plant sends a chemical signal and the fungus grows to the root. Then they trade food."
+        "howItWorks": "Defines anchoring and illustrates it with sale tags and restaurant menus.",
+        "paraSummaryA1": "The first price we see shapes how we judge value. High original prices and expensive menu items make other prices look fair."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "Because a single fungus can colonise several plants at once, and a single plant can host several fungi, the result is a network, sometimes called the 'wood wide web'. Within this network, carbon, water and chemical warnings are said to pass from one tree to another. Some researchers have described the network as a means by which large 'mother trees' nourish their shaded seedlings, and the network has accordingly become a favourite image in popular books and documentaries, which present the forest as a cooperative community rather than an arena of competition.",
-        "structure": "Repetition",
+        "text": "The way information is framed matters too. Meat described as mostly lean is likely to sound more appealing than meat described as containing some fat, even when the two statements refer to an identical product. People also tend to feel a loss more sharply than a gain of equal size. Advertisers exploit this tendency with warnings that an offer is about to expire or that only a few seats remain. The prospect of missing an opportunity creates a sense of urgency that discourages the comparison a calmer customer would make.",
+        "structure": "Paraphrase",
         "clues": [
-          "a network",
-          "this network",
-          "the network"
+          "framed matters too",
+          "mostly lean",
+          "containing some fat",
+          "feel a loss more sharply",
+          "sense of urgency"
         ],
-        "howItWorks": "The word 'network' is repeated again and again to keep the main idea in focus.",
-        "paraSummaryA1": "Fungi connect many trees together like a web. Many books say trees share food through it."
+        "howItWorks": "Shows how identical facts sound different depending on framing and loss-aversion urgency.",
+        "paraSummaryA1": "Wording changes how we feel about identical goods. Countdown offers push buyers to act fast instead of comparing calmly."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "Not all scientists accept this picture. A 2023 review of the field concluded that several widely repeated claims rest on surprisingly little evidence: field studies have rarely demonstrated that fungal links, rather than ordinary soil pathways, carry the resources measured, and there is no convincing proof that mother trees preferentially feed their own offspring. None of this means the networks are unimportant. It does suggest, though, that an appealing metaphor has outrun the data, and that unverified stories can hardly substitute for careful measurement.",
-        "structure": "Negative Words",
+        "text": "It might seem that more choice must always be beneficial, since it increases the chance of finding something suitable. A frequently cited experiment, in which shoppers were offered either a small or a large selection of jams, found that the larger display attracted more attention but led to fewer purchases. Later research has shown that this effect is by no means universal. An abundance of options appears to cause difficulty mainly when the products are hard to compare, the decision feels important or the buyer has no clear preference to begin with. The episode is a useful reminder that a single memorable study should not be treated as a general law.",
+        "structure": "Shift",
         "clues": [
-          "Not all",
-          "rarely",
-          "no convincing proof",
-          "None of this"
+          "might seem",
+          "more attention but led to fewer purchases",
+          "by no means universal",
+          "should not be treated as a general law"
         ],
-        "howItWorks": "Negative words like 'Not all', 'rarely', 'no' and 'hardly' show doubts about the popular story.",
-        "paraSummaryA1": "Some scientists say there is not enough proof. The idea of mother trees may be too simple."
+        "howItWorks": "Qualifies the famous jam study by showing when too much choice hurts and when it does not.",
+        "paraSummaryA1": "Too many options can lower buying in some cases, like complex decisions, but later research shows this does not happen every time."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Social influence adds another layer. Faced with uncertainty, people look at what others are doing, so labels announcing that an item is popular and collections of online reviews can carry great weight. Such information is often useful. It can also be manipulated through false testimonials or paid recommendations that are not clearly identified. Moreover, early ratings may affect later ones, allowing a product that enjoyed a fortunate start to pull far ahead of rivals of similar quality.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "Faced with uncertainty",
+          "carry great weight",
+          "can also be manipulated",
+          "early ratings may affect later ones"
+        ],
+        "howItWorks": "Shows how reviews guide choices honestly—or distort markets through fake praise and early momentum.",
+        "paraSummaryA1": "Buyers trust popular labels and reviews when unsure. Fake reviews and lucky early ratings can unfairly lift one product over rivals."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "The same knowledge can be used for quite different ends. Arranging for employees to join a pension scheme automatically, while leaving them free to withdraw, has greatly increased saving in several countries. Placing fruit where it is easily seen may encourage healthier eating. Supporters call such measures nudges and argue that some arrangement of choices is unavoidable. Critics reply that steering people without their awareness may undermine their independence, particularly if the designer's interests differ from theirs. Websites that make subscribing simple and cancelling exhausting show how easily assistance turns into exploitation. The important questions are whether people can easily see what is happening, whether they can refuse without penalty and whether the outcome is one they would endorse after reflection. An arrangement that fails these tests is hard to defend, however gently it operates.",
+        "structure": "Comparison",
+        "clues": [
+          "quite different ends",
+          "Supporters call such measures nudges",
+          "Critics reply",
+          "assistance turns into exploitation"
+        ],
+        "howItWorks": "Contrasts helpful nudges with manipulative dark patterns using three fairness tests.",
+        "paraSummaryA1": "Choice design can help people save or eat well, or trap them in subscriptions. Fair nudges stay open and easy to refuse."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "Complete immunity from these influences is unrealistic, and knowing about a bias does not guarantee that one will escape it. Certain habits can nevertheless help. Deciding on a budget and essential features before looking at prices reduces the power of an anchor. Waiting a day before an expensive purchase allows urgency to fade. Asking whether one would buy the item at its current price, had no discount been mentioned, redirects attention to what is actually being offered. Regulation also has a part to play by requiring prices to be clear and complete. Careful choice depends partly on individual attention, but it depends as much on an environment that does not work constantly against it.",
+        "structure": "Example or Examples",
+        "clues": [
+          "Complete immunity",
+          "Certain habits can nevertheless help",
+          "Waiting a day",
+          "Regulation also has a part"
+        ],
+        "howItWorks": "Combines personal buying habits with clear price regulation as practical defences.",
+        "paraSummaryA1": "Nobody is immune to bias, but budgets, waiting a day and clear pricing laws help buyers make calmer, fairer decisions."
       }
     ],
-    "overallSummaryA1": "Most land plants live with fungi in their roots. Orchids, pine trees and wheat are examples. The plant sends a chemical signal and the fungus grows to the root. Then they trade food. Fungi connect many trees together like a web. Many books say trees share food through it. Some scientists say there is not enough proof. The idea of mother trees may be too simple.",
+    "overallSummaryA1": "Psychologists show that shoppers rely on shortcuts such as anchoring, framing, urgency and social reviews. Too much choice only hurts in certain situations, and nudges can help or exploit buyers. Practical habits and fair price rules protect better decisions.",
     "keyVocab": [
       {
-        "word": "colonise",
-        "type": "v.",
-        "meaning": "settle and grow in a place",
-        "bangla": "বসতি গড়া, দখল করা",
-        "synonyms": "occupy, settle, inhabit"
+        "word": "simplification",
+        "type": "n.",
+        "meaning": "making a complex idea simpler than it really is",
+        "bangla": "সরলীকরণ",
+        "synonyms": "oversimplifying, reduction"
       },
       {
-        "word": "germinate",
-        "type": "v.",
-        "meaning": "begin to grow from a seed or spore",
-        "bangla": "অঙ্কুরিত হওয়া",
-        "synonyms": "sprout, bud, develop"
-      },
-      {
-        "word": "dormant",
+        "word": "moderate",
         "type": "adj.",
-        "meaning": "alive but not active now",
-        "bangla": "সুপ্ত",
-        "synonyms": "inactive, inert, latent"
+        "meaning": "reasonable and not too extreme or expensive",
+        "bangla": "মাঝারি; সহনীয়",
+        "synonyms": "reasonable, fair, modest"
       },
       {
-        "word": "penetrate",
+        "word": "exploit",
         "type": "v.",
-        "meaning": "go into or through something",
-        "bangla": "ভেদ করা",
-        "synonyms": "pierce, enter, permeate"
+        "meaning": "to use a situation or person unfairly for gain",
+        "bangla": "অন্যায্য সুবিধা নেওয়া; শোষণ করা",
+        "synonyms": "take advantage of, abuse, misuse"
       },
       {
-        "word": "arena",
+        "word": "universal",
+        "type": "adj.",
+        "meaning": "true or applicable everywhere and for everyone",
+        "bangla": "সর্বজনীন",
+        "synonyms": "general, widespread, global"
+      },
+      {
+        "word": "testimonial",
         "type": "n.",
-        "meaning": "a place of competition or activity",
-        "bangla": "ক্ষেত্র, রঙ্গমঞ্চ",
-        "synonyms": "field, sphere, battleground"
+        "meaning": "a written or spoken statement praising a product",
+        "bangla": "প্রশংসাপত্র; রিভিউ",
+        "synonyms": "endorsement, review, recommendation"
       },
       {
-        "word": "preferentially",
-        "type": "adv.",
-        "meaning": "in a way that favours one over others",
-        "bangla": "অগ্রাধিকার দিয়ে",
-        "synonyms": "selectively, favourably, partially"
-      },
-      {
-        "word": "metaphor",
-        "type": "n.",
-        "meaning": "an image used to describe something else",
-        "bangla": "রূপক",
-        "synonyms": "image, symbol, figure of speech"
-      },
-      {
-        "word": "outrun",
+        "word": "undermine",
         "type": "v.",
-        "meaning": "go further or faster than something",
-        "bangla": "ছাড়িয়ে যাওয়া",
-        "synonyms": "exceed, surpass, outstrip"
+        "meaning": "to gradually weaken something important",
+        "bangla": "দুর্বল করা; ক্ষুণ্ণ করা",
+        "synonyms": "weaken, erode, undercut"
+      },
+      {
+        "word": "endorse",
+        "type": "v.",
+        "meaning": "to publicly approve or support something",
+        "bangla": "সমর্থন বা অনুমোদন করা",
+        "synonyms": "approve, support, back"
+      },
+      {
+        "word": "immunity",
+        "type": "n.",
+        "meaning": "complete protection from an effect or influence",
+        "bangla": "প্রতিরোধ ক্ষমতা; সুরক্ষা",
+        "synonyms": "protection, resistance, exemption"
       }
     ]
   },
@@ -4668,127 +5112,180 @@ const READING_SKILLS_PASSAGES = [
     "level": "hard",
     "levelLabel": "Level 4 · Band 8",
     "levelColor": "red",
-    "title": "Does Language Shape Thought?",
-    "topic": "Linguistics / Psychology",
-    "estimatedMinutes": 4,
-    "wordCount": 355,
+    "title": "Languages at risk of disappearing",
+    "topic": "Linguistics / Culture",
+    "estimatedMinutes": 8,
+    "wordCount": 727,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "In the 1930s the amateur linguist Benjamin Lee Whorf, building on the ideas of his teacher Edward Sapir, argued that the grammar of a language moulds the way its speakers perceive reality. His most famous claim, that the Hopi language contained no words or grammatical forms referring to time as English speakers understand it, was widely admired. Later scholarship, however, proved far less kind. Detailed fieldwork in the 1980s documented an abundance of temporal expressions in Hopi, and the rise of theories stressing universal features of human language left Whorf's hypothesis looking more like romantic speculation than a scientific proposal.",
-        "structure": "Shift",
+        "text": "Something in the region of seven thousand languages are used in the world today, but speakers are distributed among them with extraordinary inequality. A few dozen account for the majority of the population, while thousands are spoken by communities that may number only a few thousand, a few hundred or even a handful of elderly people. Linguists warn that a large proportion are endangered, and that many could cease to be spoken during the present century. Languages have always changed and disappeared. The concern is that the current rate of loss appears unusually rapid, and that the processes driving it are frequently far from voluntary.",
+        "structure": "Extreme Words",
         "clues": [
-          "was widely admired",
-          "Later scholarship, however",
-          "far less kind"
+          "extraordinary inequality",
+          "A few dozen",
+          "majority of the population",
+          "unusually rapid",
+          "far from voluntary"
         ],
-        "howItWorks": "The paragraph begins with Whorf's admired idea, then 'Later scholarship, however' turns to the evidence against it.",
-        "paraSummaryA1": "Whorf said language changes how we see the world. Later, scholars showed his ideas about Hopi were wrong."
+        "howItWorks": "Highlights the huge gap between a few dominant tongues and thousands of endangered languages.",
+        "paraSummaryA1": "About 7,000 languages exist, yet most people speak only a few dozen. Many small languages are disappearing unusually fast."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "The strong form of the hypothesis, sometimes labelled linguistic determinism, holds that people cannot think what their language does not allow them to say. Few researchers now defend it. Speakers are not imprisoned by their vocabulary: a language lacking a word for a concept does not leave its users unable to grasp that concept, and the existence of an 'untranslatable' term in another tongue never means that its meaning is inexpressible, only that expressing it takes more words. Nor do infants wait for grammar before forming categories of their own.",
-        "structure": "Negative Words",
+        "text": "A language seldom dies because its speakers suddenly forget it. The more common pattern unfolds over about three generations. Adults who speak a local language at home learn a dominant one in order to find work or deal with officials. Their children grow up using both, perhaps preferring the language of school and television. By the time the grandchildren arrive, the older tongue may be understood only partially, or reserved for conversations with ageing relatives. Once parents stop passing it to infants, decline becomes very difficult to reverse, even though fluent speakers may remain for decades.",
+        "structure": "Process",
         "clues": [
-          "cannot",
-          "Few",
-          "not imprisoned",
-          "unable"
+          "over about three generations",
+          "Adults who speak",
+          "Their children grow up",
+          "By the time the grandchildren arrive",
+          "Once parents stop"
         ],
-        "howItWorks": "Negative words like 'cannot', 'Few', 'not', 'unable', 'never' and 'Nor' reject the strong form of the theory.",
-        "paraSummaryA1": "Most experts do not think language limits our thoughts. We can understand ideas with no word for them."
+        "howItWorks": "Walks step by step through the three-generation shift that causes a language to fade.",
+        "paraSummaryA1": "Languages usually fade over three generations. Once parents stop teaching it to babies, saving it becomes very hard."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "A weaker version, by contrast, has enjoyed a revival. Speakers of Guugu Yimithirr, an Aboriginal language of northern Queensland, describe spatial relations using compass directions rather than 'left' and 'right', and they keep track of their orientation far more reliably than English speakers do, even indoors. Similarly, Russian obliges speakers to distinguish lighter blues from darker ones with separate basic words, whereas English does not; in laboratory tests, Russian speakers have discriminated between such shades slightly faster than their English-speaking counterparts.",
-        "structure": "Comparison",
+        "text": "The pressures behind this shift vary. In some countries, children were once punished for speaking their home language at school, and indigenous families were separated or forcibly relocated. Elsewhere there has been no explicit ban, but the minority language offers no access to education, employment or public services. Migration to cities scatters communities. Social attitudes can be powerful as well: if a way of speaking is mocked as backward, parents may abandon it out of a sincere wish to protect their children. Describing such decisions as free choices overlooks the narrow circumstances in which they are often made.",
+        "structure": "Cause/ Effect",
         "clues": [
-          "by contrast",
-          "rather than",
-          "far more reliably than",
-          "Similarly"
+          "The pressures behind",
+          "were once punished",
+          "no access to education",
+          "mocked as backward",
+          "overlooks the narrow circumstances"
         ],
-        "howItWorks": "Comparison words like 'by contrast', 'whereas' and 'faster than' compare speakers of different languages.",
-        "paraSummaryA1": "Some languages use north and south instead of left and right. Russian speakers see two blues faster."
+        "howItWorks": "Explains both direct bans and indirect economic or social pressures pushing families away from home languages.",
+        "paraSummaryA1": "Punishment, lack of jobs, city migration and mockery push parents to drop home languages—often not by truly free choice."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "What is striking about these findings is their scale. The differences are typically recorded in fractions of a second, or in the accuracy with which someone points towards a distant landmark, not in incompatible visions of the cosmos. The Russian advantage, moreover, disappears when participants are asked to perform a simultaneous verbal task, such as silently rehearsing a string of digits. The debate that once concerned whether language builds walls around thought has quietly become a question of how far it tilts the floor.",
+        "text": "Why should outsiders care? Each language organises experience in its own manner and may contain detailed knowledge of local plants, animals, weather and farming that has never been written down. Songs, jokes, forms of address and ways of telling stories do not pass intact into translation. Linguists also depend on diversity to discover what human languages are capable of, since a feature absent from the major ones may be common elsewhere. For speakers themselves, the matter is frequently one of identity and continuity rather than of information. Losing the language can sever a connection with ancestors that no archive restores.",
         "structure": "Inference",
         "clues": [
-          "recorded in fractions of a second",
-          "disappears when participants are asked to perform a simultaneous verbal task",
-          "how far it tilts the floor"
+          "Why should outsiders care?",
+          "never been written down",
+          "do not pass intact",
+          "identity and continuity",
+          "sever a connection"
         ],
-        "howItWorks": "We can infer that language really affects thinking, but only a little, and only while we are actively using words.",
-        "paraSummaryA1": "The differences between speakers are very small. Language changes thinking only a little."
+        "howItWorks": "Shows both scientific and deeply personal reasons why losing a language matters.",
+        "paraSummaryA1": "Each language holds unique local knowledge, culture and science. For speakers, losing it breaks their link with family history."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "There is, however, a legitimate tension. A widely used language opens doors, and it would be unjust to expect a poor community to remain isolated so that others can admire its distinctiveness. Fortunately, the choice need not be between one language and another. Bilingualism is normal in much of the world. Research on education generally indicates that children learn to read more securely when teaching begins in a language they understand, and that these skills can then support the learning of a second. Success depends on adequate teachers, materials and time.",
+        "structure": "Shift",
+        "clues": [
+          "legitimate tension",
+          "need not be between one language and another",
+          "Bilingualism is normal",
+          "learn to read more securely"
+        ],
+        "howItWorks": "Resolves the tension between opportunity and heritage through bilingual education.",
+        "paraSummaryA1": "Communities do not have to choose only one language. Teaching children first in their home tongue actually helps them learn a second one."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Revival efforts show what can be achieved. In New Zealand, preschool programmes known as language nests brought young children into daily contact with fluent Māori speakers. Hawaiian has benefited from a similar approach and from schools that teach through the language. Hebrew, long used mainly for religion and scholarship, became an everyday spoken language under unusual historical conditions. Digital tools now allow dictionaries, recordings and messages to be shared among scattered speakers, although an application by itself will not create a community that talks. Such efforts require patience, because a child who hears a language for a few hours each week is unlikely to become fluent. Families, neighbours and local institutions must offer opportunities to use it outside the classroom, or it may come to be regarded as merely another school subject.",
+        "structure": "Example or Examples",
+        "clues": [
+          "Revival efforts",
+          "In New Zealand",
+          "Hawaiian",
+          "Hebrew",
+          "Digital tools",
+          "outside the classroom"
+        ],
+        "howItWorks": "Offers successful revival examples while stressing daily community use beyond apps and classrooms.",
+        "paraSummaryA1": "Māori, Hawaiian and Hebrew show languages can return. Apps help, but real daily use at home and in towns is required."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "Documentation remains valuable, particularly when only a few speakers survive, and careful recordings have helped later generations to relearn words their families had lost. Preservation in an archive is nevertheless different from survival. A language lives when people use it to argue, comfort a child, sell vegetables and invent new expressions. Policies imposed from outside rarely achieve that. The most encouraging projects are those led by speakers, who decide what they wish to maintain and receive practical support in doing so. Recognition in schools, courts, broadcasting and public signs can send a powerful message that a language has a future as well as a past.",
+        "structure": "Comparison",
+        "clues": [
+          "remains valuable",
+          "nevertheless different from survival",
+          "Policies imposed from outside rarely achieve",
+          "led by speakers"
+        ],
+        "howItWorks": "Distinguishes archiving words from keeping a living language spoken by proud communities.",
+        "paraSummaryA1": "Recordings help preserve words, but a language truly lives in daily life. Speaker-led projects and public respect give it a future."
       }
     ],
-    "overallSummaryA1": "Whorf said language changes how we see the world. Later, scholars showed his ideas about Hopi were wrong. Most experts do not think language limits our thoughts. We can understand ideas with no word for them. Some languages use north and south instead of left and right. Russian speakers see two blues faster. The differences between speakers are very small. Language changes thinking only a little.",
+    "overallSummaryA1": "Thousands of languages are endangered, usually fading across three generations under social and economic pressures. They carry irreplaceable knowledge, culture and identity. Bilingual education, speaker-led revival projects and daily community use help keep languages alive.",
     "keyVocab": [
       {
-        "word": "mould",
-        "type": "v.",
-        "meaning": "shape or strongly influence",
-        "bangla": "গঠন করা",
-        "synonyms": "shape, form, influence"
-      },
-      {
-        "word": "abundance",
-        "type": "n.",
-        "meaning": "a very large quantity",
-        "bangla": "প্রাচুর্য",
-        "synonyms": "plenty, wealth, profusion"
-      },
-      {
-        "word": "speculation",
-        "type": "n.",
-        "meaning": "ideas formed without firm evidence",
-        "bangla": "অনুমান",
-        "synonyms": "conjecture, guesswork, theorising"
-      },
-      {
-        "word": "determinism",
-        "type": "n.",
-        "meaning": "belief that events are fixed by causes",
-        "bangla": "নির্ধারণবাদ, নিয়তিবাদ",
-        "synonyms": "fatalism, predestination, inevitability"
-      },
-      {
-        "word": "revival",
-        "type": "n.",
-        "meaning": "a return to popularity or use",
-        "bangla": "পুনরুজ্জীবন",
-        "synonyms": "resurgence, comeback, renewal"
-      },
-      {
-        "word": "orientation",
-        "type": "n.",
-        "meaning": "sense of one's position or direction",
-        "bangla": "দিকনির্ণয়",
-        "synonyms": "direction, bearing, position"
-      },
-      {
-        "word": "discriminate",
-        "type": "v.",
-        "meaning": "notice a difference between things",
-        "bangla": "পার্থক্য করা",
-        "synonyms": "distinguish, differentiate, tell apart"
-      },
-      {
-        "word": "simultaneous",
+        "word": "voluntary",
         "type": "adj.",
-        "meaning": "happening at the same time",
-        "bangla": "যুগপৎ, একই সময়ে",
-        "synonyms": "concurrent, coinciding, parallel"
+        "meaning": "done willingly by free choice",
+        "bangla": "স্বেচ্ছাকৃত",
+        "synonyms": "willing, optional, free"
+      },
+      {
+        "word": "indigenous",
+        "type": "adj.",
+        "meaning": "naturally belonging to a place originally",
+        "bangla": "আদিবাসী; স্থানীয়",
+        "synonyms": "native, original, aboriginal"
+      },
+      {
+        "word": "explicit",
+        "type": "adj.",
+        "meaning": "stated clearly and directly without hiding anything",
+        "bangla": "স্পষ্ট; সরাসরি",
+        "synonyms": "clear, direct, plain"
+      },
+      {
+        "word": "intact",
+        "type": "adj.",
+        "meaning": "complete and undamaged",
+        "bangla": "অক্ষত; সম্পূর্ণ",
+        "synonyms": "whole, undamaged, unbroken"
+      },
+      {
+        "word": "sever",
+        "type": "v.",
+        "meaning": "to break or cut off a connection completely",
+        "bangla": "বিচ্ছিন্ন করা; কেটে ফেলা",
+        "synonyms": "cut, break, end"
+      },
+      {
+        "word": "legitimate",
+        "type": "adj.",
+        "meaning": "fair, reasonable and valid",
+        "bangla": "যৌক্তিক; বৈধ",
+        "synonyms": "valid, fair, justified"
+      },
+      {
+        "word": "bilingualism",
+        "type": "n.",
+        "meaning": "the ability to speak and use two languages fluently",
+        "bangla": "দ্বিভাষিকতা",
+        "synonyms": "two-language fluency"
+      },
+      {
+        "word": "impose",
+        "type": "v.",
+        "meaning": "to force a rule or policy onto others",
+        "bangla": "চাপিয়ে দেওয়া",
+        "synonyms": "enforce, force, dictate"
       }
     ]
   },
@@ -4799,129 +5296,177 @@ const READING_SKILLS_PASSAGES = [
     "level": "hard",
     "levelLabel": "Level 4 · Band 8",
     "levelColor": "red",
-    "title": "Life from the Deep",
-    "topic": "Earth Science / Biology",
-    "estimatedMinutes": 4,
-    "wordCount": 375,
+    "title": "The challenge of food waste",
+    "topic": "Environment / Economy",
+    "estimatedMinutes": 8,
+    "wordCount": 725,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "In 1977 scientists aboard the submersible Alvin, exploring the Galápagos Rift more than two kilometres below the surface, encountered something no one had predicted: warm springs on the seafloor surrounded by dense colonies of clams and giant tube worms. Two years later, on the East Pacific Rise, researchers found far hotter vents, the so-called black smokers, belching mineral-laden fluid at temperatures above 350°C. In 2000 a third type came to light in the mid-Atlantic, where pale towers of carbonate rock, collectively named the Lost City, rise from cooler, alkaline springs. Since then, hundreds of vent fields have been mapped.",
-        "structure": "Time Words",
+        "text": "It is a remarkable feature of the modern food system that hunger persists alongside waste on an enormous scale. International estimates suggest that roughly a third of the food produced for human consumption is lost or thrown away, although the precise figure is difficult to establish and depends on what is counted. The consequences extend well beyond the rubbish bin. Land, water, fuel, fertiliser and labour are all consumed in producing food that nobody eats, and material that decomposes in landfill releases methane, a powerful greenhouse gas. Reducing waste therefore appears to be one of those rare goals on which almost everyone can agree.",
+        "structure": "Extreme Words",
         "clues": [
-          "In 1977",
-          "Two years later",
-          "In 2000",
-          "Since then"
+          "enormous scale",
+          "roughly a third",
+          "well beyond",
+          "rare goals on which almost everyone can agree"
         ],
-        "howItWorks": "'In 1977', 'Two years later', 'In 2000' and 'Since then' show the order of discoveries over time.",
-        "paraSummaryA1": "Scientists found hot springs on the deep seafloor in 1977. They found other kinds later."
+        "howItWorks": "Quantifies the global paradox of hunger alongside massive wasted resources and methane emissions.",
+        "paraSummaryA1": "About a third of all food is lost or wasted while hunger remains. Wasting food also wastes land, water and fuel and creates methane."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "Vents form wherever seawater meets the restless geology of the crust. First, cold water seeps downwards through cracks in the ocean floor. As it descends, the water is then heated by underlying magma or, at sites like the Lost City, altered by reactions with mantle rock, dissolving metals and sulphur compounds along the way. Next, the hot, buoyant fluid rises back to the seabed. Finally, on meeting near-freezing ocean water, the dissolved minerals precipitate, building chimneys and supplying microbes with the chemical energy they use, in place of sunlight, to make food.",
-        "structure": "Process",
+        "text": "Specialists often distinguish between loss, which occurs between harvest and the shop, and waste, which happens at the retail and household stages. In many lower-income countries, much of the problem arises early in the chain. Grain may be damaged by insects or damp in simple stores, fruit bruised in overcrowded trucks and fish spoiled for want of ice. These losses are rarely the result of carelessness. A farmer who lacks reliable electricity, decent roads or access to credit may understand perfectly well what is going wrong and still be unable to prevent it. Harvest timing adds a further problem. Crops may be left in the field when market prices fall so low that paying workers and transport would cost more than the produce could earn. What appears irrational from a distance can be a sensible response to the incentives that growers face, which is why advice alone seldom changes much unless it is accompanied by investment and reliable buyers.",
+        "structure": "Comparison",
         "clues": [
-          "First",
-          "then",
-          "Next",
-          "Finally"
+          "distinguish between loss",
+          "and waste",
+          "early in the chain",
+          "rarely the result of carelessness",
+          "What appears irrational"
         ],
-        "howItWorks": "'First', 'then', 'Next' and 'Finally' show the stages of how a vent forms.",
-        "paraSummaryA1": "Cold water goes down into the rock and gets hot. It comes back up and makes chimneys."
+        "howItWorks": "Separates farm-stage loss from shop/home waste and explains the real economic constraints farmers face.",
+        "paraSummaryA1": "In poorer countries, food is mostly lost early due to weak storage, roads and power—not carelessness, and often due to low prices."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "These discoveries revived speculation about the origin of life. Some researchers propose that the first living cells emerged not in a sunlit pool but in the porous interiors of alkaline vents. There, a difference in acidity between vent fluid and seawater, separated by thin mineral walls, could have acted as a natural battery, a gradient strikingly similar to the one modern cells exploit to generate energy. On this view, life's beginnings owed less to a lucky chemical accident than to a ready-made power source supplied by the rocks themselves.",
-        "structure": "Paraphrase",
+        "text": "In wealthier settings, and increasingly in prosperous cities everywhere, the pattern is different. Supermarkets may reject vegetables whose shape or colour does not meet their standards, despite there being nothing wrong with the taste. Full shelves are thought to attract customers, which encourages overstocking. Restaurants serve portions that diners cannot finish. At home, people buy in bulk to save money, forget what is at the back of the refrigerator and cook more than is needed. Generous hospitality, highly valued in many cultures, can also leave large quantities uneaten after weddings and festivals.",
+        "structure": "Example or Examples",
         "clues": [
-          "the origin of life",
-          "the first living cells emerged",
-          "life's beginnings",
-          "a natural battery"
+          "the pattern is different",
+          "Supermarkets may reject",
+          "Restaurants serve portions",
+          "buy in bulk",
+          "weddings and festivals"
         ],
-        "howItWorks": "'The origin of life' is restated as 'life's beginnings', and 'a natural battery' is restated as 'a ready-made power source'.",
-        "paraSummaryA1": "Some scientists think life began at deep-sea vents. The vents gave energy like a battery."
+        "howItWorks": "Catalogues how rich-city retail standards, bulk buying and hospitality customs drive household and shop waste.",
+        "paraSummaryA1": "In wealthier cities, waste happens in shops, restaurants and homes from strict beauty rules, large portions, bulk buying and big feasts."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "The hypothesis is elegant; nevertheless, it faces serious objections. Many of the molecules on which life depends, including RNA, tend to break apart in water, and the open ocean would also dilute any promising compounds before they could combine. Some chemists therefore favour land-based settings, such as volcanic pools that repeatedly dry out and refill, echoing Charles Darwin's passing reference to a 'warm little pond'. Moreover, laboratory attempts to reproduce vent chemistry have so far yielded only modest organic products. Although the question remains open, it has at least become one that experiments can address.",
-        "structure": "Linkers",
+        "text": "Confusion over date labels contributes to the difficulty. A date connected with safety indicates when a perishable food should no longer be eaten. A date connected with quality merely suggests when it will be at its best. Many consumers treat the two as equivalent and discard items that remain perfectly acceptable. Clearer and more consistent wording could prevent some of this, provided that it does not encourage people to take genuine risks with foods such as meat and dairy products.",
+        "structure": "Comparison",
         "clues": [
-          "nevertheless",
-          "therefore",
-          "Moreover",
-          "Although"
+          "Confusion over date labels",
+          "connected with safety",
+          "connected with quality",
+          "treat the two as equivalent"
         ],
-        "howItWorks": "Linkers such as 'nevertheless', 'therefore', 'Moreover' and 'Although' connect the problems with the vent theory.",
-        "paraSummaryA1": "There are problems with the vent idea. Some scientists think life began in pools on land."
+        "howItWorks": "Clarifies safety dates versus quality dates to show how confusing labels create avoidable waste.",
+        "paraSummaryA1": "Many people confuse safety dates with quality dates and throw out food that is still fine to eat."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Practical solutions exist at every stage. Airtight storage containers can protect grain without chemicals, and cooling systems powered by solar energy can extend the life of fresh produce. Companies can forecast demand more accurately, sell irregular vegetables at a discount and donate surplus meals to charities, which requires transport, hygiene rules and legal clarity. Households benefit from planning meals, checking what they already have before shopping and learning to use leftovers. None of these measures is especially glamorous, which may explain why they receive less attention than new ways of increasing harvests.",
+        "structure": "Example or Examples",
+        "clues": [
+          "Practical solutions",
+          "Airtight storage",
+          "solar energy",
+          "donate surplus meals",
+          "None of these measures is especially glamorous"
+        ],
+        "howItWorks": "Gives simple, practical fixes across farms, shops and homes that are often overlooked.",
+        "paraSummaryA1": "Sealed storage, solar cooling, meal planning, using leftovers and donating extra food work well, even if they are not exciting."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Economic incentives do not always point in the right direction. When food is cheap relative to income, the time needed to avoid wasting it may seem greater than the money saved. A business may prefer to discard surplus stock than risk a complaint or weaken its full-price sales. Some governments have addressed this by restricting the destruction of edible food by large shops or by charging for rubbish according to its weight. Measurement is equally important, since managers who begin recording what they throw away frequently discover patterns that nobody had suspected.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "Economic incentives",
+          "prefer to discard",
+          "Some governments have addressed this",
+          "Measurement is equally important"
+        ],
+        "howItWorks": "Shows why waste can look cheap to firms and how rules, weight fees and tracking change behaviour.",
+        "paraSummaryA1": "Businesses sometimes dump food to save effort or protect prices. Laws, waste fees and tracking what is thrown away help fix this."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "It would be mistaken to suppose that saving a plate of rice in one country automatically places it before a hungry person in another. Hunger is closely connected with poverty, conflict and unequal access, and reducing waste cannot resolve these by itself. It can nevertheless relieve pressure on natural resources and lower costs for families and producers. Nor should the burden rest entirely on consumers, whose behaviour is shaped by package sizes, promotions and the design of shops. Real improvement is most likely when responsibility is shared along the whole chain, so that avoiding waste becomes the easy option instead of a test of individual virtue.",
+        "structure": "Inference",
+        "clues": [
+          "mistaken to suppose",
+          "cannot resolve these by itself",
+          "Nor should the burden rest entirely on consumers",
+          "responsibility is shared"
+        ],
+        "howItWorks": "Avoids simplistic claims about ending hunger while calling for shared system-wide responsibility.",
+        "paraSummaryA1": "Cutting waste alone will not end global hunger, but it saves money and nature. The whole food system must share the job."
       }
     ],
-    "overallSummaryA1": "Scientists found hot springs on the deep seafloor in 1977. They found other kinds later. Cold water goes down into the rock and gets hot. It comes back up and makes chimneys. Some scientists think life began at deep-sea vents. The vents gave energy like a battery. There are problems with the vent idea. Some scientists think life began in pools on land.",
+    "overallSummaryA1": "About one third of food is lost or wasted worldwide—early in poorer chains from weak infrastructure, and late in wealthier cities from habits, labels and retail standards. Practical storage, clearer labels, tracking and shared rules across the whole food chain offer real progress.",
     "keyVocab": [
       {
-        "word": "submersible",
-        "type": "n.",
-        "meaning": "a small craft for deep underwater work",
-        "bangla": "ডুবোযান",
-        "synonyms": "submarine, underwater vessel, bathyscaphe"
-      },
-      {
-        "word": "belch",
+        "word": "decompose",
         "type": "v.",
-        "meaning": "send out smoke or fluid with force",
-        "bangla": "উদ্গিরণ করা",
-        "synonyms": "emit, discharge, spew"
+        "meaning": "to decay or break down naturally over time",
+        "bangla": "পচে যাওয়া; বিয়োজিত হওয়া",
+        "synonyms": "rot, decay, break down"
       },
       {
-        "word": "seep",
-        "type": "v.",
-        "meaning": "flow slowly through small openings",
-        "bangla": "চুঁইয়ে পড়া",
-        "synonyms": "ooze, leak, trickle"
-      },
-      {
-        "word": "buoyant",
+        "word": "irrational",
         "type": "adj.",
-        "meaning": "able to float or rise",
-        "bangla": "ভাসমান",
-        "synonyms": "floating, light, rising"
+        "meaning": "not based on logical or sensible thinking",
+        "bangla": "অযৌক্তিক",
+        "synonyms": "illogical, unreasonable, senseless"
       },
       {
-        "word": "precipitate",
-        "type": "v.",
-        "meaning": "separate out as a solid from liquid",
-        "bangla": "অধঃক্ষিপ্ত হওয়া",
-        "synonyms": "deposit, settle, crystallise"
-      },
-      {
-        "word": "porous",
+        "word": "prosperous",
         "type": "adj.",
-        "meaning": "full of very small holes",
-        "bangla": "ছিদ্রযুক্ত",
-        "synonyms": "permeable, spongy, absorbent"
+        "meaning": "wealthy and economically successful",
+        "bangla": "সমৃদ্ধ; সচ্ছল",
+        "synonyms": "wealthy, affluent, thriving"
       },
       {
-        "word": "gradient",
+        "word": "perishable",
+        "type": "adj.",
+        "meaning": "likely to spoil or go bad quickly",
+        "bangla": "দ্রুত পচনশীল",
+        "synonyms": "spoilable, short-lived"
+      },
+      {
+        "word": "surplus",
         "type": "n.",
-        "meaning": "a gradual difference between two areas",
-        "bangla": "নতিমাত্রা, পার্থক্যের ঢাল",
-        "synonyms": "slope, difference, variation"
+        "meaning": "an extra amount beyond what is needed",
+        "bangla": "উদ্বৃত্ত; অতিরিক্ত",
+        "synonyms": "excess, leftover, spare"
       },
       {
-        "word": "dilute",
-        "type": "v.",
-        "meaning": "make weaker by adding liquid",
-        "bangla": "পাতলা করা",
-        "synonyms": "weaken, thin, water down"
+        "word": "glamorous",
+        "type": "adj.",
+        "meaning": "exciting, attractive and full of attention",
+        "bangla": "আকর্ষণীয়; চমকপ্রদ",
+        "synonyms": "exciting, flashy, dazzling"
+      },
+      {
+        "word": "edible",
+        "type": "adj.",
+        "meaning": "safe and fit for humans to eat",
+        "bangla": "খাওয়ার যোগ্য",
+        "synonyms": "eatable, consumable, safe"
+      },
+      {
+        "word": "virtue",
+        "type": "n.",
+        "meaning": "a morally good quality or behaviour",
+        "bangla": "সদ্‌গুণ; নৈতিক গুণ",
+        "synonyms": "goodness, merit, morality"
       }
     ]
   },
@@ -4932,127 +5477,179 @@ const READING_SKILLS_PASSAGES = [
     "level": "hard",
     "levelLabel": "Level 4 · Band 8",
     "levelColor": "red",
-    "title": "Shared Resources and Their Fate",
-    "topic": "Economics / Environment",
-    "estimatedMinutes": 4,
-    "wordCount": 379,
+    "title": "Green space and mental health",
+    "topic": "Psychology / Urban Design",
+    "estimatedMinutes": 8,
+    "wordCount": 715,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "In 1968 the ecologist Garrett Hardin published an essay in the journal Science asking readers to imagine a pasture open to all. Each herder, he reasoned, gains the full benefit of adding one more animal to the pasture, while the cost of overgrazing is spread among everyone who uses it. Each herder therefore adds another animal, and then another, and so does every other herder. Hardin called the outcome the tragedy of the commons, and the word 'tragedy' was chosen with care: in the classical sense, a tragedy is a disaster that unfolds inexorably from the characters' own choices.",
-        "structure": "Repetition",
+        "text": "The belief that contact with nature restores a troubled mind is an ancient one. Physicians prescribed country air, hospitals were built with gardens, and reformers in crowded industrial cities campaigned for public parks as a remedy for both disease and despair. For much of the twentieth century such ideas were regarded as pleasant but unscientific. They have since attracted serious investigation, and a considerable body of research now reports that people who live near greenery tend, on average, to report less stress, anxiety and depression. Establishing why this is so, and how much of it is genuinely caused by the greenery, has proved more demanding.",
+        "structure": "Time Words",
         "clues": [
-          "Each herder",
-          "every other herder",
-          "the pasture",
-          "tragedy"
+          "an ancient one",
+          "For much of the twentieth century",
+          "They have since attracted",
+          "has proved more demanding"
         ],
-        "howItWorks": "The words 'herder', 'pasture' and 'tragedy' are repeated to build up Hardin's picture.",
-        "paraSummaryA1": "Hardin imagined a field shared by many farmers. Each farmer adds more animals, and the field is ruined."
+        "howItWorks": "Tracks the shift from old intuition to modern research, while flagging the difficulty of proving causation.",
+        "paraSummaryA1": "People long believed nature calms the mind. Modern studies find less stress near greenery, though proving exact causes is hard."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "The logic proved enormously influential because it seemed to explain so much, from collapsing fisheries to polluted air. Since no individual user bears the full consequences of depletion, the argument ran, rational self-interest inevitably leads to ruin. As a result, policymakers concluded that shared resources had to be either divided into private property or placed under government control. Hardin's essay consequently shaped decades of environmental and development policy, often encouraging the nationalisation of forests and fisheries that local communities had previously managed themselves.",
-        "structure": "Cause/ Effect",
+        "text": "The difficulty is that neighbourhoods with abundant trees are often more expensive. Their residents may enjoy higher incomes, better housing, safer streets and easier access to medical care, any of which could explain their wellbeing. It is also possible that healthier people choose to move to greener places. Researchers attempt to allow for these factors statistically, and some studies follow the same individuals before and after they move house. An association frequently remains, though it is usually modest. A park is not a substitute for adequate wages or treatment, but a modest benefit spread across a large population may still be important.",
+        "structure": "Inference",
         "clues": [
-          "because",
-          "Since",
-          "leads to",
-          "As a result"
+          "The difficulty is that",
+          "any of which could explain",
+          "allow for these factors",
+          "usually modest",
+          "not a substitute"
         ],
-        "howItWorks": "'Because', 'Since', 'leads to', 'As a result' and 'consequently' show causes and their effects.",
-        "paraSummaryA1": "Many people believed Hardin's idea. So governments took control of forests and fisheries."
+        "howItWorks": "Tests confounding factors like income and housing to show why the remaining effect is modest yet meaningful.",
+        "paraSummaryA1": "Greener areas are often richer and safer, which makes study tricky. Even after adjusting, a small but useful link remains."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "For two decades this diagnosis went largely unchallenged. The political scientist Elinor Ostrom, however, noticed that it often failed to describe what actually happened on the ground. Rather than assuming that users were trapped, she and her colleagues examined real communities and found many that had sustained common resources for generations without either privatisation or state management. Her 1990 book Governing the Commons identified recurring features of successful arrangements, such as clearly defined boundaries, rules suited to local conditions and graduated sanctions for those who break them. In 2009 she became the first woman awarded the Nobel Prize in economics.",
-        "structure": "Shift",
+        "text": "Several mechanisms have been proposed. One theory holds that city life demands constant directed attention, as people watch for traffic, ignore noise and process advertisements. Natural scenes, such as moving leaves or flowing water, hold the interest gently without requiring much effort, giving tired mental resources an opportunity to recover. Another account emphasises an automatic calming response to landscapes that would have signalled safety and food to our distant ancestors. Experiments have found that walking in a wooded area can leave participants in a better mood than walking beside a busy road, although these effects may be short-lived.",
+        "structure": "Comparison",
         "clues": [
-          "went largely unchallenged",
-          "however",
-          "Rather than"
+          "Several mechanisms",
+          "One theory holds",
+          "Another account emphasises",
+          "better mood than walking beside a busy road"
         ],
-        "howItWorks": "The paragraph starts with Hardin's accepted idea, then 'however' turns to Ostrom's opposite findings.",
-        "paraSummaryA1": "Elinor Ostrom studied real villages. She found many people share resources well for a long time."
+        "howItWorks": "Compares two psychological theories explaining how nature restores mental energy.",
+        "paraSummaryA1": "Nature may rest tired brains gently or trigger an ancient calming feeling. Wooded walks boost mood more than busy roads."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "Her cases ranged widely across continents. In the Swiss village of Törbel, for instance, farmers have regulated the use of high alpine meadows through written rules dating back to the fifteenth century, including a rule that no household may send more cows to the summer pasture than it can feed through the winter. Irrigators around Valencia in Spain provide another example: their Water Tribunal still meets weekly outside the city's cathedral to settle disputes over channels. Similar arrangements, such as communally owned forests in Japanese mountain villages, suggest that tragedy is a possibility rather than a destiny.",
+        "text": "Nature may also help indirectly. Parks provide somewhere to exercise, which is itself associated with improved mood and sleep. They offer opportunities to meet neighbours without spending money, reducing isolation. Trees lower temperatures and can partly screen noise, both of which affect irritability and rest. It is unlikely that any one pathway operates alone, and their relative importance probably varies from one person to another. A teenager playing football and an elderly widow sitting beneath a familiar tree may benefit from the same ground in entirely different ways.",
         "structure": "Example or Examples",
         "clues": [
-          "for instance",
-          "another example",
-          "such as"
+          "help indirectly",
+          "exercise",
+          "meet neighbours",
+          "lower temperatures",
+          "A teenager playing football and an elderly widow"
         ],
-        "howItWorks": "'For instance', 'another example' and 'such as' introduce real places where people share resources well.",
-        "paraSummaryA1": "A Swiss village and Spanish farmers share land and water fairly. Japanese villages share forests too."
+        "howItWorks": "Shows indirect benefits—exercise, social ties, shade and quiet—differing across age groups.",
+        "paraSummaryA1": "Parks also help by offering exercise, free social contact, cooler air and less noise, benefiting young and old in different ways."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Quantity is not the only consideration. A large space that is dirty, poorly lit or perceived as dangerous may be avoided, and could even be a source of anxiety. Women and older people are often deterred by the absence of toilets, seating or safe paths. Distance matters greatly: a magnificent park across the city is of little daily use to someone who works long hours. Small gardens, tree-lined streets and a view of vegetation from a window may contribute more to everyday life than an occasional excursion to the countryside. Maintenance is therefore as important as construction. Money is often found to open a new garden but not to repair broken benches, clear litter or employ staff whose presence helps visitors to feel secure.",
+        "structure": "Negative Words",
+        "clues": [
+          "not the only consideration",
+          "poorly lit",
+          "absence of toilets",
+          "little daily use",
+          "not to repair broken benches"
+        ],
+        "howItWorks": "Stresses that safety, proximity and upkeep determine whether a green space actually helps people.",
+        "paraSummaryA1": "Dirty or unsafe parks cause worry, not calm. Nearby, clean, safe streets and maintained small gardens matter most daily."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Some doctors now refer suitable patients to gardening groups, organised walks or conservation volunteering, an approach often called social prescribing. Participants frequently speak warmly of these activities. Evidence of lasting clinical improvement is still uneven, partly because many studies are small, lack comparison groups or rely on people's own reports. Such schemes are best regarded as an addition to established care, particularly for those with serious conditions. Presenting a walk in the woods as a cure may lead sufferers to feel that they are at fault when it does not work.",
+        "structure": "Shift",
+        "clues": [
+          "social prescribing",
+          "speak warmly",
+          "still uneven",
+          "best regarded as an addition",
+          "may lead sufferers to feel"
+        ],
+        "howItWorks": "Weighs patient enthusiasm for social prescribing against uneven clinical evidence and overclaiming risks.",
+        "paraSummaryA1": "Doctors sometimes recommend gardening or walks. People enjoy them, though they should support—not replace—real medical care."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "For planners, the uncertainty need not be a reason for inaction, since green areas also absorb rain, moderate heat and support wildlife. The question of fairness deserves particular attention. In many cities, poorer districts have the fewest trees and the most concrete. Yet improving them can raise property values and rents, eventually displacing the residents who were intended to benefit. Avoiding this outcome requires housing policy to accompany environmental improvement, and residents to be involved in deciding what is built. A space designed around the habits of those who live nearby is far more likely to be used than one that merely looks impressive on a plan.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "need not be a reason for inaction",
+          "poorer districts have the fewest trees",
+          "raise property values and rents",
+          "eventually displacing",
+          "far more likely to be used"
+        ],
+        "howItWorks": "Links urban greening to fairness and warns that rising rents can push out poorer locals without housing policy.",
+        "paraSummaryA1": "Green spaces cool cities and aid wildlife, so cities should build them fairly without pushing poorer residents out through higher rents."
       }
     ],
-    "overallSummaryA1": "Hardin imagined a field shared by many farmers. Each farmer adds more animals, and the field is ruined. Many people believed Hardin's idea. So governments took control of forests and fisheries. Elinor Ostrom studied real villages. She found many people share resources well for a long time. A Swiss village and Spanish farmers share land and water fairly. Japanese villages share forests too.",
+    "overallSummaryA1": "Research links green spaces to lower stress, better mood and social connection, though effects are modest and depend on income and design. Safety, nearby access and maintenance matter as much as size. Cities need fair planning and housing protection so poorer residents also benefit.",
     "keyVocab": [
       {
-        "word": "inexorably",
-        "type": "adv.",
-        "meaning": "in a way that cannot be stopped",
-        "bangla": "অনিবার্যভাবে",
-        "synonyms": "relentlessly, inevitably, unstoppably"
-      },
-      {
-        "word": "depletion",
+        "word": "remedy",
         "type": "n.",
-        "meaning": "reduction in the amount of a resource",
-        "bangla": "নিঃশেষ হওয়া, ক্ষয়",
-        "synonyms": "exhaustion, reduction, draining"
+        "meaning": "a treatment or solution that cures or helps a problem",
+        "bangla": "প্রতিকার; চিকিৎসা",
+        "synonyms": "cure, treatment, solution"
       },
       {
-        "word": "nationalisation",
+        "word": "despair",
         "type": "n.",
-        "meaning": "moving something into state ownership",
-        "bangla": "জাতীয়করণ",
-        "synonyms": "state ownership, public ownership, socialisation"
+        "meaning": "a complete loss of hope",
+        "bangla": "চরম হতাশা",
+        "synonyms": "hopelessness, gloom, misery"
       },
       {
-        "word": "diagnosis",
-        "type": "n.",
-        "meaning": "an explanation of what a problem is",
-        "bangla": "রোগনির্ণয়, সমস্যার ব্যাখ্যা",
-        "synonyms": "analysis, assessment, verdict"
+        "word": "modest",
+        "type": "adj.",
+        "meaning": "relatively small but still noticeable",
+        "bangla": "পরিমিত; ছোট কিন্তু উল্লেখযোগ্য",
+        "synonyms": "small, moderate, limited"
       },
       {
-        "word": "sustain",
+        "word": "deter",
         "type": "v.",
-        "meaning": "keep something going over time",
-        "bangla": "টিকিয়ে রাখা",
-        "synonyms": "maintain, preserve, support"
+        "meaning": "to discourage someone from doing something",
+        "bangla": "নিরুৎসাহিত করা; বিরত রাখা",
+        "synonyms": "discourage, prevent, put off"
       },
       {
-        "word": "sanction",
+        "word": "excursion",
         "type": "n.",
-        "meaning": "a penalty for breaking a rule",
-        "bangla": "শাস্তি",
-        "synonyms": "penalty, punishment, deterrent"
+        "meaning": "a short trip made for pleasure or rest",
+        "bangla": "সংক্ষিপ্ত ভ্রমণ",
+        "synonyms": "outing, trip, journey"
       },
       {
-        "word": "tribunal",
-        "type": "n.",
-        "meaning": "a body that settles disputes",
-        "bangla": "বিচারসভা, ট্রাইব্যুনাল",
-        "synonyms": "court, council, panel"
+        "word": "uneven",
+        "type": "adj.",
+        "meaning": "not equal, steady or consistent in quality",
+        "bangla": "অসমান; অনিয়মিত",
+        "synonyms": "inconsistent, patchy, varied"
       },
       {
-        "word": "destiny",
+        "word": "displace",
+        "type": "v.",
+        "meaning": "to force people to leave the place where they live",
+        "bangla": "উচ্ছেদ করা; সরিয়ে দেওয়া",
+        "synonyms": "uproot, force out, remove"
+      },
+      {
+        "word": "inaction",
         "type": "n.",
-        "meaning": "something that is certain to happen",
-        "bangla": "নিয়তি",
-        "synonyms": "fate, fortune, inevitability"
+        "meaning": "failing to take action when needed",
+        "bangla": "নিষ্ক্রিয়তা",
+        "synonyms": "passivity, idleness, delay"
       }
     ]
   },
@@ -5063,128 +5660,180 @@ const READING_SKILLS_PASSAGES = [
     "level": "hard",
     "levelLabel": "Level 4 · Band 8",
     "levelColor": "red",
-    "title": "The Changing Brain",
-    "topic": "Neuroscience",
-    "estimatedMinutes": 4,
-    "wordCount": 352,
+    "title": "The value of space exploration",
+    "topic": "Science / Policy",
+    "estimatedMinutes": 8,
+    "wordCount": 717,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "For most of the twentieth century, textbooks taught that the adult human brain was essentially fixed. Neurons, it was assumed, were all produced before or shortly after birth, no new ones could ever be added, and every cell lost to injury or age was lost forever. The only changes thought possible after childhood were those of decline. This consensus was never entirely without dissenters, but it was so complete that evidence to the contrary was routinely dismissed as experimental error.",
-        "structure": "Extreme Words",
+        "text": "Few areas of public spending provoke such divided reactions as space exploration. To its admirers, sending instruments and people beyond the Earth represents curiosity at its most ambitious. To its critics, it is an extravagance that cannot be justified while many families lack clean water, adequate schools or basic medical care. The objection deserves a serious answer, because money and skilled labour devoted to one purpose are not available for another. Assessing the matter requires distinguishing between different activities that are often grouped under a single heading, since their costs, risks and returns differ enormously.",
+        "structure": "Comparison",
         "clues": [
-          "all produced",
-          "no new ones could ever",
-          "every cell",
-          "The only changes"
+          "divided reactions",
+          "To its admirers",
+          "To its critics",
+          "distinguishing between different activities"
         ],
-        "howItWorks": "Extreme words like 'all', 'no', 'ever', 'every' and 'only' show how absolute the old belief was.",
-        "paraSummaryA1": "People once thought the adult brain could not change. They believed it could only get worse."
+        "howItWorks": "Sets up the core debate and warns that not all space spending should be judged as one lump sum.",
+        "paraSummaryA1": "People strongly disagree over space spending. A fair answer separates practical satellites from costly crewed missions."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "It is now clear that experience physically reshapes the brain throughout life, and the sequence by which learning leaves its trace is reasonably well understood. First, when two connected neurons are repeatedly activated together, the junction between them, the synapse, becomes more efficient at transmitting signals. Then, over days, the receiving neuron may grow new branches and spines that create additional contacts. Meanwhile, connections that fall into disuse are gradually pruned away. Finally, pathways used intensively over long periods can acquire thicker insulating sheaths, allowing signals to travel faster.",
-        "structure": "Process",
+        "text": "Much of what takes place in space is firmly practical. Satellites guide aircraft and ships, carry communications and provide the precise timing on which some financial and electrical networks depend. Weather satellites have transformed the forecasting of cyclones, allowing coastal populations, including those around the Bay of Bengal, to receive warnings while there is still time to reach shelter. Other instruments monitor floods, crops, forests and sea level across regions that would be impossible to survey from the ground. Cancelling such services would harm precisely those vulnerable people whom critics wish to help.",
+        "structure": "Example or Examples",
         "clues": [
-          "First",
-          "Then",
-          "Meanwhile",
-          "Finally"
+          "firmly practical",
+          "Satellites guide",
+          "Bay of Bengal",
+          "monitor floods, crops",
+          "harm precisely those vulnerable people"
         ],
-        "howItWorks": "'First', 'Then', 'Meanwhile' and 'Finally' show the stages of how learning changes the brain.",
-        "paraSummaryA1": "When we learn, brain connections get stronger. Unused connections slowly disappear."
+        "howItWorks": "Uses cyclone warnings around the Bay of Bengal and crop monitoring to prove satellites directly protect lives.",
+        "paraSummaryA1": "Satellites guide transport, warn coastal people like around the Bay of Bengal about cyclones, and track floods and crops."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "Some of the most cited evidence comes from London's taxi drivers, who must memorise thousands of streets to pass a notoriously demanding examination. Brain scans revealed that a rear portion of their hippocampus, a structure involved in spatial memory, was larger than in comparable people who did not drive taxis. Bus drivers, whose routes are fixed, did not show the same enlargement, which suggests that navigation rather than driving made the difference. Children, by contrast, display greater plasticity than adults, often recovering language after brain injuries that would leave an older patient permanently impaired.",
-        "structure": "Comparison",
+        "text": "A second argument concerns technological by-products. The demands of operating in a hostile environment have encouraged advances in materials, miniature electronics, water purification and image processing, some of which later found uses on Earth. These benefits are real, but they are sometimes exaggerated, and several inventions popularly credited to space programmes existed beforehand. Moreover, if the principal aim were a better water filter, it would presumably be cheaper to fund research on water filters directly. Unexpected discoveries are a welcome consequence, not a sufficient justification.",
+        "structure": "Shift",
         "clues": [
-          "larger than",
-          "did not show the same",
-          "rather than",
-          "by contrast"
+          "technological by-products",
+          "real, but they are sometimes exaggerated",
+          "existed beforehand",
+          "cheaper to fund research directly",
+          "not a sufficient justification"
         ],
-        "howItWorks": "Phrases like 'larger than', 'by contrast' and 'greater plasticity than' compare taxi drivers, bus drivers, children and adults.",
-        "paraSummaryA1": "London taxi drivers have a bigger memory area in the brain. Children's brains change more easily than adults'."
+        "howItWorks": "Acknowledges spin-off tech while arguing it alone does not justify huge space budgets.",
+        "paraSummaryA1": "Space work has produced useful side technologies, but direct research on Earth is usually cheaper. Spin-offs alone are not enough."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "Such findings proved irresistible to a growing commercial industry selling games that promised to make users sharper, younger and more resilient. In 2016 one prominent company agreed to pay two million dollars to settle charges from American regulators that its advertising had been deceptive. Independent reviews of the research have repeatedly found that players improve substantially at the tasks they practise, while gains in everyday memory or reasoning are far harder to detect. The brain, it appears, learns precisely what it is asked to do, and not much else.",
+        "text": "Scientific exploration must largely be defended on other grounds. Robotic probes have examined every planet in the solar system, revealed oceans beneath the ice of distant moons and allowed astronomers to observe light that began its journey billions of years ago. Such knowledge may have no immediate application. The same was once true of investigations into electricity and the structure of the atom. Studying other worlds can also illuminate our own; the extreme greenhouse conditions on Venus, for example, have informed thinking about how atmospheres retain heat. Such work also depends on patience. A mission may take many years to design and many more to reach its destination, so those who propose it are sometimes not the ones who analyse its final results. Governments that change priorities frequently can waste large sums on projects that are abandoned before they produce anything of value.",
         "structure": "Inference",
         "clues": [
-          "agreed to pay two million dollars to settle charges",
-          "far harder to detect",
-          "learns precisely what it is asked to do, and not much else"
+          "defended on other grounds",
+          "no immediate application",
+          "same was once true",
+          "depends on patience",
+          "abandoned before they produce"
         ],
-        "howItWorks": "We can infer that brain-training games do not make people generally smarter; they only make them better at the games.",
-        "paraSummaryA1": "Companies sell brain games. People get better at the games, but not at other things."
+        "howItWorks": "Defends pure science through historical parallels like electricity and warns against cancelling long missions early.",
+        "paraSummaryA1": "Robotic space science teaches us about our own planet, like Venus's heat. Long missions need patience and steady funding."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Human spaceflight is the most contentious element. People need air, food, protection from radiation and a means of returning home, all of which greatly increase expense and danger. Machines can work for years in places where an astronaut could not survive for minutes. Supporters respond that a trained person can recognise the unexpected and act far more flexibly than a robot awaiting instructions, and that human voyages inspire students in a way that data from a probe seldom does. The second claim is plausible but difficult to measure, and inspiration might also be generated by achievements closer to home.",
+        "structure": "Comparison",
+        "clues": [
+          "most contentious element",
+          "greatly increase expense",
+          "Machines can work for years",
+          "Supporters respond",
+          "plausible but difficult to measure"
+        ],
+        "howItWorks": "Contrasts expensive, risky crewed flights with durable robots and evaluates the inspiration argument.",
+        "paraSummaryA1": "Sending humans into space is very costly and risky compared to robots, though supporters value human flexibility and inspiration."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "The character of the industry is changing as well. Private companies have reduced the cost of launching equipment, partly by recovering and reusing rockets, and a growing number of countries now operate satellites. Wider participation brings opportunity, alongside new problems. Thousands of objects and fragments circle the Earth at great speed, threatening working spacecraft. Bright satellite groups can interfere with astronomical observation. Existing international agreements were drafted when only governments could realistically reach orbit, and they offer limited guidance on commercial mining or the removal of debris.",
+        "structure": "Cause/ Effect",
+        "clues": [
+          "changing as well",
+          "Private companies have reduced the cost",
+          "alongside new problems",
+          "threatening working spacecraft",
+          "limited guidance"
+        ],
+        "howItWorks": "Explains how cheaper private launches expand access while creating space junk and outdated legal gaps.",
+        "paraSummaryA1": "Private rockets lowered launch costs, bringing more satellites—but also dangerous space junk and outdated international laws."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "It is therefore unhelpful to ask simply whether space exploration is worth the money. A better question is which projects serve identifiable purposes at a reasonable cost, and who is able to share in their results. A developing country may gain far more from satellite data and trained engineers than from a prestigious crewed mission. International cooperation can spread expense and reduce duplication. Spending on space and spending on human welfare are not automatically opposed, but neither should ambitious rhetoric exempt a programme from scrutiny. Public support is likely to be strongest where the aims are stated honestly, the risks are acknowledged and curiosity is not disguised as something more immediately useful than it is.",
+        "structure": "Inference",
+        "clues": [
+          "therefore unhelpful",
+          "A better question is",
+          "developing country may gain",
+          "exempt a programme from scrutiny",
+          "stated honestly"
+        ],
+        "howItWorks": "Reframes the debate around honest goals, cost-effectiveness and shared international benefit.",
+        "paraSummaryA1": "Instead of asking yes or no to space, ask which projects give fair value. Honest goals and cooperation build public trust."
       }
     ],
-    "overallSummaryA1": "People once thought the adult brain could not change. They believed it could only get worse. When we learn, brain connections get stronger. Unused connections slowly disappear. London taxi drivers have a bigger memory area in the brain. Children's brains change more easily than adults'. Companies sell brain games. People get better at the games, but not at other things.",
+    "overallSummaryA1": "Space spending includes vital satellites (like cyclone warnings), spin-offs, robotic science and costly human flights. As private companies lower costs, space junk and outdated rules grow. The smartest approach judges each project honestly and shares benefits internationally.",
     "keyVocab": [
       {
-        "word": "consensus",
+        "word": "extravagance",
         "type": "n.",
-        "meaning": "general agreement among a group",
-        "bangla": "ঐকমত্য",
-        "synonyms": "agreement, accord, unanimity"
+        "meaning": "spending much more money than is necessary",
+        "bangla": "অপব্যয়; বিলাসিতা",
+        "synonyms": "excess, waste, luxury"
       },
       {
-        "word": "dissenter",
-        "type": "n.",
-        "meaning": "a person who disagrees with accepted views",
-        "bangla": "ভিন্নমতাবলম্বী",
-        "synonyms": "objector, critic, nonconformist"
+        "word": "hostile",
+        "type": "adj.",
+        "meaning": "very harsh, dangerous or unfriendly to life",
+        "bangla": "প্রতিকূল; বিপজ্জনক",
+        "synonyms": "harsh, unfriendly, severe"
       },
       {
-        "word": "prune",
+        "word": "illuminate",
         "type": "v.",
-        "meaning": "cut away unwanted parts",
-        "bangla": "ছাঁটাই করা",
-        "synonyms": "trim, cut back, remove"
+        "meaning": "to help explain or make something clearer",
+        "bangla": "আলোকপাত করা; স্পষ্ট করা",
+        "synonyms": "clarify, explain, shed light on"
       },
       {
-        "word": "insulating",
+        "word": "contentious",
         "type": "adj.",
-        "meaning": "covering to protect or block signals",
-        "bangla": "অন্তরক",
-        "synonyms": "protective, shielding, covering"
+        "meaning": "likely to cause strong disagreement or debate",
+        "bangla": "বিতর্কিত",
+        "synonyms": "controversial, disputed, debatable"
       },
       {
-        "word": "notoriously",
-        "type": "adv.",
-        "meaning": "in a way famous for something bad",
-        "bangla": "কুখ্যাতভাবে",
-        "synonyms": "infamously, famously, scandalously"
-      },
-      {
-        "word": "impaired",
+        "word": "plausible",
         "type": "adj.",
-        "meaning": "weakened or damaged",
-        "bangla": "ক্ষতিগ্রস্ত",
-        "synonyms": "damaged, weakened, disabled"
+        "meaning": "seeming reasonable or likely to be true",
+        "bangla": "বিশ্বাসযোগ্য; যুক্তিসঙ্গত",
+        "synonyms": "believable, reasonable, credible"
       },
       {
-        "word": "resilient",
-        "type": "adj.",
-        "meaning": "able to recover quickly from difficulty",
-        "bangla": "সহনশীল",
-        "synonyms": "tough, hardy, adaptable"
+        "word": "duplication",
+        "type": "n.",
+        "meaning": "unnecessarily doing the same work twice",
+        "bangla": "পুনরাবৃত্তি; দ্বৈততা",
+        "synonyms": "repetition, overlap, copying"
       },
       {
-        "word": "deceptive",
-        "type": "adj.",
-        "meaning": "giving a false impression",
-        "bangla": "প্রতারণামূলক",
-        "synonyms": "misleading, false, dishonest"
+        "word": "rhetoric",
+        "type": "n.",
+        "meaning": "persuasive speech that may lack real substance",
+        "bangla": "আলংকারিক বক্তব্য; বাগাড়ম্বর",
+        "synonyms": "oratory, persuasion, talk"
+      },
+      {
+        "word": "scrutiny",
+        "type": "n.",
+        "meaning": "careful and critical examination",
+        "bangla": "সূক্ষ্ম পরীক্ষা; পর্যালোচনা",
+        "synonyms": "inspection, review, examination"
       }
     ]
   },
@@ -5195,128 +5844,177 @@ const READING_SKILLS_PASSAGES = [
     "level": "hard",
     "levelLabel": "Level 4 · Band 8",
     "levelColor": "red",
-    "title": "Archaeology at the Ice Edge",
-    "topic": "Archaeology / Climate",
-    "estimatedMinutes": 4,
-    "wordCount": 358,
+    "title": "Tourism and local communities",
+    "topic": "Economics / Culture",
+    "estimatedMinutes": 8,
+    "wordCount": 712,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "In September 1991, two hikers in the Ötztal Alps on the border between Austria and Italy came upon a body emerging from a melting glacier. At first assumed to be a recently lost mountaineer, the man, later nicknamed Ötzi, turned out to have died some 5,300 years ago. Since then, glacial archaeology has grown from a series of lucky accidents into a recognised field. Over the past two decades in particular, as summers have warmed, retreating ice patches in Norway, the Alps and North America have released objects at an accelerating rate.",
-        "structure": "Time Words",
+        "text": "For a village with few sources of income, the arrival of visitors can seem an unmixed blessing. Rooms are rented, meals are sold, boats are hired and young people who might otherwise have left find work as guides. International travel has expanded enormously since the middle of the twentieth century, and many governments now regard it as a route to economic development. The experience of popular destinations nevertheless shows that a rising number of arrivals is not the same as a rising standard of living. Much depends on who owns the businesses, how the earnings circulate and what residents are obliged to surrender.",
+        "structure": "Shift",
         "clues": [
-          "In September 1991",
-          "At first",
-          "5,300 years ago",
-          "Since then"
+          "unmixed blessing",
+          "nevertheless shows",
+          "not the same as",
+          "Much depends on"
         ],
-        "howItWorks": "Time phrases like 'In September 1991', 'Since then' and 'Over the past two decades' show how the field developed.",
-        "paraSummaryA1": "Hikers found a very old frozen man in 1991. Since then, melting ice has shown many old objects."
+        "howItWorks": "Starts with tourism's obvious appeal, then warns that visitor counts do not automatically equal local prosperity.",
+        "paraSummaryA1": "Tourism brings jobs and income, but more visitors do not always mean better local lives. Ownership and fairness decide the result."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "The finds are extraordinary chiefly because so many are made of materials that almost never survive elsewhere. In the mountains of Innlandet county in Norway, for instance, archaeologists have recovered arrows with their shafts intact, wooden skis and leather shoes. A case in point is a woollen tunic found in 2011 at the Lendbreen ice patch, radiocarbon dated to around AD 300 and among the oldest complete garments known from Scandinavia. Other discoveries at the same site, such as horse dung and even a snowshoe made for a horse, reveal a once-busy mountain pass.",
-        "structure": "Example or Examples",
+        "text": "Economists use the term leakage to describe money that leaves a destination. A traveller may book through a foreign website, fly with a foreign airline, sleep in a hotel owned by an overseas company and eat imported food. Only a small part of the total payment then reaches the surrounding community, chiefly as modest wages. Locally owned guesthouses, restaurants and transport services generally keep more of it in the area, particularly when they buy from nearby farmers and craftspeople. They may, however, struggle to obtain loans or to attract customers without the marketing power of large firms. Training matters here as well. When senior positions are routinely filled by outsiders, residents remain confined to cleaning, carrying and serving. Instruction in languages, management and bookkeeping can enable them to move into better paid roles or to run enterprises of their own, so that skills and profits accumulate locally over time.",
+        "structure": "Cause/ Effect",
         "clues": [
-          "for instance",
-          "A case in point",
-          "such as"
+          "leakage",
+          "Only a small part",
+          "keep more of it in the area",
+          "may, however, struggle",
+          "Training matters here as well"
         ],
-        "howItWorks": "'For instance', 'A case in point' and 'such as' introduce examples of objects found in the ice.",
-        "paraSummaryA1": "People found old arrows, skis and shoes in Norway's ice. They also found a very old wool shirt."
+        "howItWorks": "Explains how money escapes via foreign ownership and how local training keeps profits in the community.",
+        "paraSummaryA1": "When foreign firms own hotels and booking apps, most money leaves. Local businesses and staff training keep earnings at home."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "Yet the same warming that reveals these objects also threatens them. Organic artefacts survive in ice because cold and darkness halt the bacterial and fungal activity that normally causes decay. Once exposed to sunlight, oxygen and repeated freezing and thawing, however, textiles and leather can disintegrate within a few seasons. As a result, archaeologists now survey vulnerable ice patches every late summer, when melting is greatest, and consequently find themselves engaged less in planned excavation than in a form of emergency rescue.",
-        "structure": "Cause/ Effect",
+        "text": "Employment created by tourism can be insecure. Demand often rises sharply for a few months and collapses afterwards, leaving workers without an income for the rest of the year. It is also exposed to events far beyond local control, as the pandemic demonstrated when borders closed and whole resort towns fell silent. Communities that had abandoned fishing or agriculture entirely were left especially vulnerable. Treating tourism as one activity among several is usually wiser than allowing it to displace all the others.",
+        "structure": "Example or Examples",
         "clues": [
-          "because",
-          "causes",
-          "As a result",
-          "consequently"
+          "can be insecure",
+          "rises sharply for a few months",
+          "as the pandemic demonstrated",
+          "especially vulnerable"
         ],
-        "howItWorks": "'Because', 'causes', 'As a result' and 'consequently' explain why objects decay and what archaeologists do about it.",
-        "paraSummaryA1": "Old objects break down fast after the ice melts. So archaeologists must hurry to save them."
+        "howItWorks": "Uses seasonal swings and COVID-19 border closures to warn against over-dependence on tourism.",
+        "paraSummaryA1": "Tourism jobs are seasonal and fragile during crises like pandemics. Towns do better keeping farming or fishing alongside tourism."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "For thousands of years, the ice acted as an archive, and an unusually faithful one. The ice recorded what people carried across the mountains and also when they travelled, since its layers can be dated with considerable precision. Each object the ice now surrenders is a page from that archive being read for the first time and, in many cases, the last. When the ice patches have gone, the archive they held will have gone with them, and much of what it contained will never have been seen at all.",
-        "structure": "Repetition",
+        "text": "Success can generate its own difficulties. Flats converted into short-term holiday lets reduce the supply of homes for residents and push up rents. Shops selling daily necessities give way to souvenir stalls. Water may be directed into hotel pools while neighbouring households face shortages, and fragile sites are worn down by thousands of feet. The resulting resentment has led to protests in several European cities. In Venice, the decline in the resident population has raised the question of whether a historic centre can remain a living town when it is organised increasingly around those who stay only briefly.",
+        "structure": "Cause/ Effect",
         "clues": [
-          "the ice",
-          "The ice",
-          "an archive",
-          "that archive"
+          "generate its own difficulties",
+          "push up rents",
+          "give way to souvenir stalls",
+          "resulting resentment",
+          "In Venice"
         ],
-        "howItWorks": "The words 'ice' and 'archive' are repeated to stress that ice is a record of the past that is disappearing.",
-        "paraSummaryA1": "The ice kept a record of the past. When the ice melts, this record is lost."
+        "howItWorks": "Shows how overtourism squeezes housing, water and local shops, sparking protests in cities like Venice.",
+        "paraSummaryA1": "Too many tourists raise rents, push out daily shops, drain water and wear down sites—driving protests in places like Venice."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Cultural effects are less straightforward than they are sometimes presented. Paying audiences may help to keep traditional music, weaving or cooking alive by giving younger people a reason to learn them. The same demand can reduce a ceremony with deep meaning to a short performance repeated several times a day. No culture is completely static, and visitors have no right to insist that others live as though time had stopped for their entertainment. The crucial issue is whether people can decide for themselves what is shared, on what terms and what remains private.",
+        "structure": "Comparison",
+        "clues": [
+          "less straightforward",
+          "keep traditional music alive",
+          "reduce a ceremony",
+          "No culture is completely static",
+          "decide for themselves"
+        ],
+        "howItWorks": "Balances cultural preservation against staged commercialisation, centring community control.",
+        "paraSummaryA1": "Tourism can help keep old arts alive or turn deep customs into quick shows. Locals should choose what to share and what stays private."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Various controls have been introduced to manage pressure. Authorities may limit daily numbers at sensitive sites, charge entrance fees, restrict new holiday accommodation or encourage travel outside the busiest season. Such measures can protect a place, but they can also make travel a privilege of the wealthy, and fees do little good unless the revenue is spent transparently on conservation and local needs. Bhutan has long required foreign visitors from most countries to pay a daily fee, with the aim of favouring a smaller volume of higher-value tourism.",
+        "structure": "Example or Examples",
+        "clues": [
+          "Various controls",
+          "limit daily numbers",
+          "Bhutan has long required",
+          "privilege of the wealthy"
+        ],
+        "howItWorks": "Describes visitor caps and Bhutan's daily fee alongside fairness and transparency caveats.",
+        "paraSummaryA1": "Places use limits, off-season travel and fees like Bhutan's to curb crowds—though fees must be spent openly to help locals."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "Travellers themselves can make some difference by staying longer, choosing local services, respecting customs and asking before photographing people. Individual courtesy is no substitute for sound planning, though. A community is in a stronger position when it has a real voice before major developments are approved, including members who own no property or business. Their interests may diverge considerably from those of investors. The most useful measure of success is perhaps not how many people arrived last year, but whether those who live there consider that their lives have improved and would be willing for the visitors to return.",
+        "structure": "Inference",
+        "clues": [
+          "no substitute for sound planning",
+          "a real voice",
+          "diverge considerably",
+          "most useful measure of success"
+        ],
+        "howItWorks": "Concludes by redefining tourism success as local residents' wellbeing rather than arrival counts.",
+        "paraSummaryA1": "Polite travellers help, but real planning and giving locals a voice matter more. True success means residents feel life improved."
       }
     ],
-    "overallSummaryA1": "Hikers found a very old frozen man in 1991. Since then, melting ice has shown many old objects. People found old arrows, skis and shoes in Norway's ice. They also found a very old wool shirt. Old objects break down fast after the ice melts. So archaeologists must hurry to save them. The ice kept a record of the past. When the ice melts, this record is lost.",
+    "overallSummaryA1": "Tourism creates jobs yet often suffers from foreign leakage, seasonal insecurity, higher rents and strained local services. It can either preserve or simplify culture. Fair planning, local training, transparent fees and residents' voices decide whether tourism truly improves life.",
     "keyVocab": [
       {
-        "word": "emerge",
+        "word": "circulate",
         "type": "v.",
-        "meaning": "come out into view",
-        "bangla": "বেরিয়ে আসা",
-        "synonyms": "appear, surface, arise"
+        "meaning": "to move around continuously within a system or area",
+        "bangla": "ঘুরে চলা; প্রবাহিত হওয়া",
+        "synonyms": "flow, move around, spread"
       },
       {
-        "word": "accelerating",
+        "word": "obliged",
         "type": "adj.",
-        "meaning": "becoming faster",
-        "bangla": "ত্বরান্বিত",
-        "synonyms": "quickening, increasing, speeding up"
+        "meaning": "forced or required to do something",
+        "bangla": "বাধ্য",
+        "synonyms": "forced, required, compelled"
       },
       {
-        "word": "intact",
-        "type": "adj.",
-        "meaning": "complete and not damaged",
-        "bangla": "অক্ষত",
-        "synonyms": "whole, undamaged, unbroken"
-      },
-      {
-        "word": "radiocarbon",
+        "word": "leakage",
         "type": "n.",
-        "meaning": "a form of carbon used to date old objects",
-        "bangla": "তেজস্ক্রিয় কার্বন",
-        "synonyms": "carbon-14, C-14"
+        "meaning": "money leaving a local economy instead of staying in it",
+        "bangla": "অর্থের নির্গমন",
+        "synonyms": "outflow, loss, drain"
       },
       {
-        "word": "disintegrate",
+        "word": "accumulate",
         "type": "v.",
-        "meaning": "break into many small pieces",
-        "bangla": "ভেঙে চুরমার হওয়া",
-        "synonyms": "crumble, decay, fall apart"
+        "meaning": "to gradually build up over time",
+        "bangla": "জমা হওয়া; সঞ্চিত হওয়া",
+        "synonyms": "gather, build up, amass"
       },
       {
-        "word": "vulnerable",
-        "type": "adj.",
-        "meaning": "easily harmed or damaged",
-        "bangla": "ঝুঁকিপূর্ণ",
-        "synonyms": "exposed, fragile, at risk"
-      },
-      {
-        "word": "excavation",
+        "word": "resentment",
         "type": "n.",
-        "meaning": "digging to find ancient remains",
-        "bangla": "খনন",
-        "synonyms": "dig, unearthing, exhumation"
+        "meaning": "bitter anger caused by unfair treatment",
+        "bangla": "ক্ষোভ; বিরক্তি",
+        "synonyms": "bitterness, anger, hostility"
       },
       {
-        "word": "surrender",
+        "word": "static",
+        "type": "adj.",
+        "meaning": "not moving or changing over time",
+        "bangla": "স্থির; অপরিবর্তনশীল",
+        "synonyms": "unchanging, fixed, still"
+      },
+      {
+        "word": "transparently",
+        "type": "adv.",
+        "meaning": "in an open and honest way that everyone can see",
+        "bangla": "স্বচ্ছভাবে",
+        "synonyms": "openly, clearly, honestly"
+      },
+      {
+        "word": "diverge",
         "type": "v.",
-        "meaning": "give up or hand over",
-        "bangla": "সমর্পণ করা",
-        "synonyms": "yield, relinquish, give up"
+        "meaning": "to differ or move in different directions",
+        "bangla": "ভিন্ন হওয়া; আলাদা দিকে যাওয়া",
+        "synonyms": "differ, separate, split"
       }
     ]
   },
@@ -5327,129 +6025,176 @@ const READING_SKILLS_PASSAGES = [
     "level": "hard",
     "levelLabel": "Level 4 · Band 8",
     "levelColor": "red",
-    "title": "When Experts Err",
-    "topic": "Psychology",
-    "estimatedMinutes": 4,
-    "wordCount": 378,
+    "title": "The science of habits",
+    "topic": "Psychology / Neuroscience",
+    "estimatedMinutes": 8,
+    "wordCount": 720,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "It is tempting to assume that long training renders specialists immune to the mental shortcuts that mislead ordinary people. The research does not support that comfort. Since the 1970s, when the psychologists Daniel Kahneman and Amos Tversky began cataloguing systematic errors of judgement, study after study has found that doctors, judges and financial analysts are hardly exempt. Nor are the errors random: they are predictable distortions, and the people committing them are usually unaware that anything has gone wrong, which is precisely why experience alone seldom corrects them.",
-        "structure": "Negative Words",
+        "text": "A surprising proportion of daily behaviour takes place with little deliberation. A person reaches for a telephone on waking, follows the same route to work or opens a packet of biscuits while watching television, sometimes without any clear memory of having decided to do so. Such habits are frequently spoken of as weaknesses, yet they are indispensable. If every action required conscious planning, the mind would be exhausted before breakfast. By handing familiar routines to a more automatic system, the brain leaves attention free for situations that are new or demanding. The difficulty is that this system does not distinguish between routines that serve us and those that do not.",
+        "structure": "Shift",
         "clues": [
-          "immune",
-          "does not support",
-          "hardly exempt",
-          "Nor"
+          "little deliberation",
+          "spoken of as weaknesses",
+          "yet they are indispensable",
+          "does not distinguish between"
         ],
-        "howItWorks": "Negative words such as 'does not', 'hardly', 'Nor', 'unaware' and 'seldom' show that experts are not free from bias.",
-        "paraSummaryA1": "Experts also make thinking mistakes. They often do not know they are making them."
+        "howItWorks": "Reframes habits as an indispensable brain energy-saver whose downside is blindly repeating bad routines too.",
+        "paraSummaryA1": "Many daily actions happen automatically. Habits save brain energy for new tasks, though the brain cannot tell good ones from bad."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "Consider anchoring, the tendency to be swayed by an initial figure even when it is plainly irrelevant. Experienced judges, although trained to weigh evidence, have been shown in experiments to recommend longer sentences after encountering a high number, even one generated by rolling dice. Overconfidence is similarly widespread; moreover, it tends to grow with seniority. Hindsight bias, however, may be the most insidious, because once an outcome is known it seems in retrospect to have been obvious, and reviewers therefore judge the original decision more harshly than the information available at the time would justify.",
-        "structure": "Linkers",
+        "text": "Habits develop through repetition in a stable context. At first, an action is performed for a reason: washing hands because a parent insists, or checking messages out of curiosity. When it is repeatedly carried out in the same circumstances and followed by some satisfaction or relief, the circumstances themselves begin to prompt it. The cue may be a time, a place, an emotion or a preceding action. Research on animals and humans indicates that structures deep in the brain known as the basal ganglia are closely involved as control gradually shifts from deliberate choice towards automatic response.",
+        "structure": "Process",
         "clues": [
-          "although",
-          "moreover",
-          "however",
-          "therefore"
+          "through repetition",
+          "At first",
+          "repeatedly carried out",
+          "begin to prompt it",
+          "gradually shifts"
         ],
-        "howItWorks": "Linkers such as 'although', 'moreover', 'however' and 'therefore' join the different biases and their effects.",
-        "paraSummaryA1": "Judges can be influenced by a random number. People also think past events were easy to predict."
+        "howItWorks": "Explains how repeated cue–action–reward loops transfer control to the basal ganglia.",
+        "paraSummaryA1": "Repeating an action in the same setting links a cue to a reward. Deep brain areas then make the action automatic."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "Some of the most uncomfortable evidence concerns prediction. In 1954 the psychologist Paul Meehl reviewed studies comparing clinicians' forecasts with those produced by simple statistical formulas and found that the formulas performed at least as well in almost every case. Half a century later, Philip Tetlock's long study of political forecasters found that many did little better than chance. It would be wrong, however, to conclude that all expertise is worthless or that every expert is equally fallible. Tetlock found that the best forecasters were those who never relied entirely on a single grand theory.",
-        "structure": "Extreme Words",
+        "text": "An important consequence is that an established habit may continue after its reward has lost much of its appeal. Someone may eat stale popcorn in a cinema simply because films and popcorn have so often occurred together. This helps to explain why good intentions alone are frequently disappointing. A sincere decision to change operates through conscious thought, whereas the old behaviour can be triggered before conscious thought has intervened. Willpower is useful on particular occasions, but relying on it many times a day, especially when tired or anxious, is a fragile strategy.",
+        "structure": "Cause/ Effect",
         "clues": [
-          "almost every case",
-          "all expertise",
-          "every expert",
-          "never relied entirely"
+          "important consequence",
+          "stale popcorn",
+          "good intentions alone",
+          "whereas the old behaviour",
+          "fragile strategy"
         ],
-        "howItWorks": "Extreme words like 'every', 'all', 'never' and 'entirely' show strong claims, and the writer warns against going too far.",
-        "paraSummaryA1": "Simple formulas often predict as well as experts. But some experts are better than others."
+        "howItWorks": "Shows why willpower fails under stress once old cues trigger actions before conscious thought.",
+        "paraSummaryA1": "Old habits can run even when the reward fades. Good intentions and willpower alone are weak when people are tired or stressed."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "If biases cannot be wished away, they can at least be managed. One approach is to take what Kahneman called the outside view: before estimating how long a project will take, planners consult the record of similar projects, comparing their case with a broader reference class instead of relying on the details in front of them. Another technique, the premortem, asks a team to imagine that a plan has already failed and to explain why. Both methods rest on a single principle: deliberately stepping outside one's own perspective, or, put differently, borrowing an external vantage point that intuition cannot supply.",
-        "structure": "Paraphrase",
+        "text": "A more reliable approach is to alter the surroundings. A telephone charged in another room cannot be reached from bed, and fruit left on the table is more likely to be eaten than fruit hidden in a drawer. Adding a small obstacle to an unwanted action, or removing one from a desirable action, can have a disproportionate effect. Periods of disruption, such as moving house or starting a new job, may also provide an opening, because many familiar cues disappear at once and behaviour must be reconsidered. The same principle is visible in commerce, where saved payment details and automatically playing episodes remove the brief pauses in which a person might otherwise have decided to stop. Recognising such design features makes it easier to reintroduce a pause deliberately, for instance by switching them off.",
+        "structure": "Example or Examples",
         "clues": [
-          "the outside view",
-          "a broader reference class",
-          "stepping outside one's own perspective",
-          "borrowing an external vantage point"
+          "alter the surroundings",
+          "telephone charged in another room",
+          "moving house",
+          "saved payment details",
+          "reintroduce a pause"
         ],
-        "howItWorks": "The idea of 'the outside view' is restated as 'stepping outside one's own perspective' and 'borrowing an external vantage point'.",
-        "paraSummaryA1": "Experts can reduce bias by looking at similar cases. They can also imagine that a plan failed."
+        "howItWorks": "Illustrates friction changes at home, during life transitions and in commercial app design.",
+        "paraSummaryA1": "Changing your environment works better than willpower. Adding small barriers slows bad habits, just as autoplay removes pauses."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "New routines can be attached to existing ones. A plan such as \"after I make morning tea, I will read two pages\" specifies both the cue and the response, so that less has to be decided in the moment. Beginning with a very small action makes repetition easier. Popular advice often claims that a habit takes twenty-one days to form, but there is no basis for any universal figure. One study found that the time required to approach automaticity varied from a few weeks to many months, depending on the person and the behaviour. Missing a single occasion did not appear to destroy the progress already made.",
+        "structure": "Negative Words",
+        "clues": [
+          "no basis for any universal figure",
+          "varied from a few weeks to many months",
+          "did not appear to destroy"
+        ],
+        "howItWorks": "Pairs practical habit-stacking advice with a correction of the popular 21-day myth.",
+        "paraSummaryA1": "Attach small new habits to old ones like morning tea. The 21-day rule is a myth—real habits take weeks or months."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Unwanted habits are commonly easier to replace than simply to suppress. If boredom leads to endless scrolling, it helps to identify what the activity provides and to prepare an alternative that meets a similar need, perhaps a short walk or a message to a friend. It should be added that addiction involves much more than ordinary habit, and may require professional treatment. Advice suitable for biting one's nails cannot be assumed to work for dependence on drugs.",
+        "structure": "Comparison",
+        "clues": [
+          "easier to replace than simply to suppress",
+          "prepare an alternative",
+          "much more than ordinary habit",
+          "cannot be assumed to work"
+        ],
+        "howItWorks": "Distinguishes swapping everyday habits from treating serious addictions professionally.",
+        "paraSummaryA1": "Replacing a bad habit with a better option works better than forcing it away. Real addiction needs professional help."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "The study of habits encourages a more forgiving view of failure. Returning to an old pattern does not necessarily reveal a lack of character; it may show that the old cues are still present and the new response insufficiently practised. Examining when and where the lapse occurred is more productive than self-criticism. At the same time, individual techniques have limits. A worker whose timetable leaves no time for rest, or a family living where fresh food is unaffordable, cannot solve the problem by rearranging a kitchen. Behaviour is shaped by conditions, and lasting change is often easiest when those conditions improve as well.",
+        "structure": "Inference",
+        "clues": [
+          "more forgiving view of failure",
+          "not necessarily reveal a lack of character",
+          "individual techniques have limits",
+          "shaped by conditions"
+        ],
+        "howItWorks": "Closes with compassion over guilt and points out that life conditions shape what personal habits can achieve.",
+        "paraSummaryA1": "Slipping back is about cues, not weak character. Still, personal tricks have limits when time or money is tight."
       }
     ],
-    "overallSummaryA1": "Experts also make thinking mistakes. They often do not know they are making them. Judges can be influenced by a random number. People also think past events were easy to predict. Simple formulas often predict as well as experts. But some experts are better than others. Experts can reduce bias by looking at similar cases. They can also imagine that a plan failed.",
+    "overallSummaryA1": "Habits save mental energy by linking cues to automatic actions, which is why willpower alone often fails. Changing your environment, starting small, replacing bad routines and forgiving lapses all help—though real addiction needs care and life conditions also matter.",
     "keyVocab": [
       {
-        "word": "immune",
-        "type": "adj.",
-        "meaning": "protected from or not affected by",
-        "bangla": "প্রতিরোধী, মুক্ত",
-        "synonyms": "resistant, exempt, protected"
-      },
-      {
-        "word": "systematic",
-        "type": "adj.",
-        "meaning": "following a fixed, regular pattern",
-        "bangla": "পদ্ধতিগত",
-        "synonyms": "methodical, regular, consistent"
-      },
-      {
-        "word": "exempt",
-        "type": "adj.",
-        "meaning": "free from a rule or effect",
-        "bangla": "অব্যাহতিপ্রাপ্ত",
-        "synonyms": "free, excused, immune"
-      },
-      {
-        "word": "sway",
-        "type": "v.",
-        "meaning": "influence someone's opinion or decision",
-        "bangla": "প্রভাবিত করা",
-        "synonyms": "influence, persuade, affect"
-      },
-      {
-        "word": "insidious",
-        "type": "adj.",
-        "meaning": "harmful in a slow, hidden way",
-        "bangla": "গোপনে ক্ষতিকর",
-        "synonyms": "stealthy, subtle, treacherous"
-      },
-      {
-        "word": "in retrospect",
-        "type": "phr.",
-        "meaning": "when looking back at the past",
-        "bangla": "পেছনে ফিরে দেখলে",
-        "synonyms": "looking back, with hindsight, retrospectively"
-      },
-      {
-        "word": "fallible",
-        "type": "adj.",
-        "meaning": "able to make mistakes",
-        "bangla": "ভুলপ্রবণ",
-        "synonyms": "error-prone, imperfect, flawed"
-      },
-      {
-        "word": "vantage point",
+        "word": "deliberation",
         "type": "n.",
-        "meaning": "a position that gives a good view",
-        "bangla": "সুবিধাজনক অবস্থান",
-        "synonyms": "viewpoint, standpoint, perspective"
+        "meaning": "careful thought before making a decision",
+        "bangla": "সুচিন্তিত ভাবনা",
+        "synonyms": "thought, reflection, consideration"
+      },
+      {
+        "word": "indispensable",
+        "type": "adj.",
+        "meaning": "absolutely necessary and impossible to do without",
+        "bangla": "অপরিহার্য",
+        "synonyms": "essential, vital, crucial"
+      },
+      {
+        "word": "intervene",
+        "type": "v.",
+        "meaning": "to step in and change or stop something happening",
+        "bangla": "হস্তক্ষেপ করা",
+        "synonyms": "step in, interrupt, act"
+      },
+      {
+        "word": "disproportionate",
+        "type": "adj.",
+        "meaning": "much larger or smaller than expected relative to cause",
+        "bangla": "অসামঞ্জস্যপূর্ণ; তুলনামূলক অনেক বড়",
+        "synonyms": "outsized, excessive, unequal"
+      },
+      {
+        "word": "automaticity",
+        "type": "n.",
+        "meaning": "the state of doing something automatically without thinking",
+        "bangla": "স্বয়ংক্রিয়তা",
+        "synonyms": "reflex, effortless habit"
+      },
+      {
+        "word": "suppress",
+        "type": "v.",
+        "meaning": "to force yourself to stop showing or doing something",
+        "bangla": "দমন করা",
+        "synonyms": "restrain, hold back, curb"
+      },
+      {
+        "word": "lapse",
+        "type": "n.",
+        "meaning": "a brief return to an old habit or mistake",
+        "bangla": "সাময়িক বিচ্যুতি বা ভুল",
+        "synonyms": "slip, setback, relapse"
+      },
+      {
+        "word": "forgiving",
+        "type": "adj.",
+        "meaning": "kind and understanding about mistakes or failures",
+        "bangla": "ক্ষমাশীল; সহানুভূতিশীল",
+        "synonyms": "lenient, patient, gentle"
       }
     ]
   },
@@ -5460,128 +6205,180 @@ const READING_SKILLS_PASSAGES = [
     "level": "hard",
     "levelLabel": "Level 4 · Band 8",
     "levelColor": "red",
-    "title": "The Invention of Writing",
-    "topic": "History / Archaeology",
-    "estimatedMinutes": 4,
-    "wordCount": 368,
+    "title": "News and trust in the digital age",
+    "topic": "Media / Society",
+    "estimatedMinutes": 8,
+    "wordCount": 708,
     "paragraphs": [
       {
         "id": "p1",
         "letter": "A",
         "label": "Paragraph A",
-        "text": "According to one influential theory, writing in Mesopotamia developed gradually from an accounting system. First, from as early as the eighth millennium BC, farmers in the Near East used small clay tokens of different shapes to represent quantities of goods such as grain or sheep. Then, by around 3500 BC, these tokens were being sealed inside hollow clay envelopes, with their shapes pressed onto the outer surface so that the contents could be checked without breaking the seal. Eventually, accountants realised the tokens themselves were redundant and began simply impressing signs onto flat tablets. Finally, they started drawing signs with a pointed reed.",
-        "structure": "Process",
+        "text": "Not long ago, most households received news from a limited number of newspapers, radio stations and television channels. Editors decided which events deserved attention, and audiences had few means of answering back. That system was far from ideal. It could exclude minority voices, reflect the interests of owners or governments and repeat errors that ordinary readers were unable to challenge. The internet promised something more open, in which anyone with a telephone could record an event and distribute it to the world. That promise has partly been fulfilled, but it has been accompanied by a serious difficulty: publishing has become much easier than checking. Readers now meet headlines mixed with advertisements, jokes and family photographs on the same screen, often without noticing which organisation, if any, produced them. A report that took weeks to verify can look exactly like a claim typed in a few seconds.",
+        "structure": "Comparison",
         "clues": [
-          "First",
-          "Then",
-          "Eventually",
-          "Finally"
+          "Not long ago",
+          "far from ideal",
+          "The internet promised",
+          "much easier than checking",
+          "look exactly like"
         ],
-        "howItWorks": "'First', 'Then', 'Eventually' and 'Finally' show the stages from clay tokens to written signs.",
-        "paraSummaryA1": "People first used small clay objects to count goods. Later they drew signs on clay tablets."
+        "howItWorks": "Contrasts old gatekeepers with open social feeds where checked journalism and quick claims look identical.",
+        "paraSummaryA1": "Old media had limits, yet the open internet made publishing easier than checking. Verified reports now look just like quick claims."
       },
       {
         "id": "p2",
         "letter": "B",
         "label": "Paragraph B",
-        "text": "The earliest tablets, most of them unearthed at the city of Uruk and dated to roughly 3300 to 3000 BC, make for unromantic reading. The overwhelming majority list rations, livestock, land and labour, recorded alongside the names or titles of officials. There are no hymns, no myths and no letters among them, and poetry such as the Epic of Gilgamesh would not be committed to clay for many centuries. Whatever later generations would make of it, the invention seems to have owed more to the storeroom than to the temple choir.",
-        "structure": "Inference",
+        "text": "A message can now pass through thousands of accounts before anyone establishes where it originated. A photograph from an earlier disaster is presented as today's, a quotation is attributed to a person who never spoke it, or a genuine video is shortened so that its meaning is reversed. Artificial intelligence has added convincing images and imitations of voices. Not all inaccurate material is produced with harmful intent. Many people forward a warning to relatives out of real concern. The distinction between a deliberate deception and an honest mistake matters morally, although both can cause panic, financial loss or even violence.",
+        "structure": "Example or Examples",
         "clues": [
-          "make for unromantic reading",
-          "There are no hymns, no myths and no letters",
-          "owed more to the storeroom than to the temple choir"
+          "earlier disaster",
+          "never spoke it",
+          "meaning is reversed",
+          "Not all inaccurate material",
+          "deliberate deception"
         ],
-        "howItWorks": "We can infer that writing was invented for keeping records of goods, not for literature or religion.",
-        "paraSummaryA1": "The first texts are lists of food, animals and workers. There are no stories or poems."
+        "howItWorks": "Gives clear examples of misleading media and distinguishes deliberate lies from worried sharing.",
+        "paraSummaryA1": "Old photos, fake quotes and edited videos spread fast. Some people lie on purpose while others share mistakes out of worry."
       },
       {
         "id": "p3",
         "letter": "C",
         "label": "Paragraph C",
-        "text": "What transformed this bookkeeping device into true writing was the sign's ability to stand for sound. Originally, each sign was a picture of a thing: a sign for barley, a sign for an ox. Scribes discovered, however, that a sign could also represent a syllable regardless of its meaning, much as a drawing of a bee followed by a leaf might spell 'belief' in English. Once signs could record sounds, they could record names, verbs and eventually whole sentences, and the sign system, now known as cuneiform, became capable of expressing anything that could be spoken.",
-        "structure": "Repetition",
+        "text": "The design of social media influences what spreads. Platforms generally aim to hold users' attention, and their systems tend to promote material that attracts reactions and sharing. Content that provokes anger, fear or astonishment has an obvious advantage over a cautious statement that the facts are not yet clear. A large study of Twitter published in 2018 reported that false news travelled faster and farther than true news, and that human users, rather than automated accounts alone, were largely responsible. Results from one platform and period cannot be applied mechanically to all, but they indicate that the problem is not only technical.",
+        "structure": "Cause/ Effect",
         "clues": [
-          "each sign",
-          "a sign",
-          "signs",
-          "the sign system"
+          "aim to hold users' attention",
+          "obvious advantage",
+          "travelled faster and farther",
+          "human users, rather than automated accounts",
+          "not only technical"
         ],
-        "howItWorks": "The word 'sign' is repeated many times to follow how signs changed from pictures to sounds.",
-        "paraSummaryA1": "At first each sign was a picture. Later signs showed sounds, so people could write anything."
+        "howItWorks": "Shows how attention-driven algorithms and human emotion together accelerate false news.",
+        "paraSummaryA1": "Platforms boost emotional posts that hold attention. A 2018 study found humans spread false news faster than true news."
       },
       {
         "id": "p4",
         "letter": "D",
         "label": "Paragraph D",
-        "text": "Cuneiform proved remarkably durable. Over the following three thousand years it was adapted to write Akkadian, Hittite and many other languages across the Near East. From the first millennium BC onwards, however, it was gradually displaced by alphabetic Aramaic, and the last known tablets, astronomical records, date from the first century AD. The script was then forgotten until the nineteenth century, when scholars, aided by trilingual inscriptions such as the one at Behistun in Iran, finally deciphered it.",
-        "structure": "Time Words",
+        "text": "Readers are also inclined to accept claims that support what they already believe. This tendency affects well-educated people too, who may be especially skilful at finding reasons to reject unwelcome evidence. Repetition adds to the effect, since a familiar statement can begin to feel true. It does not follow that trusting nothing is the sensible response. Indiscriminate suspicion places a careful investigation on the same level as an anonymous rumour, and it may suit those who wish to escape accountability by dismissing every unfavourable report as fabricated.",
+        "structure": "Shift",
         "clues": [
-          "Over the following three thousand years",
-          "From the first millennium BC onwards",
-          "the first century AD",
-          "until the nineteenth century"
+          "support what they already believe",
+          "Repetition adds",
+          "does not follow",
+          "Indiscriminate suspicion",
+          "escape accountability"
         ],
-        "howItWorks": "Time phrases like 'Over the following three thousand years' and 'until the nineteenth century' show the long life of cuneiform.",
-        "paraSummaryA1": "Cuneiform was used for about 3,000 years. People read it again in the 1800s."
+        "howItWorks": "Warns against both confirmation bias and total cynicism that treats real reporting like rumour.",
+        "paraSummaryA1": "People prefer claims matching their views, even educated readers. Yet trusting nothing is dangerous too—it lets liars hide."
+      },
+      {
+        "id": "p5",
+        "letter": "E",
+        "label": "Paragraph E",
+        "text": "Better habits can reduce the risk. Before sharing, one can ask who is making the claim, what evidence is offered and whether independent sources report the same thing. Professional fact-checkers often leave an unfamiliar website quickly to discover what others say about it, instead of judging it by its polished appearance. Searching for an image may reveal that it was taken years earlier in another country. Pausing is perhaps the simplest measure, particularly when a story produces a strong emotion and demands to be passed on immediately.",
+        "structure": "Example or Examples",
+        "clues": [
+          "Better habits",
+          "Before sharing",
+          "Professional fact-checkers",
+          "Searching for an image",
+          "Pausing is perhaps the simplest measure"
+        ],
+        "howItWorks": "Lists concrete verification habits fact-checkers use before forwarding emotional claims.",
+        "paraSummaryA1": "Check the source, evidence and other reports before sharing. Pausing when a story sparks strong emotion prevents many mistakes."
+      },
+      {
+        "id": "p6",
+        "letter": "F",
+        "label": "Paragraph F",
+        "text": "Responsibility cannot rest solely with individuals. News organisations earn confidence by separating reporting from opinion, explaining how they know what they assert and correcting mistakes prominently. Platforms can label altered material, limit rapid mass forwarding and allow outside researchers to examine the effects of their systems. Public regulation raises difficult questions. Rules intended to remove falsehood can be used to silence criticism if officials alone decide what is true, so any restriction needs clear limits and an independent means of appeal.",
+        "structure": "Linkers",
+        "clues": [
+          "cannot rest solely",
+          "News organisations",
+          "Platforms can",
+          "raises difficult questions",
+          "needs clear limits"
+        ],
+        "howItWorks": "Balances duties of newsrooms, platforms and regulators while guarding free criticism.",
+        "paraSummaryA1": "News outlets must stay transparent and correct errors. Platforms should label fake content, and laws must never silence honest criticism."
+      },
+      {
+        "id": "p7",
+        "letter": "G",
+        "label": "Paragraph G",
+        "text": "Reliable journalism also costs money. Attending court hearings, studying documents and verifying accounts takes time that a free viral post does not require. As advertising revenue has moved towards large technology companies, many local newspapers have closed, leaving some communities with little scrutiny of those in power. Support for dependable reporting, together with education that teaches people to weigh evidence, is therefore part of the remedy. Complete certainty is rarely available while events are unfolding. A trustworthy source is not one that never errs, but one that shows its evidence, admits what it does not know and changes its account openly when better information appears.",
+        "structure": "Inference",
+        "clues": [
+          "costs money",
+          "many local newspapers have closed",
+          "part of the remedy",
+          "not one that never errs"
+        ],
+        "howItWorks": "Defines trustworthy journalism as openness about evidence, uncertainty and corrections.",
+        "paraSummaryA1": "Real reporting costs money and keeps power in check. Trustworthy sources show evidence, admit doubts and fix mistakes openly."
       }
     ],
-    "overallSummaryA1": "People first used small clay objects to count goods. Later they drew signs on clay tablets. The first texts are lists of food, animals and workers. There are no stories or poems. At first each sign was a picture. Later signs showed sounds, so people could write anything. Cuneiform was used for about 3,000 years. People read it again in the 1800s.",
+    "overallSummaryA1": "Digital platforms opened publishing to everyone but made checking harder, letting emotional false claims spread rapidly. Fighting misinformation needs smart reader habits, transparent journalism, responsible platforms and careful rules—plus fair funding for trustworthy reporting.",
     "keyVocab": [
       {
-        "word": "token",
-        "type": "n.",
-        "meaning": "a small object that represents something else",
-        "bangla": "প্রতীকী বস্তু, টোকেন",
-        "synonyms": "counter, symbol, marker"
+        "word": "verify",
+        "type": "v.",
+        "meaning": "to check carefully that something is true or accurate",
+        "bangla": "যাচাই করা",
+        "synonyms": "confirm, check, validate"
       },
       {
-        "word": "redundant",
+        "word": "deception",
+        "type": "n.",
+        "meaning": "deliberately making people believe something false",
+        "bangla": "প্রতারণা; ছলনা",
+        "synonyms": "trickery, fraud, dishonesty"
+      },
+      {
+        "word": "provoke",
+        "type": "v.",
+        "meaning": "to cause a strong emotional reaction",
+        "bangla": "উসকে দেওয়া; উদ্রেক করা",
+        "synonyms": "spark, trigger, stir up"
+      },
+      {
+        "word": "indiscriminate",
         "type": "adj.",
-        "meaning": "no longer needed",
-        "bangla": "অপ্রয়োজনীয়",
-        "synonyms": "unnecessary, superfluous, surplus"
+        "meaning": "done without careful judgement or distinction",
+        "bangla": "বাছবিচারহীন",
+        "synonyms": "random, unselective, blanket"
       },
       {
-        "word": "unearth",
-        "type": "v.",
-        "meaning": "dig something up from the ground",
-        "bangla": "মাটি খুঁড়ে বের করা",
-        "synonyms": "excavate, dig up, uncover"
-      },
-      {
-        "word": "ration",
-        "type": "n.",
-        "meaning": "a fixed amount of food given out",
-        "bangla": "রেশন, বরাদ্দ",
-        "synonyms": "allowance, share, quota"
-      },
-      {
-        "word": "commit",
-        "type": "v.",
-        "meaning": "record something in writing",
-        "bangla": "লিখে রাখা",
-        "synonyms": "record, write down, inscribe"
-      },
-      {
-        "word": "syllable",
-        "type": "n.",
-        "meaning": "a single unit of sound in a word",
-        "bangla": "সিলেবল, অক্ষরধ্বনি",
-        "synonyms": "sound unit, phonetic unit"
-      },
-      {
-        "word": "durable",
+        "word": "fabricated",
         "type": "adj.",
-        "meaning": "able to last a long time",
-        "bangla": "টেকসই",
-        "synonyms": "lasting, enduring, long-lived"
+        "meaning": "invented or made up to deceive people",
+        "bangla": "বানোয়াট; কাল্পনিক",
+        "synonyms": "invented, fake, forged"
       },
       {
-        "word": "decipher",
+        "word": "polished",
+        "type": "adj.",
+        "meaning": "looking very professional, smooth and well-made",
+        "bangla": "চকচকে; পেশাদার মানের",
+        "synonyms": "refined, slick, neat"
+      },
+      {
+        "word": "prominently",
+        "type": "adv.",
+        "meaning": "in a place where it is very easy to see or notice",
+        "bangla": "দৃশ্যমানভাবে; প্রধানভাবে",
+        "synonyms": "clearly, visibly, noticeably"
+      },
+      {
+        "word": "err",
         "type": "v.",
-        "meaning": "work out the meaning of a script",
-        "bangla": "পাঠোদ্ধার করা",
-        "synonyms": "decode, interpret, crack"
+        "meaning": "to make a mistake",
+        "bangla": "ভুল করা",
+        "synonyms": "mistake, slip up, blunder"
       }
     ]
   },

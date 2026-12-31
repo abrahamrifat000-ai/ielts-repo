@@ -382,6 +382,46 @@
     }
   }
 
+  function requestEsbExit() {
+    const modal = document.getElementById('esb-exit-modal');
+    if (modal) {
+      modal.hidden = false;
+    } else {
+      confirmEsbExit();
+    }
+  }
+
+  function cancelEsbExit() {
+    const modal = document.getElementById('esb-exit-modal');
+    if (modal) modal.hidden = true;
+  }
+
+  function confirmEsbExit() {
+    const modal = document.getElementById('esb-exit-modal');
+    if (modal) modal.hidden = true;
+    goBackOneStep('card-writing-home');
+  }
+
+  function requestWritingExit() {
+    const modal = document.getElementById('writing-exit-modal');
+    if (modal) {
+      modal.hidden = false;
+    } else {
+      confirmWritingExit();
+    }
+  }
+
+  function cancelWritingExit() {
+    const modal = document.getElementById('writing-exit-modal');
+    if (modal) modal.hidden = true;
+  }
+
+  function confirmWritingExit() {
+    const modal = document.getElementById('writing-exit-modal');
+    if (modal) modal.hidden = true;
+    closeWritingModal();
+  }
+
   function backFromReadingSkillsGuide() {
     viewHistoryStack.length = 0;
     const modal = document.getElementById('reader-exit-modal');
@@ -1246,17 +1286,117 @@
     return `Day ${dayNumber} · ${weekdays[base.getDay()]}, ${dd}/${mm}/${yyyy}`;
   }
 
+  function openRoutineTask(key, dayNumber) {
+    const day = Number(dayNumber) || 1;
+    closeRoadmapModal();
+
+    const flashTarget = (el) => {
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('iw-dr-target-flash');
+      void el.offsetWidth;
+      el.classList.add('iw-dr-target-flash');
+      setTimeout(() => el.classList.remove('iw-dr-target-flash'), 1600);
+    };
+
+    switch (key) {
+      case 'shadowing': {
+        showShadowingView();
+        setTimeout(() => flashTarget(document.getElementById('media-card-shadowing')), 140);
+        break;
+      }
+      case 'reading': {
+        const passages = (typeof READING_SKILLS_PASSAGES !== 'undefined') ? READING_SKILLS_PASSAGES : (state.readingPassages || []);
+        const target = passages.find(p => Number(p.number) === day);
+        if (target && target.id) showReaderView(target.id);
+        else showReadingSkillsSelection();
+        break;
+      }
+      case 'bbc': {
+        showPodcastView();
+        filterMediaCards('bbc');
+        setTimeout(() => flashTarget(document.getElementById('podcast-cards-grid')), 140);
+        break;
+      }
+      case 'writing': {
+        const list = (typeof window.ESSAY_SKILL_BUILDER_DATA !== 'undefined') ? window.ESSAY_SKILL_BUILDER_DATA : [];
+        if (Array.isArray(list) && list.some(e => Number(e.num) === day)) {
+          openEssayBuilderSheet(day);
+        } else {
+          showEssaySkillBuilder();
+        }
+        break;
+      }
+      case 'ted': {
+        showPodcastView();
+        filterMediaCards('ted');
+        setTimeout(() => flashTarget(document.getElementById('podcast-cards-grid')), 140);
+        break;
+      }
+      case 'vocab': {
+        openVocabDayModal(day);
+        break;
+      }
+      case 'paraphrase': {
+        if (day >= 31 && day <= 40) {
+          const ch = day - 30;
+          if (typeof openLinkingWordsChapter === 'function') openLinkingWordsChapter(ch);
+          else showLinkingWordsView();
+        } else if (day >= 41 && day <= 50) {
+          const f = day - 40;
+          if (typeof openSentenceFormula === 'function') openSentenceFormula(f);
+          else { showLinkingWordsView(); toggleLinkingWordsRef('formulas'); }
+        } else {
+          showVocabNotesView();
+        }
+        break;
+      }
+      case 'listening': {
+        showListeningView();
+        break;
+      }
+      case 'listening-paraphrase': {
+        if (window.ListeningParaphrases && typeof window.ListeningParaphrases.openDay === 'function') {
+          window.ListeningParaphrases.openDay(day);
+        } else if (window.ListeningParaphrases && typeof window.ListeningParaphrases.openHub === 'function') {
+          window.ListeningParaphrases.openHub();
+        } else {
+          showListeningView();
+        }
+        break;
+      }
+      case 'spelling': {
+        showSpellingPracticeView();
+        break;
+      }
+      default:
+        break;
+    }
+  }
+
   function buildDailyRoutineHtml(dayNumber) {
+    const day = Number(dayNumber) || 1;
+    let paraphraseItem;
+    if (day >= 31 && day <= 40) {
+      const ch = day - 30;
+      paraphraseItem = { key: 'paraphrase', title: 'Linking Words for IELTS Writing', desc: `Complete Chapter ${ch} of 10 (Day ${day}).` };
+    } else if (day >= 41 && day <= 50) {
+      const f = day - 40;
+      paraphraseItem = { key: 'paraphrase', title: '10 Sentence Formulas for IELTS Writing (Band 7.5–8)', desc: `Complete Formula ${f} of 10 (Day ${day}).` };
+    } else {
+      paraphraseItem = { key: 'paraphrase', title: 'Reading Paraphrase', desc: `Complete Day ${dayNumber}.` };
+    }
     const items = [
-      { title: 'Shadowing', desc: `Complete Shadowing 1, Practice ${dayNumber}.` },
-      { title: 'Reading Skills Build-Up', desc: `Complete the Day ${dayNumber} passage.` },
-      { title: 'BBC Podcast', desc: 'Listen to one podcast twice.' },
-      { title: 'Writing Skills Build-Up', desc: `Complete Day ${dayNumber} Writing Analysis and write by following the examples.` },
-      { title: 'TED Talks', desc: 'Practice audio listening.' },
-      { title: 'Vocabulary', desc: `Complete Day ${dayNumber}.` },
-      { title: 'Reading Paraphrase', desc: `Complete Day ${dayNumber}.` },
-      { title: 'Short Listening Practice', desc: 'Complete two listening exercises.' },
-      { title: 'Spelling Practice (Optional)', desc: `Complete Day ${dayNumber} if you need extra practice.` }
+      { key: 'shadowing', title: 'Shadowing', desc: `Complete Shadowing 1, Practice ${dayNumber}.` },
+      { key: 'reading', title: 'Reading Skills Build-Up', desc: `Complete the Day ${dayNumber} passage.` },
+      { key: 'bbc', title: 'BBC Podcast', desc: 'Listen to one podcast twice.' },
+      { key: 'writing', title: 'Writing Skills Build-Up', desc: `Complete Day ${dayNumber} Writing Analysis and write by following the examples.` },
+      { key: 'ted', title: 'TED Talks', desc: 'Practice audio listening.' },
+      { key: 'vocab', title: 'Vocabulary', desc: `Complete Day ${dayNumber}.` },
+      paraphraseItem,
+      { key: 'listening', title: 'Short Listening Practice', desc: 'Complete two listening exercises.' },
+      { key: 'listening-paraphrase', title: 'Listening Paraphrases', desc: `Complete Day ${dayNumber} (60-Day Listening Paraphrases).` },
+      { key: 'spelling', title: 'Spelling Practice', desc: `Complete Day ${dayNumber}.` }
     ];
     const dateLabel = getRoutineDateLabel(dayNumber);
     return `
@@ -1271,13 +1411,16 @@
         </div>
         <div class="iw-dr-list">
           ${items.map((it, idx) => `
-            <label class="iw-dr-item" data-idx="${idx}">
-              <input type="checkbox" id="d${dayNumber}-dr-${idx + 1}" class="iw-dr-cb">
-              <span class="iw-dr-text">
-                <b>${it.title}</b>
-                <small>${it.desc}</small>
-              </span>
-            </label>
+            <div class="iw-dr-item" data-idx="${idx}">
+              <label class="iw-dr-check-wrap">
+                <input type="checkbox" id="d${dayNumber}-dr-${idx + 1}" class="iw-dr-cb">
+                <span class="iw-dr-text">
+                  <b>${it.title}</b>
+                  <small>${it.desc}</small>
+                </span>
+              </label>
+              <button type="button" class="iw-dr-open-btn" data-dr-go="${it.key}" aria-label="Open ${it.title}">Open &rarr;</button>
+            </div>
           `).join('')}
         </div>
         <div class="iw-dr-goal">
@@ -1343,6 +1486,14 @@
           syncRoutine();
         });
       }
+
+      dom.modalTaskDetails.querySelectorAll('.iw-dr-open-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openRoutineTask(btn.getAttribute('data-dr-go'), dayNumber);
+        });
+      });
 
       syncRoutine();
     }
@@ -3251,7 +3402,57 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  let pendingWritingSessionExit = null;
+
+  function requestWritingSessionExit(mode) {
+    pendingWritingSessionExit = mode;
+    const modal = document.getElementById('writing-session-exit-modal');
+    if (!modal) {
+      confirmWritingSessionExit();
+      return;
+    }
+    const ey = document.getElementById('ws-exit-eyebrow');
+    const ti = document.getElementById('ws-exit-title');
+    const desc = document.getElementById('ws-exit-desc');
+    if (mode === 'simulator') {
+      if (ey) ey.textContent = 'WRITING SIMULATOR';
+      if (ti) ti.textContent = 'Leave Writing Simulator?';
+      if (desc) desc.textContent = 'Your essay draft is kept in your browser. Do you want to continue writing or exit?';
+    } else {
+      if (ey) ey.textContent = 'WRITING PRACTICE';
+      if (ti) ti.textContent = 'Leave Writing Practice?';
+      if (desc) desc.textContent = 'Your draft and progress are saved automatically. Do you want to continue writing or exit?';
+    }
+    modal.hidden = false;
+  }
+
+  function cancelWritingSessionExit() {
+    const modal = document.getElementById('writing-session-exit-modal');
+    if (modal) modal.hidden = true;
+    pendingWritingSessionExit = null;
+  }
+
+  function confirmWritingSessionExit() {
+    const modal = document.getElementById('writing-session-exit-modal');
+    if (modal) modal.hidden = true;
+    const mode = pendingWritingSessionExit;
+    pendingWritingSessionExit = null;
+    if (mode === 'simulator') {
+      switchWritingTab('hub');
+      return;
+    }
+    if (window.ieltsWritingPractice && typeof window.ieltsWritingPractice.stepBack === 'function') {
+      const handled = window.ieltsWritingPractice.stepBack();
+      if (handled) return;
+    }
+    goBackOneStep('card-writing-home');
+  }
+
   function handleWritingNavBack() {
+    if (state.currentWritingTab === 'simulator') {
+      requestWritingSessionExit('simulator');
+      return;
+    }
     if (state.currentWritingTab && state.currentWritingTab !== 'hub') {
       switchWritingTab('hub');
       return;
@@ -4928,11 +5129,7 @@
 
 
   function handleWritingPracticeBack() {
-    if (window.ieltsWritingPractice && typeof window.ieltsWritingPractice.stepBack === 'function') {
-      const handled = window.ieltsWritingPractice.stepBack();
-      if (handled) return;
-    }
-    goBackOneStep('card-writing-home');
+    requestWritingSessionExit('practice');
   }
 
   function toggleReadingFrameFullscreen() {
@@ -5002,6 +5199,10 @@
   }
 
   function renderReadingSkillsGuidePanel(panel) {
+    if (window.ReadingSkillsGuideUI && typeof window.ReadingSkillsGuideUI.render === 'function') {
+      window.ReadingSkillsGuideUI.render(panel);
+      return;
+    }
     if (typeof READING_SKILLS_GUIDE === 'undefined') {
       panel.innerHTML = '<p>Guide data not loaded.</p>';
       return;
@@ -5061,7 +5262,7 @@
   }
 
   function openReadingSkillByRef(ref) {
-    const m = String(ref || '').match(/^(\d+)([A-D])$/i);
+    const m = String(ref || '').match(/^(\d+)([A-H])$/i);
     if (!m) return;
     const num = parseInt(m[1], 10);
     const letter = m[2].toUpperCase();
@@ -5310,21 +5511,36 @@
     return slides;
   }
 
-  function showVocabularyView() {
+  function showVocabularyView(mode) {
     stopTimer();
     closeVocabNoteModal();
     closeVocabCheatSheet();
     hideAllViews();
+    const targetMode = (mode === 'programme') ? 'programme' : 'hub';
     const v = document.getElementById('vocabulary-view');
-    if (v) v.classList.add('active-view');
+    if (v) {
+      v.classList.add('active-view');
+      v.dataset.vocabMode = targetMode;
+    }
     const routineBtn = document.getElementById('vocab-nav-routine');
     const notesBtn = document.getElementById('vocab-nav-notes');
-    if (routineBtn) routineBtn.classList.add('active');
+    const backLbl = document.getElementById('vocab-nav-back-label');
+    if (routineBtn) routineBtn.classList.toggle('active', targetMode === 'programme');
     if (notesBtn) notesBtn.classList.remove('active');
+    if (backLbl) backLbl.innerHTML = targetMode === 'programme' ? '&larr; Back to Vocabulary' : '&larr; Back to Home';
     viewHistoryStack.length = 0;
     document.body.style.overflow = '';
     renderVocabTopicsHub();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleVocabBack() {
+    const v = document.getElementById('vocabulary-view');
+    if (v && v.dataset.vocabMode === 'programme') {
+      showVocabularyView('hub');
+      return;
+    }
+    showHomeView('card-vocab-home');
   }
 
   function showVocabNotesView() {
@@ -5793,8 +6009,8 @@
               <h3 class="vp-word">${esc(v.word)} <span class="vp-pos">${esc(v.pos || 'n')}</span><button type="button" class="vp-say" data-say="${esc(v.word)}" title="Listen" aria-label="Listen"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button></h3>
               <div class="vp-hide">
                 <p class="vp-mean">${esc(v.definition || '')}</p>
-                ${syns.length ? `<div class="vp-lab">${synsB.length ? 'A1–A2 synonyms' : 'Synonyms'}</div><div class="vp-tags">${syns.map(x => `<span class="vp-tag t1">${esc(x)}</span>`).join('')}</div>` : ''}
-                ${synsB.length ? `<div class="vp-lab">B2–C2 synonyms</div><div class="vp-tags">${synsB.map(x => `<span class="vp-tag t2">${esc(x)}</span>`).join('')}</div>` : ''}
+                ${syns.length ? `<div class="vp-lab">${synsB.length ? 'A1–A2 synonyms' : 'Synonyms'}</div><div class="vp-tags">${syns.map(x => `<button type="button" class="vp-tag t1 vp-tag-say" data-say="${esc(x)}" title="Listen to ${esc(x)}" aria-label="Pronounce ${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}
+                ${synsB.length ? `<div class="vp-lab">B2–C2 synonyms</div><div class="vp-tags">${synsB.map(x => `<button type="button" class="vp-tag t2 vp-tag-say" data-say="${esc(x)}" title="Listen to ${esc(x)}" aria-label="Pronounce ${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}
               </div>
               ${footBtn(id)}
             </article>
@@ -6167,13 +6383,27 @@
     }
   }
 
-  function showGrammarView() {
+  function showGrammarView(mode) {
     stopTimer();
     hideAllViews();
     const v = document.getElementById('grammar-view');
-    if (v) v.classList.add('active-view');
-    returnToGrammarTopics();
+    const targetMode = (mode === 'programme') ? 'programme' : 'hub';
+    if (v) {
+      v.classList.add('active-view');
+      v.dataset.grammarMode = targetMode;
+    }
+    const videoView = document.getElementById('grammar-video-resources-view');
+    if (videoView) videoView.style.display = 'none';
+    if (targetMode === 'programme') {
+      returnToGrammarTopics();
+      if (v) v.dataset.grammarMode = 'programme';
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openGrammarProgramme() {
+    showGrammarView('programme');
+    try { window.location.hash = '#programme'; } catch (_) {}
   }
 
   function showDreamJourneyView() {
@@ -6203,10 +6433,17 @@
   }
 
   function returnToGrammarTopics() {
+    const v = document.getElementById('grammar-view');
     const videoView = document.getElementById('grammar-video-resources-view');
     const preApp = document.getElementById('preielts-app');
 
     if (videoView) videoView.style.display = 'none';
+    if (v && v.dataset.grammarMode === 'videos') {
+      v.dataset.grammarMode = 'hub';
+      if (preApp) preApp.style.display = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (preApp) preApp.style.display = 'block';
 
     if (window.PreIelts && window.PreIelts.init) {
@@ -6602,7 +6839,10 @@
     stopTimer();
     hideAllViews();
     const v = document.getElementById('grammar-view');
-    if (v) v.classList.add('active-view');
+    if (v) {
+      v.classList.add('active-view');
+      v.dataset.grammarMode = 'videos';
+    }
 
     const videoView = document.getElementById('grammar-video-resources-view');
     const preApp = document.getElementById('preielts-app');
@@ -9193,7 +9433,9 @@
     showPodcastView,
     showRoadmapView,
     showVocabularyView,
+    handleVocabBack,
     showGrammarView,
+    openGrammarProgramme,
     showStudyAbroadView,
     showDreamJourneyView,
     showReadingSelection,
@@ -9253,6 +9495,15 @@
     startTestFromHome,
     openReadingPassage,
     requestReaderExit,
+    requestEsbExit,
+    cancelEsbExit,
+    confirmEsbExit,
+    requestWritingExit,
+    cancelWritingExit,
+    confirmWritingExit,
+    requestWritingSessionExit,
+    cancelWritingSessionExit,
+    confirmWritingSessionExit,
     cancelReaderExit,
     confirmReaderExit,
     backFromReadingSkillsGuide,
